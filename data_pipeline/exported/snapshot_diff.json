@@ -1,14 +1,63 @@
 {
   "hasBaseline": true,
-  "baselineAt": "2026-12-14T11:42:15+00:00",
-  "currentAt": "2026-12-14T11:42:15+00:00",
+  "baselineAt": "2026-12-14T12:00:17+00:00",
+  "currentAt": "2026-12-14T12:00:17+00:00",
   "summary": {
     "newCount": 0,
-    "surgingCount": 0,
+    "surgingCount": 3,
     "droppedCount": 0,
     "retainedCount": 90
   },
   "newEntries": [],
-  "surging": [],
+  "surging": [
+    {
+      "id": "nv_1awzgco",
+      "title": "周三限定男友",
+      "author": "甜心教主",
+      "platform": "晋江文学城",
+      "channel": "女频",
+      "category": "都市脑洞",
+      "changeType": "surging",
+      "currentReadingCount": 1166416,
+      "previousReadingCount": 1060379,
+      "deltaReadingCount": 106037,
+      "deltaPercent": 10.0,
+      "currentRank": 2,
+      "previousRank": 2,
+      "rankDelta": 0
+    },
+    {
+      "id": "nv_o4awk2",
+      "title": "我在写字楼养了条龙",
+      "author": "假装很忙",
+      "platform": "番茄小说",
+      "channel": "男频",
+      "category": "都市脑洞",
+      "changeType": "surging",
+      "currentReadingCount": 901083,
+      "previousReadingCount": 819167,
+      "deltaReadingCount": 81916,
+      "deltaPercent": 10.0,
+      "currentRank": 3,
+      "previousRank": 3,
+      "rankDelta": 0
+    },
+    {
+      "id": "nv_1d0ee77",
+      "title": "副本通关后我成了管理员",
+      "author": "副本理货员",
+      "platform": "番茄小说",
+      "channel": "男频",
+      "category": "无限流",
+      "changeType": "surging",
+      "currentReadingCount": 795023,
+      "previousReadingCount": 722749,
+      "deltaReadingCount": 72274,
+      "deltaPercent": 10.0,
+      "currentRank": 4,
+      "previousRank": 4,
+      "rankDelta": 0
+    }
+  ],
   "dropped": []
 }
