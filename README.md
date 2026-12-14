@@ -35,6 +35,7 @@
 .
 ├── .github/workflows/sync-data.yml   # 每日定时同步 + 质量门禁 + 实质 Diff 校验 + 自动提交
 ├── .env.example                      # 远程数据源环境变量模板
+├── datasets/novel_ranking.csv        # 定时任务数据源（12 字段表头，UTF-8 BOM）
 ├── index.html
 ├── vite.config.ts                    # 开发端口、Rollup 手动分包
 ├── vercel.json                       # Vercel 零配置部署（SPA 重写 + 静态资源缓存）
@@ -349,30 +350,39 @@ python -m pytest scraper/tests -v
 
 **触发方式**
 
-- **定时**：每天 20:00 UTC（北京时间次日 04:00，cron `0 20 * * *`）。
+- **定时**：每天 20:00 UTC（北京时间次日 04:00，cron `0 20 * * *`），默认读取仓库内数据集 `datasets/novel_ranking.csv`。
 - **手动**：Actions → **Sync Web Novel Dataset** → **Run workflow**，可选参数：
-  - `source`：`public_ranking` / `local_html` / `third_party_csv`（默认 `public_ranking`）
+  - `source`：`third_party_csv`（默认，读仓库数据集）/ `local_html` / `public_ranking`（需先配 Secret）
   - `limit`：在线采集最多条数（默认 `100`）
   - `skip_ci`：提交信息追加 `[skip ci]`（默认 `true`，节省 Vercel 构建额度）
+
+**数据源：仓库内 CSV 数据集**
+
+公开榜单站点普遍存在 `probe.js` 反爬、JS 渲染、字体加密或字段残缺（缺字数或热度），无法在合规前提下满足 12 字段契约，因此定时任务改用**仓库内 CSV**作为数据源：
+
+- 文件：`datasets/novel_ranking.csv`，UTF-8 BOM，表头即契约字段：
+  `id,title,author,platform,channel,category,tags,wordCount,status,rating,readingCount,publishMonth`
+- 更新数据：替换该 CSV（表头可用中文，管道会按 `COLUMN_ALIASES` 自动映射，也可在 CLI 用 `--column-map` 覆盖）→ 提交后次日的定时任务即产出新的 `snapshot_diff.json`。
+- 校验：少于 20 条有效记录会被质量门禁拦下。
 
 **权限与并发**：`permissions: contents: write`；`concurrency: { group: sync-novel-data, cancel-in-progress: false }`，避免多次运行互相覆盖。
 
 **执行链路**
 
 1. 备份 `src/data/novels.json`、`dataset_meta.json`、`snapshot_diff.json` 到 `/tmp/backup_data/`。
-2. 运行 `scraper` 管道（`pytest` → 采集 → 三层存储 → 两期差分 → 导出）；在线抓取遇 `403 / 429` 或网络异常时立即恢复备份，绝不破坏线上数据。
-3. `python -m scraper.validate_export` 质量门禁，不通过即回滚并终止，绝不提交空数据或脏数据。
-4. **实质 Diff 检测**：只比较 `src/data/novels.json`、`data_pipeline/exported/novels.json`、`data_pipeline/exported/novels.csv`、`src/data/snapshot_diff.json`（JSON 忽略 `generatedAt` / `currentAt` / `baselineAt`）；仅时间戳变动时回滚并跳过提交。
-5. 有实质变化时由 `github-actions[bot]` 仅提交 `data_pipeline/exported/*` 与 `src/data/*`（`raw/`、`processed/` 永不入库），`git pull --rebase` 后推送；Commit 形如
+2. **播种上期基线**：`processed/` 不入库，因此用仓库中已提交的 `src/data/novels.json` 重建 `prev_processed.jsonl`，否则差分引擎每次都是冷启动、永远产不出异动。
+3. 运行 `scraper` 管道（`pytest` → 采集/读取 → 三层存储 → 两期差分 → 导出 → 同步 `src/data/`）。
+4. `python -m scraper.validate_export` 质量门禁，不通过即回滚并终止，绝不提交空数据或脏数据。
+5. **实质 Diff 检测**：只比较 `src/data/novels.json`、`data_pipeline/exported/novels.json`、`data_pipeline/exported/novels.csv`、`src/data/snapshot_diff.json`（JSON 忽略 `generatedAt` / `currentAt` / `baselineAt`）；仅时间戳变动时回滚并跳过提交。
+6. 有实质变化时由 `github-actions[bot]` 仅提交 `data_pipeline/exported/*` 与 `src/data/*`（`raw/`、`processed/` 永不入库），`git pull --rebase` 后推送；Commit 形如
    `chore(data): sync web novel dataset (2026-12-14, 90 records)`，`skip_ci=true` 时追加 ` [skip ci]`。
-6. 向 `$GITHUB_STEP_SUMMARY` 写入 Markdown 摘要表（日期、数据源、有效条数、新上榜 / 飙升 / 掉榜、是否提交、Commit SHA、运行状态）。
+7. 向 `$GITHUB_STEP_SUMMARY` 写入 Markdown 摘要表（日期、数据源、有效条数、新上榜 / 飙升 / 掉榜、是否提交、Commit SHA、运行状态）。
 
 **开启权限与手动演练**
 
 1. 仓库 **Settings → Actions → General → Workflow permissions** 选择 **Read and write permissions** 并保存。
-2. **Settings → Secrets and variables → Actions** 新增 `NOVEL_RANKING_URL`（公开榜单列表页）与 `NOVEL_PLATFORM`（平台名，可选）。
-3. 未配置 `NOVEL_RANKING_URL` 时，定时任务自动降级为**离线烟测**：只对内置 HTML / CSV 样本跑管道与门禁，输出到 `/tmp`，不修改仓库数据、不提交。
-4. 手动演练：**Actions → Sync Web Novel Dataset → Run workflow**，先用 `source=local_html`、`limit=100` 跑一次，确认摘要表与提交内容符合预期，再切换到 `public_ranking`。
+2. 手动演练：**Actions → Sync Web Novel Dataset → Run workflow**，`source=third_party_csv` 直接运行；首次运行会把演示快照替换为基于仓库数据集的真实差分结果。
+3. 仅当想切回在线采集时，才需要 **Settings → Secrets and variables → Actions** 配置 `NOVEL_RANKING_URL`（免登录公开榜单页，且 robots.txt 允许）与可选的 `NOVEL_PLATFORM`；未配置时该 `source` 会直接报错退出。
 
 > 提交后的数据可直接通过 GitHub Raw / jsDelivr 被前端远程拉取，实现零服务器成本的准实时看板。
 

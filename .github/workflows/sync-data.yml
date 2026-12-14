@@ -7,14 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: '数据源适配器'
+        description: '数据源适配器（默认读取仓库内 datasets/novel_ranking.csv）'
         required: false
-        default: 'public_ranking'
+        default: 'third_party_csv'
         type: choice
         options:
-          - public_ranking
-          - local_html
           - third_party_csv
+          - local_html
+          - public_ranking
       limit:
         description: '在线采集最多条数'
         required: false
@@ -68,19 +68,17 @@ jobs:
           set -euo pipefail
           LIMIT="${INPUT_LIMIT:-100}"
           SKIP_CI="${INPUT_SKIP_CI:-true}"
+          DATASET_FILE="datasets/novel_ranking.csv"
 
-          if [ -n "${INPUT_SOURCE:-}" ]; then
-            SOURCE="$INPUT_SOURCE"
-          elif [ -n "${RANKING_URL:-}" ]; then
-            # 定时任务：配置了榜单地址则走在线合规采集
-            SOURCE="public_ranking"
-          else
-            # 定时任务：未配置地址时只做离线快照烟测，绝不覆盖线上数据
-            SOURCE="local_html"
-          fi
+          # 定时任务默认读取仓库内 CSV 数据集；手动触发可显式覆盖
+          SOURCE="${INPUT_SOURCE:-third_party_csv}"
 
           if [ "$SOURCE" = "public_ranking" ] && [ -z "${RANKING_URL:-}" ]; then
             echo "::error::source=public_ranking 需要配置仓库 Secret NOVEL_RANKING_URL"
+            exit 1
+          fi
+          if [ "$SOURCE" = "third_party_csv" ] && [ ! -f "$DATASET_FILE" ]; then
+            echo "::error::缺少仓库内数据集 $DATASET_FILE"
             exit 1
           fi
 
@@ -88,14 +86,15 @@ jobs:
             echo "source=$SOURCE"
             echo "limit=$LIMIT"
             echo "skip_ci=$SKIP_CI"
+            echo "dataset=$DATASET_FILE"
           } >> "$GITHUB_OUTPUT"
 
           case "$SOURCE" in
-            public_ranking) echo "mode=online" >> "$GITHUB_OUTPUT"; echo "min_records=20" >> "$GITHUB_OUTPUT" ;;
-            local_html)     echo "mode=offline" >> "$GITHUB_OUTPUT"; echo "min_records=5" >> "$GITHUB_OUTPUT" ;;
-            third_party_csv) echo "mode=offline" >> "$GITHUB_OUTPUT"; echo "min_records=5" >> "$GITHUB_OUTPUT" ;;
+            public_ranking) echo "min_records=20" >> "$GITHUB_OUTPUT" ;;
+            third_party_csv) echo "min_records=20" >> "$GITHUB_OUTPUT" ;;
+            local_html) echo "min_records=5" >> "$GITHUB_OUTPUT" ;;
           esac
-          echo "数据源=$SOURCE limit=$LIMIT skip_ci=$SKIP_CI"
+          echo "数据源=$SOURCE limit=$LIMIT skip_ci=$SKIP_CI dataset=$DATASET_FILE"
 
       - name: Run unit tests
         run: python -m pytest scraper/tests -q
@@ -111,13 +110,41 @@ jobs:
           done
           ls -l "$BACKUP_DIR"
 
+      # processed 层不入库，因此每次运行都用仓库里已提交的 novels.json 重建「上期快照」；
+      # 否则差分引擎每次都是冷启动（hasBaseline=false），永远产不出榜单异动。
+      - name: Seed previous snapshot baseline
+        run: |
+          set -euo pipefail
+          BASELINE="data_pipeline/processed/prev_processed.jsonl"
+          if [ -f "$BASELINE" ]; then
+            echo "已存在历史基线，跳过播种"
+            exit 0
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          source = Path("src/data/novels.json")
+          target = Path("data_pipeline/processed/prev_processed.jsonl")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          if not source.exists():
+              print("未找到 src/data/novels.json，保持冷启动")
+              raise SystemExit(0)
+
+          records = json.loads(source.read_text(encoding="utf-8"))
+          with target.open("w", encoding="utf-8") as handle:
+              for record in records:
+                  handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+          print(f"已播种上期基线：{len(records)} 条")
+          PY
+
       - name: Run scraper pipeline
         id: pipeline
         env:
           SOURCE: ${{ steps.params.outputs.source }}
-          MODE: ${{ steps.params.outputs.mode }}
           LIMIT: ${{ steps.params.outputs.limit }}
           MIN_RECORDS: ${{ steps.params.outputs.min_records }}
+          DATASET: ${{ steps.params.outputs.dataset }}
           RANKING_URL: ${{ secrets.NOVEL_RANKING_URL }}
           RANKING_PLATFORM: ${{ secrets.NOVEL_PLATFORM }}
         run: |
@@ -132,33 +159,7 @@ jobs:
             git checkout -- data_pipeline/exported 2>/dev/null || true
           }
 
-          if [ "$MODE" = "offline" ] && [ -z "${{ github.event.inputs.source }}" ]; then
-            # 定时任务未配置在线地址：仅烟测，不写仓库数据、不提交
-            echo "未配置 NOVEL_RANKING_URL，执行离线快照烟测（不修改仓库数据）"
-            python -m scraper.main run \
-              --source local_html \
-              --input scraper/fixtures/sample_ranking.html \
-              --output-dir /tmp/smoke_exported \
-              --pipeline-dir /tmp/smoke_pipeline \
-              --min-records 5 \
-              --no-baseline \
-              --no-validate
-            code=$?
-            if [ $code -ne 0 ]; then
-              echo "::warning::离线烟测失败，已跳过同步"
-              restore_backup
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-              echo "records=0" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            python -m scraper.validate_export --dir /tmp/smoke_exported --min-records 5 --no-frontend
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "records=0" >> "$GITHUB_OUTPUT"
-            echo "smoke=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          echo "开始执行管道：source=$SOURCE limit=$LIMIT min_records=$MIN_RECORDS"
+          echo "开始执行管道：source=$SOURCE min_records=$MIN_RECORDS"
           set +e
           case "$SOURCE" in
             public_ranking)
@@ -183,8 +184,8 @@ jobs:
             third_party_csv)
               python -m scraper.main run \
                 --source third_party_csv \
-                --input scraper/fixtures/sample_third_party.csv \
-                --default-platform 起点中文网 \
+                --input "$DATASET" \
+                --default-platform 第三方数据集 \
                 --min-records "$MIN_RECORDS" \
                 --no-validate \
                 --sync-frontend
@@ -210,7 +211,6 @@ jobs:
           echo "records=$records" >> "$GITHUB_OUTPUT"
 
       - name: Quality gate
-        if: steps.pipeline.outputs.smoke != 'true'
         env:
           MIN_RECORDS: ${{ steps.params.outputs.min_records }}
         run: |
@@ -228,7 +228,6 @@ jobs:
 
       - name: Detect substantive changes
         id: diff
-        if: steps.pipeline.outputs.smoke != 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -354,7 +353,6 @@ jobs:
           COMMITTED: ${{ steps.commit.outputs.committed }}
           COMMIT_SHA: ${{ steps.commit.outputs.sha }}
           JOB_STATUS: ${{ job.status }}
-          SMOKE: ${{ steps.pipeline.outputs.smoke }}
         run: |
           set -euo pipefail
           {
@@ -366,9 +364,7 @@ jobs:
             echo "| 数据源 | ${SOURCE:-未解析} |"
             echo "| 有效条数 | ${RECORDS:-0} |"
             echo "| 新上榜 / 飙升 / 掉榜 | ${NEW_COUNT:-0} / ${SURGING_COUNT:-0} / ${DROPPED_COUNT:-0} |"
-            if [ "${SMOKE:-}" = "true" ]; then
-              echo "| 是否提交 | 否（离线烟测模式） |"
-            elif [ "${COMMITTED:-}" = "true" ]; then
+            if [ "${COMMITTED:-}" = "true" ]; then
               echo "| 是否提交 | 是 |"
             else
               echo "| 是否提交 | 否 |"
