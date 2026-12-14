@@ -1,0 +1,740 @@
+import type { FilterState, Novel, NovelStatus, Platform } from '../types/novel';
+
+/* ------------------------------------------------------------------ */
+/* 通用聚合工具                                                        */
+/* ------------------------------------------------------------------ */
+
+export const CATEGORY_COLORS = [
+  '#0f172a',
+  '#334155',
+  '#64748b',
+  '#94a3b8',
+  '#ef4444',
+  '#f97316',
+  '#f59e0b',
+  '#0e7490',
+  '#7c3aed',
+];
+
+const mean = (values: number[]): number =>
+  values.length === 0 ? 0 : values.reduce((sum, v) => sum + v, 0) / values.length;
+
+const round1 = (value: number): number => Math.round(value * 10) / 10;
+
+const clamp = (value: number, min: number, max: number): number =>
+  Math.min(max, Math.max(min, value));
+
+export function formatReading(value: number): string {
+  if (value >= 10000) return `${round1(value / 10000)}万`;
+  return String(Math.round(value));
+}
+
+export function formatPercent(value: number, digits = 1): string {
+  return `${value.toFixed(digits)}%`;
+}
+
+export function formatMonthLabel(month: string): string {
+  const parts = month.split('-');
+  if (parts.length !== 2) return month;
+  return `${parts[0].slice(2)}-${parts[1]}`;
+}
+
+export function monthLabelCN(month: string): string {
+  const parts = month.split('-');
+  if (parts.length !== 2) return month;
+  return `${Number(parts[1])}月`;
+}
+
+/* ------------------------------------------------------------------ */
+/* 筛选                                                                */
+/* ------------------------------------------------------------------ */
+
+export const ALL_FILTERS: FilterState = {
+  platform: 'all',
+  channel: 'all',
+  category: 'all',
+  status: 'all',
+};
+
+export function countActiveFilters(filters: FilterState): number {
+  return (Object.keys(filters) as Array<keyof FilterState>).filter((key) => filters[key] !== 'all')
+    .length;
+}
+
+export function filterNovels(novels: Novel[], filters: FilterState): Novel[] {
+  return novels.filter((novel) => {
+    if (filters.platform !== 'all' && novel.platform !== filters.platform) return false;
+    if (filters.channel !== 'all' && novel.channel !== filters.channel) return false;
+    if (filters.category !== 'all' && novel.category !== filters.category) return false;
+    if (filters.status !== 'all' && novel.status !== filters.status) return false;
+    return true;
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* KPI                                                                 */
+/* ------------------------------------------------------------------ */
+
+export interface TopCategoryInfo {
+  name: string;
+  count: number;
+  avgReading: number;
+  share: number;
+}
+
+export interface KpiSummary {
+  total: number;
+  totalAll: number;
+  share: number;
+  avgRating: number;
+  avgWordCount: number;
+  totalReading: number;
+  finishRate: number;
+  topCategory: TopCategoryInfo | null;
+}
+
+export function computeKpis(filtered: Novel[], all: Novel[]): KpiSummary {
+  const stats = computeCategoryStats(filtered);
+  const top = [...stats].sort((a, b) => b.count - a.count)[0];
+
+  return {
+    total: filtered.length,
+    totalAll: all.length,
+    share: all.length === 0 ? 0 : round1((filtered.length / all.length) * 100),
+    avgRating: round1(mean(filtered.map((n) => n.rating))),
+    avgWordCount: round1(mean(filtered.map((n) => n.wordCount))),
+    totalReading: filtered.reduce((sum, n) => sum + n.readingCount, 0),
+    finishRate:
+      filtered.length === 0
+        ? 0
+        : round1((filtered.filter((n) => n.status === '已完结').length / filtered.length) * 100),
+    topCategory: top
+      ? {
+          name: top.category,
+          count: top.count,
+          avgReading: top.avgReading,
+          share: top.share,
+        }
+      : null,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 图表 1：题材热度排行                                                */
+/* ------------------------------------------------------------------ */
+
+export interface CategoryStat {
+  category: string;
+  count: number;
+  avgReading: number;
+  avgRating: number;
+  finishedRate: number;
+  share: number;
+}
+
+export function computeCategoryStats(novels: Novel[]): CategoryStat[] {
+  const buckets = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    const list = buckets.get(novel.category);
+    if (list) list.push(novel);
+    else buckets.set(novel.category, [novel]);
+  }
+
+  const total = novels.length || 1;
+
+  return Array.from(buckets.entries())
+    .map(([category, list]) => ({
+      category,
+      count: list.length,
+      avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+      avgRating: round1(mean(list.map((n) => n.rating))),
+      finishedRate: round1((list.filter((n) => n.status === '已完结').length / list.length) * 100),
+      share: round1((list.length / total) * 100),
+    }))
+    .sort((a, b) => b.count - a.count);
+}
+
+/* ------------------------------------------------------------------ */
+/* 图表 2：字数 × 评分气泡散点                                          */
+/* ------------------------------------------------------------------ */
+
+export interface ScatterPoint {
+  id: string;
+  title: string;
+  author: string;
+  category: string;
+  platform: string;
+  status: NovelStatus;
+  tags: string[];
+  wordCount: number;
+  rating: number;
+  readingCount: number;
+}
+
+export interface ScatterSeries {
+  ongoing: ScatterPoint[];
+  finished: ScatterPoint[];
+}
+
+export function computeScatterData(novels: Novel[]): ScatterSeries {
+  const toPoint = (novel: Novel): ScatterPoint => ({
+    id: novel.id,
+    title: novel.title,
+    author: novel.author,
+    category: novel.category,
+    platform: novel.platform,
+    status: novel.status,
+    tags: novel.tags,
+    wordCount: novel.wordCount,
+    rating: novel.rating,
+    readingCount: novel.readingCount,
+  });
+
+  return {
+    ongoing: novels.filter((n) => n.status === '连载中').map(toPoint),
+    finished: novels.filter((n) => n.status === '已完结').map(toPoint),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 图表 3：近 12 个月上架与热度趋势                                     */
+/* ------------------------------------------------------------------ */
+
+export interface MonthlyPoint {
+  month: string;
+  label: string;
+  newCount: number;
+  avgReading: number;
+  avgRating: number;
+}
+
+/** 以数据中的最新月份为终点，向前回溯 12 个月。 */
+export function computeMonthlyTrend(novels: Novel[]): MonthlyPoint[] {
+  if (novels.length === 0) return [];
+
+  const months = novels
+    .map((n) => n.publishMonth)
+    .filter((m) => /^\d{4}-\d{2}$/.test(m))
+    .sort();
+
+  const anchor = months.length > 0 ? months[months.length - 1] : currentMonth();
+  const keys = trailingMonths(anchor, 12);
+
+  const buckets = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    const list = buckets.get(novel.publishMonth);
+    if (list) list.push(novel);
+    else buckets.set(novel.publishMonth, [novel]);
+  }
+
+  return keys.map((month) => {
+    const list = buckets.get(month) ?? [];
+    return {
+      month,
+      label: formatMonthLabel(month),
+      newCount: list.length,
+      avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+      avgRating: round1(mean(list.map((n) => n.rating))),
+    };
+  });
+}
+
+function currentMonth(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function trailingMonths(anchor: string, count: number): string[] {
+  const [year, month] = anchor.split('-').map(Number);
+  const keys: string[] = [];
+  for (let offset = count - 1; offset >= 0; offset -= 1) {
+    const date = new Date(year, month - 1 - offset, 1);
+    keys.push(`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`);
+  }
+  return keys;
+}
+
+/* ------------------------------------------------------------------ */
+/* 图表 4：高频标签 TOP N                                              */
+/* ------------------------------------------------------------------ */
+
+export interface TagStat {
+  name: string;
+  value: number;
+  share: number;
+  avgRating: number;
+  avgReading: number;
+}
+
+export function computeTagFrequency(novels: Novel[], limit = 15): TagStat[] {
+  const buckets = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    for (const rawTag of novel.tags) {
+      const tag = rawTag.trim();
+      if (!tag) continue;
+      const list = buckets.get(tag);
+      if (list) list.push(novel);
+      else buckets.set(tag, [novel]);
+    }
+  }
+
+  const total = novels.length || 1;
+
+  return Array.from(buckets.entries())
+    .map(([name, list]) => ({
+      name,
+      value: list.length,
+      share: round1((list.length / total) * 100),
+      avgRating: round1(mean(list.map((n) => n.rating))),
+      avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+    }))
+    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'zh-Hans-CN'))
+    .slice(0, limit);
+}
+
+/* ------------------------------------------------------------------ */
+/* 图表 5：平台连载 / 完结结构                                          */
+/* ------------------------------------------------------------------ */
+
+export interface PlatformStat {
+  platform: Platform;
+  total: number;
+  ongoing: number;
+  finished: number;
+  finishedRate: number;
+  share: number;
+  avgRating: number;
+}
+
+export function computePlatformStructure(novels: Novel[]): PlatformStat[] {
+  const buckets = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    const list = buckets.get(novel.platform);
+    if (list) list.push(novel);
+    else buckets.set(novel.platform, [novel]);
+  }
+
+  const total = novels.length || 1;
+
+  return Array.from(buckets.entries())
+    .map(([platform, list]) => {
+      const finished = list.filter((n) => n.status === '已完结').length;
+      return {
+        platform,
+        total: list.length,
+        ongoing: list.length - finished,
+        finished,
+        finishedRate: round1((finished / list.length) * 100),
+        share: round1((list.length / total) * 100),
+        avgRating: round1(mean(list.map((n) => n.rating))),
+      };
+    })
+    .sort((a, b) => b.total - a.total);
+}
+
+/* ------------------------------------------------------------------ */
+/* 单本五维雷达图                                                      */
+/* ------------------------------------------------------------------ */
+
+export const RADAR_DIMENSIONS = ['口碑评分', '读者热度', '字数体量', '标签热门度', '同类排名'];
+
+export interface RadarMetrics {
+  dimensions: string[];
+  self: number[];
+  peer: number[];
+  peerLabel: string;
+  /** 原始指标，供弹窗展示 */
+  raw: {
+    rating: number;
+    readingCount: number;
+    wordCount: number;
+    tagScore: number;
+    categoryRank: number;
+    categorySize: number;
+  };
+}
+
+interface RadarContext {
+  ratingMin: number;
+  ratingMax: number;
+  wordMin: number;
+  wordMax: number;
+  heatMin: number;
+  heatMax: number;
+  tagMin: number;
+  tagMax: number;
+  tagCounts: Map<string, number>;
+  byCategory: Map<string, Novel[]>;
+}
+
+const HEAT = (value: number): number => Math.log10(Math.max(1, value));
+
+function normalize(value: number, min: number, max: number): number {
+  if (!Number.isFinite(value)) return 0;
+  if (max - min < 1e-9) return 60;
+  return clamp(Math.round(((value - min) / (max - min)) * 100), 2, 100);
+}
+
+function tagScoreOf(novel: Novel, tagCounts: Map<string, number>): number {
+  if (novel.tags.length === 0) return 0;
+  return mean(novel.tags.map((tag) => tagCounts.get(tag) ?? 0));
+}
+
+function buildRadarContext(all: Novel[]): RadarContext {
+  const ratings = all.map((n) => n.rating);
+  const words = all.map((n) => n.wordCount);
+  const heats = all.map((n) => HEAT(n.readingCount));
+  const tagCounts = new Map<string, number>();
+  for (const novel of all) {
+    for (const tag of novel.tags) {
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+  const tagScores = all.map((n) => tagScoreOf(n, tagCounts));
+  const byCategory = new Map<string, Novel[]>();
+  for (const novel of all) {
+    const list = byCategory.get(novel.category);
+    if (list) list.push(novel);
+    else byCategory.set(novel.category, [novel]);
+  }
+
+  return {
+    ratingMin: Math.min(...ratings),
+    ratingMax: Math.max(...ratings),
+    wordMin: Math.min(...words),
+    wordMax: Math.max(...words),
+    heatMin: Math.min(...heats),
+    heatMax: Math.max(...heats),
+    tagMin: Math.min(...tagScores),
+    tagMax: Math.max(...tagScores),
+    tagCounts,
+    byCategory,
+  };
+}
+
+function categoryRank(novel: Novel, peers: Novel[]): { percentile: number; size: number } {
+  const score = (n: Novel) => n.rating * HEAT(n.readingCount);
+  const selfScore = score(novel);
+  if (peers.length <= 1) return { percentile: 60, size: peers.length };
+  const lower = peers.filter((n) => score(n) < selfScore).length;
+  return { percentile: clamp(Math.round((lower / (peers.length - 1)) * 100), 2, 100), size: peers.length };
+}
+
+function metricsOf(novel: Novel, ctx: RadarContext): number[] {
+  const peers = ctx.byCategory.get(novel.category) ?? [novel];
+  return [
+    normalize(novel.rating, ctx.ratingMin, ctx.ratingMax),
+    normalize(HEAT(novel.readingCount), ctx.heatMin, ctx.heatMax),
+    normalize(novel.wordCount, ctx.wordMin, ctx.wordMax),
+    normalize(tagScoreOf(novel, ctx.tagCounts), ctx.tagMin, ctx.tagMax),
+    categoryRank(novel, peers).percentile,
+  ];
+}
+
+/**
+ * 五维标准化（0-100）：
+ * 1) 口碑评分：全量相对位置；2) 读者热度：log10 后归一化，避免头部爆款压扁腰部；
+ * 3) 字数体量：全量区间；4) 标签热门度：本书标签平均出现频次归一化；
+ * 5) 同类排名：同题材内按 评分 × log10(热度) 的百分位。
+ */
+export function computeNovelRadarMetrics(novel: Novel, allNovels: Novel[]): RadarMetrics {
+  const dataset = allNovels.length > 0 ? allNovels : [novel];
+  const ctx = buildRadarContext(dataset);
+  const peers = (ctx.byCategory.get(novel.category) ?? [novel]).filter((n) => n.id !== novel.id);
+  const peerPool = peers.length > 0 ? peers : [novel];
+
+  const self = metricsOf(novel, ctx);
+  const peerMatrix = peerPool.map((peer) => metricsOf(peer, ctx));
+  const peer = [0, 1, 2, 3, 4].map((index) =>
+    Math.round(mean(peerMatrix.map((row) => row[index]))),
+  );
+  const rankInfo = categoryRank(novel, ctx.byCategory.get(novel.category) ?? [novel]);
+
+  return {
+    dimensions: RADAR_DIMENSIONS,
+    self,
+    peer,
+    peerLabel: peers.length > 0 ? `${novel.category}均值` : '全量基准',
+    raw: {
+      rating: novel.rating,
+      readingCount: novel.readingCount,
+      wordCount: novel.wordCount,
+      tagScore: round1(tagScoreOf(novel, ctx.tagCounts)),
+      categoryRank: rankInfo.percentile,
+      categorySize: rankInfo.size,
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 吸量效率指数与黑马识别                                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 单本吸量效率指数（Efficiency Index）：
+ * 每万字在读人数（人/万字）= 在读人数 ÷ 字数（万字），四舍五入取整。
+ */
+export function computeEfficiencyIndex(novel: Novel): number {
+  return Math.round(novel.readingCount / Math.max(novel.wordCount, 1));
+}
+
+export interface EfficiencyMetric {
+  novel: Novel;
+  /** 每万字在读人数（人/万字） */
+  efficiency: number;
+  /** 同题材平均效率 */
+  categoryAvgEfficiency: number;
+  /** 相对同题材均值的增幅百分比，正数表示高于均值 */
+  relativeDelta: number;
+  /** 字数 ≤ 60 万字且效率位于同题材前 20% 的「新书黑马」 */
+  isBreakoutHit: boolean;
+  /** 同题材内效率排名（1 = 最高） */
+  categoryRank: number;
+  categorySize: number;
+}
+
+/**
+ * 批量计算效率指标：
+ * - 同题材平均效率作为对照基准；
+ * - 「新书黑马」= 字数 ≤ 60 万，且效率进入同题材前 20%（向上取整）。
+ */
+export function computeEfficiencyMetrics(novels: Novel[]): Map<string, EfficiencyMetric> {
+  const byCategory = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    const list = byCategory.get(novel.category);
+    if (list) list.push(novel);
+    else byCategory.set(novel.category, [novel]);
+  }
+
+  const metrics = new Map<string, EfficiencyMetric>();
+
+  for (const list of byCategory.values()) {
+    const efficiencies = list.map((novel) => computeEfficiencyIndex(novel));
+    const avg = mean(efficiencies);
+    const sorted = [...efficiencies].sort((a, b) => b - a);
+    const topCount = Math.max(1, Math.ceil(sorted.length * 0.2));
+    const threshold = sorted[topCount - 1] ?? 0;
+    const ranked = [...list].sort(
+      (a, b) => computeEfficiencyIndex(b) - computeEfficiencyIndex(a),
+    );
+
+    ranked.forEach((novel, index) => {
+      const efficiency = computeEfficiencyIndex(novel);
+      metrics.set(novel.id, {
+        novel,
+        efficiency,
+        categoryAvgEfficiency: Math.round(avg),
+        relativeDelta: avg === 0 ? 0 : round1(((efficiency - avg) / avg) * 100),
+        isBreakoutHit: novel.wordCount <= 60 && efficiency >= threshold,
+        categoryRank: index + 1,
+        categorySize: list.length,
+      });
+    });
+  }
+
+  return metrics;
+}
+
+/**
+ * 吸量效率 TOP N 黑马作品：
+ * 优先取命中「新书黑马」的作品，不足时用效率领先作品补齐（isBreakoutHit 标记真实命中）。
+ */
+export function topBreakoutHits(novels: Novel[], limit = 3): EfficiencyMetric[] {
+  const all = Array.from(computeEfficiencyMetrics(novels).values());
+  const hits = all
+    .filter((metric) => metric.isBreakoutHit)
+    .sort((a, b) => b.efficiency - a.efficiency || b.relativeDelta - a.relativeDelta);
+  if (hits.length >= limit) return hits.slice(0, limit);
+  const fillers = all
+    .filter((metric) => !metric.isBreakoutHit)
+    .sort((a, b) => b.efficiency - a.efficiency);
+  return [...hits, ...fillers].slice(0, limit);
+}
+
+export function formatEfficiency(value: number): string {
+  return Math.round(value).toLocaleString('zh-CN');
+}
+
+/* ------------------------------------------------------------------ */
+/* 市场洞察摘要（供 KPI / AI 简报共用）                                 */
+/* ------------------------------------------------------------------ */
+
+export interface CategoryOpportunity {
+  name: string;
+  count: number;
+  share: number;
+  avgRating: number;
+  gap: number;
+}
+
+export interface TagPairOpportunity {
+  tags: [string, string];
+  count: number;
+  avgReading: number;
+  avgRating: number;
+}
+
+export interface MarketInsight {
+  scopeCount: number;
+  allCount: number;
+  avgRating: number;
+  benchmarkRating: number;
+  avgWordCount: number;
+  finishRate: number;
+  topCategory: TopCategoryInfo | null;
+  topPlatform: { name: string; count: number; share: number } | null;
+  categoryStats: CategoryStat[];
+  blueOcean: CategoryOpportunity[];
+  redOcean: CategoryOpportunity[];
+  tagPairs: TagPairOpportunity[];
+  tagOpportunities: Array<{ name: string; count: number; avgRating: number; share: number }>;
+  highRatedBand: { label: string; avgWordCount: number; count: number; finishedRate: number };
+  finishedVsOngoing: { finishedAvgWord: number; ongoingAvgWord: number };
+}
+
+/**
+ * 纯函数市场洞察：蓝海题材、红海题材、高热标签组合、高分作品字数区间。
+ * 不依赖任何网络或模型，完全由当前筛选结果确定性推导。
+ */
+export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketInsight {
+  const categoryStats = computeCategoryStats(filtered);
+  const platformStats = computePlatformStructure(filtered);
+  const avgRating = round1(mean(filtered.map((n) => n.rating)));
+  const benchmarkRating = round1(mean(all.map((n) => n.rating)));
+  const categoryCount = Math.max(1, categoryStats.length);
+  const fairShare = 100 / categoryCount;
+
+  const opportunities: CategoryOpportunity[] = categoryStats
+    .filter((stat) => stat.count >= 2)
+    .map((stat) => ({
+      name: stat.category,
+      count: stat.count,
+      share: stat.share,
+      avgRating: stat.avgRating,
+      gap: round1(stat.avgRating - benchmarkRating),
+    }));
+
+  const blueOcean = opportunities
+    .filter((item) => item.avgRating > benchmarkRating && item.share < fairShare)
+    .sort((a, b) => b.gap - a.gap)
+    .slice(0, 3);
+
+  const redOcean = opportunities
+    .filter((item) => item.share >= fairShare || item.gap < 0)
+    .sort((a, b) => b.share - a.share || a.gap - b.gap)
+    .slice(0, 3);
+
+  // 标签共现组合：统计同一本书内两两标签的组合次数
+  const pairMap = new Map<string, Novel[]>();
+  for (const novel of filtered) {
+    const tags = Array.from(new Set(novel.tags.filter(Boolean))).sort();
+    for (let i = 0; i < tags.length; i += 1) {
+      for (let j = i + 1; j < tags.length; j += 1) {
+        const key = `${tags[i]}||${tags[j]}`;
+        const list = pairMap.get(key);
+        if (list) list.push(novel);
+        else pairMap.set(key, [novel]);
+      }
+    }
+  }
+
+  const tagPairs: TagPairOpportunity[] = Array.from(pairMap.entries())
+    .map(([key, list]) => {
+      const [first, second] = key.split('||');
+      return {
+        tags: [first, second] as [string, string],
+        count: list.length,
+        avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+        avgRating: round1(mean(list.map((n) => n.rating))),
+      };
+    })
+    .filter((pair) => pair.count >= 2)
+    .sort((a, b) => b.avgReading - a.avgReading || b.count - a.count)
+    .slice(0, 3);
+
+  const tagOpportunities = computeTagFrequency(filtered, 40)
+    .filter((tag) => tag.value >= 2 && tag.value <= 5 && tag.avgRating >= benchmarkRating)
+    .sort((a, b) => b.avgRating - a.avgRating)
+    .slice(0, 3)
+    .map((tag) => ({ name: tag.name, count: tag.value, avgRating: tag.avgRating, share: tag.share }));
+
+  const highRated = filtered.filter((n) => n.rating >= Math.max(benchmarkRating, 8));
+  const highRatedBandSource = highRated.length >= 3 ? highRated : filtered;
+  const bandWords = highRatedBandSource.map((n) => n.wordCount).sort((a, b) => a - b);
+  const lowIdx = Math.floor(bandWords.length * 0.25);
+  const highIdx = Math.min(bandWords.length - 1, Math.floor(bandWords.length * 0.75));
+  const band = {
+    label:
+      bandWords.length === 0
+        ? '暂无样本'
+        : `${bandWords[lowIdx] ?? 0} - ${bandWords[highIdx] ?? 0} 万字`,
+    avgWordCount: round1(mean(highRatedBandSource.map((n) => n.wordCount))),
+    count: highRatedBandSource.length,
+    finishedRate:
+      highRatedBandSource.length === 0
+        ? 0
+        : round1(
+            (highRatedBandSource.filter((n) => n.status === '已完结').length /
+              highRatedBandSource.length) *
+              100,
+          ),
+  };
+
+  return {
+    scopeCount: filtered.length,
+    allCount: all.length,
+    avgRating,
+    benchmarkRating,
+    avgWordCount: round1(mean(filtered.map((n) => n.wordCount))),
+    finishRate:
+      filtered.length === 0
+        ? 0
+        : round1((filtered.filter((n) => n.status === '已完结').length / filtered.length) * 100),
+    topCategory: categoryStats[0]
+      ? {
+          name: categoryStats[0].category,
+          count: categoryStats[0].count,
+          avgReading: categoryStats[0].avgReading,
+          share: categoryStats[0].share,
+        }
+      : null,
+    topPlatform: platformStats[0]
+      ? { name: platformStats[0].platform, count: platformStats[0].total, share: platformStats[0].share }
+      : null,
+    categoryStats,
+    blueOcean,
+    redOcean,
+    tagPairs,
+    tagOpportunities,
+    highRatedBand: band,
+    finishedVsOngoing: {
+      finishedAvgWord: round1(
+        mean(filtered.filter((n) => n.status === '已完结').map((n) => n.wordCount)),
+      ),
+      ongoingAvgWord: round1(
+        mean(filtered.filter((n) => n.status === '连载中').map((n) => n.wordCount)),
+      ),
+    },
+  };
+}
+
+/** 生成筛选作用域的自然语言标签，例如「番茄小说 · 男频 · 共 28 本作品」。 */
+export function describeScope(filters: FilterState, count: number): string {
+  const parts: string[] = [];
+  if (filters.platform !== 'all') parts.push(filters.platform as string);
+  if (filters.channel !== 'all') parts.push(filters.channel as string);
+  if (filters.category !== 'all') parts.push(filters.category as string);
+  if (filters.status !== 'all') parts.push(filters.status as string);
+  if (parts.length === 0) parts.push('全量数据');
+  return `${parts.join(' · ')} · 共 ${count} 本作品`;
+}
+
+/** 供图表 / 表格使用的空状态判定 */
+export function isEmptyDataset(novels: Novel[]): boolean {
+  return novels.length === 0;
+}
+
+/** 类别枚举 → 有序数组（用于下拉框） */
+export function distinctValues<T extends string>(values: T[]): T[] {
+  return Array.from(new Set(values));
+}

@@ -1,0 +1,208 @@
+/**
+ * 统一数据契约（前后端唯一事实来源）。
+ * 前端导入器、内置数据集与 Python `scraper/models.py` 必须严格共享同一字段集合。
+ */
+
+/** 主流平台；开放扩展以兼容其他公开榜单 / 第三方数据集来源名。 */
+export type Platform =
+  | '番茄小说'
+  | '起点中文网'
+  | '晋江文学城'
+  | '七猫免费小说'
+  | (string & {});
+
+export type Channel = '男频' | '女频';
+
+export type Category =
+  | '玄幻'
+  | '都市脑洞'
+  | '末世科幻'
+  | '悬疑灵异'
+  | '无限流'
+  | '古言'
+  | '轻小说'
+  | '历史架空'
+  | '其他';
+
+export type NovelStatus = '连载中' | '已完结';
+
+/** 12 个字段，严禁增删或改名。 */
+export interface Novel {
+  id: string;
+  title: string;
+  author: string;
+  platform: Platform;
+  channel: Channel;
+  category: Category;
+  tags: string[];
+  /** 单位：万字，保留 1 位小数 */
+  wordCount: number;
+  status: NovelStatus;
+  /** 保留 1 位小数 */
+  rating: number;
+  /** 在读人数 / 热度整数 */
+  readingCount: number;
+  /** YYYY-MM */
+  publishMonth: string;
+}
+
+export const PLATFORMS: Platform[] = ['番茄小说', '起点中文网', '晋江文学城', '七猫免费小说'];
+
+export const CHANNELS: Channel[] = ['男频', '女频'];
+
+export const CATEGORIES: Category[] = [
+  '玄幻',
+  '都市脑洞',
+  '末世科幻',
+  '悬疑灵异',
+  '无限流',
+  '古言',
+  '轻小说',
+  '历史架空',
+  '其他',
+];
+
+export const STATUSES: NovelStatus[] = ['连载中', '已完结'];
+
+/** 全局筛选状态；'all' 表示不限。 */
+export interface FilterState {
+  platform: Platform | 'all';
+  channel: Channel | 'all';
+  category: Category | 'all';
+  status: NovelStatus | 'all';
+}
+
+export type SortKey = 'rating' | 'readingCount' | 'wordCount' | 'efficiency';
+
+export interface SortConfig {
+  key: SortKey;
+  order: 'asc' | 'desc';
+}
+
+export interface ImportResult {
+  novels: Novel[];
+  /** 文件内有效数据行数 */
+  total: number;
+  imported: number;
+  skipped: number;
+  errors: string[];
+  sourceName: string;
+  format: 'csv' | 'json';
+}
+
+export interface AiBriefingMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: number;
+  /** 简报卡片标题（仅 assistant 的结构化简报卡片使用） */
+  sectionTitle?: string;
+}
+
+export interface AiConfig {
+  enabled: boolean;
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* 数据集元信息契约（dataset_meta.json）                                */
+/* ------------------------------------------------------------------ */
+
+export interface DatasetSourceCount {
+  sourceId: string;
+  count: number;
+}
+
+export interface DatasetMeta {
+  /** ISO 8601 时间戳 */
+  generatedAt: string;
+  totalRecords: number;
+  sources: DatasetSourceCount[];
+}
+
+/* ------------------------------------------------------------------ */
+/* 两期快照差分契约（snapshot_diff.json）                               */
+/* ------------------------------------------------------------------ */
+
+export type SnapshotChangeType = 'new_entry' | 'surging' | 'dropped';
+
+export interface SnapshotDiffItem {
+  id: string;
+  title: string;
+  author: string;
+  platform: Platform;
+  channel: Channel;
+  category: Category;
+  changeType: SnapshotChangeType;
+  currentReadingCount: number;
+  previousReadingCount: number;
+  deltaReadingCount: number;
+  /** 环比变化百分比，保留 1 位小数 */
+  deltaPercent: number;
+  /** 本期名次；掉榜作品为 null */
+  currentRank: number | null;
+  /** 上期名次；新增作品为 null */
+  previousRank: number | null;
+  /** 正数表示排名上升（名次数字变小） */
+  rankDelta: number;
+}
+
+export interface SnapshotDiffSummary {
+  newCount: number;
+  surgingCount: number;
+  droppedCount: number;
+  retainedCount: number;
+}
+
+export interface SnapshotDiff {
+  /** 首次运行无历史基线时为 false */
+  hasBaseline: boolean;
+  /** 上期快照 ISO 时间戳 */
+  baselineAt: string | null;
+  /** 本期快照 ISO 时间戳 */
+  currentAt: string;
+  summary: SnapshotDiffSummary;
+  newEntries: SnapshotDiffItem[];
+  surging: SnapshotDiffItem[];
+  dropped: SnapshotDiffItem[];
+}
+
+/* ------------------------------------------------------------------ */
+/* 数据源与加载结果                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * remote = 远程 JSON；local-fallback = 远程失败后降级；local-default = 内置演示数据；
+ * custom-file = 用户本地导入文件。
+ */
+export type DataSourceMode = 'remote' | 'local-fallback' | 'local-default' | 'custom-file';
+
+export interface NovelLoadResult {
+  novels: Novel[];
+  meta: DatasetMeta | null;
+  snapshotDiff: SnapshotDiff | null;
+  sourceMode: DataSourceMode;
+  /** 实际生效的远程地址；内置 / 导入模式为 null */
+  sourceUrl: string | null;
+  loadedAt: number;
+  /** 降级原因（中文），仅 local-fallback 模式存在 */
+  fallbackReason?: string;
+}
+
+/** 字段中文名，用于导入器错误提示与表格表头。 */
+export const NOVEL_FIELD_LABELS: Record<keyof Novel, string> = {
+  id: 'ID',
+  title: '书名',
+  author: '作者',
+  platform: '平台',
+  channel: '频道',
+  category: '题材',
+  tags: '标签',
+  wordCount: '字数(万字)',
+  status: '状态',
+  rating: '评分',
+  readingCount: '在读人数',
+  publishMonth: '上架月份',
+};

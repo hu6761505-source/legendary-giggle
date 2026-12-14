@@ -1,0 +1,378 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { FilterState, Novel, NovelLoadResult, SortConfig } from './types/novel';
+import { CATEGORIES, PLATFORMS } from './types/novel';
+import { useIsMobile } from './hooks/useIsMobile';
+import {
+  clearRemoteUrl,
+  getRemoteUrl,
+  loadLocalDataset,
+  loadNovels,
+  saveRemoteUrl,
+} from './services/novelService';
+import {
+  ALL_FILTERS,
+  computeCategoryStats,
+  computeKpis,
+  computeMonthlyTrend,
+  computePlatformStructure,
+  computeScatterData,
+  computeTagFrequency,
+  distinctValues,
+  filterNovels,
+} from './utils/analytics';
+import { downloadCsvTemplate, importNovelFile } from './utils/fileImport';
+import type { EChartHandle } from './components/common/EChart';
+import { DashboardSkeleton } from './components/common/DashboardSkeleton';
+import { ToastStack, type ToastItem, type ToastType } from './components/common/Toast';
+import { Header } from './components/layout/Header';
+import { FilterBar } from './components/layout/FilterBar';
+import { KpiCards } from './components/dashboard/KpiCards';
+import { SnapshotDiffPanel } from './components/dashboard/SnapshotDiffPanel';
+import { NovelDetailModal } from './components/dashboard/NovelDetailModal';
+import { AiBriefingDrawer } from './components/dashboard/AiBriefingDrawer';
+import { CategoryBarChart, type CategoryRankMode } from './components/charts/CategoryBarChart';
+import { WordRatingScatterChart } from './components/charts/WordRatingScatterChart';
+import { MonthlyTrendChart } from './components/charts/MonthlyTrendChart';
+import { TagTreemapChart } from './components/charts/TagTreemapChart';
+import { PlatformStructureChart } from './components/charts/PlatformStructureChart';
+import { NovelTable } from './components/table/NovelTable';
+
+export default function App() {
+  const isMobile = useIsMobile();
+  const [dataset, setDataset] = useState<NovelLoadResult | null>(null);
+  const [filters, setFilters] = useState<FilterState>(ALL_FILTERS);
+  const [sort, setSort] = useState<SortConfig>({ key: 'rating', order: 'desc' });
+  const [rankMode, setRankMode] = useState<CategoryRankMode>('count');
+  const [selectedNovel, setSelectedNovel] = useState<Novel | null>(null);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [importing, setImporting] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [remoteUrl, setRemoteUrl] = useState<string>(() => getRemoteUrl());
+
+  const categoryChartRef = useRef<EChartHandle>(null);
+  const scatterChartRef = useRef<EChartHandle>(null);
+  const monthlyChartRef = useRef<EChartHandle>(null);
+  const tagChartRef = useRef<EChartHandle>(null);
+  const platformChartRef = useRef<EChartHandle>(null);
+  const toastSeed = useRef(0);
+
+  const pushToast = useCallback((type: ToastType, title: string, description?: string) => {
+    toastSeed.current += 1;
+    const id = toastSeed.current;
+    setToasts((prev) => [...prev.slice(-2), { id, type, title, description }]);
+  }, []);
+
+  const dismissToast = useCallback((id: number) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }, []);
+
+  const applyLoaded = useCallback(
+    (loaded: NovelLoadResult, announce: boolean) => {
+      setDataset(loaded);
+      setFilters(ALL_FILTERS);
+      setSelectedNovel(null);
+
+      if (loaded.sourceMode === 'local-fallback') {
+        pushToast(
+          'warning',
+          '远程数据不可用，已自动降级',
+          loaded.fallbackReason ?? '当前展示内置数据集，可稍后重试',
+        );
+        return;
+      }
+
+      if (announce) {
+        if (loaded.sourceMode === 'remote') {
+          pushToast(
+            'success',
+            '已拉取远程数据',
+            `${loaded.novels.length} 本作品 · ${loaded.sourceUrl ?? ''}`,
+          );
+        } else if (loaded.sourceMode === 'custom-file') {
+          pushToast('success', '已切换为自定义数据', `${loaded.novels.length} 本作品`);
+        } else {
+          pushToast('success', '已恢复内置数据', `${loaded.novels.length} 本作品 · 内置演示数据`);
+        }
+      }
+    },
+    [pushToast],
+  );
+
+  useEffect(() => {
+    let alive = true;
+    const startedAt = Date.now();
+    void loadNovels().then((loaded) => {
+      if (!alive) return;
+      const remaining = Math.max(0, 250 - (Date.now() - startedAt));
+      window.setTimeout(() => {
+        if (alive) applyLoaded(loaded, false);
+      }, remaining);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [applyLoaded]);
+
+  const novels = dataset?.novels ?? [];
+
+  const filtered = useMemo(() => filterNovels(novels, filters), [novels, filters]);
+  const kpis = useMemo(() => computeKpis(filtered, novels), [filtered, novels]);
+  const categoryStats = useMemo(() => computeCategoryStats(filtered), [filtered]);
+  const scatterData = useMemo(() => computeScatterData(filtered), [filtered]);
+  const monthlyTrend = useMemo(() => computeMonthlyTrend(filtered), [filtered]);
+  const tagStats = useMemo(() => computeTagFrequency(filtered, 15), [filtered]);
+  const platformStats = useMemo(() => computePlatformStructure(filtered), [filtered]);
+
+  const platformOptions = useMemo(() => {
+    const present = distinctValues(novels.map((novel) => novel.platform as string));
+    const known = PLATFORMS.filter((platform) => present.includes(platform));
+    return [
+      ...known,
+      ...present.filter((platform) => !(PLATFORMS as string[]).includes(platform)),
+    ];
+  }, [novels]);
+
+  const categoryOptions = useMemo(() => {
+    const present = distinctValues(novels.map((novel) => novel.category as string));
+    const known = CATEGORIES.filter((category) => present.includes(category));
+    return [
+      ...known,
+      ...present.filter((category) => !(CATEGORIES as string[]).includes(category)),
+    ];
+  }, [novels]);
+
+  const datasetKey = useMemo(
+    () => `${dataset?.sourceMode ?? 'none'}:${dataset?.sourceUrl ?? ''}:${novels.length}:${dataset?.loadedAt ?? 0}`,
+    [dataset?.sourceMode, dataset?.sourceUrl, dataset?.loadedAt, novels.length],
+  );
+
+  const handleFilterChange = useCallback((patch: Partial<FilterState>) => {
+    setFilters((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilters(ALL_FILTERS);
+    pushToast('info', '已重置筛选条件');
+  }, [pushToast]);
+
+  const handleCategoryDrilldown = useCallback((category: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      category: prev.category === category ? 'all' : (category as FilterState['category']),
+    }));
+  }, []);
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      applyLoaded(await loadNovels({ forceRefresh: true }), true);
+    } finally {
+      setRefreshing(false);
+    }
+  }, [applyLoaded]);
+
+  const handleApplyRemote = useCallback(
+    (url: string) => {
+      const saved = saveRemoteUrl(url);
+      setRemoteUrl(saved);
+      setRefreshing(true);
+      void loadNovels({ forceRefresh: true })
+        .then((loaded) => applyLoaded(loaded, true))
+        .finally(() => setRefreshing(false));
+    },
+    [applyLoaded],
+  );
+
+  const handleClearRemote = useCallback(() => {
+    clearRemoteUrl();
+    const next = getRemoteUrl();
+    setRemoteUrl(next);
+    setRefreshing(true);
+    void loadNovels({ forceRefresh: true })
+      .then((loaded) => applyLoaded(loaded, true))
+      .finally(() => setRefreshing(false));
+  }, [applyLoaded]);
+
+  const handleRestoreDefault = useCallback(() => {
+    clearRemoteUrl();
+    const next = getRemoteUrl();
+    setRemoteUrl(next);
+    if (next) {
+      setRefreshing(true);
+      void loadNovels({ forceRefresh: true })
+        .then((loaded) => applyLoaded(loaded, true))
+        .finally(() => setRefreshing(false));
+      return;
+    }
+    applyLoaded(loadLocalDataset(), true);
+  }, [applyLoaded]);
+
+  const handleImportFile = useCallback(
+    async (file: File) => {
+      setImporting(true);
+      try {
+        const result = await importNovelFile(file);
+        if (result.imported === 0) {
+          pushToast(
+            'error',
+            '导入失败：0 条有效数据',
+            result.errors[0] ?? '请对照 CSV 模板检查字段与数值范围',
+          );
+          return;
+        }
+        setDataset({
+          novels: result.novels,
+          meta: {
+            generatedAt: new Date().toISOString(),
+            totalRecords: result.imported,
+            sources: [{ sourceId: result.sourceName, count: result.imported }],
+          },
+          snapshotDiff: null,
+          sourceMode: 'custom-file',
+          sourceUrl: null,
+          loadedAt: Date.now(),
+        });
+        setFilters(ALL_FILTERS);
+        setSelectedNovel(null);
+        pushToast(
+          'success',
+          `已导入 ${result.imported} 本作品`,
+          result.skipped > 0
+            ? `已安全跳过 ${result.skipped} 条脏数据（${result.errors[0] ?? '详见控制台'}）`
+            : `${result.sourceName} 已替换当前数据集`,
+        );
+        if (result.errors.length > 0) {
+          console.warn('[novel-import] 跳过的数据行：', result.errors);
+        }
+      } catch (error) {
+        pushToast(
+          'error',
+          '文件解析异常',
+          error instanceof Error ? error.message : '请确认文件为 UTF-8 编码的 CSV 或 JSON',
+        );
+      } finally {
+        setImporting(false);
+      }
+    },
+    [pushToast],
+  );
+
+  const handleDownloadTemplate = useCallback(() => {
+    downloadCsvTemplate();
+    pushToast('success', 'CSV 模板已下载', '带 UTF-8 BOM，Excel 打开中文不乱码');
+  }, [pushToast]);
+
+  const handleSelectNovel = useCallback((novel: Novel) => {
+    setSelectedNovel(novel);
+  }, []);
+
+  const closeDetail = useCallback(() => setSelectedNovel(null), []);
+  const openAi = useCallback(() => setAiOpen(true), []);
+  const closeAi = useCallback(() => setAiOpen(false), []);
+
+  if (!dataset) {
+    return <DashboardSkeleton />;
+  }
+
+  return (
+    <div className="min-h-screen w-full overflow-x-hidden bg-canvas">
+      <Header
+        sourceMode={dataset.sourceMode}
+        sourceUrl={dataset.sourceUrl}
+        novelCount={novels.length}
+        syncAt={dataset.meta?.generatedAt ?? new Date(dataset.loadedAt).toISOString()}
+        fallbackReason={dataset.fallbackReason}
+        remoteUrl={remoteUrl}
+        refreshing={refreshing}
+        onRefresh={() => void handleRefresh()}
+        onApplyRemote={handleApplyRemote}
+        onClearRemote={handleClearRemote}
+        onRestoreDefault={handleRestoreDefault}
+        onImportFile={handleImportFile}
+        onDownloadTemplate={handleDownloadTemplate}
+        onOpenAi={openAi}
+      />
+
+      <main className="mx-auto w-full max-w-[1440px] px-3 pb-14 pt-3 sm:px-6 sm:pt-4">
+        <FilterBar
+          filters={filters}
+          platforms={platformOptions}
+          categories={categoryOptions}
+          matched={filtered.length}
+          total={novels.length}
+          onChange={handleFilterChange}
+          onReset={handleResetFilters}
+        />
+
+        <KpiCards kpis={kpis} />
+
+        <div className="mt-3">
+          <SnapshotDiffPanel
+            snapshot={dataset.snapshotDiff}
+            allNovels={novels}
+            sourceMode={dataset.sourceMode}
+            filters={filters}
+            isMobile={isMobile}
+            onSelectNovel={handleSelectNovel}
+            onToast={pushToast}
+          />
+        </div>
+
+        <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <CategoryBarChart
+            stats={categoryStats}
+            mode={rankMode}
+            onModeChange={setRankMode}
+            activeCategory={filters.category === 'all' ? 'all' : String(filters.category)}
+            onCategoryClick={handleCategoryDrilldown}
+            chartRef={categoryChartRef}
+          />
+          <MonthlyTrendChart data={monthlyTrend} chartRef={monthlyChartRef} />
+          <div className="lg:col-span-2">
+            <WordRatingScatterChart data={scatterData} chartRef={scatterChartRef} />
+          </div>
+          <TagTreemapChart tags={tagStats} chartRef={tagChartRef} />
+          <PlatformStructureChart stats={platformStats} chartRef={platformChartRef} />
+        </div>
+
+        <div className="mt-3">
+          <NovelTable
+            novels={filtered}
+            allNovels={novels}
+            sort={sort}
+            onSortChange={setSort}
+            onSelectNovel={handleSelectNovel}
+            datasetKey={datasetKey}
+          />
+        </div>
+
+        <footer className="mt-5 flex flex-col items-center justify-between gap-1 text-[11px] text-ink-300 sm:flex-row">
+          <p>
+            数据契约 12 字段 · 前端导入器与 Python 管道（scraper/）100% 对齐 · 导出编码 UTF-8-SIG
+          </p>
+          <p>
+            {importing
+              ? '正在导入…'
+              : '仅用于公开榜单数据的学习研究，请遵守各平台 robots.txt 与版权规定'}
+          </p>
+        </footer>
+      </main>
+
+      <NovelDetailModal novel={selectedNovel} allNovels={novels} onClose={closeDetail} />
+
+      <AiBriefingDrawer
+        open={aiOpen}
+        onClose={closeAi}
+        filtered={filtered}
+        all={novels}
+        filters={filters}
+        snapshot={dataset.snapshotDiff}
+        isMobile={isMobile}
+        onToast={pushToast}
+      />
+
+      <ToastStack items={toasts} onDismiss={dismissToast} />
+    </div>
+  );
+}

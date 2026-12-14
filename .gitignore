@@ -1,0 +1,22 @@
+node_modules
+dist
+dist-ssr
+.vercel
+*.local
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+scraper/output/
+.env
+
+# 分层数据管道：raw / processed 为本地中间产物，不进版本库
+data_pipeline/raw/*
+!data_pipeline/raw/.gitkeep
+data_pipeline/processed/*
+!data_pipeline/processed/.gitkeep
+
+# 以下目录显式追踪（供 GitHub Actions 提交与前端远程拉取）
+# data_pipeline/exported/  -> novels.json / novels.csv / dataset_meta.json / snapshot_diff.json
+# src/data/                -> 前端内置兜底数据
