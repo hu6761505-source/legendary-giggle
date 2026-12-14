@@ -31,7 +31,7 @@
     ],
     "wordCount": 121.2,
     "status": "连载中",
-    "rating": 7,
+    "rating": 7.0,
     "readingCount": 162394,
     "publishMonth": "2026-08"
   },
@@ -103,7 +103,7 @@
     ],
     "wordCount": 168.1,
     "status": "已完结",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 332057,
     "publishMonth": "2026-06"
   },
@@ -155,7 +155,7 @@
       "悬疑",
       "群像"
     ],
-    "wordCount": 130,
+    "wordCount": 130.0,
     "status": "已完结",
     "rating": 8.4,
     "readingCount": 44635,
@@ -299,7 +299,7 @@
       "萌宠",
       "搞笑"
     ],
-    "wordCount": 208,
+    "wordCount": 208.0,
     "status": "连载中",
     "rating": 7.4,
     "readingCount": 819167,
@@ -443,7 +443,7 @@
       "治愈",
       "单元剧"
     ],
-    "wordCount": 193,
+    "wordCount": 193.0,
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 18571,
@@ -535,7 +535,7 @@
     ],
     "wordCount": 33.3,
     "status": "连载中",
-    "rating": 7,
+    "rating": 7.0,
     "readingCount": 7282,
     "publishMonth": "2026-06"
   },
@@ -569,7 +569,7 @@
       "硬核",
       "群像"
     ],
-    "wordCount": 21,
+    "wordCount": 21.0,
     "status": "连载中",
     "rating": 8.1,
     "readingCount": 74231,
@@ -605,7 +605,7 @@
       "萌宠",
       "治愈"
     ],
-    "wordCount": 81,
+    "wordCount": 81.0,
     "status": "已完结",
     "rating": 9.3,
     "readingCount": 666491,
@@ -623,9 +623,9 @@
       "时间线",
       "智斗"
     ],
-    "wordCount": 260,
+    "wordCount": 260.0,
     "status": "连载中",
-    "rating": 7,
+    "rating": 7.0,
     "readingCount": 5000,
     "publishMonth": "2026-05"
   },
@@ -643,7 +643,7 @@
     ],
     "wordCount": 33.7,
     "status": "已完结",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 20001,
     "publishMonth": "2026-12"
   },
@@ -661,7 +661,7 @@
     ],
     "wordCount": 101.8,
     "status": "连载中",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 234353,
     "publishMonth": "2026-01"
   },
@@ -785,7 +785,7 @@
       "惊悚",
       "考据"
     ],
-    "wordCount": 261,
+    "wordCount": 261.0,
     "status": "连载中",
     "rating": 9.6,
     "readingCount": 5000,
@@ -805,7 +805,7 @@
     ],
     "wordCount": 121.2,
     "status": "已完结",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 10108,
     "publishMonth": "2026-09"
   },
@@ -875,7 +875,7 @@
       "日常",
       "治愈"
     ],
-    "wordCount": 190,
+    "wordCount": 190.0,
     "status": "连载中",
     "rating": 9.2,
     "readingCount": 7751,
@@ -1075,7 +1075,7 @@
     ],
     "wordCount": 41.8,
     "status": "已完结",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 592002,
     "publishMonth": "2026-12"
   },
@@ -1199,7 +1199,7 @@
       "日常",
       "轻松"
     ],
-    "wordCount": 105,
+    "wordCount": 105.0,
     "status": "已完结",
     "rating": 6.9,
     "readingCount": 20282,
@@ -1217,9 +1217,9 @@
       "搞笑",
       "中二"
     ],
-    "wordCount": 169,
+    "wordCount": 169.0,
     "status": "连载中",
-    "rating": 8,
+    "rating": 8.0,
     "readingCount": 10753,
     "publishMonth": "2026-02"
   },
@@ -1289,7 +1289,7 @@
       "青春",
       "群像"
     ],
-    "wordCount": 201,
+    "wordCount": 201.0,
     "status": "已完结",
     "rating": 8.8,
     "readingCount": 641633,
@@ -1309,7 +1309,7 @@
     ],
     "wordCount": 78.4,
     "status": "连载中",
-    "rating": 8,
+    "rating": 8.0,
     "readingCount": 5000,
     "publishMonth": "2026-01"
   },
@@ -1325,7 +1325,7 @@
       "灵异",
       "搞笑"
     ],
-    "wordCount": 269,
+    "wordCount": 269.0,
     "status": "已完结",
     "rating": 8.2,
     "readingCount": 28276,
@@ -1433,7 +1433,7 @@
       "搞笑",
       "智斗"
     ],
-    "wordCount": 23,
+    "wordCount": 23.0,
     "status": "连载中",
     "rating": 7.6,
     "readingCount": 18482,
@@ -1487,7 +1487,7 @@
       "近代",
       "热血"
     ],
-    "wordCount": 213,
+    "wordCount": 213.0,
     "status": "连载中",
     "rating": 8.4,
     "readingCount": 334489,
@@ -1507,7 +1507,7 @@
     ],
     "wordCount": 169.4,
     "status": "已完结",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 9012,
     "publishMonth": "2026-12"
   },
@@ -1543,7 +1543,7 @@
     ],
     "wordCount": 20.5,
     "status": "已完结",
-    "rating": 8,
+    "rating": 8.0,
     "readingCount": 8426,
     "publishMonth": "2026-08"
   },
@@ -1595,7 +1595,7 @@
       "治愈",
       "都市传说"
     ],
-    "wordCount": 52,
+    "wordCount": 52.0,
     "status": "已完结",
     "rating": 8.2,
     "readingCount": 76931,
@@ -1615,7 +1615,7 @@
     ],
     "wordCount": 187.7,
     "status": "已完结",
-    "rating": 9,
+    "rating": 9.0,
     "readingCount": 26678,
     "publishMonth": "2026-06"
   }

@@ -1,22 +1,10 @@
 {
-  "generatedAt": "2026-12-14T08:00:00+08:00",
+  "generatedAt": "2026-12-14T11:42:15+00:00",
   "totalRecords": 90,
   "sources": [
     {
-      "sourceId": "fanqie",
-      "count": 28
-    },
-    {
-      "sourceId": "qidian",
-      "count": 23
-    },
-    {
-      "sourceId": "jjwxc",
-      "count": 21
-    },
-    {
-      "sourceId": "qimao",
-      "count": 18
+      "sourceId": "third_party_csv",
+      "count": 90
     }
   ]
 }
