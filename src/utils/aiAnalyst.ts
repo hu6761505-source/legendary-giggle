@@ -1,5 +1,13 @@
 import type { AiConfig, FilterState, Novel, SnapshotDiff } from '../types/novel';
 import {
+  AI_CONFIG_STORAGE_KEY,
+  DEFAULT_AI_CONFIG,
+  clearModelCache,
+  clearPresetDrafts,
+  normalizeAiConfig,
+  streamAiCompletion,
+} from '../services/aiProvider';
+import {
   computeCategoryStats,
   computeKpis,
   computeMarketInsight,
@@ -416,43 +424,71 @@ export function answerLocalQuestion(question: string, input: BriefingInput): str
 }
 
 /* ------------------------------------------------------------------ */
-/* 可选：OpenAI 兼容 API（SSE 流式）                                    */
+/* 可选：外部 AI 接口配置（多协议适配见 services/aiProvider.ts）          */
 /* ------------------------------------------------------------------ */
 
-const AI_CONFIG_KEY = 'novel-insight.ai-config';
+export { AI_CONFIG_STORAGE_KEY, DEFAULT_AI_CONFIG };
 
-export const DEFAULT_AI_CONFIG: AiConfig = {
-  enabled: false,
-  baseUrl: 'https://api.openai.com/v1',
-  model: 'gpt-4o-mini',
-  apiKey: '',
-};
-
-export function loadAiConfig(): AiConfig {
-  if (typeof window === 'undefined') return DEFAULT_AI_CONFIG;
+/** 读取已保存配置：优先 session，其次 local；旧结构自动迁移。 */
+function readStoredConfig(): AiConfig | null {
+  if (typeof window === 'undefined') return null;
+  const stores: Storage[] = [];
   try {
-    const raw = window.sessionStorage.getItem(AI_CONFIG_KEY);
-    if (!raw) return DEFAULT_AI_CONFIG;
-    const parsed = JSON.parse(raw) as Partial<AiConfig>;
-    return {
-      enabled: Boolean(parsed.enabled),
-      baseUrl: typeof parsed.baseUrl === 'string' && parsed.baseUrl ? parsed.baseUrl : DEFAULT_AI_CONFIG.baseUrl,
-      model: typeof parsed.model === 'string' && parsed.model ? parsed.model : DEFAULT_AI_CONFIG.model,
-      apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
-    };
+    stores.push(window.sessionStorage);
   } catch {
-    return DEFAULT_AI_CONFIG;
+    // sessionStorage 不可用（隐私模式）
   }
+  try {
+    stores.push(window.localStorage);
+  } catch {
+    // localStorage 不可用
+  }
+  for (const storage of stores) {
+    try {
+      const raw = storage.getItem(AI_CONFIG_STORAGE_KEY);
+      if (raw) return normalizeAiConfig(JSON.parse(raw));
+    } catch {
+      // 解析失败继续尝试下一个存储
+    }
+  }
+  return null;
 }
 
+export function loadAiConfig(): AiConfig {
+  return readStoredConfig() ?? { ...DEFAULT_AI_CONFIG };
+}
+
+/** 按 persistMode 写入对应存储，并清理另一侧的同名键，避免读到过期配置。 */
 export function saveAiConfig(config: AiConfig): void {
   if (typeof window === 'undefined') return;
-  window.sessionStorage.setItem(AI_CONFIG_KEY, JSON.stringify(config));
+  const payload = JSON.stringify(config);
+  try {
+    if (config.persistMode === 'local') {
+      window.localStorage.setItem(AI_CONFIG_STORAGE_KEY, payload);
+      window.sessionStorage.removeItem(AI_CONFIG_STORAGE_KEY);
+    } else {
+      window.sessionStorage.setItem(AI_CONFIG_STORAGE_KEY, payload);
+      window.localStorage.removeItem(AI_CONFIG_STORAGE_KEY);
+    }
+  } catch {
+    // 存储不可用时忽略，配置仅本次内存生效
+  }
 }
 
 export function clearAiConfig(): void {
   if (typeof window === 'undefined') return;
-  window.sessionStorage.removeItem(AI_CONFIG_KEY);
+  try {
+    window.sessionStorage.removeItem(AI_CONFIG_STORAGE_KEY);
+  } catch {
+    // 忽略
+  }
+  try {
+    window.localStorage.removeItem(AI_CONFIG_STORAGE_KEY);
+  } catch {
+    // 忽略
+  }
+  clearPresetDrafts();
+  clearModelCache();
 }
 
 /** 精简聚合上下文：只发送统计摘要，不发送原始大数组，控制 Token 消耗。 */
@@ -563,70 +599,12 @@ export interface StreamOptions {
   signal?: AbortSignal;
 }
 
-/** 调用 OpenAI 兼容接口，SSE 增量回调；失败时抛出异常由调用方降级。 */
+/** 兼容旧调用签名：内部转交多协议适配层（OpenAI / Gemini / Anthropic / 自定义 HTTP）。 */
 export async function streamChatCompletion({
   config,
   messages,
   onDelta,
   signal,
 }: StreamOptions): Promise<string> {
-  if (!config.apiKey.trim()) throw new Error('未配置 API Key');
-  if (!config.model.trim()) throw new Error('未配置模型名称');
-
-  const endpoint = `${config.baseUrl.replace(/\/+$/, '')}/chat/completions`;
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    signal,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${config.apiKey.trim()}`,
-    },
-    body: JSON.stringify({
-      model: config.model.trim(),
-      stream: true,
-      temperature: 0.5,
-      messages,
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`模型接口返回 HTTP ${response.status}`);
-  }
-  if (!response.body) {
-    throw new Error('当前环境不支持流式响应');
-  }
-
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder('utf-8');
-  let buffer = '';
-  let full = '';
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = lines.pop() ?? '';
-
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith('data:')) continue;
-      const payload = trimmed.slice(5).trim();
-      if (!payload || payload === '[DONE]') continue;
-      try {
-        const json = JSON.parse(payload) as {
-          choices?: Array<{ delta?: { content?: string } }>;
-        };
-        const delta = json.choices?.[0]?.delta?.content;
-        if (delta) {
-          full += delta;
-          onDelta(delta);
-        }
-      } catch {
-        // 忽略 keep-alive / 半包分片
-      }
-    }
-  }
-
-  return full;
+  return streamAiCompletion(config, messages, { onToken: onDelta, signal });
 }

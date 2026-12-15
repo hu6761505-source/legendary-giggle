@@ -137,11 +137,85 @@ export interface AiBriefingMessage {
   sectionTitle?: string;
 }
 
+/** AI 接口协议族：OpenAI 兼容 / Gemini 原生 / Anthropic 原生 / 通用自定义 HTTP。 */
+export type AiProtocol = 'openai' | 'gemini' | 'anthropic' | 'custom-http';
+
+/** 鉴权注入方式。 */
+export type AiAuthType =
+  | 'bearer'
+  | 'x-api-key'
+  | 'x-goog-api-key'
+  | 'query-key'
+  | 'custom-header'
+  | 'none';
+
+/** 内置服务商预设标识。 */
+export type AiProviderPresetId =
+  | 'deepseek'
+  | 'siliconflow'
+  | 'qwen'
+  | 'zhipu'
+  | 'moonshot'
+  | 'doubao'
+  | 'openai'
+  | 'gemini'
+  | 'anthropic'
+  | 'openrouter'
+  | 'ollama'
+  | 'custom';
+
+/** 密钥持久化位置：仅当前会话 / 本机长期记住。 */
+export type AiPersistMode = 'session' | 'local';
+
 export interface AiConfig {
+  /** 是否启用外部 API（关闭时使用本地智能规则引擎） */
   enabled: boolean;
+  /** 当前服务商预设，用于回填默认协议与地址 */
+  presetId: AiProviderPresetId;
+  protocol: AiProtocol;
+  /** 服务根地址，如 https://api.deepseek.com/v1 */
   baseUrl: string;
   model: string;
   apiKey: string;
+  authType: AiAuthType;
+  /** authType === 'custom-header' 时生效，如 "Api-Key" */
+  customAuthHeaderName?: string;
+  /** 可选：覆写默认推理路径，如 "/v1/chat/completions" */
+  customEndpointPath?: string;
+  /** 可选：前端跨域代理前缀，留空则浏览器直连 */
+  corsProxyUrl?: string;
+  /** 可选：JSON 对象格式的额外请求头 */
+  customHeadersJson?: string;
+  /** 可选：JSON 对象格式的额外请求体参数（如 max_tokens、top_p） */
+  customBodyJson?: string;
+  /** 仅 custom-http 协议生效：返回 JSON 中文本节点的路径，如 "data.reply" */
+  responseJsonPath?: string;
+  /** 采样温度，0.0 - 1.0 */
+  temperature: number;
+  persistMode: AiPersistMode;
+}
+
+/** 连通性测试的错误归类，对应中文排错建议。 */
+export type AiErrorType =
+  | 'invalid_config'
+  | 'cors_or_network'
+  | 'auth'
+  | 'not_found'
+  | 'rate_limit'
+  | 'timeout'
+  | 'bad_request'
+  | 'server'
+  | 'unknown';
+
+export interface AiConnectionTestResult {
+  ok: boolean;
+  latencyMs: number;
+  statusCode?: number;
+  resolvedUrl: string;
+  modelEcho?: string;
+  errorType?: AiErrorType;
+  message: string;
+  suggestion?: string;
 }
 
 /* ------------------------------------------------------------------ */

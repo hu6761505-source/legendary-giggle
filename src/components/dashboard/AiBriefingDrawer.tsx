@@ -13,9 +13,20 @@ import {
   Square,
   Trash2,
   X,
+  Zap,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { AiBriefingMessage, AiConfig, FilterState, Novel, SnapshotDiff } from '../../types/novel';
+import type {
+  AiAuthType,
+  AiBriefingMessage,
+  AiConfig,
+  AiConnectionTestResult,
+  AiProviderPresetId,
+  AiProtocol,
+  FilterState,
+  Novel,
+  SnapshotDiff,
+} from '../../types/novel';
 import type { ToastType } from '../common/Toast';
 import {
   DEFAULT_AI_CONFIG,
@@ -30,6 +41,21 @@ import {
   type BriefingInput,
   type BriefingSection,
 } from '../../utils/aiAnalyst';
+import {
+  AI_AUTH_OPTIONS,
+  AI_PROTOCOL_OPTIONS,
+  AI_PROVIDER_PRESETS,
+  applyPresetConfig,
+  fetchAvailableModels,
+  getPreset,
+  getPresetName,
+  isAiReady,
+  jsonObjectError,
+  loadCachedModels,
+  loadPresetDrafts,
+  savePresetDraft,
+  testAiConnection,
+} from '../../services/aiProvider';
 import { describeScope } from '../../utils/analytics';
 
 interface AiBriefingDrawerProps {
@@ -45,6 +71,13 @@ interface AiBriefingDrawerProps {
 
 const TYPING_TICK = 30;
 const CHARS_PER_TICK = 2;
+
+/** 模型缓存时间戳格式化（MM-DD HH:mm），用于面板提示。 */
+function formatCacheTime(timestamp: number): string {
+  const date = new Date(timestamp);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 
 let messageSeed = 0;
 function nextMessageId(): string {
@@ -122,7 +155,16 @@ export function AiBriefingDrawer({
 }: AiBriefingDrawerProps) {
   const [config, setConfig] = useState<AiConfig>(() => loadAiConfig());
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [showKey, setShowKey] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<AiConnectionTestResult | null>(null);
+  const [models, setModels] = useState<string[]>([]);
+  const [modelsOpen, setModelsOpen] = useState(false);
+  const [modelQuery, setModelQuery] = useState('');
+  const [pullingModels, setPullingModels] = useState(false);
+  const [modelsFetchedAt, setModelsFetchedAt] = useState<number | null>(null);
+  const [modelsFromCache, setModelsFromCache] = useState(false);
   const [sections, setSections] = useState<BriefingSection[] | null>(null);
   const [typed, setTyped] = useState<string[]>([]);
   const [typing, setTyping] = useState(false);
@@ -136,7 +178,26 @@ export function AiBriefingDrawer({
 
   const timerRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const testAbortRef = useRef<AbortController | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const activePreset = useMemo(() => getPreset(config.presetId), [config.presetId]);
+  const presetName = useMemo(() => getPresetName(config.presetId), [config.presetId]);
+  const usingRemote = isAiReady(config);
+  const keyOptional = config.authType === 'none' || !activePreset.requiresApiKey;
+  const headersError = useMemo(
+    () => jsonObjectError(config.customHeadersJson, '自定义请求头 JSON'),
+    [config.customHeadersJson],
+  );
+  const bodyError = useMemo(
+    () => jsonObjectError(config.customBodyJson, '自定义 Body 参数 JSON'),
+    [config.customBodyJson],
+  );
+  const filteredModels = useMemo(() => {
+    const keyword = modelQuery.trim().toLowerCase();
+    const list = keyword ? models.filter((name) => name.toLowerCase().includes(keyword)) : models;
+    return list.slice(0, 80);
+  }, [models, modelQuery]);
 
   const scopeLabel = useMemo(
     () => describeScope(filters, filtered.length),
@@ -212,7 +273,7 @@ export function AiBriefingDrawer({
     const inputSnapshot = briefingInput;
     const scope = describeScope(inputSnapshot.filters, inputSnapshot.filtered.length);
 
-    if (config.enabled && config.apiKey.trim() && config.model.trim()) {
+    if (usingRemote) {
       setSections(null);
       setGeneratedScope(scope);
       setGenerating(true);
@@ -242,7 +303,7 @@ export function AiBriefingDrawer({
     }
 
     startLocalTyping(buildLocalBriefing(inputSnapshot), scope);
-  }, [briefingInput, config, onToast, startLocalTyping, stopTyping]);
+  }, [briefingInput, config, usingRemote, onToast, startLocalTyping, stopTyping]);
 
   useEffect(() => {
     if (open && sections === null && remoteText === null && !generating) {
@@ -279,6 +340,7 @@ export function AiBriefingDrawer({
     return () => {
       if (timerRef.current !== null) window.clearInterval(timerRef.current);
       abortRef.current?.abort();
+      testAbortRef.current?.abort();
     };
   }, []);
 
@@ -309,7 +371,7 @@ export function AiBriefingDrawer({
       { id: nextMessageId(), role: 'user', content: question, createdAt: Date.now() },
     ]);
 
-    const useRemote = config.enabled && config.apiKey.trim() && config.model.trim();
+    const useRemote = usingRemote;
 
     if (!useRemote) {
       const answer = answerLocalQuestion(question, briefingInput);
@@ -359,21 +421,119 @@ export function AiBriefingDrawer({
     saveAiConfig(config);
     onToast(
       'success',
-      config.enabled ? '已启用自定义模型' : '已保存设置',
-      config.enabled ? `后续简报将调用 ${config.model}` : '未启用模型时将使用本地规则引擎',
+      config.enabled ? '已保存 AI 接口配置' : '已保存设置',
+      config.enabled
+        ? `后续简报将调用 ${presetName} · ${config.model || '（未填模型）'}`
+        : '未启用外部 API 时将使用本地规则引擎',
     );
   };
 
   const resetConfig = () => {
     clearAiConfig();
-    setConfig(DEFAULT_AI_CONFIG);
-    onToast('info', '已清除 API 配置', '密钥已从 sessionStorage 中移除');
+    setConfig({ ...DEFAULT_AI_CONFIG });
+    setTestResult(null);
+    setModels([]);
+    setModelsOpen(false);
+    setModelQuery('');
+    setModelsFetchedAt(null);
+    setModelsFromCache(false);
+    onToast('info', '已清空 AI 配置', '密钥、暂存输入与模型缓存均已清除');
+  };
+
+  /** 切换服务商：先按 presetId 暂存当前输入，再回填目标预设的默认值。 */
+  const handlePresetChange = (presetId: AiProviderPresetId) => {
+    savePresetDraft(
+      config.presetId,
+      { apiKey: config.apiKey, model: config.model, baseUrl: config.baseUrl },
+      config.persistMode,
+    );
+    const draft = loadPresetDrafts(config.persistMode)[presetId];
+    setConfig((prev) => applyPresetConfig(prev, presetId, draft));
+    setTestResult(null);
+    setModels([]);
+    setModelsOpen(false);
+    setModelQuery('');
+    setModelsFetchedAt(null);
+    setModelsFromCache(false);
+  };
+
+  /** 用当前表单参数（未保存）直接测试连通性。 */
+  const runTest = async () => {
+    if (testing) return;
+    const controller = new AbortController();
+    testAbortRef.current = controller;
+    setTesting(true);
+    setTestResult(null);
+    try {
+      const result = await testAiConnection(config, controller.signal);
+      setTestResult(result);
+      if (result.ok) {
+        onToast('success', '连通测试通过', `${result.latencyMs}ms · ${result.modelEcho ?? ''}`);
+      } else if (!controller.signal.aborted) {
+        onToast('error', '连通测试失败', result.message);
+      }
+    } finally {
+      setTesting(false);
+      testAbortRef.current = null;
+    }
+  };
+
+  const cancelTest = () => {
+    testAbortRef.current?.abort();
+  };
+
+  /** 拉取模型：默认命中 24 小时本地缓存，force=true 时强制重新请求。 */
+  const pullModels = async (force = false) => {
+    if (pullingModels) return;
+    setPullingModels(true);
+    try {
+      const result = await fetchAvailableModels(config, { force });
+      setModels(result.models);
+      setModelsFetchedAt(result.fetchedAt);
+      setModelsFromCache(result.fromCache);
+      setModelsOpen(true);
+      setModelQuery('');
+      onToast(
+        'success',
+        result.fromCache ? '已读取模型缓存' : '已拉取模型列表',
+        `${result.models.length} 个模型${result.fromCache ? ` · 缓存于 ${formatCacheTime(result.fetchedAt)}` : ''}`,
+      );
+    } catch (error) {
+      const cached = loadCachedModels(config);
+      if (cached && cached.models.length > 0) {
+        setModels(cached.models);
+        setModelsFetchedAt(cached.fetchedAt);
+        setModelsFromCache(true);
+        setModelsOpen(true);
+        onToast(
+          'warning',
+          '网络拉取失败，已显示本地缓存',
+          `${cached.models.length} 个模型 · 缓存于 ${formatCacheTime(cached.fetchedAt)}`,
+        );
+      } else {
+        onToast(
+          'error',
+          '无法自动拉取模型',
+          error instanceof Error ? error.message : '请手动填写 Model 名称',
+        );
+      }
+    } finally {
+      setPullingModels(false);
+    }
+  };
+
+  /** Base URL 变更后，旧缓存键失效，清空已展示的模型列表。 */
+  const handleBaseUrlChange = (value: string) => {
+    setConfig((prev) => ({ ...prev, baseUrl: value }));
+    setModels([]);
+    setModelsFetchedAt(null);
+    setModelsFromCache(false);
+    setModelsOpen(false);
   };
 
   if (!open) return null;
 
   const stale = Boolean(generatedScope) && generatedScope !== scopeLabel;
-  const usingRemote = Boolean(config.enabled && config.apiKey.trim() && config.model.trim());
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-end">
@@ -400,8 +560,20 @@ export function AiBriefingDrawer({
                 </span>
                 AI 题材趋势简报
               </h2>
-              <p className="mt-0.5 text-[11px] text-ink-500">
-                {usingRemote ? `自定义模型 · ${config.model}` : '本地智能规则引擎 · 无需 API Key'}
+              <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-ink-500">
+                {usingRemote ? (
+                  <>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                    <span className="min-w-0 truncate">已接入：{presetName} · {config.model}</span>
+                  </>
+                ) : config.enabled ? (
+                  <>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                    <span className="min-w-0 truncate">接口未配置完整，暂用本地规则引擎</span>
+                  </>
+                ) : (
+                  '本地智能规则引擎 · 无需 API Key'
+                )}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-0.5">
@@ -435,69 +607,462 @@ export function AiBriefingDrawer({
           </div>
 
           {settingsOpen ? (
-            <div className="mt-2.5 animate-fade-in rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-              <div className="flex items-center justify-between">
+            <div className="mt-2.5 min-w-0 animate-fade-in rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="flex items-center gap-1 text-[11px] font-medium text-ink-700">
                   <KeyRound size={12} />
-                  OpenAI 兼容 API（可选）
+                  AI 接口配置
                 </p>
-                <label className="flex cursor-pointer items-center gap-1.5 text-[11px] text-ink-500">
+                <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] text-ink-500">
                   <input
                     type="checkbox"
                     className="h-3.5 w-3.5 accent-ink-900"
                     checked={config.enabled}
                     onChange={(event) => setConfig((prev) => ({ ...prev, enabled: event.target.checked }))}
                   />
-                  启用
+                  启用外部 API
                 </label>
               </div>
-              <div className="mt-2 space-y-1.5">
-                <input
-                  className="field py-1.5 text-xs"
-                  placeholder="Base URL，例如 https://api.openai.com/v1"
-                  value={config.baseUrl}
-                  onChange={(event) => setConfig((prev) => ({ ...prev, baseUrl: event.target.value }))}
-                />
-                <input
-                  className="field py-1.5 text-xs"
-                  placeholder="Model，例如 gpt-4o-mini"
-                  value={config.model}
-                  onChange={(event) => setConfig((prev) => ({ ...prev, model: event.target.value }))}
-                />
-                <div className="relative">
-                  <input
-                    className="field py-1.5 pr-14 text-xs"
-                    type={showKey ? 'text' : 'password'}
-                    placeholder="API Key"
-                    value={config.apiKey}
-                    autoComplete="off"
-                    onChange={(event) => setConfig((prev) => ({ ...prev, apiKey: event.target.value }))}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowKey((prev) => !prev)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-1.5 py-0.5 text-[10px] text-ink-500 hover:bg-white"
+
+              <div className="mt-2 min-w-0 space-y-2">
+                <label className="block min-w-0">
+                  <span className="mb-0.5 block text-[10px] text-ink-500">服务商预设</span>
+                  <select
+                    className="field w-full py-1.5 text-xs"
+                    value={config.presetId}
+                    onChange={(event) => handlePresetChange(event.target.value as AiProviderPresetId)}
                   >
-                    {showKey ? '隐藏' : '显示'}
-                  </button>
+                    {AI_PROVIDER_PRESETS.map((preset) => (
+                      <option key={preset.id} value={preset.id}>
+                        {preset.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                {activePreset.hint ? (
+                  <p className="break-words rounded bg-white/80 px-2 py-1 text-[10px] leading-4 text-ink-500">
+                    {activePreset.hint}
+                  </p>
+                ) : null}
+
+                <label className="block min-w-0">
+                  <span className="mb-0.5 block text-[10px] text-ink-500">Base URL</span>
+                  <input
+                    className="field w-full py-1.5 text-xs"
+                    spellCheck={false}
+                    placeholder={activePreset.baseUrl || 'https://your-host/v1'}
+                    value={config.baseUrl}
+                    onChange={(event) => handleBaseUrlChange(event.target.value)}
+                  />
+                </label>
+
+                <div className="min-w-0">
+                  <span className="mb-0.5 block text-[10px] text-ink-500">Model</span>
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <input
+                      className="field min-w-0 flex-1 py-1.5 text-xs"
+                      spellCheck={false}
+                      placeholder="如 deepseek-chat / gpt-4o-mini"
+                      value={config.model}
+                      onChange={(event) => setConfig((prev) => ({ ...prev, model: event.target.value }))}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void pullModels()}
+                      disabled={pullingModels}
+                      className="btn shrink-0 px-2 py-1 text-[11px]"
+                      title="从平台拉取可用模型列表"
+                    >
+                      {pullingModels ? (
+                        <Loader2 size={11} className="animate-spin" />
+                      ) : (
+                        <RefreshCw size={11} />
+                      )}
+                      拉取模型
+                    </button>
+                  </div>
+
+                  {activePreset.recommendedModels.length > 0 ? (
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {activePreset.recommendedModels.map((name) => (
+                        <button
+                          key={name}
+                          type="button"
+                          onClick={() => setConfig((prev) => ({ ...prev, model: name }))}
+                          title={name}
+                          className={`max-w-full truncate rounded-full border px-2 py-0.5 text-[10px] transition-colors ${
+                            config.model === name
+                              ? 'border-coral-500 bg-red-50 text-coral-500'
+                              : 'border-slate-200 bg-white text-ink-500 hover:bg-slate-50'
+                          }`}
+                        >
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {modelsOpen ? (
+                    <div className="mt-1.5 min-w-0 rounded-md border border-slate-200 bg-white p-1.5">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <input
+                          className="field min-w-0 flex-1 py-1 text-[11px]"
+                          placeholder="筛选模型名"
+                          value={modelQuery}
+                          onChange={(event) => setModelQuery(event.target.value)}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setModelsOpen(false)}
+                          className="shrink-0 rounded p-1 text-ink-500 hover:bg-slate-100"
+                          aria-label="收起模型列表"
+                        >
+                          <X size={11} />
+                        </button>
+                      </div>
+                      <div className="scroll-thin mt-1 max-h-32 overflow-y-auto">
+                        {filteredModels.length === 0 ? (
+                          <p className="px-1 py-1.5 text-[10px] text-ink-500">无匹配模型</p>
+                        ) : (
+                          filteredModels.map((name) => (
+                            <button
+                              key={name}
+                              type="button"
+                              onClick={() => {
+                                setConfig((prev) => ({ ...prev, model: name }));
+                                setModelsOpen(false);
+                              }}
+                              className="block w-full truncate rounded px-1.5 py-1 text-left text-[11px] text-ink-700 hover:bg-slate-100"
+                              title={name}
+                            >
+                              {name}
+                            </button>
+                          ))
+                        )}
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-1">
+                        <p className="text-[10px] leading-4 text-ink-300">
+                          共 {models.length} 个 · 最多展示 80 个
+                          {modelsFromCache && modelsFetchedAt
+                            ? ` · 缓存于 ${formatCacheTime(modelsFetchedAt)}`
+                            : ''}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => void pullModels(true)}
+                          disabled={pullingModels}
+                          className="inline-flex shrink-0 items-center gap-0.5 text-[10px] text-ink-500 transition-colors hover:text-ink-900 disabled:opacity-50"
+                        >
+                          {pullingModels ? (
+                            <Loader2 size={9} className="animate-spin" />
+                          ) : (
+                            <RefreshCw size={9} />
+                          )}
+                          重新拉取
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
+
+                <div className="min-w-0">
+                  <span className="mb-0.5 block text-[10px] text-ink-500">API Key</span>
+                  <div className="relative min-w-0">
+                    <input
+                      className="field w-full py-1.5 pr-14 text-xs"
+                      type={showKey ? 'text' : 'password'}
+                      placeholder={keyOptional ? '当前预设免填 Key' : 'sk-...'}
+                      value={config.apiKey}
+                      autoComplete="off"
+                      spellCheck={false}
+                      onChange={(event) => setConfig((prev) => ({ ...prev, apiKey: event.target.value }))}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowKey((prev) => !prev)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-1.5 py-0.5 text-[10px] text-ink-500 hover:bg-white"
+                    >
+                      {showKey ? '隐藏' : '显示'}
+                    </button>
+                  </div>
+                  {keyOptional ? (
+                    <p className="mt-0.5 text-[10px] text-emerald-600">
+                      当前预设免填 Key（本地模型或免鉴权服务）
+                    </p>
+                  ) : null}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setAdvancedOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] text-ink-700"
+                >
+                  <span className="flex items-center gap-1">
+                    <Settings2 size={11} />
+                    高级与自定义设置
+                  </span>
+                  <ChevronDown
+                    size={11}
+                    className={advancedOpen ? 'rotate-180 transition-transform' : 'transition-transform'}
+                  />
+                </button>
+
+                {advancedOpen ? (
+                  <div className="min-w-0 space-y-2 rounded-md border border-slate-200 bg-white p-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <label className="block min-w-0">
+                        <span className="mb-0.5 block text-[10px] text-ink-500">接口协议</span>
+                        <select
+                          className="field w-full py-1.5 text-xs"
+                          value={config.protocol}
+                          onChange={(event) =>
+                            setConfig((prev) => ({ ...prev, protocol: event.target.value as AiProtocol }))
+                          }
+                        >
+                          {AI_PROTOCOL_OPTIONS.map((item) => (
+                            <option key={item.value} value={item.value}>
+                              {item.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="block min-w-0">
+                        <span className="mb-0.5 block text-[10px] text-ink-500">鉴权方式</span>
+                        <select
+                          className="field w-full py-1.5 text-xs"
+                          value={config.authType}
+                          onChange={(event) =>
+                            setConfig((prev) => ({ ...prev, authType: event.target.value as AiAuthType }))
+                          }
+                        >
+                          {AI_AUTH_OPTIONS.map((item) => (
+                            <option key={item.value} value={item.value}>
+                              {item.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+
+                    {config.authType === 'custom-header' ? (
+                      <label className="block min-w-0">
+                        <span className="mb-0.5 block text-[10px] text-ink-500">自定义鉴权头名称</span>
+                        <input
+                          className="field w-full py-1.5 text-xs"
+                          placeholder="如 Api-Key / X-Token"
+                          value={config.customAuthHeaderName ?? ''}
+                          onChange={(event) =>
+                            setConfig((prev) => ({ ...prev, customAuthHeaderName: event.target.value }))
+                          }
+                        />
+                      </label>
+                    ) : null}
+
+                    <label className="block min-w-0">
+                      <span className="mb-0.5 block text-[10px] text-ink-500">自定义 Endpoint 路径（选填）</span>
+                      <input
+                        className="field w-full py-1.5 text-xs"
+                        spellCheck={false}
+                        placeholder="如 /v1/chat/completions"
+                        value={config.customEndpointPath ?? ''}
+                        onChange={(event) =>
+                          setConfig((prev) => ({ ...prev, customEndpointPath: event.target.value }))
+                        }
+                      />
+                    </label>
+
+                    {config.protocol === 'custom-http' ? (
+                      <label className="block min-w-0">
+                        <span className="mb-0.5 block text-[10px] text-ink-500">响应提取路径</span>
+                        <input
+                          className="field w-full py-1.5 text-xs"
+                          spellCheck={false}
+                          placeholder="如 data.reply 或 choices.0.message.content"
+                          value={config.responseJsonPath ?? ''}
+                          onChange={(event) =>
+                            setConfig((prev) => ({ ...prev, responseJsonPath: event.target.value }))
+                          }
+                        />
+                      </label>
+                    ) : null}
+
+                    <label className="block min-w-0">
+                      <span className="mb-0.5 block text-[10px] text-ink-500">CORS 代理前缀（选填）</span>
+                      <input
+                        className="field w-full py-1.5 text-xs"
+                        spellCheck={false}
+                        placeholder="如 https://your-proxy/ ，支持 {url} 占位符"
+                        value={config.corsProxyUrl ?? ''}
+                        onChange={(event) => setConfig((prev) => ({ ...prev, corsProxyUrl: event.target.value }))}
+                      />
+                    </label>
+
+                    <label className="block min-w-0">
+                      <span className="mb-0.5 block text-[10px] text-ink-500">自定义请求头 JSON</span>
+                      <textarea
+                        rows={2}
+                        spellCheck={false}
+                        className={`field w-full py-1.5 font-mono text-[11px] ${
+                          headersError ? 'border-red-400' : ''
+                        }`}
+                        placeholder='{"HTTP-Referer":"https://example.com"}'
+                        value={config.customHeadersJson ?? ''}
+                        onChange={(event) =>
+                          setConfig((prev) => ({ ...prev, customHeadersJson: event.target.value }))
+                        }
+                      />
+                    </label>
+                    {headersError ? (
+                      <p className="break-words text-[10px] leading-4 text-red-500">{headersError}</p>
+                    ) : null}
+
+                    <label className="block min-w-0">
+                      <span className="mb-0.5 block text-[10px] text-ink-500">自定义 Body 参数 JSON</span>
+                      <textarea
+                        rows={2}
+                        spellCheck={false}
+                        className={`field w-full py-1.5 font-mono text-[11px] ${
+                          bodyError ? 'border-red-400' : ''
+                        }`}
+                        placeholder='{"top_p":0.9,"max_tokens":1024}'
+                        value={config.customBodyJson ?? ''}
+                        onChange={(event) =>
+                          setConfig((prev) => ({ ...prev, customBodyJson: event.target.value }))
+                        }
+                      />
+                    </label>
+                    {bodyError ? (
+                      <p className="break-words text-[10px] leading-4 text-red-500">{bodyError}</p>
+                    ) : null}
+
+                    <div className="min-w-0">
+                      <div className="mb-0.5 flex items-center justify-between text-[10px] text-ink-500">
+                        <span>Temperature</span>
+                        <span className="font-mono text-ink-700">{config.temperature.toFixed(1)}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.1}
+                        value={config.temperature}
+                        onChange={(event) =>
+                          setConfig((prev) => ({ ...prev, temperature: Number(event.target.value) }))
+                        }
+                        className="w-full accent-ink-900"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <span className="mb-1 block text-[10px] text-ink-500">存储方式</span>
+                      <div className="flex flex-wrap gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setConfig((prev) => ({ ...prev, persistMode: 'session' }))}
+                          className={`rounded-md border px-2 py-1 text-[10px] transition-colors ${
+                            config.persistMode === 'session'
+                              ? 'border-ink-900 bg-ink-900 text-white'
+                              : 'border-slate-200 bg-white text-ink-500 hover:bg-slate-50'
+                          }`}
+                        >
+                          仅当前会话
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfig((prev) => ({ ...prev, persistMode: 'local' }))}
+                          className={`rounded-md border px-2 py-1 text-[10px] transition-colors ${
+                            config.persistMode === 'local'
+                              ? 'border-ink-900 bg-ink-900 text-white'
+                              : 'border-slate-200 bg-white text-ink-500 hover:bg-slate-50'
+                          }`}
+                        >
+                          本机记住
+                        </button>
+                      </div>
+                      <p className="mt-1 text-[10px] leading-4 text-ink-300">
+                        {config.persistMode === 'local'
+                          ? '写入 localStorage，关闭浏览器后仍保留'
+                          : '写入 sessionStorage，关闭页面自动清空'}
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
               </div>
-              <div className="mt-2 flex items-center justify-between gap-2">
-                <p className="flex-1 text-[10px] leading-4 text-ink-500">
-                  仅保存在本浏览器 sessionStorage，不会上传服务器，也绝不会写入代码。
-                </p>
-                <button type="button" onClick={persistConfig} className="btn-primary px-2.5 py-1 text-[11px]">
+
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => void runTest()}
+                  disabled={testing}
+                  className="btn-primary inline-flex items-center gap-1 px-2.5 py-1 text-[11px]"
+                >
+                  {testing ? <Loader2 size={11} className="animate-spin" /> : <Zap size={11} />}
+                  {testing ? '测试中…' : '测试连通'}
+                </button>
+                {testing ? (
+                  <button type="button" onClick={cancelTest} className="btn px-2 py-1 text-[11px]">
+                    取消
+                  </button>
+                ) : null}
+                <button type="button" onClick={persistConfig} className="btn px-2.5 py-1 text-[11px]">
                   保存
                 </button>
                 <button
                   type="button"
                   onClick={resetConfig}
                   className="btn px-2 py-1 text-[11px]"
-                  title="清除已保存的 Key"
+                  title="清空配置与密钥"
                 >
                   <Trash2 size={11} />
                 </button>
               </div>
+
+              {testResult ? (
+                <div
+                  className={`mt-2 min-w-0 rounded-md border px-2 py-1.5 ${
+                    testResult.ok
+                      ? 'border-emerald-200 bg-emerald-50'
+                      : testResult.errorType === 'cors_or_network' || testResult.errorType === 'timeout'
+                        ? 'border-amber-200 bg-amber-50'
+                        : 'border-red-200 bg-red-50'
+                  }`}
+                >
+                  <div
+                    className={`flex flex-wrap items-center gap-1 text-[11px] font-medium ${
+                      testResult.ok ? 'text-emerald-700' : 'text-red-600'
+                    }`}
+                  >
+                    {testResult.ok ? <Check size={12} /> : <AlertCircle size={12} />}
+                    <span>
+                      {testResult.ok ? '连通成功' : '连通失败'}
+                      {testResult.statusCode ? ` · HTTP ${testResult.statusCode}` : ''}
+                      {testResult.latencyMs ? ` · ${testResult.latencyMs}ms` : ''}
+                    </span>
+                  </div>
+                  <p className="mt-1 break-words text-[10px] leading-4 text-ink-700">{testResult.message}</p>
+                  {testResult.modelEcho ? (
+                    <p className="mt-0.5 break-words text-[10px] leading-4 text-ink-500">
+                      模型响应：{testResult.modelEcho}
+                    </p>
+                  ) : null}
+                  {testResult.suggestion ? (
+                    <p className="mt-0.5 break-words text-[10px] leading-4 text-ink-500">
+                      建议：{testResult.suggestion}
+                    </p>
+                  ) : null}
+                  {testResult.resolvedUrl ? (
+                    <p className="mt-0.5 break-all text-[10px] leading-4 text-ink-300">
+                      实际地址：{testResult.resolvedUrl}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <p className="mt-1.5 text-[10px] leading-4 text-ink-500">
+                密钥仅保存在当前浏览器本地存储（
+                {config.persistMode === 'local' ? 'localStorage' : 'sessionStorage'}），不会上传至项目服务器，也不会写入源码。
+              </p>
             </div>
           ) : null}
         </header>
