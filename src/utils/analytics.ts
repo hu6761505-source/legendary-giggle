@@ -240,6 +240,165 @@ export function computeScatterData(novels: Novel[]): ScatterSeries {
 }
 
 /* ------------------------------------------------------------------ */
+/* 图表 2b：字数 × 评分相关性统计（皮尔逊 r / 回归线 / 自适应坐标轴）    */
+/* ------------------------------------------------------------------ */
+
+/** 字数分段（单位：万字），null 表示无上界。 */
+const WORD_BUCKETS: Array<{ label: string; min: number; max: number | null }> = [
+  { label: '<50万', min: 0, max: 50 },
+  { label: '50-100万', min: 50, max: 100 },
+  { label: '100-150万', min: 100, max: 150 },
+  { label: '150-200万', min: 150, max: 200 },
+  { label: '200-250万', min: 200, max: 250 },
+  { label: '250万+', min: 250, max: null },
+];
+
+export interface WordRatingBucket {
+  label: string;
+  min: number;
+  max: number | null;
+  /** 该字数段作品数 */
+  count: number;
+  /** 该字数段平均评分 */
+  avgRating: number;
+  /** 该字数段平均热度 */
+  avgReading: number;
+}
+
+export interface WordRatingCorrelation {
+  /** 参与统计的样本数 */
+  sampleSize: number;
+  /** 皮尔逊相关系数，保留 2 位；样本不足或方差为 0 时为 null */
+  pearson: number | null;
+  /** 中文强弱结论 */
+  strength: string;
+  /** 最小二乘回归线端点（已按 Y 轴范围裁剪） */
+  trend: { from: [number, number]; to: [number, number] } | null;
+  avgWordCount: number;
+  avgRating: number;
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  /** 字数分段均值，仅保留有样本的档位 */
+  buckets: WordRatingBucket[];
+}
+
+/** 根据相关系数给出中文强弱结论。 */
+export function describeCorrelation(r: number): string {
+  const abs = Math.abs(r);
+  const positive = r >= 0;
+  if (abs < 0.15) return '无明显线性相关';
+  if (abs < 0.35) return positive ? '弱正相关' : '弱负相关';
+  if (abs < 0.6) return positive ? '中等正相关' : '中等负相关';
+  return positive ? '强正相关' : '强负相关';
+}
+
+export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrelation {
+  const points: Array<{ x: number; y: number; reading: number }> = [];
+  for (const novel of novels) {
+    if (!Number.isFinite(novel.wordCount) || !Number.isFinite(novel.rating)) continue;
+    points.push({ x: novel.wordCount, y: novel.rating, reading: novel.readingCount });
+  }
+
+  const sampleSize = points.length;
+
+  let rawXMin = 0;
+  let rawXMax = 0;
+  let rawYMin = 0;
+  let rawYMax = 0;
+  for (let i = 0; i < points.length; i += 1) {
+    const point = points[i];
+    if (i === 0) {
+      rawXMin = rawXMax = point.x;
+      rawYMin = rawYMax = point.y;
+      continue;
+    }
+    if (point.x < rawXMin) rawXMin = point.x;
+    if (point.x > rawXMax) rawXMax = point.x;
+    if (point.y < rawYMin) rawYMin = point.y;
+    if (point.y > rawYMax) rawYMax = point.y;
+  }
+
+  // 兜底范围（无数据时），有数据时按实际最值 + 呼吸边距自适应收紧
+  let xMin = 0;
+  let xMax = 300;
+  let yMin = 6;
+  let yMax = 10;
+
+  if (sampleSize > 0) {
+    const xPad = Math.max((rawXMax - rawXMin) * 0.09, 8);
+    xMin = Math.max(0, Math.floor((rawXMin - xPad) * 10) / 10);
+    xMax = Math.ceil((rawXMax + xPad) * 10) / 10;
+    if (xMax - xMin < 10) xMax = xMin + 10;
+
+    yMin = Math.max(0, Math.floor((rawYMin - 0.15) * 2) / 2);
+    yMax = Math.min(10, Math.ceil((rawYMax + 0.15) * 2) / 2);
+    if (yMax - yMin < 0.5) yMax = Math.min(10, yMin + 0.5);
+  }
+
+  const avgWordCount = mean(points.map((p) => p.x));
+  const avgRating = mean(points.map((p) => p.y));
+
+  let pearson: number | null = null;
+  let trend: WordRatingCorrelation['trend'] = null;
+
+  if (sampleSize >= 2) {
+    let sxy = 0;
+    let sxx = 0;
+    let syy = 0;
+    for (const point of points) {
+      const dx = point.x - avgWordCount;
+      const dy = point.y - avgRating;
+      sxy += dx * dy;
+      sxx += dx * dx;
+      syy += dy * dy;
+    }
+    const denom = Math.sqrt(sxx * syy);
+    if (sxx > 0 && syy > 0 && denom > 0) {
+      const raw = clamp(sxy / denom, -1, 1);
+      pearson = Math.round(raw * 100) / 100;
+      if (Object.is(pearson, -0)) pearson = 0;
+
+      const slope = sxy / sxx;
+      const intercept = avgRating - slope * avgWordCount;
+      trend = {
+        from: [xMin, clamp(slope * xMin + intercept, yMin, yMax)] as [number, number],
+        to: [xMax, clamp(slope * xMax + intercept, yMin, yMax)] as [number, number],
+      };
+    }
+  }
+
+  const buckets = WORD_BUCKETS.map((bucket) => {
+    const inBucket = points.filter(
+      (point) => point.x >= bucket.min && (bucket.max === null || point.x < bucket.max),
+    );
+    return {
+      label: bucket.label,
+      min: bucket.min,
+      max: bucket.max,
+      count: inBucket.length,
+      avgRating: round1(mean(inBucket.map((point) => point.y))),
+      avgReading: Math.round(mean(inBucket.map((point) => point.reading))),
+    };
+  }).filter((bucket) => bucket.count > 0);
+
+  return {
+    sampleSize,
+    pearson,
+    strength: pearson === null ? '样本不足，无法判断' : describeCorrelation(pearson),
+    trend,
+    avgWordCount: round1(avgWordCount),
+    avgRating: round1(avgRating),
+    xMin,
+    xMax,
+    yMin,
+    yMax,
+    buckets,
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* 图表 3：近 12 个月上架与热度趋势                                     */
 /* ------------------------------------------------------------------ */
 

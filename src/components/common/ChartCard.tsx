@@ -5,6 +5,8 @@ import type { EChartHandle } from './EChart';
 interface ChartCardProps {
   title: string;
   subtitle?: string;
+  /** 副标题排版覆盖：长文案在窄屏可换行，默认单行截断 */
+  subtitleClassName?: string;
   actions?: ReactNode;
   chartRef: RefObject<EChartHandle>;
   children: ReactNode;
@@ -23,6 +25,7 @@ function todayStamp(): string {
 export function ChartCard({
   title,
   subtitle,
+  subtitleClassName = 'truncate',
   actions,
   chartRef,
   children,
@@ -40,7 +43,7 @@ export function ChartCard({
         <div className="min-w-0">
           <h3 className="truncate text-sm font-semibold text-ink-900 sm:text-[15px]">{title}</h3>
           {subtitle ? (
-            <p className="mt-0.5 truncate text-xs text-ink-500">{subtitle}</p>
+            <p className={`mt-0.5 text-xs text-ink-500 ${subtitleClassName}`}>{subtitle}</p>
           ) : null}
         </div>
         <div className="flex shrink-0 items-center gap-1.5">

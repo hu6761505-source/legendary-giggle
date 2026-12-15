@@ -26,6 +26,7 @@ import {
   computeScatterData,
   computeShareStats,
   computeTagFrequency,
+  computeWordRatingCorrelation,
   datasetMonthBounds,
   distinctValues,
   filterNovels,
@@ -154,6 +155,10 @@ export default function App() {
   const kpis = useMemo(() => computeKpis(filtered, novels), [filtered, novels]);
   const categoryStats = useMemo(() => computeCategoryStats(filtered), [filtered]);
   const scatterData = useMemo(() => computeScatterData(filtered), [filtered]);
+  const wordRatingCorrelation = useMemo(
+    () => computeWordRatingCorrelation(filtered),
+    [filtered],
+  );
   const monthlyTrend = useMemo(() => computeMonthlyTrend(filtered, monthRange), [filtered, monthRange]);
   const tagStats = useMemo(() => computeTagFrequency(filtered, 15), [filtered]);
   const platformStats = useMemo(() => computePlatformStructure(filtered), [filtered]);
@@ -344,6 +349,15 @@ export default function App() {
     setSelectedNovel(novel);
   }, []);
 
+  /** 散点气泡点击：按 id 从当前筛选结果定位作品并打开五维雷达详情。 */
+  const handleSelectNovelById = useCallback(
+    (novelId: string) => {
+      const target = filtered.find((novel) => novel.id === novelId);
+      if (target) setSelectedNovel(target);
+    },
+    [filtered],
+  );
+
   const closeDetail = useCallback(() => setSelectedNovel(null), []);
   const openAi = useCallback(() => setAiOpen(true), []);
   const closeAi = useCallback(() => setAiOpen(false), []);
@@ -437,7 +451,12 @@ export default function App() {
           />
           <TagTreemapChart tags={tagStats} chartRef={tagChartRef} />
           <div className="lg:col-span-2">
-            <WordRatingScatterChart data={scatterData} chartRef={scatterChartRef} />
+            <WordRatingScatterChart
+              data={scatterData}
+              correlation={wordRatingCorrelation}
+              chartRef={scatterChartRef}
+              onSelectNovel={handleSelectNovelById}
+            />
           </div>
           <div className="lg:col-span-2">
             <PlatformStructureChart stats={platformStats} chartRef={platformChartRef} />

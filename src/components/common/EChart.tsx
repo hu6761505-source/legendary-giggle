@@ -10,6 +10,8 @@ interface EChartProps {
   option: echarts.EChartsOption;
   className?: string;
   onChartClick?: (params: echarts.ECElementEvent) => void;
+  /** 缩放/平移发生时回调，用于展示「重置缩放」入口 */
+  onDataZoom?: () => void;
   ariaLabel?: string;
 }
 
@@ -21,16 +23,21 @@ interface EChartProps {
  * - 点击回调通过 ref 保持最新引用，避免闭包陈旧
  */
 export const EChart = forwardRef<EChartHandle, EChartProps>(function EChart(
-  { option, className, onChartClick, ariaLabel },
+  { option, className, onChartClick, onDataZoom, ariaLabel },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
   const clickHandlerRef = useRef<((params: echarts.ECElementEvent) => void) | undefined>(onChartClick);
+  const zoomHandlerRef = useRef<(() => void) | undefined>(onDataZoom);
 
   useEffect(() => {
     clickHandlerRef.current = onChartClick;
   }, [onChartClick]);
+
+  useEffect(() => {
+    zoomHandlerRef.current = onDataZoom;
+  }, [onDataZoom]);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -42,7 +49,11 @@ export const EChart = forwardRef<EChartHandle, EChartProps>(function EChart(
     const handleClick = (params: unknown) => {
       clickHandlerRef.current?.(params as echarts.ECElementEvent);
     };
+    const handleDataZoom = () => {
+      zoomHandlerRef.current?.();
+    };
     chart.on('click', handleClick);
+    chart.on('datazoom', handleDataZoom);
 
     const observer = new ResizeObserver(() => {
       chart.resize();
@@ -52,6 +63,7 @@ export const EChart = forwardRef<EChartHandle, EChartProps>(function EChart(
     return () => {
       observer.disconnect();
       chart.off('click', handleClick);
+      chart.off('datazoom', handleDataZoom);
       chart.dispose();
       chartRef.current = null;
     };
