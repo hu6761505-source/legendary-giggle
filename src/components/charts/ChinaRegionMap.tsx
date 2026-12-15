@@ -51,10 +51,33 @@ export function ChinaRegionMap({
     () => new Map(regions.map((region) => [region.name, region])),
     [regions],
   );
-  const maxValue = useMemo(
-    () => Math.max(1, ...regions.map((region) => regionMetricValue(region, metric))),
-    [regions, metric],
-  );
+  /**
+   * 色阶按省份分位着色：省份热度高度集中（中位数约 81 万、最高 281 万、最低 1.3 万），
+   * 线性映射会让 30 多个省份挤在色阶最浅端只剩一个深红省，对数映射又会把整张图推到深色端。
+   * 分位映射让每一档颜色覆盖数量相近的省份，长尾头部仍能进入深石板蓝与暖珊瑚红；
+   * 图例刻度用 formatter 反查回该分位对应的真实数值，读数不失真。
+   */
+  const heatScale = useMemo(() => {
+    const sorted = regions.map((region) => regionMetricValue(region, metric)).sort((a, b) => a - b);
+    const last = sorted.length - 1;
+    const toColor = (value: number) => {
+      if (last <= 0) return 1;
+      let low = 0;
+      let high = last;
+      while (low < high) {
+        const mid = (low + high) >> 1;
+        if (sorted[mid] < value) low = mid + 1;
+        else high = mid;
+      }
+      return low / last;
+    };
+    const toValue = (ratio: number) => {
+      if (last < 0) return 0;
+      const index = Math.min(last, Math.max(0, Math.round(ratio * last)));
+      return sorted[index];
+    };
+    return { toColor, toValue };
+  }, [regions, metric]);
   const covered = regions.length;
   const totalWorks = regions.reduce((sum, region) => sum + region.count, 0);
 
@@ -63,7 +86,7 @@ export function ChinaRegionMap({
       const selected = activeRegion === region.name;
       return {
         name: region.name,
-        value: regionMetricValue(region, metric),
+        value: heatScale.toColor(regionMetricValue(region, metric)),
         selected,
         itemStyle: selected
           ? { areaColor: '#ef4444', borderColor: '#0f172a', borderWidth: 1.6 }
@@ -103,7 +126,7 @@ export function ChinaRegionMap({
       visualMap: {
         type: 'continuous',
         min: 0,
-        max: maxValue,
+        max: 1,
         left: isMobile ? 6 : 12,
         bottom: isMobile ? 6 : 14,
         itemWidth: isMobile ? 10 : 12,
@@ -111,8 +134,11 @@ export function ChinaRegionMap({
         calculable: true,
         text: ['高', '低'],
         textStyle: { color: '#94a3b8', fontSize: 10 },
+        /** 刻度标签是分位着色值，这里反查成该分位对应的真实热度 / 订阅 / 月票数量。 */
+        formatter: (value: unknown) =>
+          formatReading(Math.round(heatScale.toValue(Number(value) || 0))),
         inRange: {
-          color: ['#eef2f7', '#b8cadb', '#64809c', '#334155', '#ef4444'],
+          color: ['#dbe5ef', '#aec3d8', '#7d9cb9', '#54748f', '#2d4257', '#ef4444'],
         },
       },
       series: [
@@ -150,7 +176,7 @@ export function ChinaRegionMap({
         },
       ],
     };
-  }, [regions, metric, maxValue, activeRegion, zoom, center, isMobile, statByName, metricOption.short]);
+  }, [regions, metric, heatScale, activeRegion, zoom, center, isMobile, statByName, metricOption.short]);
 
   const zoomBy = (factor: number) => {
     setZoom((prev) => {
