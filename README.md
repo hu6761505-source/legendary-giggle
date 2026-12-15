@@ -169,7 +169,7 @@ https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data_pipeline/exported/snapshot_
 | `channel` | `男频` \| `女频` | 频道 |
 | `category` | string | 玄幻 / 都市脑洞 / 末世科幻 / 悬疑灵异 / 无限流 / 古言 / 轻小说 / 历史架空 / 其他 |
 | `tags` | string[] | 2–4 个标签 |
-| `wordCount` | number | 万字，20–300，保留 1 位小数 |
+| `wordCount` | number | 万字，5–300，保留 1 位小数 |
 | `status` | `连载中` \| `已完结` | 连载状态 |
 | `rating` | number | 6.5–9.8，保留 1 位小数 |
 | `readingCount` | number | 在读人数，5,000–1,200,000 |
@@ -367,6 +367,19 @@ python -m pytest scraper/tests -v
   `id,title,author,platform,channel,category,tags,wordCount,status,rating,readingCount,publishMonth`
 - 更新数据：替换该 CSV（表头可用中文，管道会按 `COLUMN_ALIASES` 自动映射，也可在 CLI 用 `--column-map` 覆盖）→ 提交后次日的定时任务即产出新的 `snapshot_diff.json`。
 - 校验：少于 20 条有效记录会被质量门禁拦下。
+
+**真实榜单数据（晋江文学城）**
+
+`datasets/novel_ranking_jjwxc.csv` 由 [`tools/jjwxc-export.mjs`](tools/jjwxc-export.mjs) 从晋江月度排行榜实时导出（200 条），字段真实性：
+
+| 字段 | 来源 |
+| --- | --- |
+| `title` / `author` / `status` / `wordCount` / `publishMonth` | 榜单页直出，真实 |
+| `category` / `tags` | 由「类型」列（如 `原创-言情-架空历史-仙侠`）映射 |
+| `readingCount` | 由「作品积分」除以动态系数换算（≤1,200,000），非真实在读人数 |
+| `rating` | 榜单无评分，清洗时按 `DEFAULT_RATING` 补全 |
+
+定时任务会把这份数据集与 `datasets/novel_ranking.csv` **合并**后跑管道；晋江作品普遍在 5–20 万字，因此契约字数下限已从 20 万放宽到 **5 万**（前端导入校验同步放宽）。
 
 **手动兜底：浏览器控制台导出（`console_export`）**
 

@@ -79,7 +79,7 @@ class NovelRecord(BaseModel):
     channel: Channel
     category: Category = "其他"
     tags: list[str]
-    word_count: Annotated[float, Field(ge=20, le=300)]
+    word_count: Annotated[float, Field(ge=5, le=300)]
     status: NovelStatus = "连载中"
     rating: Annotated[float, Field(ge=6.5, le=9.8)]
     reading_count: Annotated[int, Field(ge=5_000, le=1_200_000)]

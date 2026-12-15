@@ -272,8 +272,8 @@ function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
 
   const wordCount = toNumber(raw.wordCount);
   if (wordCount === null) return { error: `《${title}》字数 wordCount 非数字` };
-  if (wordCount < 20 || wordCount > 300) {
-    return { error: `《${title}》字数 ${wordCount} 万字超出 20-300 范围` };
+  if (wordCount < 5 || wordCount > 300) {
+    return { error: `《${title}》字数 ${wordCount} 万字超出 5-300 范围` };
   }
 
   const rating = toNumber(raw.rating);

@@ -182,9 +182,14 @@ jobs:
                 --sync-frontend
               ;;
             third_party_csv)
+              inputs=(--input "$DATASET")
+              # 晋江真实榜单数据集（若已提交则一并合并）
+              if [ -f "datasets/novel_ranking_jjwxc.csv" ]; then
+                inputs+=(--input "datasets/novel_ranking_jjwxc.csv")
+              fi
               python -m scraper.main run \
                 --source third_party_csv \
-                --input "$DATASET" \
+                "${inputs[@]}" \
                 --default-platform 第三方数据集 \
                 --min-records "$MIN_RECORDS" \
                 --no-validate \

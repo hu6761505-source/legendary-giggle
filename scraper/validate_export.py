@@ -91,8 +91,8 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
         elif len(set(tags)) != len(tags):
             errors.append(f"{prefix}：tags 存在重复项")
 
-        if not _is_number(row["wordCount"]) or not 20 <= row["wordCount"] <= 300:
-            errors.append(f"{prefix}：wordCount 超出 20-300 万字")
+        if not _is_number(row["wordCount"]) or not 5 <= row["wordCount"] <= 300:
+            errors.append(f"{prefix}：wordCount 超出 5-300 万字")
         if not _is_number(row["rating"]) or not 6.5 <= row["rating"] <= 9.8:
             errors.append(f"{prefix}：rating 超出 6.5-9.8")
         if not _is_number(row["readingCount"]) or not 5000 <= row["readingCount"] <= 1_200_000:

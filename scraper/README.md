@@ -139,7 +139,7 @@ python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
 | `channel` | `男频` \| `女频` | 缺失时按题材推断（古言→女频，玄幻 / 历史架空 / 末世科幻 / 无限流→男频） |
 | `category` | string | 9 类：玄幻 / 都市脑洞 / 末世科幻 / 悬疑灵异 / 无限流 / 古言 / 轻小说 / 历史架空 / 其他 |
 | `tags` | string[] | 去重去空，2–4 个 |
-| `wordCount` | number | 万字，20.0–300.0，保留 1 位小数 |
+| `wordCount` | number | 万字，5.0–300.0，保留 1 位小数 |
 | `status` | `连载中` \| `已完结` | 支持 连载 / 完结 / ongoing / finished 等别名 |
 | `rating` | number | 6.5–9.8，保留 1 位小数（5 分制自动 ×2） |
 | `readingCount` | number | 5,000–1,200,000 |
@@ -194,6 +194,10 @@ python -m scraper.main run --source third_party_csv --input my.csv --column-map 
 > `350000 × 0.92^名次` 合成、评分按名次线性衰减、上架月份回退当月）。适配器不会修正这些值，
 > 因此人工导出数据只适合趋势观察；涉及吸量效率、两期差分等指标时请优先使用含真实字数的来源
 > （如 `third_party_csv` 的公开数据集），或在导出前把估算行剔除。
+
+自动化替代：`node tools/jjwxc-export.mjs` 会用无头 Edge 打开晋江月度排行榜，复用同一套字段规则
+（真实书名 / 作者 / 字数 / 进度 / 发表时间，作品积分换算热度）直接产出 `datasets/novel_ranking_jjwxc.csv`，
+产出可直接交给 `console_export` 或 `third_party_csv` 两种源消费。
 
 ### 编码与字段补全策略
 
