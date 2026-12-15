@@ -7,12 +7,14 @@ import {
   RefreshCw,
   RotateCcw,
   Settings2,
+  Share2,
   Sparkles,
   Upload,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { DataSourceMode } from '../../types/novel';
+import { SharePopover } from './SharePopover';
 
 interface HeaderProps {
   sourceMode: DataSourceMode;
@@ -390,6 +392,7 @@ export function Header({
 }: HeaderProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [configOpen, setConfigOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const badge = BADGE_STYLES[sourceMode];
 
   return (
@@ -513,6 +516,19 @@ export function Header({
             <Settings2 size={12} />
           </button>
 
+          <button
+            type="button"
+            onClick={() => setShareOpen((prev) => !prev)}
+            aria-label="分享看板（生成二维码）"
+            aria-expanded={shareOpen}
+            title="分享 / 二维码"
+            className={`rounded-full border border-slate-200 bg-white p-1.5 transition-colors ${
+              shareOpen ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
+            }`}
+          >
+            <Share2 size={12} />
+          </button>
+
           {sourceMode === 'local-fallback' ? (
             <span className="inline-flex items-center gap-1 text-[10px] text-amber-700">
               <AlertTriangle size={11} />
@@ -527,6 +543,8 @@ export function Header({
             onApply={onApplyRemote}
             onClear={onClearRemote}
           />
+
+          <SharePopover open={shareOpen} onClose={() => setShareOpen(false)} />
         </div>
 
         <input
