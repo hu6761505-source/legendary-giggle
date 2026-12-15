@@ -5,6 +5,7 @@
 """
 
 from .base import BaseAdapter, BaseSourceAdapter
+from .console_export import ConsoleExportAdapter, platform_from_filename
 from .registry import (
     AdapterSpec,
     adapter_registry,
@@ -25,6 +26,7 @@ __all__ = [
     "AdapterSpec",
     "BaseAdapter",
     "BaseSourceAdapter",
+    "ConsoleExportAdapter",
     "DEFAULT_SELECTORS",
     "LocalHtmlAdapter",
     "PublicRankingAdapter",
@@ -34,5 +36,6 @@ __all__ = [
     "adapter_registry",
     "get_adapter",
     "list_adapters",
+    "platform_from_filename",
     "register_adapter",
 ]

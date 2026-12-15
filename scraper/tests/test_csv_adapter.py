@@ -95,7 +95,12 @@ def test_decode_csv_bytes_falls_back_to_gb18030() -> None:
 
 
 def test_register_adapter_auto_discovers_builtin_sources() -> None:
-    assert set(list_adapters()) == {"local_html", "public_ranking", "third_party_csv"}
+    assert set(list_adapters()) == {
+        "console_export",
+        "local_html",
+        "public_ranking",
+        "third_party_csv",
+    }
     assert adapter_registry.get("csv").source_id == "third_party_csv"
     assert adapter_registry.get("live").source_id == "public_ranking"
     assert LocalHtmlAdapter.source_id == "local_html"

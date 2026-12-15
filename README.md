@@ -61,7 +61,7 @@
 │       ├── charts/                   # 5 张响应式图表
 │       └── table/                    # 桌面表格 + 移动端卡片双视图（含吸量效率）
 └── scraper/                          # Python 合规采集与多源清洗管道（详见 scraper/README.md）
-    ├── adapters/                     # base / registry / public_ranking / local_html / third_party_csv
+    ├── adapters/                     # base / registry / public_ranking / local_html / third_party_csv / console_export
     ├── storage.py                    # LayeredStorage：raw → processed → exported
     ├── diff_engine.py                # 两期快照差分
     ├── pipeline.py                   # 管道编排与质量门禁
@@ -292,16 +292,19 @@ python -m scraper.main run --source local_html --input scraper/fixtures/sample_r
 # 2) 第三方 CSV 批量清洗（缺失平台名时用 --default-platform 兜底）
 python -m scraper.main run --source third_party_csv --input scraper/fixtures/sample_third_party.csv --default-platform 起点中文网 --sync-frontend
 
-# 3) 在线公开榜单合规采集（先校验 robots.txt，单线程 + 2.5–5.0s 随机间隔）
+# 3) 浏览器控制台人工导出 CSV（tools/ranking-console.js 产物，平台名可从文件名推断）
+python -m scraper.main run --source console_export --input scraper/fixtures/novels_番茄小说_2026-12-15.csv
+
+# 4) 在线公开榜单合规采集（先校验 robots.txt，单线程 + 2.5–5.0s 随机间隔）
 python -m scraper.main run --source public_ranking --url https://example.com/ranking --platform 起点中文网 --pages 2 --limit 120
 
-# 4) 复用 raw 快照离线重跑（多源合并 + 重新生成差分）
+# 5) 复用 raw 快照离线重跑（多源合并 + 重新生成差分）
 python -m scraper.main process --raw-dirs data_pipeline/raw/local_html/20261214_080000
 
-# 5) 仅从 processed 层重新导出
+# 6) 仅从 processed 层重新导出
 python -m scraper.main export --sync-frontend
 
-# 6) 独立质量门禁（CI 同款，含 exported 与 src/data 一致性校验）
+# 7) 独立质量门禁（CI 同款，含 exported 与 src/data 一致性校验）
 python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
 ```
 
@@ -364,6 +367,16 @@ python -m pytest scraper/tests -v
   `id,title,author,platform,channel,category,tags,wordCount,status,rating,readingCount,publishMonth`
 - 更新数据：替换该 CSV（表头可用中文，管道会按 `COLUMN_ALIASES` 自动映射，也可在 CLI 用 `--column-map` 覆盖）→ 提交后次日的定时任务即产出新的 `snapshot_diff.json`。
 - 校验：少于 20 条有效记录会被质量门禁拦下。
+
+**手动兜底：浏览器控制台导出（`console_export`）**
+
+如果某个榜单页需要人工登录态才能查看，可在浏览器控制台运行 [`tools/ranking-console.js`](tools/ranking-console.js)，导出 `novels_<平台>_<日期>.csv`，再执行：
+
+```bash
+python -m scraper.main run --source console_export --input novels_番茄小说_2026-12-15.csv
+```
+
+平台名可由文件名推断，也可用 `--default-platform` 指定。注意脚本对缺失字段会按排名估算（字数 / 热度 / 评分 / 上架月份），这类数据只适合趋势观察，不建议作为正式榜单基线。
 
 **权限与并发**：`permissions: contents: write`；`concurrency: { group: sync-novel-data, cancel-in-progress: false }`，避免多次运行互相覆盖。
 

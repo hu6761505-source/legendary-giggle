@@ -16,10 +16,12 @@ scraper/
 │   ├── registry.py           # @register_adapter("source_id") 注册中心（自动发现 + 别名）
 │   ├── public_ranking.py     # 在线公开榜单：robots + 限速 + 熔断 + 选择器配置
 │   ├── local_html.py         # 离线 HTML 快照解析（结构与选择器调试）
-│   └── third_party_csv.py    # Kaggle / 天池等 CSV：编码回退 + 表头模糊映射
+│   ├── third_party_csv.py    # Kaggle / 天池等 CSV：编码回退 + 表头模糊映射
+│   └── console_export.py     # 浏览器控制台人工导出 CSV：平台名可从文件名推断
 ├── fixtures/
 │   ├── sample_ranking.html   # 脱敏榜单快照（含脏数据行）
-│   └── sample_third_party.csv# 混合中英文表头 / 脏数值 / 列表格式标签
+│   ├── sample_third_party.csv# 混合中英文表头 / 脏数值 / 列表格式标签
+│   └── novels_番茄小说_2026-12-15.csv  # 控制台导出样本（BOM + 竖线标签）
 ├── cleaner.py                # 中文数值 / 枚举 / 标签 / 题材 / 月份清洗与补全
 ├── diff_engine.py            # 两期快照差分：新增 / 飙升 / 掉榜 / 名次变化
 ├── pipeline.py               # 管道编排：raw → 离线解析 → 清洗 → 基线 → 差分 → 导出 → 门禁
@@ -29,6 +31,7 @@ scraper/
 └── tests/
     ├── test_cleaner.py
     ├── test_csv_adapter.py
+    ├── test_console_export.py
     ├── test_diff_engine.py
     └── test_pipeline.py
 ```
@@ -76,16 +79,19 @@ python -m scraper.main run --source local_html --input scraper/fixtures/sample_r
 # 2) 第三方 CSV 批量清洗（缺失平台名时用 --default-platform 兜底）
 python -m scraper.main run --source third_party_csv --input scraper/fixtures/sample_third_party.csv --default-platform 起点中文网 --sync-frontend
 
-# 3) 在线公开榜单合规采集（先校验 robots.txt，单线程 + 2.5–5.0s 随机间隔）
+# 3) 浏览器控制台人工导出的 CSV（配合 tools/ranking-console.js，平台名可从文件名推断）
+python -m scraper.main run --source console_export --input scraper/fixtures/novels_番茄小说_2026-12-15.csv
+
+# 4) 在线公开榜单合规采集（先校验 robots.txt，单线程 + 2.5–5.0s 随机间隔）
 python -m scraper.main run --source public_ranking --url https://example.com/ranking --platform 起点中文网 --pages 2 --limit 120
 
-# 4) 复用已有 raw 快照离线重跑（多源合并 + 重新生成差分）
+# 5) 复用已有 raw 快照离线重跑（多源合并 + 重新生成差分）
 python -m scraper.main process --raw-dirs data_pipeline/raw/local_html/20261214_080000 data_pipeline/raw/third_party_csv/20261214_080000
 
-# 5) 仅从 processed 层重新导出（可选同步前端）
+# 6) 仅从 processed 层重新导出（可选同步前端）
 python -m scraper.main export --sync-frontend
 
-# 6) 独立质量门禁
+# 7) 独立质量门禁
 python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
 ```
 
@@ -168,6 +174,26 @@ python -m scraper.main run --source third_party_csv --input my.csv --column-map 
 ```json
 { "书籍名称": "title", "作者笔名": "author", "人气值": "readingCount" }
 ```
+
+## 浏览器控制台人工导出（`console_export`）
+
+当目标榜单页存在**字体加密 / 动态渲染 / 反爬挑战**，服务端无法在「仅采公开元数据、不绕过加密」
+的合规前提下直采时，走人工导出兜底：
+
+1. 在榜单页打开开发者工具控制台，粘贴并运行 [`tools/ranking-console.js`](../tools/ranking-console.js)，
+   脚本按当前域名匹配番茄 / 起点 / 晋江 / 七猫预设，自动下载 `novels_<平台>_<日期>.csv`（UTF-8 BOM）。
+2. 把文件交给管道：`python -m scraper.main run --source console_export --input <csv路径>`。
+
+适配器行为：
+
+- 原始 CSV 原样落盘到 `data_pipeline/raw/console_export/<timestamp>/` 并记录 SHA-256，可 `process --raw-dirs` 重跑；
+- 平台名优先级：`platform` 列 → `--default-platform` → 文件名 `novels_<平台>_<日期>.csv`；
+- 表头兼容 12 字段契约与第三方别名，私有列仍可用 `--column-map` 覆盖。
+
+> **数据真实性提示**：脚本对页面缺失的字段会按排名估算（字数缺失填 `50.0` 万、热度按
+> `350000 × 0.92^名次` 合成、评分按名次线性衰减、上架月份回退当月）。适配器不会修正这些值，
+> 因此人工导出数据只适合趋势观察；涉及吸量效率、两期差分等指标时请优先使用含真实字数的来源
+> （如 `third_party_csv` 的公开数据集），或在导出前把估算行剔除。
 
 ### 编码与字段补全策略
 
