@@ -1,10 +1,18 @@
-{
-  "generatedAt": "2026-12-15T01:25:55+00:00",
-  "totalRecords": 446,
-  "sources": [
-    {
-      "sourceId": "third_party_csv",
-      "count": 446
-    }
-  ]
+﻿{
+    "sources":  [
+                    {
+                        "count":  199,
+                        "platform":  "起点中文网",
+                        "note":  "公开排行榜 WebFetch 采集",
+                        "sourceId":  "qidian_ranking"
+                    }
+                ],
+    "totalRecords":  199,
+    "generatedAt":  "2026-12-15T07:11:56Z",
+    "tags":  [
+                 "起点中文网",
+                 "男频",
+                 "公开榜单",
+                 "2026-12-15"
+             ]
 }

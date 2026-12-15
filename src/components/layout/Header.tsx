@@ -51,6 +51,38 @@ const BADGE_STYLES: Record<DataSourceMode, { dot: string; text: string; label: s
   'custom-file': { dot: 'bg-sky-500', text: 'text-ink-700', label: '自定义文件' },
 };
 
+const REMOTE_URL_HISTORY_KEY = 'novel-insight.remote_url_history';
+const MAX_HISTORY = 5;
+
+const PRESET_SOURCES: Array<{ label: string; url: string; hint?: string }> = [
+  {
+    label: 'GitHub Raw 模板',
+    url: 'https://raw.githubusercontent.com/<owner>/<repo>@main/data/novels.json',
+    hint: '把 <owner>/<repo>/<branch> 换成你自己的仓库',
+  },
+  {
+    label: 'jsDelivr CDN 模板',
+    url: 'https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data/novels.json',
+    hint: 'GitHub 的国内加速镜像，支持 @版本号',
+  },
+  {
+    label: 'Gitee 镜像模板',
+    url: 'https://gitee.com/<owner>/<repo>/raw/main/data/novels.json',
+    hint: '国内访问友好的代码托管',
+  },
+  {
+    label: 'Trae 静态数据站',
+    url: 'https://<site-id>.traesite.cn/data/novels.json',
+    hint: '用 Trae 部署功能发布数据站后填入',
+  },
+];
+
+interface ConnectionTest {
+  status: 'idle' | 'loading' | 'ok' | 'warn' | 'error';
+  message: string;
+  recordCount?: number;
+}
+
 function RemoteSourcePopover({
   open,
   initialUrl,
@@ -65,10 +97,22 @@ function RemoteSourcePopover({
   onClear: () => void;
 }) {
   const [draft, setDraft] = useState(initialUrl);
+  const [history, setHistory] = useState<string[]>([]);
+  const [test, setTest] = useState<ConnectionTest>({ status: 'idle', message: '' });
+  const [showPresets, setShowPresets] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (open) setDraft(initialUrl);
+    if (open) {
+      setDraft(initialUrl);
+      setTest({ status: 'idle', message: '' });
+      try {
+        const raw = localStorage.getItem(REMOTE_URL_HISTORY_KEY);
+        setHistory(raw ? JSON.parse(raw) : []);
+      } catch {
+        setHistory([]);
+      }
+    }
   }, [open, initialUrl]);
 
   useEffect(() => {
@@ -92,21 +136,94 @@ function RemoteSourcePopover({
   const trimmed = draft.trim();
   const invalid = trimmed !== '' && !/^https?:\/\//i.test(trimmed);
 
+  const runTest = async (url: string) => {
+    if (!url || invalid) return;
+    setTest({ status: 'loading', message: '正在拉取并校验数据契约…' });
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const resp = await fetch(url, { signal: controller.signal, method: 'GET' });
+      clearTimeout(timer);
+      if (!resp.ok) {
+        setTest({ status: 'error', message: `HTTP ${resp.status} 无法获取` });
+        return;
+      }
+      const data = await resp.json();
+      if (!Array.isArray(data)) {
+        setTest({ status: 'error', message: '响应不是 JSON 数组（应为 novels.json）' });
+        return;
+      }
+      const required = ['id', 'title', 'author', 'platform', 'category', 'readingCount'];
+      const first = data[0] as Record<string, unknown> | undefined;
+      let missing = 0;
+      for (const field of required) {
+        if (!first || !(field in first)) missing++;
+      }
+      if (missing > 0) {
+        setTest({
+          status: 'warn',
+          message: `契约字段缺失 ${missing} 个（${required.filter((f) => !first || !(f in first)).join('、')}），可能无法完整渲染`,
+          recordCount: data.length,
+        });
+      } else {
+        setTest({
+          status: 'ok',
+          message: `连通成功 · 共 ${data.length} 条数据 · 契约完整`,
+          recordCount: data.length,
+        });
+      }
+    } catch (err) {
+      if ((err as DOMException).name === 'AbortError') {
+        setTest({ status: 'error', message: '请求超时（>8s），检查网络或 URL 是否可达' });
+      } else if (err instanceof TypeError) {
+        setTest({ status: 'error', message: 'CORS 或网络错误：目标站点需允许跨域访问' });
+      } else {
+        setTest({ status: 'error', message: `错误：${(err as Error).message}` });
+      }
+    }
+  };
+
+  const apply = () => {
+    const url = trimmed;
+    // 保存历史
+    try {
+      const raw = localStorage.getItem(REMOTE_URL_HISTORY_KEY);
+      const old: string[] = raw ? JSON.parse(raw) : [];
+      const updated = [url, ...old.filter((u) => u !== url)].slice(0, MAX_HISTORY);
+      localStorage.setItem(REMOTE_URL_HISTORY_KEY, JSON.stringify(updated));
+    } catch {
+      /* ignore */
+    }
+    onApply(url);
+    onClose();
+  };
+
+  const testDot =
+    test.status === 'ok'
+      ? 'bg-emerald-500'
+      : test.status === 'warn'
+        ? 'bg-amber-500'
+        : test.status === 'error'
+          ? 'bg-rose-500'
+          : test.status === 'loading'
+            ? 'bg-sky-400 animate-pulse'
+            : 'bg-slate-300';
+
   return (
     <div
       ref={panelRef}
       role="dialog"
       aria-label="远程源配置"
-      className="absolute right-0 top-full z-40 mt-1.5 w-[min(92vw,400px)] animate-pop-in rounded-xl border border-slate-200 bg-white p-3 shadow-lg"
+      className="absolute right-0 top-full z-40 mt-1.5 w-[min(94vw,440px)] animate-pop-in rounded-xl border border-slate-200 bg-white p-3 shadow-lg"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="flex items-center gap-1 text-xs font-semibold text-ink-900">
             <Link2 size={12} className="text-coral-500" />
-            远程源配置
+            远程小说数据源
           </p>
           <p className="mt-0.5 text-[10px] leading-4 text-ink-500">
-            留空则使用内置数据；配置保存在浏览器本地，优先级高于环境变量。
+            留空则使用内置数据；配置保存在浏览器本地。支持 GitHub / jsDelivr / Gitee / OSS 直链。
           </p>
         </div>
         <button
@@ -119,11 +236,15 @@ function RemoteSourcePopover({
         </button>
       </div>
 
+      {/* URL 输入 */}
       <input
         type="url"
         value={draft}
-        onChange={(event) => setDraft(event.target.value)}
-        placeholder="https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data_pipeline/exported/novels.json"
+        onChange={(event) => {
+          setDraft(event.target.value);
+          setTest({ status: 'idle', message: '' });
+        }}
+        placeholder="https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data/novels.json"
         className="field mt-2 py-1.5 text-[11px]"
         aria-label="远程 novels.json 地址"
       />
@@ -131,7 +252,82 @@ function RemoteSourcePopover({
         <p className="mt-1 text-[10px] text-coral-500">仅支持 http:// 或 https:// 的直链地址</p>
       ) : null}
 
-      <div className="mt-2 flex items-center justify-between gap-2">
+      {/* 连通性测试 */}
+      {test.status !== 'idle' ? (
+        <p
+          className={`mt-1.5 rounded px-2 py-1 text-[10px] leading-4 ${
+            test.status === 'ok'
+              ? 'bg-emerald-50 text-emerald-700'
+              : test.status === 'warn'
+                ? 'bg-amber-50 text-amber-700'
+                : test.status === 'error'
+                  ? 'bg-rose-50 text-rose-700'
+                  : 'bg-slate-50 text-ink-500'
+          }`}
+        >
+          <span className={`mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle ${testDot}`} />
+          {test.message}
+        </p>
+      ) : null}
+
+      {/* 预设 / 历史 */}
+      <div className="mt-2">
+        <button
+          type="button"
+          onClick={() => setShowPresets((v) => !v)}
+          className="text-[10px] text-coral-600 hover:underline"
+        >
+          {showPresets ? '▾ 收起预设与历史' : '▸ 展开预设模板与历史'}
+        </button>
+
+        {showPresets ? (
+          <div className="mt-1.5 space-y-2 rounded-lg bg-slate-50 p-2">
+            <div>
+              <p className="text-[10px] font-semibold text-ink-700">预设模板</p>
+              <ul className="mt-1 space-y-1">
+                {PRESET_SOURCES.map((p) => (
+                  <li key={p.label}>
+                    <button
+                      type="button"
+                      onClick={() => setDraft(p.url)}
+                      className="flex w-full items-start justify-between gap-2 rounded px-1.5 py-1 text-left hover:bg-white"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-medium text-ink-800">{p.label}</p>
+                        <p className="truncate text-[9px] text-ink-500">{p.url}</p>
+                      </div>
+                      <span className="shrink-0 text-[9px] text-coral-500">填入</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {history.length > 0 ? (
+              <div className="border-t border-slate-200 pt-2">
+                <p className="text-[10px] font-semibold text-ink-700">历史记录</p>
+                <ul className="mt-1 space-y-1">
+                  {history.map((h) => (
+                    <li key={h}>
+                      <button
+                        type="button"
+                        onClick={() => setDraft(h)}
+                        className="block w-full truncate rounded px-1.5 py-1 text-left text-[10px] text-ink-600 hover:bg-white"
+                        title={h}
+                      >
+                        {h}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
+      {/* 操作栏 */}
+      <div className="mt-2.5 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => {
@@ -141,25 +337,36 @@ function RemoteSourcePopover({
           className="btn px-2 py-1 text-[11px]"
         >
           <RotateCcw size={11} />
-          清空配置
+          清空
         </button>
-        <button
-          type="button"
-          disabled={invalid}
-          onClick={() => {
-            onApply(trimmed);
-            onClose();
-          }}
-          className="btn-primary px-2.5 py-1 text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <RefreshCw size={11} />
-          测试并应用
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={invalid || !trimmed}
+            onClick={() => runTest(trimmed)}
+            className="btn px-2 py-1 text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {test.status === 'loading' ? (
+              <span className="inline-block h-2 w-2 animate-spin rounded-full border-2 border-coral-500 border-t-transparent" />
+            ) : (
+              <RefreshCw size={11} />
+            )}
+            测试连通
+          </button>
+          <button
+            type="button"
+            disabled={invalid || !trimmed}
+            onClick={apply}
+            className="btn-primary px-2.5 py-1 text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Link2 size={11} />
+            应用
+          </button>
+        </div>
       </div>
 
       <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[10px] leading-4 text-amber-700">
-        支持 GitHub Raw / jsDelivr / OSS 直链，目标需允许跨域（CORS）；dataset_meta.json 与
-        snapshot_diff.json 默认按同目录自动推导。
+        目标站点需允许跨域（CORS）；dataset_meta.json 按同目录自动推导。建议数据发布后 24h 内可访问。
       </p>
     </div>
   );
