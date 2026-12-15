@@ -1,18 +1,38 @@
-﻿{
-    "sources":  [
-                    {
-                        "count":  199,
-                        "platform":  "起点中文网",
-                        "note":  "公开排行榜 WebFetch 采集",
-                        "sourceId":  "qidian_ranking"
-                    }
-                ],
-    "totalRecords":  199,
-    "generatedAt":  "2026-12-15T07:11:56Z",
-    "tags":  [
-                 "起点中文网",
-                 "男频",
-                 "公开榜单",
-                 "2026-12-15"
-             ]
+{
+  "generatedAt": "2026-12-15T07:39:28Z",
+  "totalRecords": 929,
+  "sources": [
+    {
+      "sourceId": "fanqie_radar",
+      "platform": "番茄",
+      "count": 730,
+      "file": "fanqie_novels.json"
+    },
+    {
+      "sourceId": "qidian_ranking",
+      "platform": "起点中文网",
+      "count": 199,
+      "file": "qidian_novels.json"
+    }
+  ],
+  "tags": [
+    "番茄",
+    "起点中文网"
+  ],
+  "categories": {
+    "都市脑洞": 218,
+    "玄幻": 155,
+    "其他": 108,
+    "古言": 100,
+    "历史架空": 91,
+    "悬疑灵异": 85,
+    "轻小说": 73,
+    "无限流": 50,
+    "末世科幻": 49
+  },
+  "channels": {
+    "男频": 569,
+    "女频": 360
+  },
+  "generator": "scripts/build_novels.py"
 }

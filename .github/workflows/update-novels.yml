@@ -1,0 +1,181 @@
+name: Update Web Novel Rankings (Qidian + Fanqie)
+
+# 每日北京时间 06:00（UTC 22:00）刷新番茄榜单，并与仓库内起点快照合并，
+# 提交单一的 data/novels.json（同时镜像到 src/data/ 供前端构建）。
+#
+# 说明：
+# - 番茄：通过 WindXRan/fanqie-radar 的采集器实时抓取男频/女频 × 阅读榜/新书榜。
+# - 起点：起点榜单有 probe.js 反爬，CI 内无法直接抓取；因此沿用仓库内
+#   scripts/qidian_novels.json 快照（本地更新方式见 scripts/parse_qidian_markdown.py）。
+# - 与 sync-data.yml 共用 concurrency group，避免两个任务同时改写 src/data/。
+
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '番茄每个分类抓取上限'
+        required: false
+        default: '30'
+      skip_ci:
+        description: '提交信息追加 [skip ci]，节省构建额度'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-novel-data
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: 备份当前数据（失败时回滚）
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/novel_backup
+          for path in data/novels.json src/data/novels.json src/data/dataset_meta.json scripts/fanqie_novels.json; do
+            if [ -f "$path" ]; then
+              mkdir -p "/tmp/novel_backup/$(dirname "$path")"
+              cp "$path" "/tmp/novel_backup/$path"
+            fi
+          done
+          find /tmp/novel_backup -type f | sort
+
+      - name: 采集番茄榜单（fanqie-radar）
+        id: fanqie
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          set -euo pipefail
+          SPLIT_LIMIT="${LIMIT:-30}"
+          echo "番茄采集上限：$SPLIT_LIMIT"
+          python scripts/fetch_fanqie.py --limit "$SPLIT_LIMIT" --sleep 1 --strict
+          COUNT=$(python -c "import json;print(len(json.load(open('scripts/fanqie_novels.json',encoding='utf-8'))))")
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "番茄有效书目：$COUNT"
+
+      - name: 合并起点 + 番茄 → data/novels.json
+        run: python scripts/build_novels.py
+
+      - name: 质量门禁
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import sys
+          from collections import Counter
+
+          data = json.load(open("data/novels.json", encoding="utf-8"))
+          platforms = Counter(n["platform"] for n in data)
+          print(f"records={len(data)} platforms={dict(platforms)}")
+
+          if len(data) < 100:
+              print("::error::合并后记录数少于 100，疑似数据异常")
+              sys.exit(1)
+          if "番茄" not in platforms:
+              print("::error::缺少番茄数据源")
+              sys.exit(1)
+
+          required = {"id", "title", "author", "platform", "channel", "category",
+                      "tags", "wordCount", "status", "rating", "readingCount",
+                      "publishMonth", "subscriptions", "monthlyTickets", "region", "bookUrl"}
+          for record in data:
+              missing = required - set(record)
+              if missing:
+                  print(f"::error::记录 {record.get('id')} 缺少字段 {missing}")
+                  sys.exit(1)
+          ids = [n["id"] for n in data]
+          if len(ids) != len(set(ids)):
+              print("::error::合并结果存在重复 id")
+              sys.exit(1)
+          print("✓ 16 字段契约与 id 唯一性校验通过")
+          PY
+
+      - name: 提交变更
+        id: commit
+        env:
+          SKIP_CI: ${{ github.event.inputs.skip_ci }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/novels.json src/data/novels.json src/data/dataset_meta.json scripts/fanqie_novels.json
+
+          if git diff --cached --quiet; then
+            echo "无实质变化，跳过提交"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          DATE=$(date -u +%F)
+          TOTAL=$(python -c "import json;print(len(json.load(open('data/novels.json',encoding='utf-8'))))")
+          MESSAGE="chore(data): 更新起点+番茄榜单 ($DATE, $TOTAL records)"
+          if [ "${SKIP_CI:-true}" = "true" ]; then
+            MESSAGE="$MESSAGE [skip ci]"
+          fi
+
+          git commit -m "$MESSAGE"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "已提交：$MESSAGE"
+
+      - name: 失败回滚
+        if: failure()
+        run: |
+          set -euo pipefail
+          echo "流程失败，恢复备份数据"
+          if [ -d /tmp/novel_backup ]; then
+            cp -r /tmp/novel_backup/. . || true
+          fi
+          git checkout -- data src/data scripts/fanqie_novels.json 2>/dev/null || true
+
+      - name: 运行摘要
+        if: always()
+        env:
+          FANQIE_COUNT: ${{ steps.fanqie.outputs.count }}
+          COMMITTED: ${{ steps.commit.outputs.committed }}
+          COMMIT_SHA: ${{ steps.commit.outputs.sha }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          TOTAL="—"
+          if [ -f data/novels.json ]; then
+            TOTAL=$(python -c "import json;print(len(json.load(open('data/novels.json',encoding='utf-8'))))")
+          fi
+          {
+            echo "## 网文榜单数据更新"
+            echo ""
+            echo "| 项目 | 值 |"
+            echo "| --- | --- |"
+            echo "| 日期 | $(date -u +%F) |"
+            echo "| 番茄书目 | ${FANQIE_COUNT:-0} |"
+            echo "| 合并总数 | ${TOTAL} |"
+            echo "| 是否提交 | $([ "${COMMITTED:-}" = "true" ] && echo 是 || echo 否) |"
+            echo "| Commit | ${COMMIT_SHA:-—} |"
+            echo "| 运行状态 | ${JOB_STATUS:-unknown} |"
+          } >> "$GITHUB_STEP_SUMMARY"

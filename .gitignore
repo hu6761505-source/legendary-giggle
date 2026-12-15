@@ -20,3 +20,7 @@ data_pipeline/processed/*
 # 以下目录显式追踪（供 GitHub Actions 提交与前端远程拉取）
 # data_pipeline/exported/  -> novels.json / novels.csv / dataset_meta.json / snapshot_diff.json
 # src/data/                -> 前端内置兜底数据
+# data/                    -> 起点+番茄合并后的单一真源 novels.json
+
+# fanqie-radar 克隆缓存与采集原始快照（CI 每次重新采集，不入库）
+scripts/.cache/
