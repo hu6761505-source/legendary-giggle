@@ -59,7 +59,7 @@
     "wordCount": 145.0,
     "status": "连载中",
     "rating": 8.9,
-    "readingCount": 2642452,
+    "readingCount": 2635479,
     "publishMonth": "2026-09",
     "subscriptions": 350000,
     "monthlyTickets": 180000,
@@ -3380,29 +3380,6 @@
     "bookUrl": "https://fanqienovel.com/page/7696876670300474430"
   },
   {
-    "id": "nv_1uzdacr",
-    "title": "高武：我死后，掀起诡异复苏",
-    "author": "真中合欢",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "悬疑灵异",
-    "tags": [
-      "悬疑脑洞",
-      "悬疑灵异",
-      "系统",
-      "黑暗"
-    ],
-    "wordCount": 171.0,
-    "status": "连载中",
-    "rating": 8.9,
-    "readingCount": 800209,
-    "publishMonth": "2026-05",
-    "subscriptions": 184780,
-    "monthlyTickets": 76940,
-    "region": "四川省",
-    "bookUrl": "https://fanqienovel.com/page/7704292393465433150"
-  },
-  {
     "id": "nv_tiqqdn",
     "title": "开局诡宅，我被乘客当成厉诡",
     "author": "一一五七",
@@ -3438,10 +3415,10 @@
     "wordCount": 80.0,
     "status": "连载中",
     "rating": 9.2,
-    "readingCount": 752502,
+    "readingCount": 750944,
     "publishMonth": "2026-04",
-    "subscriptions": 176770,
-    "monthlyTickets": 95920,
+    "subscriptions": 176400,
+    "monthlyTickets": 95720,
     "region": "重庆市",
     "bookUrl": "https://fanqienovel.com/page/7501902210347830334"
   },
@@ -3813,10 +3790,10 @@
     "wordCount": 231.0,
     "status": "连载中",
     "rating": 8.9,
-    "readingCount": 654711,
+    "readingCount": 648033,
     "publishMonth": "2026-01",
-    "subscriptions": 154200,
-    "monthlyTickets": 86260,
+    "subscriptions": 152630,
+    "monthlyTickets": 85380,
     "region": "河北省",
     "bookUrl": "https://fanqienovel.com/page/7592279900040465433"
   },
@@ -3885,6 +3862,29 @@
     "monthlyTickets": 89980,
     "region": "北京市",
     "bookUrl": "https://fanqienovel.com/page/7673521851523419198"
+  },
+  {
+    "id": "nv_zry0tv",
+    "title": "诡舍",
+    "author": "夜来风雨声丶",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "悬疑灵异",
+    "tags": [
+      "悬疑脑洞",
+      "悬疑灵异",
+      "恐怖",
+      "无限"
+    ],
+    "wordCount": 153.0,
+    "status": "已完结",
+    "rating": 8.9,
+    "readingCount": 606795,
+    "publishMonth": "2024-07",
+    "subscriptions": 144320,
+    "monthlyTickets": 57220,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/page/7256784068786785336"
   },
   {
     "id": "nv_xxt2gs",
@@ -3995,6 +3995,27 @@
     "monthlyTickets": 84890,
     "region": "湖北省",
     "bookUrl": "https://fanqienovel.com/page/7579236118046968856"
+  },
+  {
+    "id": "nv_1g4odho",
+    "title": "认错夫君，崔大人说他愿为爱做替",
+    "author": "油炸冰激凌",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "古言",
+    "tags": [
+      "宫斗宅斗",
+      "古言"
+    ],
+    "wordCount": 218.0,
+    "status": "已完结",
+    "rating": 9.0,
+    "readingCount": 563574,
+    "publishMonth": "2024-10",
+    "subscriptions": 130540,
+    "monthlyTickets": 48640,
+    "region": "陕西省",
+    "bookUrl": "https://fanqienovel.com/page/7576818518012726296"
   },
   {
     "id": "nv_6siwhu",
@@ -4130,48 +4151,6 @@
     "bookUrl": "https://fanqienovel.com/page/7685271683908783129"
   },
   {
-    "id": "nv_1o5m9rc",
-    "title": "改运奇书",
-    "author": "写小说的斯巴达",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "都市脑洞",
-    "tags": [
-      "都市脑洞",
-      "热门"
-    ],
-    "wordCount": 190.0,
-    "status": "已完结",
-    "rating": 8.6,
-    "readingCount": 535364,
-    "publishMonth": "2024-12",
-    "subscriptions": 114860,
-    "monthlyTickets": 58950,
-    "region": "山东省",
-    "bookUrl": "https://fanqienovel.com/page/7573616392256097305"
-  },
-  {
-    "id": "nv_1g4odho",
-    "title": "认错夫君，崔大人说他愿为爱做替",
-    "author": "油炸冰激凌",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "古言",
-    "tags": [
-      "宫斗宅斗",
-      "古言"
-    ],
-    "wordCount": 218.0,
-    "status": "已完结",
-    "rating": 9.0,
-    "readingCount": 528750,
-    "publishMonth": "2024-10",
-    "subscriptions": 122480,
-    "monthlyTickets": 45630,
-    "region": "陕西省",
-    "bookUrl": "https://fanqienovel.com/page/7576818518012726296"
-  },
-  {
     "id": "nv_1gx1a7r",
     "title": "重生大一，先向她们坦白",
     "author": "九花淡奶",
@@ -4192,6 +4171,49 @@
     "monthlyTickets": 57750,
     "region": "山东省",
     "bookUrl": "https://fanqienovel.com/page/7704534297964727321"
+  },
+  {
+    "id": "nv_1o5m9rc",
+    "title": "改运奇书",
+    "author": "写小说的斯巴达",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市脑洞",
+      "热门"
+    ],
+    "wordCount": 190.0,
+    "status": "已完结",
+    "rating": 8.6,
+    "readingCount": 526164,
+    "publishMonth": "2024-12",
+    "subscriptions": 112890,
+    "monthlyTickets": 57940,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/page/7573616392256097305"
+  },
+  {
+    "id": "nv_xym76n",
+    "title": "老实员工和魅魔总裁一夜过后",
+    "author": "椒江梁七",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "豪门总裁",
+      "都市脑洞",
+      "游戏"
+    ],
+    "wordCount": 217.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 525601,
+    "publishMonth": "2026-01",
+    "subscriptions": 132830,
+    "monthlyTickets": 74610,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/page/7660590811435781182"
   },
   {
     "id": "nv_19grtt",
@@ -4258,28 +4280,6 @@
     "monthlyTickets": 73160,
     "region": "浙江省",
     "bookUrl": "https://fanqienovel.com/page/7504849932138859545"
-  },
-  {
-    "id": "nv_xym76n",
-    "title": "老实员工和魅魔总裁一夜过后",
-    "author": "椒江梁七",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "豪门总裁",
-      "都市脑洞",
-      "游戏"
-    ],
-    "wordCount": 217.0,
-    "status": "连载中",
-    "rating": 9.3,
-    "readingCount": 515315,
-    "publishMonth": "2026-01",
-    "subscriptions": 130230,
-    "monthlyTickets": 73150,
-    "region": "山东省",
-    "bookUrl": "https://fanqienovel.com/page/7660590811435781182"
   },
   {
     "id": "nv_16dh1f8",
@@ -4388,6 +4388,28 @@
     "monthlyTickets": 56890,
     "region": "黑龙江省",
     "bookUrl": "https://fanqienovel.com/page/7701332290885930008"
+  },
+  {
+    "id": "nv_1hzzivr",
+    "title": "心机勾引，抢了财阀男主后被强制",
+    "author": "祝越昭",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "现言脑洞",
+      "都市脑洞",
+      "系统"
+    ],
+    "wordCount": 159.0,
+    "status": "连载中",
+    "rating": 8.4,
+    "readingCount": 503018,
+    "publishMonth": "2026-07",
+    "subscriptions": 98340,
+    "monthlyTickets": 54450,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/page/7705779004388690968"
   },
   {
     "id": "nv_1yfdi19",
@@ -4544,47 +4566,27 @@
     "bookUrl": "https://fanqienovel.com/page/7702509644693916696"
   },
   {
-    "id": "nv_trgj13",
-    "title": "荒岛求生？我是来享乐的！",
-    "author": "光名",
+    "id": "nv_1dpvk6z",
+    "title": "我适应一切，什么叫遍地是外挂？",
+    "author": "上山打苍蝇",
     "platform": "番茄",
     "channel": "男频",
-    "category": "都市脑洞",
+    "category": "玄幻",
     "tags": [
-      "都市脑洞",
-      "系统"
+      "都市高武",
+      "玄幻",
+      "穿越",
+      "都市"
     ],
-    "wordCount": 121.0,
+    "wordCount": 227.0,
     "status": "连载中",
-    "rating": 9.3,
-    "readingCount": 483078,
-    "publishMonth": "2026-11",
-    "subscriptions": 122090,
-    "monthlyTickets": 66580,
-    "region": "贵州省",
-    "bookUrl": "https://fanqienovel.com/page/7699777075455986713"
-  },
-  {
-    "id": "nv_1hzzivr",
-    "title": "心机勾引，抢了财阀男主后被强制",
-    "author": "祝越昭",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "现言脑洞",
-      "都市脑洞",
-      "系统"
-    ],
-    "wordCount": 159.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 480030,
+    "rating": 8.2,
+    "readingCount": 476873,
     "publishMonth": "2026-07",
-    "subscriptions": 93840,
-    "monthlyTickets": 51960,
-    "region": "山东省",
-    "bookUrl": "https://fanqienovel.com/page/7705779004388690968"
+    "subscriptions": 92830,
+    "monthlyTickets": 55630,
+    "region": "贵州省",
+    "bookUrl": "https://fanqienovel.com/page/7707339999452089369"
   },
   {
     "id": "nv_1jzu48z",
@@ -4694,6 +4696,29 @@
     "bookUrl": "https://fanqienovel.com/page/7212512693792541734"
   },
   {
+    "id": "nv_k55ewq",
+    "title": "苦练十年，你说基础武学没招式？",
+    "author": "东叔不争这些",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻脑洞",
+      "玄幻",
+      "系统",
+      "穿越"
+    ],
+    "wordCount": 184.0,
+    "status": "连载中",
+    "rating": 8.8,
+    "readingCount": 463602,
+    "publishMonth": "2026-02",
+    "subscriptions": 110790,
+    "monthlyTickets": 59900,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/page/7674254666602908696"
+  },
+  {
     "id": "nv_13g2t4h",
     "title": "穿越乱世，每天刷新十精兵！",
     "author": "浮华未见",
@@ -4715,29 +4740,6 @@
     "monthlyTickets": 53350,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7697667630110362686"
-  },
-  {
-    "id": "nv_k55ewq",
-    "title": "苦练十年，你说基础武学没招式？",
-    "author": "东叔不争这些",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻脑洞",
-      "玄幻",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 184.0,
-    "status": "连载中",
-    "rating": 8.8,
-    "readingCount": 452811,
-    "publishMonth": "2026-02",
-    "subscriptions": 108210,
-    "monthlyTickets": 58510,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7674254666602908696"
   },
   {
     "id": "nv_1wdezm9",
@@ -4930,10 +4932,10 @@
     "wordCount": 245.0,
     "status": "连载中",
     "rating": 9.1,
-    "readingCount": 425037,
+    "readingCount": 426416,
     "publishMonth": "2026-03",
-    "subscriptions": 104840,
-    "monthlyTickets": 50520,
+    "subscriptions": 105180,
+    "monthlyTickets": 50680,
     "region": "四川省",
     "bookUrl": "https://fanqienovel.com/page/7414011485757639704"
   },
@@ -5024,6 +5026,28 @@
     "bookUrl": "https://fanqienovel.com/page/7363901972950305854"
   },
   {
+    "id": "nv_11p2abi",
+    "title": "从小学三年级开始的完美人生",
+    "author": "记得少吃薄荷糖",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市脑洞",
+      "重生",
+      "天才"
+    ],
+    "wordCount": 126.0,
+    "status": "连载中",
+    "rating": 9.2,
+    "readingCount": 419109,
+    "publishMonth": "2026-08",
+    "subscriptions": 108820,
+    "monthlyTickets": 59610,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7680442123375610904"
+  },
+  {
     "id": "nv_1n8nax1",
     "title": "病娇姐姐？那是我给自己养的老婆",
     "author": "麻辣兔头加点糖",
@@ -5112,29 +5136,6 @@
     "monthlyTickets": 49300,
     "region": "河北省",
     "bookUrl": "https://fanqienovel.com/page/7666227647269047358"
-  },
-  {
-    "id": "nv_1dpvk6z",
-    "title": "我适应一切，什么叫遍地是外挂？",
-    "author": "上山打苍蝇",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "都市高武",
-      "玄幻",
-      "穿越",
-      "都市"
-    ],
-    "wordCount": 227.0,
-    "status": "连载中",
-    "rating": 8.2,
-    "readingCount": 414171,
-    "publishMonth": "2026-07",
-    "subscriptions": 80620,
-    "monthlyTickets": 48310,
-    "region": "贵州省",
-    "bookUrl": "https://fanqienovel.com/page/7707339999452089369"
   },
   {
     "id": "nv_92xlb5",
@@ -5615,10 +5616,10 @@
     "wordCount": 237.0,
     "status": "连载中",
     "rating": 9.1,
-    "readingCount": 372312,
+    "readingCount": 373020,
     "publishMonth": "2026-05",
-    "subscriptions": 89130,
-    "monthlyTickets": 50550,
+    "subscriptions": 89300,
+    "monthlyTickets": 50640,
     "region": "云南省",
     "bookUrl": "https://fanqienovel.com/page/7658933299099733017"
   },
@@ -6043,29 +6044,6 @@
     "bookUrl": "https://fanqienovel.com/page/7697566047599086654"
   },
   {
-    "id": "nv_yl1hy4",
-    "title": "洪荒：我体内有八亿四千万尊圣人",
-    "author": "桃枝药药",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻脑洞",
-      "玄幻",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 114.0,
-    "status": "连载中",
-    "rating": 9.0,
-    "readingCount": 344240,
-    "publishMonth": "2026-08",
-    "subscriptions": 76480,
-    "monthlyTickets": 50130,
-    "region": "福建省",
-    "bookUrl": "https://fanqienovel.com/page/7628458509469764632"
-  },
-  {
     "id": "nv_fbkbuh",
     "title": "一觉醒来，朕的大明只剩十天了？",
     "author": "土崩瓦解",
@@ -6439,27 +6417,6 @@
     "bookUrl": "https://fanqienovel.com/page/7671232514265992254"
   },
   {
-    "id": "nv_sab4wj",
-    "title": "老实女人把顶级大佬强制了",
-    "author": "鹿明幽",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "豪门总裁",
-      "都市脑洞"
-    ],
-    "wordCount": 193.0,
-    "status": "连载中",
-    "rating": 8.9,
-    "readingCount": 328043,
-    "publishMonth": "2026-05",
-    "subscriptions": 78780,
-    "monthlyTickets": 38820,
-    "region": "北京市",
-    "bookUrl": "https://fanqienovel.com/page/7669442348736056345"
-  },
-  {
     "id": "nv_1pk2uez",
     "title": "七零崽崽父亲是隐形大佬",
     "author": "俯视鱼的云",
@@ -6546,27 +6503,6 @@
     "monthlyTickets": 34770,
     "region": "陕西省",
     "bookUrl": "https://fanqienovel.com/page/7672668545297157144"
-  },
-  {
-    "id": "nv_4k63k5",
-    "title": "穿书八零，开头和痞坏糙汉处对象",
-    "author": "霜争雪影",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "历史架空",
-    "tags": [
-      "年代",
-      "历史架空"
-    ],
-    "wordCount": 213.0,
-    "status": "已完结",
-    "rating": 9.1,
-    "readingCount": 323670,
-    "publishMonth": "2024-11",
-    "subscriptions": 73570,
-    "monthlyTickets": 41300,
-    "region": "山东省",
-    "bookUrl": "https://fanqienovel.com/page/7678550825043512344"
   },
   {
     "id": "nv_1luxyjo",
@@ -6713,7 +6649,7 @@
       "系统",
       "修仙"
     ],
-    "wordCount": 82.0,
+    "wordCount": 81.5,
     "status": "连载中",
     "rating": 9.1,
     "readingCount": 319714,
@@ -6746,6 +6682,27 @@
     "bookUrl": "https://fanqienovel.com/page/7696148098560576574"
   },
   {
+    "id": "nv_sab4wj",
+    "title": "老实女人把顶级大佬强制了",
+    "author": "鹿明幽",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "豪门总裁",
+      "都市脑洞"
+    ],
+    "wordCount": 193.0,
+    "status": "连载中",
+    "rating": 8.9,
+    "readingCount": 317843,
+    "publishMonth": "2026-05",
+    "subscriptions": 76330,
+    "monthlyTickets": 37610,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7669442348736056345"
+  },
+  {
     "id": "nv_n8eh9q",
     "title": "我真不想修仙啊！",
     "author": "吾欲证道",
@@ -6757,7 +6714,7 @@
       "玄幻",
       "修仙"
     ],
-    "wordCount": 218.5,
+    "wordCount": 218.0,
     "status": "连载中",
     "rating": 9.2,
     "readingCount": 317505,
@@ -6811,6 +6768,28 @@
     "monthlyTickets": 45220,
     "region": "江西省",
     "bookUrl": "https://fanqienovel.com/page/7662321215717002264"
+  },
+  {
+    "id": "nv_17akx8i",
+    "title": "每日情报：从打渔人开始武道通神",
+    "author": "偷偷香一口",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻脑洞",
+      "玄幻",
+      "系统"
+    ],
+    "wordCount": 178.0,
+    "status": "连载中",
+    "rating": 8.8,
+    "readingCount": 316482,
+    "publishMonth": "2026-04",
+    "subscriptions": 74210,
+    "monthlyTickets": 39610,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7612324911763164222"
   },
   {
     "id": "nv_1fwbv1m",
@@ -6987,6 +6966,27 @@
     "bookUrl": "https://fanqienovel.com/page/7685592130961558552"
   },
   {
+    "id": "nv_7vzhan",
+    "title": "老婆老婆馋老婆宠老婆夜夜想老婆",
+    "author": "蓝色卷心菜",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "豪门总裁",
+      "都市脑洞"
+    ],
+    "wordCount": 135.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 304616,
+    "publishMonth": "2026-03",
+    "subscriptions": 80060,
+    "monthlyTickets": 44920,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7693846398373989438"
+  },
+  {
     "id": "nv_1trfrc0",
     "title": "不是疯批反派吗？怎么红眼要抱抱",
     "author": "赵小爻",
@@ -7007,6 +7007,27 @@
     "monthlyTickets": 25830,
     "region": "云南省",
     "bookUrl": "https://fanqienovel.com/page/7613718162839718937"
+  },
+  {
+    "id": "nv_4hx1xr",
+    "title": "小区求生：开局觉醒奇迹药剂师",
+    "author": "爱吃燕麦吐司的张二",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻末世",
+      "末世科幻"
+    ],
+    "wordCount": 183.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 302397,
+    "publishMonth": "2026-05",
+    "subscriptions": 75660,
+    "monthlyTickets": 35080,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/page/7674539206546312254"
   },
   {
     "id": "nv_jwl7wo",
@@ -7160,27 +7181,6 @@
     "bookUrl": "https://fanqienovel.com/page/7704243691908500542"
   },
   {
-    "id": "nv_1p1ftmc",
-    "title": "毕业第一年，怀了千亿大佬的崽",
-    "author": "序连",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "豪门总裁",
-      "都市脑洞"
-    ],
-    "wordCount": 134.0,
-    "status": "连载中",
-    "rating": 9.0,
-    "readingCount": 298822,
-    "publishMonth": "2026-02",
-    "subscriptions": 69220,
-    "monthlyTickets": 37920,
-    "region": "香港特别行政区",
-    "bookUrl": "https://fanqienovel.com/page/7706157431046294553"
-  },
-  {
     "id": "nv_pl22cc",
     "title": "救救！如何阻止男主黑化！",
     "author": "小清总",
@@ -7290,29 +7290,6 @@
     "bookUrl": "https://fanqienovel.com/page/7709330788336012350"
   },
   {
-    "id": "nv_xprjjl",
-    "title": "海洋求生？可我是人鱼公主！",
-    "author": "螃蟹9527",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "末世科幻",
-    "tags": [
-      "科幻末世",
-      "末世科幻",
-      "轻松",
-      "恐怖"
-    ],
-    "wordCount": 221.0,
-    "status": "连载中",
-    "rating": 8.7,
-    "readingCount": 294053,
-    "publishMonth": "2026-07",
-    "subscriptions": 68570,
-    "monthlyTickets": 26440,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7689313853187836953"
-  },
-  {
     "id": "nv_1xcm8pu",
     "title": "高武：这个和尚太能装了",
     "author": "躺平摆烂二选一",
@@ -7324,7 +7301,7 @@
       "玄幻",
       "穿越"
     ],
-    "wordCount": 150.0,
+    "wordCount": 151.0,
     "status": "连载中",
     "rating": 8.8,
     "readingCount": 292085,
@@ -7380,28 +7357,6 @@
     "bookUrl": "https://fanqienovel.com/page/7654057366010219582"
   },
   {
-    "id": "nv_1d2z7cj",
-    "title": "七零，四年后巧遇前任被团宠",
-    "author": "丝轩",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "历史架空",
-    "tags": [
-      "年代",
-      "历史架空",
-      "穿越"
-    ],
-    "wordCount": 87.0,
-    "status": "已完结",
-    "rating": 8.9,
-    "readingCount": 288888,
-    "publishMonth": "2024-09",
-    "subscriptions": 63370,
-    "monthlyTickets": 36180,
-    "region": "河南省",
-    "bookUrl": "https://fanqienovel.com/page/7519362198594915353"
-  },
-  {
     "id": "nv_168332f",
     "title": "高冷剑尊我不要，反手睡了他的剑",
     "author": "今天也没吃饱",
@@ -7422,6 +7377,28 @@
     "monthlyTickets": 27900,
     "region": "上海市",
     "bookUrl": "https://fanqienovel.com/page/7617726744354638872"
+  },
+  {
+    "id": "nv_1estoj4",
+    "title": "七零：小狐狸崽在线找爹",
+    "author": "随便都行吧",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "历史架空",
+    "tags": [
+      "年代",
+      "历史架空",
+      "修仙"
+    ],
+    "wordCount": 196.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 287288,
+    "publishMonth": "2026-02",
+    "subscriptions": 61640,
+    "monthlyTickets": 32170,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/page/7614709148751498302"
   },
   {
     "id": "nv_1i5kqz8",
@@ -7510,28 +7487,6 @@
     "monthlyTickets": 37340,
     "region": "山东省",
     "bookUrl": "https://fanqienovel.com/page/7699783570830674969"
-  },
-  {
-    "id": "nv_1cusj23",
-    "title": "洪荒：三清小弟，开局给鸿钧搅局",
-    "author": "日角偃月",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "东方仙侠",
-      "玄幻",
-      "穿越"
-    ],
-    "wordCount": 83.0,
-    "status": "连载中",
-    "rating": 8.9,
-    "readingCount": 282516,
-    "publishMonth": "2026-01",
-    "subscriptions": 65890,
-    "monthlyTickets": 39570,
-    "region": "北京市",
-    "bookUrl": "https://fanqienovel.com/page/7639056453654809625"
   },
   {
     "id": "nv_1mpdgcs",
@@ -7910,6 +7865,28 @@
     "bookUrl": "https://fanqienovel.com/page/7287726057069743138"
   },
   {
+    "id": "nv_1yyfnfw",
+    "title": "火影：开局穿梭之门，破除笼中鸟",
+    "author": "琉璃冰皇",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "动漫衍生",
+      "轻小说",
+      "进化"
+    ],
+    "wordCount": 110.0,
+    "status": "连载中",
+    "rating": 9.0,
+    "readingCount": 265318,
+    "publishMonth": "2026-08",
+    "subscriptions": 62080,
+    "monthlyTickets": 22310,
+    "region": "辽宁省",
+    "bookUrl": "https://fanqienovel.com/page/7700835775855741977"
+  },
+  {
     "id": "nv_120arwx",
     "title": "亲一下！穿成龙傲天的恶毒师尊",
     "author": "草莓糖心",
@@ -7997,27 +7974,6 @@
     "monthlyTickets": 27820,
     "region": "河南省",
     "bookUrl": "https://fanqienovel.com/page/7671254094496943129"
-  },
-  {
-    "id": "nv_5kvnyw",
-    "title": "我追的是你妹，你心动什么？",
-    "author": "待会就去写作业",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "都市脑洞",
-    "tags": [
-      "都市日常",
-      "都市脑洞"
-    ],
-    "wordCount": 198.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 259644,
-    "publishMonth": "2026-02",
-    "subscriptions": 46680,
-    "monthlyTickets": 23480,
-    "region": "湖南省",
-    "bookUrl": "https://fanqienovel.com/page/7696692902176508952"
   },
   {
     "id": "nv_qkn9wx",
@@ -8370,26 +8326,25 @@
     "bookUrl": "https://fanqienovel.com/page/7698643651303312446"
   },
   {
-    "id": "nv_1emf1ke",
-    "title": "综武：武功？我玩数值的！",
-    "author": "炒鸡胸",
+    "id": "nv_5kvnyw",
+    "title": "我追的是你妹，你心动什么？",
+    "author": "待会就去写作业",
     "platform": "番茄",
     "channel": "男频",
-    "category": "轻小说",
+    "category": "都市脑洞",
     "tags": [
-      "男频衍生",
-      "轻小说",
-      "系统"
+      "都市日常",
+      "都市脑洞"
     ],
-    "wordCount": 96.0,
+    "wordCount": 198.0,
     "status": "连载中",
-    "rating": 8.0,
-    "readingCount": 250685,
-    "publishMonth": "2026-06",
-    "subscriptions": 42840,
-    "monthlyTickets": 13190,
-    "region": "黑龙江省",
-    "bookUrl": "https://fanqienovel.com/page/7683396181409418302"
+    "rating": 8.1,
+    "readingCount": 250010,
+    "publishMonth": "2026-02",
+    "subscriptions": 44950,
+    "monthlyTickets": 22600,
+    "region": "湖南省",
+    "bookUrl": "https://fanqienovel.com/page/7696692902176508952"
   },
   {
     "id": "nv_1jwo4s7",
@@ -8454,6 +8409,29 @@
     "monthlyTickets": 22220,
     "region": "浙江省",
     "bookUrl": "https://fanqienovel.com/page/7676486220452482072"
+  },
+  {
+    "id": "nv_1rfv7ko",
+    "title": "这龙傲天你要当不明白，让我来",
+    "author": "几重云岫",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "东方仙侠",
+      "玄幻",
+      "复仇",
+      "修仙"
+    ],
+    "wordCount": 186.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 246529,
+    "publishMonth": "2026-02",
+    "subscriptions": 51300,
+    "monthlyTickets": 29920,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/page/7694179523662728217"
   },
   {
     "id": "nv_y5duyr",
@@ -8542,28 +8520,6 @@
     "monthlyTickets": 23820,
     "region": "浙江省",
     "bookUrl": "https://fanqienovel.com/page/7696461030020353049"
-  },
-  {
-    "id": "nv_1x865ns",
-    "title": "从零开始，打造华夏首支特种部队",
-    "author": "KID大魔王",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "都市脑洞",
-    "tags": [
-      "战神赘婿",
-      "都市脑洞",
-      "天才"
-    ],
-    "wordCount": 154.0,
-    "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 242815,
-    "publishMonth": "2026-12",
-    "subscriptions": 55220,
-    "monthlyTickets": 25370,
-    "region": "浙江省",
-    "bookUrl": "https://fanqienovel.com/page/7434480377638439960"
   },
   {
     "id": "nv_1w5h9mo",
@@ -8719,6 +8675,28 @@
     "bookUrl": "https://fanqienovel.com/page/7702459035395574808"
   },
   {
+    "id": "nv_1x865ns",
+    "title": "从零开始，打造华夏首支特种部队",
+    "author": "KID大魔王",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "战神赘婿",
+      "都市脑洞",
+      "天才"
+    ],
+    "wordCount": 154.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 238113,
+    "publishMonth": "2026-12",
+    "subscriptions": 54150,
+    "monthlyTickets": 24880,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/page/7434480377638439960"
+  },
+  {
     "id": "nv_72rh7d",
     "title": "爆仓五千万？我反手做空华尔街",
     "author": "琵琶折刀",
@@ -8775,10 +8753,10 @@
     "wordCount": 134.0,
     "status": "连载中",
     "rating": 8.2,
-    "readingCount": 234772,
+    "readingCount": 235050,
     "publishMonth": "2026-02",
-    "subscriptions": 47960,
-    "monthlyTickets": 15940,
+    "subscriptions": 48020,
+    "monthlyTickets": 15960,
     "region": "贵州省",
     "bookUrl": "https://fanqienovel.com/page/7686692686861978648"
   },
@@ -8893,6 +8871,29 @@
     "monthlyTickets": 30500,
     "region": "甘肃省",
     "bookUrl": "https://fanqienovel.com/page/7710284129199213630"
+  },
+  {
+    "id": "nv_pk6bi",
+    "title": "仲夏婚书",
+    "author": "元芍七",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "豪门总裁",
+      "都市脑洞",
+      "恐怖",
+      "日常"
+    ],
+    "wordCount": 198.0,
+    "status": "已完结",
+    "rating": 8.2,
+    "readingCount": 230196,
+    "publishMonth": "2024-10",
+    "subscriptions": 45700,
+    "monthlyTickets": 23870,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/page/7689160146928290841"
   },
   {
     "id": "nv_dsq67l",
@@ -9113,29 +9114,6 @@
     "bookUrl": "https://fanqienovel.com/page/7597014132235193406"
   },
   {
-    "id": "nv_jfm6ly",
-    "title": "绝美万人嫌，开局召唤神明前男友",
-    "author": "月半咕噜胖",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "古言",
-    "tags": [
-      "玄幻言情",
-      "古言",
-      "穿越",
-      "星际"
-    ],
-    "wordCount": 128.0,
-    "status": "连载中",
-    "rating": 8.5,
-    "readingCount": 224988,
-    "publishMonth": "2026-12",
-    "subscriptions": 46570,
-    "monthlyTickets": 16290,
-    "region": "江西省",
-    "bookUrl": "https://fanqienovel.com/page/7685299718762548248"
-  },
-  {
     "id": "nv_115cqkv",
     "title": "穿越兽世，纯人类在星际被抢疯了",
     "author": "热夏晴雨天",
@@ -9222,6 +9200,29 @@
     "monthlyTickets": 20450,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7428990775863561241"
+  },
+  {
+    "id": "nv_jfm6ly",
+    "title": "绝美万人嫌，开局召唤神明前男友",
+    "author": "月半咕噜胖",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "古言",
+    "tags": [
+      "玄幻言情",
+      "古言",
+      "穿越",
+      "星际"
+    ],
+    "wordCount": 128.0,
+    "status": "连载中",
+    "rating": 8.5,
+    "readingCount": 219548,
+    "publishMonth": "2026-12",
+    "subscriptions": 45450,
+    "monthlyTickets": 15890,
+    "region": "江西省",
+    "bookUrl": "https://fanqienovel.com/page/7685299718762548248"
   },
   {
     "id": "nv_1igf15r",
@@ -9353,29 +9354,6 @@
     "monthlyTickets": 16650,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7701923232449842200"
-  },
-  {
-    "id": "nv_pk6bi",
-    "title": "仲夏婚书",
-    "author": "元芍七",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "豪门总裁",
-      "都市脑洞",
-      "恐怖",
-      "日常"
-    ],
-    "wordCount": 198.0,
-    "status": "已完结",
-    "rating": 8.2,
-    "readingCount": 218530,
-    "publishMonth": "2024-10",
-    "subscriptions": 43380,
-    "monthlyTickets": 22660,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7689160146928290841"
   },
   {
     "id": "nv_mzmm7o",
@@ -10091,6 +10069,27 @@
     "bookUrl": "https://fanqienovel.com/page/7306416697148197950"
   },
   {
+    "id": "nv_1i8x91a",
+    "title": "普女觉醒后，少爷们追悔莫及",
+    "author": "古早虐文爱好者",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "青春甜宠",
+      "都市脑洞"
+    ],
+    "wordCount": 238.0,
+    "status": "连载中",
+    "rating": 8.3,
+    "readingCount": 191330,
+    "publishMonth": "2026-04",
+    "subscriptions": 39810,
+    "monthlyTickets": 19410,
+    "region": "重庆市",
+    "bookUrl": "https://fanqienovel.com/page/7674229204015139902"
+  },
+  {
     "id": "nv_kceyun",
     "title": "穿成恶女配，绑定阴湿反派黑化前",
     "author": "无糖话梅",
@@ -10133,27 +10132,6 @@
     "monthlyTickets": 17420,
     "region": "辽宁省",
     "bookUrl": "https://fanqienovel.com/page/7251115758850149436"
-  },
-  {
-    "id": "nv_1i8x91a",
-    "title": "普女觉醒后，少爷们追悔莫及",
-    "author": "古早虐文爱好者",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "青春甜宠",
-      "都市脑洞"
-    ],
-    "wordCount": 238.0,
-    "status": "连载中",
-    "rating": 8.3,
-    "readingCount": 189365,
-    "publishMonth": "2026-04",
-    "subscriptions": 39410,
-    "monthlyTickets": 19210,
-    "region": "重庆市",
-    "bookUrl": "https://fanqienovel.com/page/7674229204015139902"
   },
   {
     "id": "nv_lgwijx",
@@ -10200,29 +10178,6 @@
     "monthlyTickets": 19630,
     "region": "福建省",
     "bookUrl": "https://fanqienovel.com/page/7651470566108433432"
-  },
-  {
-    "id": "nv_1h15n9m",
-    "title": "被修仙界天道踹到国运求生后",
-    "author": "多多妹来了",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "现言脑洞",
-      "都市脑洞",
-      "修仙",
-      "热血"
-    ],
-    "wordCount": 114.0,
-    "status": "连载中",
-    "rating": 8.5,
-    "readingCount": 187723,
-    "publishMonth": "2026-12",
-    "subscriptions": 41610,
-    "monthlyTickets": 19390,
-    "region": "重庆市",
-    "bookUrl": "https://fanqienovel.com/page/7676328002799553598"
   },
   {
     "id": "nv_tpe7wu",
@@ -10591,9 +10546,9 @@
     "wordCount": 213.0,
     "status": "已完结",
     "rating": 8.1,
-    "readingCount": 179253,
+    "readingCount": 179296,
     "publishMonth": "2024-09",
-    "subscriptions": 33230,
+    "subscriptions": 33240,
     "monthlyTickets": 11720,
     "region": "上海市",
     "bookUrl": "https://fanqienovel.com/page/7654607579082935321"
@@ -10886,6 +10841,29 @@
     "bookUrl": "https://fanqienovel.com/page/7605208856997678142"
   },
   {
+    "id": "nv_1h15n9m",
+    "title": "被修仙界天道踹到国运求生后",
+    "author": "多多妹来了",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "现言脑洞",
+      "都市脑洞",
+      "修仙",
+      "热血"
+    ],
+    "wordCount": 114.0,
+    "status": "连载中",
+    "rating": 8.5,
+    "readingCount": 171637,
+    "publishMonth": "2026-12",
+    "subscriptions": 38040,
+    "monthlyTickets": 17730,
+    "region": "重庆市",
+    "bookUrl": "https://fanqienovel.com/page/7676328002799553598"
+  },
+  {
     "id": "nv_wpesks",
     "title": "手握原始股，一路打到抗美援朝！",
     "author": "君莫笑来了",
@@ -10997,29 +10975,6 @@
     "bookUrl": "https://fanqienovel.com/page/7707881283493301272"
   },
   {
-    "id": "nv_19eaort",
-    "title": "拯救糯米天师很难？我可是融合版",
-    "author": "风神大人温迪444",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "轻小说",
-    "tags": [
-      "动漫衍生",
-      "轻小说",
-      "恐怖",
-      "进化"
-    ],
-    "wordCount": 197.0,
-    "status": "连载中",
-    "rating": 8.7,
-    "readingCount": 170142,
-    "publishMonth": "2026-01",
-    "subscriptions": 37810,
-    "monthlyTickets": 11840,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7695816944250784830"
-  },
-  {
     "id": "nv_1m4tpnh",
     "title": "强占男配肥村姑？靠圣母系统变美",
     "author": "太史婴",
@@ -11062,27 +11017,6 @@
     "monthlyTickets": 18740,
     "region": "北京市",
     "bookUrl": "https://fanqienovel.com/page/7674672827592625177"
-  },
-  {
-    "id": "nv_1tlujz1",
-    "title": "小公主与老干部",
-    "author": "馒头很好",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "职场婚恋",
-      "都市脑洞"
-    ],
-    "wordCount": 173.0,
-    "status": "已完结",
-    "rating": 9.1,
-    "readingCount": 167743,
-    "publishMonth": "2024-11",
-    "subscriptions": 40560,
-    "monthlyTickets": 23430,
-    "region": "陕西省",
-    "bookUrl": "https://fanqienovel.com/page/7605186139690896446"
   },
   {
     "id": "nv_11sqk48",
@@ -11463,6 +11397,29 @@
     "bookUrl": "https://fanqienovel.com/page/7663398914296384536"
   },
   {
+    "id": "nv_b860j4",
+    "title": "亮剑：开局三选一，我选十级钳工",
+    "author": "我不吃牛蛙",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "抗战谍战",
+      "历史架空",
+      "系统",
+      "穿越"
+    ],
+    "wordCount": 178.0,
+    "status": "连载中",
+    "rating": 8.0,
+    "readingCount": 159628,
+    "publishMonth": "2026-10",
+    "subscriptions": 30180,
+    "monthlyTickets": 14820,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://fanqienovel.com/page/7704360827624623166"
+  },
+  {
     "id": "nv_189ntja",
     "title": "快穿拆CP：心机女配，勾引上位",
     "author": "鸾歌",
@@ -11663,29 +11620,6 @@
     "bookUrl": "https://fanqienovel.com/page/7670379661888588825"
   },
   {
-    "id": "nv_b860j4",
-    "title": "亮剑：开局三选一，我选十级钳工",
-    "author": "我不吃牛蛙",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "抗战谍战",
-      "历史架空",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 178.0,
-    "status": "连载中",
-    "rating": 8.0,
-    "readingCount": 155857,
-    "publishMonth": "2026-10",
-    "subscriptions": 29470,
-    "monthlyTickets": 14470,
-    "region": "广西壮族自治区",
-    "bookUrl": "https://fanqienovel.com/page/7704360827624623166"
-  },
-  {
     "id": "nv_1npd9ln",
     "title": "快穿：病娇男主人人畏惧？我要！",
     "author": "鸢尾暗河",
@@ -11778,6 +11712,29 @@
     "bookUrl": "https://fanqienovel.com/page/7574739331256945726"
   },
   {
+    "id": "nv_1a1ha5b",
+    "title": "苦命四丫：年代弃女逆袭摆摊暴富",
+    "author": "鹿鸣盏",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "历史架空",
+    "tags": [
+      "年代",
+      "历史架空",
+      "重生",
+      "日常"
+    ],
+    "wordCount": 239.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 154200,
+    "publishMonth": "2026-11",
+    "subscriptions": 36630,
+    "monthlyTickets": 21380,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/page/7687697950633413656"
+  },
+  {
     "id": "nv_1f8ig75",
     "title": "朕惯坏了贵妃，不能不管她",
     "author": "蹒跚行",
@@ -11843,6 +11800,28 @@
     "monthlyTickets": 16820,
     "region": "湖南省",
     "bookUrl": "https://fanqienovel.com/page/7698643158439054360"
+  },
+  {
+    "id": "nv_1cfgqpd",
+    "title": "怪物图鉴：从哥布林血脉开始",
+    "author": "馄饨流年",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "西方奇幻",
+      "玄幻",
+      "轻松"
+    ],
+    "wordCount": 118.5,
+    "status": "连载中",
+    "rating": 8.7,
+    "readingCount": 151871,
+    "publishMonth": "2026-07",
+    "subscriptions": 35420,
+    "monthlyTickets": 19030,
+    "region": "四川省",
+    "bookUrl": "https://fanqienovel.com/page/7658503735013805081"
   },
   {
     "id": "nv_k3rqsg",
@@ -11969,7 +11948,7 @@
       "穿越",
       "游戏"
     ],
-    "wordCount": 215.5,
+    "wordCount": 215.0,
     "status": "连载中",
     "rating": 9.0,
     "readingCount": 149179,
@@ -12000,6 +11979,28 @@
     "monthlyTickets": 10110,
     "region": "北京市",
     "bookUrl": "https://fanqienovel.com/page/7699015512117759001"
+  },
+  {
+    "id": "nv_1ygljey",
+    "title": "名义：从逆转乾坤开始",
+    "author": "无尽风火",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "男频衍生",
+      "轻小说",
+      "重生"
+    ],
+    "wordCount": 182.0,
+    "status": "连载中",
+    "rating": 8.3,
+    "readingCount": 147524,
+    "publishMonth": "2026-08",
+    "subscriptions": 27480,
+    "monthlyTickets": 9630,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7596651616682380313"
   },
   {
     "id": "nv_1hsyd63",
@@ -12045,6 +12046,29 @@
     "bookUrl": "https://fanqienovel.com/page/7624112881386130457"
   },
   {
+    "id": "nv_1lqsdw",
+    "title": "列车求生：等级无上限我选被动技",
+    "author": "乱飞的羽毛",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻末世",
+      "末世科幻",
+      "系统",
+      "无限"
+    ],
+    "wordCount": 248.0,
+    "status": "连载中",
+    "rating": 8.0,
+    "readingCount": 144227,
+    "publishMonth": "2026-10",
+    "subscriptions": 27530,
+    "monthlyTickets": 10990,
+    "region": "湖北省",
+    "bookUrl": "https://fanqienovel.com/page/7706064711053216830"
+  },
+  {
     "id": "nv_fq4m8h",
     "title": "西幻：我有一本冒险者指南",
     "author": "快速适应",
@@ -12056,7 +12080,7 @@
       "玄幻",
       "穿越"
     ],
-    "wordCount": 194.0,
+    "wordCount": 193.5,
     "status": "连载中",
     "rating": 8.7,
     "readingCount": 143781,
@@ -12133,29 +12157,6 @@
     "bookUrl": "https://fanqienovel.com/page/7686136238620806206"
   },
   {
-    "id": "nv_14zi5xe",
-    "title": "欧皇鼠鼠捡到的破产哥是魔王护",
-    "author": "吃饱了没事做吖",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "无限流",
-    "tags": [
-      "游戏体育",
-      "无限流",
-      "废柴",
-      "轻松"
-    ],
-    "wordCount": 158.0,
-    "status": "连载中",
-    "rating": 8.8,
-    "readingCount": 142168,
-    "publishMonth": "2026-06",
-    "subscriptions": 31410,
-    "monthlyTickets": 13870,
-    "region": "北京市",
-    "bookUrl": "https://fanqienovel.com/page/7677911895101148222"
-  },
-  {
     "id": "nv_1ct13f8",
     "title": "末世降临，被六个审判官强制收容",
     "author": "聞书",
@@ -12177,6 +12178,27 @@
     "monthlyTickets": 15130,
     "region": "四川省",
     "bookUrl": "https://fanqienovel.com/page/7628338630603328574"
+  },
+  {
+    "id": "nv_651itz",
+    "title": "大唐：开局诬告长孙无忌谋杀我！",
+    "author": "锅锅吉",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史古代",
+      "历史架空"
+    ],
+    "wordCount": 125.0,
+    "status": "连载中",
+    "rating": 8.1,
+    "readingCount": 141475,
+    "publishMonth": "2026-11",
+    "subscriptions": 27290,
+    "monthlyTickets": 12130,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/page/7710084069681269822"
   },
   {
     "id": "nv_5609rn",
@@ -12312,27 +12334,6 @@
     "bookUrl": "https://fanqienovel.com/page/7706181882047630398"
   },
   {
-    "id": "nv_b9u8r",
-    "title": "抗战：和李云龙分家后，我崛起了",
-    "author": "老三肖肖",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "抗战谍战",
-      "历史架空"
-    ],
-    "wordCount": 165.0,
-    "status": "连载中",
-    "rating": 8.9,
-    "readingCount": 138926,
-    "publishMonth": "2026-01",
-    "subscriptions": 33360,
-    "monthlyTickets": 15590,
-    "region": "河北省",
-    "bookUrl": "https://fanqienovel.com/page/7690408151006317593"
-  },
-  {
     "id": "nv_1wel26g",
     "title": "每日一百精兵，从被李家退婚开始",
     "author": "烟雨楼台下",
@@ -12378,6 +12379,29 @@
     "bookUrl": "https://fanqienovel.com/page/7694954218041396286"
   },
   {
+    "id": "nv_14zi5xe",
+    "title": "欧皇鼠鼠捡到的破产哥是魔王护",
+    "author": "吃饱了没事做吖",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "无限流",
+    "tags": [
+      "游戏体育",
+      "无限流",
+      "废柴",
+      "轻松"
+    ],
+    "wordCount": 158.0,
+    "status": "连载中",
+    "rating": 8.8,
+    "readingCount": 137076,
+    "publishMonth": "2026-06",
+    "subscriptions": 30290,
+    "monthlyTickets": 13370,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7677911895101148222"
+  },
+  {
     "id": "nv_19e62b4",
     "title": "惊悚游戏：大佬带飞，鬼怪投喂",
     "author": "乐寻之",
@@ -12399,29 +12423,6 @@
     "monthlyTickets": 11210,
     "region": "香港特别行政区",
     "bookUrl": "https://fanqienovel.com/page/7684650655767596057"
-  },
-  {
-    "id": "nv_1lqsdw",
-    "title": "列车求生：等级无上限我选被动技",
-    "author": "乱飞的羽毛",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "末世科幻",
-    "tags": [
-      "科幻末世",
-      "末世科幻",
-      "系统",
-      "无限"
-    ],
-    "wordCount": 248.0,
-    "status": "连载中",
-    "rating": 8.0,
-    "readingCount": 135556,
-    "publishMonth": "2026-10",
-    "subscriptions": 25880,
-    "monthlyTickets": 10330,
-    "region": "湖北省",
-    "bookUrl": "https://fanqienovel.com/page/7706064711053216830"
   },
   {
     "id": "nv_1fzvxw8",
@@ -12500,7 +12501,7 @@
       "古风世情",
       "古言"
     ],
-    "wordCount": 119.0,
+    "wordCount": 118.5,
     "status": "连载中",
     "rating": 8.7,
     "readingCount": 133866,
@@ -12840,6 +12841,27 @@
     "bookUrl": "https://fanqienovel.com/page/6909642646797421575"
   },
   {
+    "id": "nv_b9u8r",
+    "title": "抗战：和李云龙分家后，我崛起了",
+    "author": "老三肖肖",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "抗战谍战",
+      "历史架空"
+    ],
+    "wordCount": 165.0,
+    "status": "连载中",
+    "rating": 8.9,
+    "readingCount": 128676,
+    "publishMonth": "2026-01",
+    "subscriptions": 30900,
+    "monthlyTickets": 14440,
+    "region": "河北省",
+    "bookUrl": "https://fanqienovel.com/page/7690408151006317593"
+  },
+  {
     "id": "nv_1fausop",
     "title": "魂穿七零，疯批美人不好惹",
     "author": "风中的乌桕树",
@@ -12859,6 +12881,29 @@
     "monthlyTickets": 12430,
     "region": "浙江省",
     "bookUrl": "https://fanqienovel.com/page/7664788003184708633"
+  },
+  {
+    "id": "nv_rolu9m",
+    "title": "我在末世里开度假宾馆",
+    "author": "养只小蓝猫",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻末世",
+      "末世科幻",
+      "系统",
+      "末世"
+    ],
+    "wordCount": 142.0,
+    "status": "已完结",
+    "rating": 8.8,
+    "readingCount": 127157,
+    "publishMonth": "2024-06",
+    "subscriptions": 28670,
+    "monthlyTickets": 12680,
+    "region": "辽宁省",
+    "bookUrl": "https://fanqienovel.com/page/7154310785429146663"
   },
   {
     "id": "nv_qvxp6r",
@@ -13104,29 +13149,6 @@
     "bookUrl": "https://www.qidian.com/book/1031100834/"
   },
   {
-    "id": "nv_xyigtb",
-    "title": "龙骑士先生，龙娘们在追杀你啊！",
-    "author": "不坠夜青云",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "西方奇幻",
-      "玄幻",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 193.5,
-    "status": "连载中",
-    "rating": 9.3,
-    "readingCount": 124063,
-    "publishMonth": "2026-07",
-    "subscriptions": 30730,
-    "monthlyTickets": 18850,
-    "region": "福建省",
-    "bookUrl": "https://fanqienovel.com/page/7649344099559935000"
-  },
-  {
     "id": "nv_1ukk7vj",
     "title": "捡到三岁小福星，落魄侯府旺疯了",
     "author": "妖月兔和秋刀鱼",
@@ -13168,29 +13190,6 @@
     "monthlyTickets": 11920,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7226004225812073475"
-  },
-  {
-    "id": "nv_ik9et",
-    "title": "末世游戏入侵：女配坏一点怎么了",
-    "author": "黑色妖怪",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "末世科幻",
-    "tags": [
-      "科幻末世",
-      "末世科幻",
-      "副本",
-      "末世"
-    ],
-    "wordCount": 223.0,
-    "status": "已完结",
-    "rating": 9.1,
-    "readingCount": 123105,
-    "publishMonth": "2024-11",
-    "subscriptions": 30960,
-    "monthlyTickets": 13120,
-    "region": "福建省",
-    "bookUrl": "https://fanqienovel.com/page/7508305631145643070"
   },
   {
     "id": "nv_10rgezv",
@@ -13294,7 +13293,7 @@
       "历史",
       "日常"
     ],
-    "wordCount": 249.5,
+    "wordCount": 250.0,
     "status": "连载中",
     "rating": 8.8,
     "readingCount": 121148,
@@ -13415,27 +13414,6 @@
     "monthlyTickets": 11340,
     "region": "广东省",
     "bookUrl": "https://fanqienovel.com/page/7694686322954357822"
-  },
-  {
-    "id": "nv_gingx9",
-    "title": "被闺蜜骗到缅北赚快钱",
-    "author": "山清泉",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "职场婚恋",
-      "都市脑洞"
-    ],
-    "wordCount": 139.0,
-    "status": "已完结",
-    "rating": 9.1,
-    "readingCount": 119173,
-    "publishMonth": "2024-07",
-    "subscriptions": 28820,
-    "monthlyTickets": 16340,
-    "region": "北京市",
-    "bookUrl": "https://fanqienovel.com/page/7566096846053985304"
   },
   {
     "id": "nv_4mkznd",
@@ -13593,6 +13571,48 @@
     "monthlyTickets": 8850,
     "region": "云南省",
     "bookUrl": "https://fanqienovel.com/page/7698135644442217496"
+  },
+  {
+    "id": "nv_g4cj12",
+    "title": "一纸借调，顶头上司竟是我前男友",
+    "author": "芯霖",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "职场婚恋",
+      "都市脑洞"
+    ],
+    "wordCount": 224.0,
+    "status": "连载中",
+    "rating": 9.2,
+    "readingCount": 117035,
+    "publishMonth": "2026-10",
+    "subscriptions": 27200,
+    "monthlyTickets": 16800,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/page/7641060152770055192"
+  },
+  {
+    "id": "nv_1r7kpcg",
+    "title": "拜金小绿茶乖又软，大佬们偏心宠",
+    "author": "楮知白",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "青春甜宠",
+      "都市脑洞"
+    ],
+    "wordCount": 190.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 116728,
+    "publishMonth": "2026-06",
+    "subscriptions": 24790,
+    "monthlyTickets": 13380,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/page/7608132193050709054"
   },
   {
     "id": "nv_3o8vrm",
@@ -13767,50 +13787,6 @@
     "monthlyTickets": 13660,
     "region": "安徽省",
     "bookUrl": "https://fanqienovel.com/page/7672426304100109336"
-  },
-  {
-    "id": "nv_850uqs",
-    "title": "王朝挑战，为了愿望皇帝都疯狂了",
-    "author": "二狱",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "历史脑洞",
-      "历史架空",
-      "副本"
-    ],
-    "wordCount": 142.0,
-    "status": "连载中",
-    "rating": 8.2,
-    "readingCount": 114140,
-    "publishMonth": "2026-08",
-    "subscriptions": 22880,
-    "monthlyTickets": 10810,
-    "region": "吉林省",
-    "bookUrl": "https://fanqienovel.com/page/7539420942447954968"
-  },
-  {
-    "id": "nv_1o43dqn",
-    "title": "选择死对头后，清冷校草他悔疯了",
-    "author": "养老咸鱼",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "青春甜宠",
-      "都市脑洞",
-      "重生"
-    ],
-    "wordCount": 249.0,
-    "status": "已完结",
-    "rating": 9.3,
-    "readingCount": 113214,
-    "publishMonth": "2024-01",
-    "subscriptions": 27470,
-    "monthlyTickets": 15920,
-    "region": "北京市",
-    "bookUrl": "https://fanqienovel.com/page/7655874690900053054"
   },
   {
     "id": "nv_z8ekir",
@@ -14098,6 +14074,50 @@
     "bookUrl": "https://fanqienovel.com/page/7610658109807135768"
   },
   {
+    "id": "nv_vvky6o",
+    "title": "全民求生，怎么才开局我就无敌了",
+    "author": "叫我恙哥",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻末世",
+      "末世科幻",
+      "无限",
+      "副本"
+    ],
+    "wordCount": 136.0,
+    "status": "连载中",
+    "rating": 8.1,
+    "readingCount": 108641,
+    "publishMonth": "2026-12",
+    "subscriptions": 21360,
+    "monthlyTickets": 8360,
+    "region": "湖南省",
+    "bookUrl": "https://fanqienovel.com/page/7709801853604613144"
+  },
+  {
+    "id": "nv_1vylh7y",
+    "title": "网聊翻车！闪婚前发现竟是死对头",
+    "author": "忻桐ong",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "职场婚恋",
+      "都市脑洞"
+    ],
+    "wordCount": 140.0,
+    "status": "已完结",
+    "rating": 9.2,
+    "readingCount": 108453,
+    "publishMonth": "2024-08",
+    "subscriptions": 25210,
+    "monthlyTickets": 14410,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://fanqienovel.com/page/7663743385160666174"
+  },
+  {
     "id": "nv_jfc8pn",
     "title": "穿乱世，疯癫公主她靠抢劫建国了",
     "author": "点墨成墨",
@@ -14165,29 +14185,6 @@
     "bookUrl": "https://fanqienovel.com/page/7674467856091728921"
   },
   {
-    "id": "nv_jbp5so",
-    "title": "异世界卖盲盒，所有贵族氪疯了！",
-    "author": "我是结丹修士",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "西方奇幻",
-      "玄幻",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 200.5,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 106712,
-    "publishMonth": "2026-08",
-    "subscriptions": 18990,
-    "monthlyTickets": 12100,
-    "region": "湖南省",
-    "bookUrl": "https://fanqienovel.com/page/7701682255659289624"
-  },
-  {
     "id": "nv_ogzkwt",
     "title": "致命班级游戏：开局获得唯一天赋",
     "author": "爱吃饭的小凡",
@@ -14209,29 +14206,6 @@
     "monthlyTickets": 7740,
     "region": "陕西省",
     "bookUrl": "https://fanqienovel.com/page/7681949606652955673"
-  },
-  {
-    "id": "nv_13m48df",
-    "title": "新婚被气死！嫁渣男他哥甜爆生崽",
-    "author": "三二五",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "古言",
-    "tags": [
-      "古言脑洞",
-      "古言",
-      "温馨",
-      "日常"
-    ],
-    "wordCount": 157.0,
-    "status": "已完结",
-    "rating": 8.9,
-    "readingCount": 106452,
-    "publishMonth": "2024-07",
-    "subscriptions": 23600,
-    "monthlyTickets": 9950,
-    "region": "重庆市",
-    "bookUrl": "https://fanqienovel.com/page/7089648933554621472"
   },
   {
     "id": "nv_7cpcuo",
@@ -14298,28 +14272,6 @@
     "monthlyTickets": 13050,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7186323174714248248"
-  },
-  {
-    "id": "nv_10f2vhz",
-    "title": "HP给黑魔王当前妻的日子",
-    "author": "盛婳婳",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "轻小说",
-    "tags": [
-      "女频衍生",
-      "轻小说",
-      "穿越"
-    ],
-    "wordCount": 223.0,
-    "status": "连载中",
-    "rating": 9.3,
-    "readingCount": 105505,
-    "publishMonth": "2026-09",
-    "subscriptions": 27200,
-    "monthlyTickets": 9360,
-    "region": "云南省",
-    "bookUrl": "https://fanqienovel.com/page/7656120348756151321"
   },
   {
     "id": "nv_jocdiu",
@@ -14432,6 +14384,28 @@
     "bookUrl": "https://fanqienovel.com/page/7660811678094724120"
   },
   {
+    "id": "nv_10f2vhz",
+    "title": "HP给黑魔王当前妻的日子",
+    "author": "盛婳婳",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "轻小说",
+    "tags": [
+      "女频衍生",
+      "轻小说",
+      "穿越"
+    ],
+    "wordCount": 223.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 103368,
+    "publishMonth": "2026-09",
+    "subscriptions": 26650,
+    "monthlyTickets": 9170,
+    "region": "云南省",
+    "bookUrl": "https://fanqienovel.com/page/7656120348756151321"
+  },
+  {
     "id": "nv_ukxo09",
     "title": "换亲后，从通房丫鬟开始",
     "author": "红一一",
@@ -14497,6 +14471,28 @@
     "monthlyTickets": 11690,
     "region": "山西省",
     "bookUrl": "https://fanqienovel.com/page/7703372534317583385"
+  },
+  {
+    "id": "nv_1w1v1kz",
+    "title": "错嫁太子吃大瓜，带偏后宫笑哈哈",
+    "author": "好人二狗子",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "古言",
+    "tags": [
+      "古言脑洞",
+      "古言",
+      "日常"
+    ],
+    "wordCount": 215.0,
+    "status": "已完结",
+    "rating": 8.9,
+    "readingCount": 102359,
+    "publishMonth": "2024-07",
+    "subscriptions": 24110,
+    "monthlyTickets": 9210,
+    "region": "江西省",
+    "bookUrl": "https://fanqienovel.com/page/7621972274781899801"
   },
   {
     "id": "nv_1yje5kf",
@@ -14584,29 +14580,6 @@
     "monthlyTickets": 12570,
     "region": "北京市",
     "bookUrl": "https://fanqienovel.com/page/7706030727011257369"
-  },
-  {
-    "id": "nv_vvky6o",
-    "title": "全民求生，怎么才开局我就无敌了",
-    "author": "叫我恙哥",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "末世科幻",
-    "tags": [
-      "科幻末世",
-      "末世科幻",
-      "无限",
-      "副本"
-    ],
-    "wordCount": 136.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 100926,
-    "publishMonth": "2026-12",
-    "subscriptions": 19850,
-    "monthlyTickets": 7760,
-    "region": "湖南省",
-    "bookUrl": "https://fanqienovel.com/page/7709801853604613144"
   },
   {
     "id": "nv_2ec5vm",
@@ -14765,6 +14738,28 @@
     "bookUrl": "https://fanqienovel.com/page/7704241421070371902"
   },
   {
+    "id": "nv_850uqs",
+    "title": "王朝挑战，为了愿望皇帝都疯狂了",
+    "author": "二狱",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史脑洞",
+      "历史架空",
+      "副本"
+    ],
+    "wordCount": 142.0,
+    "status": "连载中",
+    "rating": 8.2,
+    "readingCount": 98200,
+    "publishMonth": "2026-08",
+    "subscriptions": 19680,
+    "monthlyTickets": 9300,
+    "region": "吉林省",
+    "bookUrl": "https://fanqienovel.com/page/7539420942447954968"
+  },
+  {
     "id": "nv_3yee3r",
     "title": "神雕：穿成穆念慈，改写杨过命运",
     "author": "柳檀",
@@ -14907,7 +14902,7 @@
       "玄幻",
       "无限"
     ],
-    "wordCount": 169.0,
+    "wordCount": 169.5,
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 95029,
@@ -15006,6 +15001,28 @@
     "bookUrl": "https://fanqienovel.com/page/6795361988357655565"
   },
   {
+    "id": "nv_fb8e8l",
+    "title": "塑料兄妹上啃老下啃小",
+    "author": "塑料闺闺",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "星光璀璨",
+      "都市脑洞",
+      "日常"
+    ],
+    "wordCount": 161.0,
+    "status": "已完结",
+    "rating": 9.1,
+    "readingCount": 92143,
+    "publishMonth": "2024-05",
+    "subscriptions": 23620,
+    "monthlyTickets": 12510,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7610651539077598232"
+  },
+  {
     "id": "nv_y8kg20",
     "title": "大明沐王爷的逍遥人生",
     "author": "平放",
@@ -15051,6 +15068,27 @@
     "bookUrl": "https://fanqienovel.com/page/7706379807721802777"
   },
   {
+    "id": "nv_1ltcvi5",
+    "title": "喂不熟",
+    "author": "煎bing果子",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "青春甜宠",
+      "都市脑洞"
+    ],
+    "wordCount": 135.0,
+    "status": "连载中",
+    "rating": 8.2,
+    "readingCount": 91264,
+    "publishMonth": "2026-09",
+    "subscriptions": 18120,
+    "monthlyTickets": 9550,
+    "region": "云南省",
+    "bookUrl": "https://fanqienovel.com/page/7687427923246074904"
+  },
+  {
     "id": "nv_1wks0vv",
     "title": "文娱：从媚粉男主播到天才爱嘟噜",
     "author": "新书勇闯番番",
@@ -15072,6 +15110,29 @@
     "monthlyTickets": 10900,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7689700047910341694"
+  },
+  {
+    "id": "nv_1hg9lfh",
+    "title": "盗笔：我靠换装系统伪装张家祖宗",
+    "author": "盐鱼律己",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "古言",
+    "tags": [
+      "民国言情",
+      "古言",
+      "系统",
+      "穿越"
+    ],
+    "wordCount": 171.0,
+    "status": "连载中",
+    "rating": 8.1,
+    "readingCount": 90790,
+    "publishMonth": "2026-03",
+    "subscriptions": 17000,
+    "monthlyTickets": 6240,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/page/7695935168934054974"
   },
   {
     "id": "nv_c4b5lk",
@@ -15231,28 +15292,6 @@
     "bookUrl": "https://fanqienovel.com/page/7696168299968597054"
   },
   {
-    "id": "nv_fb8e8l",
-    "title": "塑料兄妹上啃老下啃小",
-    "author": "塑料闺闺",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "星光璀璨",
-      "都市脑洞",
-      "日常"
-    ],
-    "wordCount": 161.0,
-    "status": "已完结",
-    "rating": 9.1,
-    "readingCount": 88173,
-    "publishMonth": "2024-05",
-    "subscriptions": 22600,
-    "monthlyTickets": 11970,
-    "region": "北京市",
-    "bookUrl": "https://fanqienovel.com/page/7610651539077598232"
-  },
-  {
     "id": "nv_10z67b1",
     "title": "大唐：第五次玄武门格斗大赛",
     "author": "春庭雪落花",
@@ -15296,29 +15335,6 @@
     "monthlyTickets": 9450,
     "region": "山西省",
     "bookUrl": "https://fanqienovel.com/page/7711735515925449753"
-  },
-  {
-    "id": "nv_1cbucie",
-    "title": "寒门七个妹？别慌，长兄已顿悟！",
-    "author": "长长智慧线",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "历史古代",
-      "历史架空",
-      "穿越",
-      "美食"
-    ],
-    "wordCount": 128.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 87257,
-    "publishMonth": "2026-12",
-    "subscriptions": 17590,
-    "monthlyTickets": 8260,
-    "region": "西藏自治区",
-    "bookUrl": "https://fanqienovel.com/page/7696899969222986776"
   },
   {
     "id": "nv_ofqaex",
@@ -15455,29 +15471,6 @@
     "bookUrl": "https://www.qidian.com/book/1047634306/"
   },
   {
-    "id": "nv_1hg9lfh",
-    "title": "盗笔：我靠换装系统伪装张家祖宗",
-    "author": "盐鱼律己",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "古言",
-    "tags": [
-      "民国言情",
-      "古言",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 171.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 84711,
-    "publishMonth": "2026-03",
-    "subscriptions": 15860,
-    "monthlyTickets": 5820,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7695935168934054974"
-  },
-  {
     "id": "nv_86jerm",
     "title": "心理解剖者",
     "author": "虫宝宝",
@@ -15520,28 +15513,6 @@
     "monthlyTickets": 7310,
     "region": "江西省",
     "bookUrl": "https://fanqienovel.com/page/7673070405334076440"
-  },
-  {
-    "id": "nv_iz48lx",
-    "title": "邪教徒也能当魔法学院老师？",
-    "author": "飞天的草",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "西方奇幻",
-      "玄幻",
-      "魔法"
-    ],
-    "wordCount": 163.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 82486,
-    "publishMonth": "2026-11",
-    "subscriptions": 16970,
-    "monthlyTickets": 9850,
-    "region": "上海市",
-    "bookUrl": "https://fanqienovel.com/page/7559943775649287230"
   },
   {
     "id": "nv_1wez5ou",
@@ -15589,6 +15560,27 @@
     "bookUrl": "https://fanqienovel.com/page/7554384077193743385"
   },
   {
+    "id": "nv_7g35py",
+    "title": "家父李建成，开局玄武门",
+    "author": "这个八戒有点傻",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史古代",
+      "历史架空"
+    ],
+    "wordCount": 90.0,
+    "status": "连载中",
+    "rating": 8.4,
+    "readingCount": 81959,
+    "publishMonth": "2026-04",
+    "subscriptions": 16690,
+    "monthlyTickets": 8170,
+    "region": "四川省",
+    "bookUrl": "https://fanqienovel.com/page/7708989391175158846"
+  },
+  {
     "id": "nv_12kyjdf",
     "title": "开局平衡车，带瓶邪黑花公路求生",
     "author": "半扇秋",
@@ -15610,27 +15602,6 @@
     "monthlyTickets": 7820,
     "region": "湖北省",
     "bookUrl": "https://fanqienovel.com/page/7683783784923155480"
-  },
-  {
-    "id": "nv_7g35py",
-    "title": "家父李建成，开局玄武门",
-    "author": "这个八戒有点傻",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "历史古代",
-      "历史架空"
-    ],
-    "wordCount": 90.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 81378,
-    "publishMonth": "2026-04",
-    "subscriptions": 16570,
-    "monthlyTickets": 8110,
-    "region": "四川省",
-    "bookUrl": "https://fanqienovel.com/page/7708989391175158846"
   },
   {
     "id": "nv_1yko4jp",
@@ -15715,10 +15686,10 @@
     "wordCount": 115.0,
     "status": "已完结",
     "rating": 9.3,
-    "readingCount": 80300,
+    "readingCount": 80471,
     "publishMonth": "2024-01",
-    "subscriptions": 21310,
-    "monthlyTickets": 7800,
+    "subscriptions": 21350,
+    "monthlyTickets": 7820,
     "region": "福建省",
     "bookUrl": "https://fanqienovel.com/page/7108317482728819726"
   },
@@ -15763,6 +15734,28 @@
     "monthlyTickets": 6820,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7189536565176044581"
+  },
+  {
+    "id": "nv_d2tsrb",
+    "title": "夜半贪欢",
+    "author": "天难蓝",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "职场婚恋",
+      "都市脑洞",
+      "黑暗"
+    ],
+    "wordCount": 193.0,
+    "status": "已完结",
+    "rating": 8.4,
+    "readingCount": 79234,
+    "publishMonth": "2024-01",
+    "subscriptions": 15970,
+    "monthlyTickets": 7910,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/page/7619390047594220606"
   },
   {
     "id": "nv_11l8buf",
@@ -15920,26 +15913,27 @@
     "bookUrl": "https://fanqienovel.com/page/7636393870938344472"
   },
   {
-    "id": "nv_d2tsrb",
-    "title": "夜半贪欢",
-    "author": "天难蓝",
+    "id": "nv_1j3bkvv",
+    "title": "我穿越就是来当皇帝的！！",
+    "author": "希腊奶BBA",
     "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
+    "channel": "男频",
+    "category": "玄幻",
     "tags": [
-      "职场婚恋",
-      "都市脑洞",
-      "黑暗"
+      "西方奇幻",
+      "玄幻",
+      "系统",
+      "穿越"
     ],
-    "wordCount": 193.0,
-    "status": "已完结",
-    "rating": 8.4,
-    "readingCount": 75813,
-    "publishMonth": "2024-01",
-    "subscriptions": 15280,
-    "monthlyTickets": 7570,
-    "region": "浙江省",
-    "bookUrl": "https://fanqienovel.com/page/7619390047594220606"
+    "wordCount": 155.0,
+    "status": "连载中",
+    "rating": 8.5,
+    "readingCount": 75406,
+    "publishMonth": "2026-11",
+    "subscriptions": 16080,
+    "monthlyTickets": 8760,
+    "region": "黑龙江省",
+    "bookUrl": "https://fanqienovel.com/page/7710482051140422681"
   },
   {
     "id": "nv_1wp650i",
@@ -16029,6 +16023,49 @@
     "monthlyTickets": 6920,
     "region": "内蒙古自治区",
     "bookUrl": "https://fanqienovel.com/page/7620318256322071576"
+  },
+  {
+    "id": "nv_1mu6k95",
+    "title": "因为重女，今天也在为教资发愁",
+    "author": "白落不睡觉",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "西方奇幻",
+      "玄幻",
+      "日常"
+    ],
+    "wordCount": 243.0,
+    "status": "连载中",
+    "rating": 8.0,
+    "readingCount": 74617,
+    "publishMonth": "2026-03",
+    "subscriptions": 13570,
+    "monthlyTickets": 7070,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://fanqienovel.com/page/7671204321752517656"
+  },
+  {
+    "id": "nv_1fdmfd5",
+    "title": "综影视，万人迷深陷修罗场",
+    "author": "月色知几许",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "轻小说",
+    "tags": [
+      "女频衍生",
+      "轻小说"
+    ],
+    "wordCount": 207.0,
+    "status": "连载中",
+    "rating": 8.7,
+    "readingCount": 74290,
+    "publishMonth": "2026-03",
+    "subscriptions": 17320,
+    "monthlyTickets": 5220,
+    "region": "山西省",
+    "bookUrl": "https://fanqienovel.com/page/7542927053381700670"
   },
   {
     "id": "nv_1fv8p7b",
@@ -16209,6 +16246,27 @@
     "bookUrl": "https://fanqienovel.com/page/7696082061651610648"
   },
   {
+    "id": "nv_1hqog22",
+    "title": "都市风流高手！",
+    "author": "好鱼上水",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "都市修真",
+      "玄幻"
+    ],
+    "wordCount": 106.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 70080,
+    "publishMonth": "2026-02",
+    "subscriptions": 15640,
+    "monthlyTickets": 8860,
+    "region": "贵州省",
+    "bookUrl": "https://fanqienovel.com/page/7702085044415761433"
+  },
+  {
     "id": "nv_1xaur54",
     "title": "三嫁阎君",
     "author": "王权月初",
@@ -16250,6 +16308,29 @@
     "monthlyTickets": 5980,
     "region": "江苏省",
     "bookUrl": "https://fanqienovel.com/page/7488197947532790809"
+  },
+  {
+    "id": "nv_xd02z1",
+    "title": "谎言成真系统整顿大如传",
+    "author": "无痕wuhenn",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "轻小说",
+    "tags": [
+      "女频衍生",
+      "轻小说",
+      "系统",
+      "历史"
+    ],
+    "wordCount": 133.0,
+    "status": "已完结",
+    "rating": 9.1,
+    "readingCount": 68661,
+    "publishMonth": "2024-11",
+    "subscriptions": 16110,
+    "monthlyTickets": 5660,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/page/7591888908456053785"
   },
   {
     "id": "nv_1yqs4du",
@@ -16405,28 +16486,6 @@
     "bookUrl": "https://fanqienovel.com/page/7698355788535843865"
   },
   {
-    "id": "nv_1kdk2s",
-    "title": "让老实人干死士？你就闹心吧王爷",
-    "author": "小铁剩",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "古言",
-    "tags": [
-      "古言脑洞",
-      "古言",
-      "游戏"
-    ],
-    "wordCount": 222.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 66005,
-    "publishMonth": "2026-02",
-    "subscriptions": 13840,
-    "monthlyTickets": 5160,
-    "region": "广东省",
-    "bookUrl": "https://fanqienovel.com/page/7701707322187320345"
-  },
-  {
     "id": "nv_1syo7qf",
     "title": "亮剑：李云龙运气爆棚，惊呆旅长",
     "author": "山人的梦",
@@ -16490,6 +16549,50 @@
     "monthlyTickets": 4490,
     "region": "浙江省",
     "bookUrl": "https://www.qidian.com/book/1051724982/"
+  },
+  {
+    "id": "nv_ba4mid",
+    "title": "三国，白手起家，武将美人我都要",
+    "author": "月徐行",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史脑洞",
+      "历史架空",
+      "系统"
+    ],
+    "wordCount": 157.0,
+    "status": "连载中",
+    "rating": 8.2,
+    "readingCount": 64638,
+    "publishMonth": "2026-09",
+    "subscriptions": 12580,
+    "monthlyTickets": 6300,
+    "region": "云南省",
+    "bookUrl": "https://fanqienovel.com/page/7516939932493958206"
+  },
+  {
+    "id": "nv_1kdk2s",
+    "title": "让老实人干死士？你就闹心吧王爷",
+    "author": "小铁剩",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "古言",
+    "tags": [
+      "古言脑洞",
+      "古言",
+      "游戏"
+    ],
+    "wordCount": 222.0,
+    "status": "连载中",
+    "rating": 8.4,
+    "readingCount": 64211,
+    "publishMonth": "2026-02",
+    "subscriptions": 13470,
+    "monthlyTickets": 5020,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/page/7701707322187320345"
   },
   {
     "id": "nv_wchzku",
@@ -16601,6 +16704,27 @@
     "monthlyTickets": 5830,
     "region": "新疆维吾尔自治区",
     "bookUrl": "https://fanqienovel.com/page/7693866586599345214"
+  },
+  {
+    "id": "nv_18o7iuf",
+    "title": "三国：关于错认吕布当岳父这件事",
+    "author": "漫步夜风",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史古代",
+      "历史架空"
+    ],
+    "wordCount": 219.0,
+    "status": "连载中",
+    "rating": 8.2,
+    "readingCount": 62432,
+    "publishMonth": "2026-05",
+    "subscriptions": 12750,
+    "monthlyTickets": 6030,
+    "region": "湖南省",
+    "bookUrl": "https://fanqienovel.com/page/7642482882702740505"
   },
   {
     "id": "nv_1x9s183",
@@ -16783,6 +16907,27 @@
     "bookUrl": "https://www.qidian.com/book/1052017228/"
   },
   {
+    "id": "nv_91us76",
+    "title": "网恋渣男后，只想去父留子",
+    "author": "空梦花",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "青春甜宠",
+      "都市脑洞"
+    ],
+    "wordCount": 188.0,
+    "status": "连载中",
+    "rating": 8.4,
+    "readingCount": 59837,
+    "publishMonth": "2026-06",
+    "subscriptions": 11820,
+    "monthlyTickets": 6410,
+    "region": "辽宁省",
+    "bookUrl": "https://fanqienovel.com/page/7198027952414526476"
+  },
+  {
     "id": "nv_ussxj3",
     "title": "万人嫌小可怜重生成皇帝亲生的崽",
     "author": "芒果笑笑",
@@ -16825,26 +16970,26 @@
     "bookUrl": "https://fanqienovel.com/page/7350963810682817598"
   },
   {
-    "id": "nv_t7uhhc",
-    "title": "综影视之娇媚动人",
-    "author": "君折冬",
+    "id": "nv_1w9rypd",
+    "title": "都市凤流高手",
+    "author": "爱吃鱼的强子",
     "platform": "番茄",
-    "channel": "女频",
-    "category": "轻小说",
+    "channel": "男频",
+    "category": "玄幻",
     "tags": [
-      "女频衍生",
-      "轻小说",
-      "系统"
+      "都市修真",
+      "玄幻",
+      "都市"
     ],
-    "wordCount": 206.0,
+    "wordCount": 243.0,
     "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 59350,
-    "publishMonth": "2026-08",
-    "subscriptions": 13370,
-    "monthlyTickets": 4000,
-    "region": "吉林省",
-    "bookUrl": "https://fanqienovel.com/page/7595403486292888601"
+    "rating": 8.2,
+    "readingCount": 59660,
+    "publishMonth": "2026-09",
+    "subscriptions": 11040,
+    "monthlyTickets": 6430,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/page/7709067495218351128"
   },
   {
     "id": "nv_twbvhd",
@@ -16868,28 +17013,6 @@
     "bookUrl": "https://fanqienovel.com/page/7699894471621626904"
   },
   {
-    "id": "nv_6lehb2",
-    "title": "重生后我靠直球追到了那清冷学神",
-    "author": "半斤鱼之之",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "青春甜宠",
-      "都市脑洞",
-      "重生"
-    ],
-    "wordCount": 154.0,
-    "status": "连载中",
-    "rating": 8.5,
-    "readingCount": 59112,
-    "publishMonth": "2026-12",
-    "subscriptions": 12980,
-    "monthlyTickets": 6110,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7690509007890435134"
-  },
-  {
     "id": "nv_v3b7s7",
     "title": "穿越兽世，前男友们都馋哭了",
     "author": "宋讼",
@@ -16911,6 +17034,28 @@
     "monthlyTickets": 5610,
     "region": "台湾省",
     "bookUrl": "https://fanqienovel.com/page/7700864779002334270"
+  },
+  {
+    "id": "nv_1liklqm",
+    "title": "末世了，还好我是人外",
+    "author": "矢车菊",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻末世",
+      "末世科幻",
+      "末世"
+    ],
+    "wordCount": 170.0,
+    "status": "连载中",
+    "rating": 8.5,
+    "readingCount": 58377,
+    "publishMonth": "2026-06",
+    "subscriptions": 12450,
+    "monthlyTickets": 5340,
+    "region": "辽宁省",
+    "bookUrl": "https://fanqienovel.com/page/7702996595410734142"
   },
   {
     "id": "nv_1f6vn4f",
@@ -16995,29 +17140,6 @@
     "monthlyTickets": 4310,
     "region": "海南省",
     "bookUrl": "https://fanqienovel.com/page/7702441673871084569"
-  },
-  {
-    "id": "nv_191qmhl",
-    "title": "人在隋唐，开局复制四象不过之力",
-    "author": "花开花花花",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "历史脑洞",
-      "历史架空",
-      "系统",
-      "穿越"
-    ],
-    "wordCount": 241.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 56700,
-    "publishMonth": "2026-05",
-    "subscriptions": 10300,
-    "monthlyTickets": 4760,
-    "region": "重庆市",
-    "bookUrl": "https://fanqienovel.com/page/7698772855848176665"
   },
   {
     "id": "nv_1a5hmhw",
@@ -17130,28 +17252,6 @@
     "bookUrl": "https://fanqienovel.com/page/7699403031934143513"
   },
   {
-    "id": "nv_1liklqm",
-    "title": "末世了，还好我是人外",
-    "author": "矢车菊",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "末世科幻",
-    "tags": [
-      "科幻末世",
-      "末世科幻",
-      "末世"
-    ],
-    "wordCount": 170.0,
-    "status": "连载中",
-    "rating": 8.5,
-    "readingCount": 55161,
-    "publishMonth": "2026-06",
-    "subscriptions": 11760,
-    "monthlyTickets": 5050,
-    "region": "辽宁省",
-    "bookUrl": "https://fanqienovel.com/page/7702996595410734142"
-  },
-  {
     "id": "nv_1ml62vq",
     "title": "都退伍了，风流点怎么了？",
     "author": "否去泰来",
@@ -17213,6 +17313,27 @@
     "monthlyTickets": 5050,
     "region": "云南省",
     "bookUrl": "https://fanqienovel.com/page/7697556454047222809"
+  },
+  {
+    "id": "nv_7oelf",
+    "title": "婆婆生三胎让我养，我甩出离婚证",
+    "author": "芒果吃土豆",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "职场婚恋",
+      "都市脑洞"
+    ],
+    "wordCount": 137.0,
+    "status": "已完结",
+    "rating": 8.6,
+    "readingCount": 54622,
+    "publishMonth": "2024-03",
+    "subscriptions": 11950,
+    "monthlyTickets": 5830,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/page/7703163856666758169"
   },
   {
     "id": "nv_1dre1px",
@@ -17306,6 +17427,28 @@
     "bookUrl": "https://fanqienovel.com/page/7658703503132462104"
   },
   {
+    "id": "nv_g0iaga",
+    "title": "一朝皇陵顿悟，我继承了大帝修为",
+    "author": "不过江",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "传统玄幻",
+      "玄幻",
+      "穿越"
+    ],
+    "wordCount": 134.0,
+    "status": "连载中",
+    "rating": 8.3,
+    "readingCount": 52871,
+    "publishMonth": "2026-12",
+    "subscriptions": 9950,
+    "monthlyTickets": 5670,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/page/7702348893249342488"
+  },
+  {
     "id": "nv_tlu83g",
     "title": "直播：不是，你们真刷啊",
     "author": "火炙三文鱼寿司",
@@ -17329,25 +17472,27 @@
     "bookUrl": "https://fanqienovel.com/page/7471946044981398590"
   },
   {
-    "id": "nv_19kjv95",
-    "title": "穿成依萍，我带雪姨制霸上海滩",
-    "author": "不想吃面的11",
+    "id": "nv_41oqyc",
+    "title": "无敌二皇子，朱元璋心态炸了！",
+    "author": "妆阁小帘垂",
     "platform": "番茄",
-    "channel": "女频",
-    "category": "轻小说",
+    "channel": "男频",
+    "category": "历史架空",
     "tags": [
-      "女频衍生",
-      "轻小说"
+      "历史古代",
+      "历史架空",
+      "穿越",
+      "轻松"
     ],
-    "wordCount": 119.0,
+    "wordCount": 158.0,
     "status": "连载中",
-    "rating": 8.7,
-    "readingCount": 51718,
-    "publishMonth": "2026-07",
-    "subscriptions": 11150,
-    "monthlyTickets": 3790,
-    "region": "浙江省",
-    "bookUrl": "https://fanqienovel.com/page/7660877336039935001"
+    "rating": 8.1,
+    "readingCount": 52003,
+    "publishMonth": "2026-08",
+    "subscriptions": 10320,
+    "monthlyTickets": 4600,
+    "region": "湖南省",
+    "bookUrl": "https://fanqienovel.com/page/7712036247576775705"
   },
   {
     "id": "nv_1vgos8e",
@@ -17373,28 +17518,6 @@
     "bookUrl": "https://fanqienovel.com/page/7708091491180104766"
   },
   {
-    "id": "nv_g0iaga",
-    "title": "一朝皇陵顿悟，我继承了大帝修为",
-    "author": "不过江",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "传统玄幻",
-      "玄幻",
-      "穿越"
-    ],
-    "wordCount": 134.0,
-    "status": "连载中",
-    "rating": 8.3,
-    "readingCount": 50152,
-    "publishMonth": "2026-12",
-    "subscriptions": 9440,
-    "monthlyTickets": 5380,
-    "region": "浙江省",
-    "bookUrl": "https://fanqienovel.com/page/7702348893249342488"
-  },
-  {
     "id": "nv_7m6np5",
     "title": "转生女主播：从底边串到顶流",
     "author": "佚名",
@@ -17414,52 +17537,6 @@
     "monthlyTickets": 3630,
     "region": "广西壮族自治区",
     "bookUrl": "https://www.qidian.com/book/1051753706/"
-  },
-  {
-    "id": "nv_mc2shr",
-    "title": "大明：进京赶考，朱元璋竟是我哥",
-    "author": "我是大魔王哼哼",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "历史古代",
-      "历史架空",
-      "系统",
-      "历史"
-    ],
-    "wordCount": 215.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 49981,
-    "publishMonth": "2026-03",
-    "subscriptions": 10380,
-    "monthlyTickets": 4880,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7714532845057756222"
-  },
-  {
-    "id": "nv_41oqyc",
-    "title": "无敌二皇子，朱元璋心态炸了！",
-    "author": "妆阁小帘垂",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "历史架空",
-    "tags": [
-      "历史古代",
-      "历史架空",
-      "穿越",
-      "轻松"
-    ],
-    "wordCount": 158.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 49705,
-    "publishMonth": "2026-08",
-    "subscriptions": 9870,
-    "monthlyTickets": 4400,
-    "region": "湖南省",
-    "bookUrl": "https://fanqienovel.com/page/7712036247576775705"
   },
   {
     "id": "nv_1m7ycn9",
@@ -17662,6 +17739,27 @@
     "bookUrl": "https://fanqienovel.com/page/7700032819816303641"
   },
   {
+    "id": "nv_l3aew2",
+    "title": "分手三年后重逢，他再度失控",
+    "author": "叶畔溪",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "职场婚恋",
+      "都市脑洞"
+    ],
+    "wordCount": 136.0,
+    "status": "连载中",
+    "rating": 8.5,
+    "readingCount": 46207,
+    "publishMonth": "2026-08",
+    "subscriptions": 9370,
+    "monthlyTickets": 4720,
+    "region": "贵州省",
+    "bookUrl": "https://fanqienovel.com/page/7672700862103309336"
+  },
+  {
     "id": "nv_15zfzgr",
     "title": "诡异公寓：跟瓶邪黑花胖同居了",
     "author": "橘子Tang",
@@ -17794,27 +17892,6 @@
     "bookUrl": "https://fanqienovel.com/page/7698537211129515032"
   },
   {
-    "id": "nv_2hxq2i",
-    "title": "综影视白莲净世",
-    "author": "三人未书",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "轻小说",
-    "tags": [
-      "女频衍生",
-      "轻小说"
-    ],
-    "wordCount": 202.0,
-    "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 44248,
-    "publishMonth": "2026-02",
-    "subscriptions": 9590,
-    "monthlyTickets": 3080,
-    "region": "辽宁省",
-    "bookUrl": "https://fanqienovel.com/page/7619203571396906009"
-  },
-  {
     "id": "nv_1v3xbm4",
     "title": "综影视：菟丝花她娇软又勾人",
     "author": "呐呐不语",
@@ -17828,7 +17905,7 @@
     "wordCount": 242.0,
     "status": "连载中",
     "rating": 8.5,
-    "readingCount": 43966,
+    "readingCount": 43976,
     "publishMonth": "2026-12",
     "subscriptions": 8640,
     "monthlyTickets": 3170,
@@ -17893,10 +17970,10 @@
     "wordCount": 167.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 42973,
+    "readingCount": 42862,
     "publishMonth": "2026-03",
-    "subscriptions": 8940,
-    "monthlyTickets": 5760,
+    "subscriptions": 8920,
+    "monthlyTickets": 5740,
     "region": "北京市",
     "bookUrl": "https://fanqienovel.com/page/7709536816860236825"
   },
@@ -17942,27 +18019,6 @@
     "monthlyTickets": 4430,
     "region": "广东省",
     "bookUrl": "https://fanqienovel.com/page/7696573866075769880"
-  },
-  {
-    "id": "nv_1n9y1bx",
-    "title": "烈吻，刑警队长欲野难挡",
-    "author": "久久爱丫",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "职场婚恋",
-      "都市脑洞"
-    ],
-    "wordCount": 197.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 41804,
-    "publishMonth": "2026-03",
-    "subscriptions": 8060,
-    "monthlyTickets": 4170,
-    "region": "吉林省",
-    "bookUrl": "https://fanqienovel.com/page/7701517914435750974"
   },
   {
     "id": "nv_aaayqf",
@@ -18053,6 +18109,28 @@
     "bookUrl": "https://www.qidian.com/book/1051942669/"
   },
   {
+    "id": "nv_3nbq57",
+    "title": "龙阙暗刃：无名护山河",
+    "author": "妖孽哥",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "战神赘婿",
+      "都市脑洞",
+      "天才"
+    ],
+    "wordCount": 89.0,
+    "status": "连载中",
+    "rating": 8.3,
+    "readingCount": 39973,
+    "publishMonth": "2026-09",
+    "subscriptions": 7920,
+    "monthlyTickets": 3970,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/page/7709772490494446616"
+  },
+  {
     "id": "nv_tb4riz",
     "title": "陆大人是童养夫",
     "author": "萧方缘",
@@ -18072,6 +18150,29 @@
     "monthlyTickets": 3030,
     "region": "广东省",
     "bookUrl": "https://fanqienovel.com/page/7687985341063515161"
+  },
+  {
+    "id": "nv_1jqrprb",
+    "title": "抱对大腿后，我吃成了西游天花板",
+    "author": "不是人间惊鸿客",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "轻小说",
+    "tags": [
+      "女频衍生",
+      "轻小说",
+      "穿越",
+      "进化"
+    ],
+    "wordCount": 87.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 39362,
+    "publishMonth": "2026-03",
+    "subscriptions": 7940,
+    "monthlyTickets": 2600,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/page/7705641300174851096"
   },
   {
     "id": "nv_zifjlr",
@@ -18096,6 +18197,29 @@
     "bookUrl": "https://fanqienovel.com/page/7697876616944290878"
   },
   {
+    "id": "nv_w68zly",
+    "title": "姐妹群穿！杀杀杀！极品跪求饶命",
+    "author": "曲梨瑶",
+    "platform": "番茄",
+    "channel": "女频",
+    "category": "都市脑洞",
+    "tags": [
+      "种田",
+      "都市脑洞",
+      "重生",
+      "末世"
+    ],
+    "wordCount": 200.0,
+    "status": "连载中",
+    "rating": 8.6,
+    "readingCount": 39296,
+    "publishMonth": "2026-04",
+    "subscriptions": 8350,
+    "monthlyTickets": 4190,
+    "region": "上海市",
+    "bookUrl": "https://fanqienovel.com/page/7699763223901244440"
+  },
+  {
     "id": "nv_1frguy9",
     "title": "魂穿农女有空间战神王爷独予盛宠",
     "author": "柴小妞",
@@ -18116,28 +18240,6 @@
     "monthlyTickets": 3500,
     "region": "湖南省",
     "bookUrl": "https://fanqienovel.com/page/7699112083211684889"
-  },
-  {
-    "id": "nv_x4ot06",
-    "title": "你怎么知道我追到了漂亮老婆",
-    "author": "夜深欣澜",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "职场婚恋",
-      "都市脑洞",
-      "日常"
-    ],
-    "wordCount": 238.0,
-    "status": "连载中",
-    "rating": 8.0,
-    "readingCount": 38918,
-    "publishMonth": "2026-06",
-    "subscriptions": 6860,
-    "monthlyTickets": 3560,
-    "region": "陕西省",
-    "bookUrl": "https://fanqienovel.com/page/7686509519483964441"
   },
   {
     "id": "nv_1qhwf19",
@@ -18229,29 +18331,6 @@
     "bookUrl": "https://fanqienovel.com/page/7650036980222282814"
   },
   {
-    "id": "nv_w68zly",
-    "title": "姐妹群穿！杀杀杀！极品跪求饶命",
-    "author": "曲梨瑶",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "种田",
-      "都市脑洞",
-      "重生",
-      "末世"
-    ],
-    "wordCount": 200.0,
-    "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 38011,
-    "publishMonth": "2026-04",
-    "subscriptions": 8070,
-    "monthlyTickets": 4060,
-    "region": "上海市",
-    "bookUrl": "https://fanqienovel.com/page/7699763223901244440"
-  },
-  {
     "id": "nv_xlr048",
     "title": "全网厌？美惨强万人嫌拒绝出道后",
     "author": "寒霜三尺",
@@ -18271,28 +18350,6 @@
     "monthlyTickets": 4310,
     "region": "吉林省",
     "bookUrl": "https://fanqienovel.com/page/7611913953358122008"
-  },
-  {
-    "id": "nv_3nbq57",
-    "title": "龙阙暗刃：无名护山河",
-    "author": "妖孽哥",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "都市脑洞",
-    "tags": [
-      "战神赘婿",
-      "都市脑洞",
-      "天才"
-    ],
-    "wordCount": 89.0,
-    "status": "连载中",
-    "rating": 8.3,
-    "readingCount": 37729,
-    "publishMonth": "2026-09",
-    "subscriptions": 7480,
-    "monthlyTickets": 3750,
-    "region": "福建省",
-    "bookUrl": "https://fanqienovel.com/page/7709772490494446616"
   },
   {
     "id": "nv_19xbe8",
@@ -18467,6 +18524,29 @@
     "monthlyTickets": 3800,
     "region": "广东省",
     "bookUrl": "https://fanqienovel.com/page/7661489634160954392"
+  },
+  {
+    "id": "nv_3q274f",
+    "title": "七旬老汉，开局拯救绝美宗主！",
+    "author": "小断断",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "传统玄幻",
+      "玄幻",
+      "穿越",
+      "修仙"
+    ],
+    "wordCount": 131.0,
+    "status": "连载中",
+    "rating": 8.2,
+    "readingCount": 33968,
+    "publishMonth": "2026-01",
+    "subscriptions": 6550,
+    "monthlyTickets": 3590,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/page/7703049606350785598"
   },
   {
     "id": "nv_1j9y77x",
@@ -18647,29 +18727,6 @@
     "bookUrl": "https://fanqienovel.com/page/7697165812913687577"
   },
   {
-    "id": "nv_3q274f",
-    "title": "七旬老汉，开局拯救绝美宗主！",
-    "author": "小断断",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "传统玄幻",
-      "玄幻",
-      "穿越",
-      "修仙"
-    ],
-    "wordCount": 131.0,
-    "status": "连载中",
-    "rating": 8.2,
-    "readingCount": 31154,
-    "publishMonth": "2026-01",
-    "subscriptions": 6000,
-    "monthlyTickets": 3290,
-    "region": "江苏省",
-    "bookUrl": "https://fanqienovel.com/page/7703049606350785598"
-  },
-  {
     "id": "nv_kgmb3e",
     "title": "美食王妃一心养崽，厌食王爷馋哭",
     "author": "颜家多儿",
@@ -18799,28 +18856,6 @@
     "monthlyTickets": 2400,
     "region": "河南省",
     "bookUrl": "https://fanqienovel.com/page/7694353298752556094"
-  },
-  {
-    "id": "nv_gvigx1",
-    "title": "刚断亲，好兄弟连夜把我送他姐床",
-    "author": "没有怪怪o",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "都市修真",
-      "玄幻",
-      "系统"
-    ],
-    "wordCount": 211.0,
-    "status": "连载中",
-    "rating": 8.4,
-    "readingCount": 28782,
-    "publishMonth": "2026-01",
-    "subscriptions": 5980,
-    "monthlyTickets": 3540,
-    "region": "浙江省",
-    "bookUrl": "https://fanqienovel.com/page/7707536499243224126"
   },
   {
     "id": "nv_51rs9o",
@@ -19191,50 +19226,6 @@
     "bookUrl": "https://fanqienovel.com/page/7707970223730592792"
   },
   {
-    "id": "nv_1vu5bzk",
-    "title": "编造神话，开局虚构泰山显圣",
-    "author": "北山倒",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "都市修真",
-      "玄幻",
-      "系统"
-    ],
-    "wordCount": 180.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 19942,
-    "publishMonth": "2026-06",
-    "subscriptions": 3770,
-    "monthlyTickets": 2110,
-    "region": "福建省",
-    "bookUrl": "https://fanqienovel.com/page/7707714923064724504"
-  },
-  {
-    "id": "nv_3gjzfe",
-    "title": "高冷学神被甩后，彻底变阴湿男了",
-    "author": "班长思露",
-    "platform": "番茄",
-    "channel": "女频",
-    "category": "都市脑洞",
-    "tags": [
-      "青春甜宠",
-      "都市脑洞",
-      "都市"
-    ],
-    "wordCount": 226.0,
-    "status": "连载中",
-    "rating": 8.1,
-    "readingCount": 19865,
-    "publishMonth": "2026-02",
-    "subscriptions": 3720,
-    "monthlyTickets": 1870,
-    "region": "河南省",
-    "bookUrl": "https://fanqienovel.com/page/7684503972907863065"
-  },
-  {
     "id": "nv_iub06d",
     "title": "游戏入侵：美食幻想乡",
     "author": "道长偏爱荔枝",
@@ -19280,27 +19271,6 @@
     "bookUrl": "https://fanqienovel.com/page/7693759878585650200"
   },
   {
-    "id": "nv_iz5zqn",
-    "title": "东北出马：我身上住着一窝仙",
-    "author": "倚南听风",
-    "platform": "番茄",
-    "channel": "男频",
-    "category": "悬疑灵异",
-    "tags": [
-      "悬疑灵异",
-      "灵异"
-    ],
-    "wordCount": 103.0,
-    "status": "连载中",
-    "rating": 8.0,
-    "readingCount": 16481,
-    "publishMonth": "2026-01",
-    "subscriptions": 3120,
-    "monthlyTickets": 1120,
-    "region": "浙江省",
-    "bookUrl": "https://fanqienovel.com/page/7645635081771420696"
-  },
-  {
     "id": "nv_6yotjx",
     "title": "大小姐她啊重生先刨祖坟",
     "author": "猫胡子卷卷",
@@ -19343,6 +19313,27 @@
     "monthlyTickets": 1240,
     "region": "上海市",
     "bookUrl": "https://fanqienovel.com/page/7454771512105520190"
+  },
+  {
+    "id": "nv_iz5zqn",
+    "title": "东北出马：我身上住着一窝仙",
+    "author": "倚南听风",
+    "platform": "番茄",
+    "channel": "男频",
+    "category": "悬疑灵异",
+    "tags": [
+      "悬疑灵异",
+      "灵异"
+    ],
+    "wordCount": 103.0,
+    "status": "连载中",
+    "rating": 8.0,
+    "readingCount": 14720,
+    "publishMonth": "2026-01",
+    "subscriptions": 2780,
+    "monthlyTickets": 1000,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/page/7645635081771420696"
   },
   {
     "id": "nv_fmobek",
@@ -20188,7 +20179,7 @@
     "wordCount": 183.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 3997,
+    "readingCount": 4009,
     "publishMonth": "2026-07",
     "subscriptions": 1000,
     "monthlyTickets": 500,
