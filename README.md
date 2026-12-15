@@ -1,7 +1,7 @@
 # 网络小说数据可视化系统（Novel Insight Dashboard）
 
 面向网文运营 / 内容研究的单页数据看板：React 18 + TypeScript + Vite + Tailwind + 原生 ECharts，
-配套 `scraper/` Python 合规采集与多源清洗管道，前后端共享同一套 12 字段数据契约。
+配套 `scraper/` Python 合规采集与多源清洗管道，前后端共享同一套 16 字段数据契约。
 
 - **看板**：KPI 卡片、5 张可交互图表（题材排行下钻、字数×评分气泡、月度双轴、标签矩形树、平台结构）、
   可搜索 / 排序 / 分页表格、五维雷达详情弹窗、PNG 导出。
@@ -158,7 +158,7 @@ https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data_pipeline/exported/snapshot_
 
 ---
 
-## 数据契约（12 字段）
+## 数据契约（16 字段）
 
 | 字段 | 类型 | 约束 |
 | --- | --- | --- |
@@ -172,8 +172,16 @@ https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data_pipeline/exported/snapshot_
 | `wordCount` | number | 万字，5–300，保留 1 位小数 |
 | `status` | `连载中` \| `已完结` | 连载状态 |
 | `rating` | number | 6.5–9.8，保留 1 位小数 |
-| `readingCount` | number | 在读人数，5,000–1,200,000 |
+| `readingCount` | number | 在读人数（综合热度），5,000–1,200,000 |
 | `publishMonth` | string | `YYYY-MM` |
+| `subscriptions` | number | 订阅人数，1,000–350,000 |
+| `monthlyTickets` | number | 月票数，500–180,000 |
+| `region` | string | 省级行政区规范全称（与 DataV `100000_full.json` 一致，如 `广东省`） |
+| `bookUrl` | string | 作品外链（各平台官网检索 / 详情页），保证可直接打开 |
+
+> 后 4 个字段为新增度量：远程或本地导入旧版 12 字段数据时，`src/utils/derive.ts`
+> （Python 侧 `scraper/derive.py`）会按「热度 × 评分 × 题材 + 稳定哈希」的确定性规则自动补全，
+> 区间越界自动收敛，旧数据永不报错。
 
 ---
 
@@ -202,6 +210,10 @@ https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data_pipeline/exported/snapshot_
   | `rating` | rating / score / 评分 / 得分 |
   | `readingCount` | readingCount / 在读人数 / 热度 / 阅读量 |
   | `publishMonth` | publishMonth / 上架时间 / 月份 |
+  | `subscriptions` | subscriptions / 订阅人数 |
+  | `monthlyTickets` | monthlyTickets / 月票数 |
+  | `region` | region / province / 省份 / 所属地域 |
+  | `bookUrl` | bookUrl / url / 链接 / 详情页 |
 
 - `tags` 用竖线 `|` 拼接（也接受 `,` `，` `;` `；` `、`），最多取 4 个。
 - 枚举支持别名（如 `连载` / `ongoing` → `连载中`，`男生` / `male` → `男频`，`仙侠` → `玄幻`）。
@@ -380,6 +392,21 @@ python -m pytest scraper/tests -v
 | `rating` | 榜单无评分，清洗时按 `DEFAULT_RATING` 补全 |
 
 定时任务会把这份数据集与 `datasets/novel_ranking.csv` **合并**后跑管道；晋江作品普遍在 5–20 万字，因此契约字数下限已从 20 万放宽到 **5 万**（前端导入校验同步放宽）。
+
+**真实榜单数据（起点中文网）**
+
+`datasets/novel_ranking_qidian.csv` 由 [`tools/qidian-export.mjs`](tools/qidian-export.mjs) 从起点公开榜单实时导出：月票榜 25 页 + 畅销榜 10 页共 699 条榜单条目，去重后逐本读取作品详情页，最终产出 208 条有效作品（字数越界 / 缺月票的条目会被脚本剔除）。起点对脚本 UA 的直连请求返回 HTTP 202 验证页，因此脚本用无头 Edge 落地 Cookie 后在页面内同源 `fetch` 解析，不抓正文、不解析字体加密。
+
+| 字段 | 来源 |
+| --- | --- |
+| `title` / `author` / `status` / `category` / `wordCount` / `publishMonth` | 榜单页与详情页直出，真实（字数取「75.12万字」，上架月份取首章「首发时间」） |
+| `tags` | 主分类 + 子分类（如 `玄幻|东方玄幻`） |
+| `monthlyTickets` | 详情页「本月票数」，真实 |
+| `bookUrl` | 作品详情页 `https://www.qidian.com/book/{bid}/`，可直接打开 |
+| `readingCount` | 由「总推荐」按最大总量等比压缩（≤ 1,200,000），非真实在读人数 |
+| `subscriptions` / `region` / `rating` | 平台未公开，清洗层按 `derive.py` 确定性规则补全 |
+
+合并这三份 CSV 后起点中文网以 230 条成为作品数最多的平台（晋江 168 / 番茄 29 / 七猫 19，合计 446 条）：
 
 **手动兜底：浏览器控制台导出（`console_export`）**
 

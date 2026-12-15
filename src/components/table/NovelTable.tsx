@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsUpDown,
+  ExternalLink,
   Flame,
   Search,
   X,
@@ -186,7 +187,7 @@ export function NovelTable({
         <>
           {/* 桌面端：标准数据表 */}
           <div className="hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[1040px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] uppercase tracking-wide text-ink-500">
                   <th className="px-4 py-2.5 font-medium sm:px-5">作品</th>
@@ -225,6 +226,28 @@ export function NovelTable({
                   <th className="px-3 py-2.5 text-right font-medium">
                     <button
                       type="button"
+                      onClick={() => toggleSort('subscriptions')}
+                      className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
+                      title="起点订阅人数口径"
+                    >
+                      订阅
+                      {renderSortIcon('subscriptions')}
+                    </button>
+                  </th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    <button
+                      type="button"
+                      onClick={() => toggleSort('monthlyTickets')}
+                      className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
+                      title="月度月票数口径"
+                    >
+                      月票
+                      {renderSortIcon('monthlyTickets')}
+                    </button>
+                  </th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    <button
+                      type="button"
                       onClick={() => toggleSort('efficiency')}
                       className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
                       title="吸量效率指数：每万字在读人数（人/万字），字数 ≤ 60 万且同题材前 20% 标记新书黑马"
@@ -247,11 +270,24 @@ export function NovelTable({
                     className="cursor-pointer border-b border-slate-50 transition-colors last:border-0 hover:bg-slate-50/80"
                   >
                     <td className="max-w-[240px] px-4 py-3 sm:px-5">
-                      <p className="truncate font-medium text-ink-900" title={novel.title}>
-                        {novel.title}
+                      <p className="flex items-center gap-1 font-medium text-ink-900">
+                        <span className="truncate" title={novel.title}>
+                          {novel.title}
+                        </span>
+                        <a
+                          href={novel.bookUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="前往起点/平台查看"
+                          aria-label={`前往平台查看《${novel.title}》`}
+                          onClick={(event) => event.stopPropagation()}
+                          className="shrink-0 rounded p-0.5 text-ink-300 transition-colors hover:bg-red-50 hover:text-coral-500"
+                        >
+                          <ExternalLink size={12} />
+                        </a>
                       </p>
                       <p className="mt-0.5 truncate text-[11px] text-ink-500">
-                        {novel.author} · {novel.platform}
+                        {novel.author} · {novel.platform} · {novel.region}
                       </p>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-xs text-ink-700">
@@ -283,6 +319,12 @@ export function NovelTable({
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-ink-700">
                       {formatReading(novel.readingCount)}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-ink-700">
+                      {formatReading(novel.subscriptions)}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-ink-700">
+                      {formatReading(novel.monthlyTickets)}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-right">
                       {(() => {
@@ -341,15 +383,33 @@ export function NovelTable({
           <ul className="block divide-y divide-slate-100 md:hidden">
             {pageItems.map((novel) => (
               <li key={novel.id}>
-                <button
-                  type="button"
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => onSelectNovel(novel)}
-                  className="w-full px-3 py-3 text-left transition-colors active:bg-slate-50"
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onSelectNovel(novel);
+                    }
+                  }}
+                  className="w-full cursor-pointer px-3 py-3 text-left transition-colors active:bg-slate-50"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-medium text-ink-900">
-                        {novel.title}
+                      <p className="flex items-center gap-1 text-[13px] font-medium text-ink-900">
+                        <span className="truncate">{novel.title}</span>
+                        <a
+                          href={novel.bookUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="前往起点/平台查看"
+                          aria-label={`前往平台查看《${novel.title}》`}
+                          onClick={(event) => event.stopPropagation()}
+                          className="shrink-0 rounded p-0.5 text-ink-300 transition-colors active:text-coral-500"
+                        >
+                          <ExternalLink size={12} />
+                        </a>
                       </p>
                       <p className="mt-0.5 truncate text-[11px] text-ink-500">
                         {novel.author} · {novel.platform}
@@ -378,6 +438,22 @@ export function NovelTable({
                     <span className="text-[10px] text-ink-500">
                       字数
                       <b className="ml-1 text-xs text-ink-900">{novel.wordCount.toFixed(1)}万</b>
+                    </span>
+                    <span className="text-[10px] text-ink-500">
+                      订阅
+                      <b className="ml-1 text-xs text-ink-900">
+                        {formatReading(novel.subscriptions)}
+                      </b>
+                    </span>
+                    <span className="text-[10px] text-ink-500">
+                      月票
+                      <b className="ml-1 text-xs text-ink-900">
+                        {formatReading(novel.monthlyTickets)}
+                      </b>
+                    </span>
+                    <span className="truncate text-[10px] text-ink-500">
+                      地域
+                      <b className="ml-1 text-xs text-ink-900">{novel.region}</b>
                     </span>
                   </div>
 
@@ -422,7 +498,7 @@ export function NovelTable({
                       </span>
                     ))}
                   </div>
-                </button>
+                </div>
               </li>
             ))}
           </ul>

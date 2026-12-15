@@ -4,16 +4,19 @@ import type { EChartsOption } from 'echarts';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
+import type { MetricKey } from '../../types/novel';
+import { METRIC_OPTIONS } from '../../types/novel';
 import type { CategoryStat } from '../../utils/analytics';
-import { formatPercent, formatReading } from '../../utils/analytics';
+import { categoryMetricValue, formatMetric, formatPercent, formatReading } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
-export type CategoryRankMode = 'count' | 'reading';
+export type CategoryRankMode = 'count' | 'metric';
 
 interface CategoryBarChartProps {
   stats: CategoryStat[];
   mode: CategoryRankMode;
   onModeChange: (mode: CategoryRankMode) => void;
+  metric: MetricKey;
   activeCategory: string;
   onCategoryClick: (category: string) => void;
   chartRef: RefObject<EChartHandle>;
@@ -26,20 +29,23 @@ export function CategoryBarChart({
   stats,
   mode,
   onModeChange,
+  metric,
   activeCategory,
   onCategoryClick,
   chartRef,
 }: CategoryBarChartProps) {
   const isMobile = useIsMobile();
+  const metricOption = METRIC_OPTIONS.find((item) => item.key === metric) ?? METRIC_OPTIONS[0];
+
   const option = useMemo<EChartsOption>(() => {
-    const sorted = [...stats].sort((a, b) =>
-      mode === 'count' ? a.count - b.count : a.avgReading - b.avgReading,
-    );
+    const valueOf = (stat: CategoryStat) =>
+      mode === 'count' ? stat.count : categoryMetricValue(stat, metric);
+    const sorted = [...stats].sort((a, b) => valueOf(a) - valueOf(b));
     const hasSelection = activeCategory !== 'all';
 
     return {
       animationDuration: 500,
-      grid: { left: 0, right: isMobile ? 26 : 46, top: 8, bottom: 4, containLabel: true },
+      grid: { left: 0, right: isMobile ? 34 : 52, top: 8, bottom: 4, containLabel: true },
       tooltip: {
         trigger: 'axis',
         confine: true,
@@ -57,7 +63,9 @@ export function CategoryBarChart({
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${stat.category}</div>`,
             `<div>作品数：<b>${stat.count}</b> 本（${formatPercent(stat.share)}）</div>`,
-            `<div>平均在读：<b>${formatReading(stat.avgReading)}</b></div>`,
+            `<div>总热度：<b>${formatReading(stat.totalReading)}</b></div>`,
+            `<div>总订阅：<b>${formatReading(stat.totalSubscriptions)}</b> 人</div>`,
+            `<div>总月票：<b>${formatReading(stat.totalMonthlyTickets)}</b> 票</div>`,
             `<div>平均评分：<b>${stat.avgRating.toFixed(1)}</b> · 完结率 ${formatPercent(
               stat.finishedRate,
             )}</div>`,
@@ -71,7 +79,7 @@ export function CategoryBarChart({
         axisLabel: {
           color: '#94a3b8',
           fontSize: 10,
-          formatter: (value: number) => (mode === 'reading' ? formatReading(value) : `${value}`),
+          formatter: (value: number) => (mode === 'count' ? `${value}` : formatMetric(value, metric)),
         },
         axisLine: { show: false },
         axisTick: { show: false },
@@ -94,10 +102,9 @@ export function CategoryBarChart({
           cursor: 'pointer',
           barWidth: '58%',
           data: sorted.map((item) => {
-            const value = mode === 'count' ? item.count : item.avgReading;
             const selected = activeCategory === item.category;
             return {
-              value,
+              value: valueOf(item),
               itemStyle: {
                 color: selected ? CORAL : SLATE,
                 opacity: hasSelection && !selected ? 0.3 : 1,
@@ -112,7 +119,7 @@ export function CategoryBarChart({
             fontSize: 10,
             formatter: (params: unknown) => {
               const value = Number((params as { value?: number }).value ?? 0);
-              return mode === 'reading' ? formatReading(value) : `${value}`;
+              return mode === 'count' ? `${value}` : formatMetric(value, metric);
             },
           },
           emphasis: {
@@ -121,11 +128,11 @@ export function CategoryBarChart({
         },
       ],
     };
-  }, [stats, mode, activeCategory, isMobile]);
+  }, [stats, mode, metric, activeCategory, isMobile]);
 
   return (
     <ChartCard
-      title="题材热度排行"
+      title={mode === 'count' ? '题材作品数排行' : `题材${metricOption.label}排行`}
       subtitle="点击柱体下钻为全局题材筛选，再次点击取消"
       chartRef={chartRef}
       bodyClassName="h-64 sm:h-80"
@@ -134,7 +141,7 @@ export function CategoryBarChart({
           {(
             [
               { key: 'count', label: '作品数' },
-              { key: 'reading', label: '平均热度' },
+              { key: 'metric', label: metricOption.label },
             ] as Array<{ key: CategoryRankMode; label: string }>
           ).map((item) => (
             <button

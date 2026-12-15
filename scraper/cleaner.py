@@ -28,6 +28,7 @@ from .config import (
     PLATFORM_ALIASES,
     STATUS_ALIASES,
 )
+from .derive import normalize_province
 from .models import NovelRecord
 
 _NUMBER_CLEAN = re.compile(r"[,\s，]")
@@ -60,7 +61,16 @@ class CleanResult:
     skipped: int = 0
     duplicates: int = 0
     errors: list[str] = field(default_factory=list)
-    imputed: dict[str, int] = field(default_factory=lambda: {"rating": 0, "publishMonth": 0})
+    imputed: dict[str, int] = field(
+        default_factory=lambda: {
+            "rating": 0,
+            "publishMonth": 0,
+            "subscriptions": 0,
+            "monthlyTickets": 0,
+            "region": 0,
+            "bookUrl": 0,
+        }
+    )
     reason_counts: dict[str, int] = field(default_factory=dict)
     source_counts: dict[str, int] = field(default_factory=dict)
     raw_count: int = 0
@@ -251,6 +261,10 @@ def clean_record_with_meta(raw: dict[str, Any]) -> tuple[NovelRecord, set[str]]:
     raw_rating = raw.get("rating")
     raw_reading = raw.get("readingCount", raw.get("reading_count"))
     raw_month = raw.get("publishMonth", raw.get("publish_month"))
+    raw_subscriptions = raw.get("subscriptions")
+    raw_tickets = raw.get("monthlyTickets", raw.get("monthly_tickets"))
+    raw_region = raw.get("region", raw.get("province"))
+    raw_book_url = raw.get("bookUrl", raw.get("book_url"))
 
     word_count = parse_word_count(raw_word_count)
     rating = parse_rating(raw_rating)
@@ -301,7 +315,22 @@ def clean_record_with_meta(raw: dict[str, Any]) -> tuple[NovelRecord, set[str]]:
         "rating": rating,
         "readingCount": reading_count,
         "publishMonth": publish_month,
+        "subscriptions": raw_subscriptions,
+        "monthlyTickets": raw_tickets,
+        "region": str(raw_region or "").strip(),
+        "bookUrl": str(raw_book_url or "").strip(),
     }
+
+    # 新增字段缺失时的补全统计（具体数值由 NovelRecord 确定性推导）
+    if _is_blank(raw_subscriptions):
+        imputed.add("subscriptions")
+    if _is_blank(raw_tickets):
+        imputed.add("monthlyTickets")
+    if _is_blank(raw_region) or normalize_province(raw_region) is None:
+        imputed.add("region")
+    if _is_blank(raw_book_url):
+        imputed.add("bookUrl")
+
     return NovelRecord.model_validate(data), imputed
 
 

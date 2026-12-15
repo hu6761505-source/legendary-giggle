@@ -1,12 +1,31 @@
-import { BookOpen, Flame, Library, Star } from 'lucide-react';
+import { Flame, Library, Star, TrendingUp } from 'lucide-react';
+import type { MetricKey } from '../../types/novel';
+import { METRIC_OPTIONS } from '../../types/novel';
 import type { KpiSummary } from '../../utils/analytics';
-import { formatPercent, formatReading } from '../../utils/analytics';
+import { formatMetric, formatPercent, formatReading, metricUnit } from '../../utils/analytics';
 
 interface KpiCardsProps {
   kpis: KpiSummary;
+  metric: MetricKey;
 }
 
-export function KpiCards({ kpis }: KpiCardsProps) {
+export function KpiCards({ kpis, metric }: KpiCardsProps) {
+  const metricOption = METRIC_OPTIONS.find((item) => item.key === metric) ?? METRIC_OPTIONS[0];
+  const metricTotal =
+    metric === 'subscriptions'
+      ? kpis.totalSubscriptions
+      : metric === 'monthlyTickets'
+        ? kpis.totalMonthlyTickets
+        : kpis.totalReading;
+  const metricAvg = kpis.total === 0 ? 0 : metricTotal / kpis.total;
+  const unit = metricUnit(metric);
+  const topAvg =
+    metric === 'subscriptions'
+      ? kpis.topCategory?.avgSubscriptions
+      : metric === 'monthlyTickets'
+        ? kpis.topCategory?.avgMonthlyTickets
+        : kpis.topCategory?.avgReading;
+
   const cards = [
     {
       label: '收录作品总数',
@@ -17,27 +36,27 @@ export function KpiCards({ kpis }: KpiCardsProps) {
       accent: 'bg-ink-900/5 text-ink-900',
     },
     {
+      label: `${metricOption.label}总量`,
+      value: formatMetric(metricTotal, metric),
+      unit,
+      sub: `平均 ${formatMetric(metricAvg, metric)} ${unit}/本 · 完结率 ${formatPercent(kpis.finishRate)}`,
+      icon: TrendingUp,
+      accent: 'bg-red-50 text-coral-500',
+    },
+    {
       label: '平均评分',
       value: kpis.avgRating.toFixed(1),
       unit: '分',
-      sub: `总热度 ${formatReading(kpis.totalReading)} · 完结率 ${formatPercent(kpis.finishRate)}`,
+      sub: `平均字数 ${kpis.avgWordCount.toFixed(1)} 万字 · 总热度 ${formatReading(kpis.totalReading)}`,
       icon: Star,
       accent: 'bg-amber-50 text-amber-600',
-    },
-    {
-      label: '平均字数',
-      value: kpis.avgWordCount.toFixed(1),
-      unit: '万字',
-      sub: kpis.avgWordCount >= 100 ? '长篇为主，符合头部网文体量' : '中短体量，节奏更紧凑',
-      icon: BookOpen,
-      accent: 'bg-slate-100 text-ink-700',
     },
     {
       label: '当前最热题材',
       value: kpis.topCategory?.name ?? '—',
       unit: '',
       sub: kpis.topCategory
-        ? `${kpis.topCategory.count} 本 · 均热 ${formatReading(kpis.topCategory.avgReading)}`
+        ? `${kpis.topCategory.count} 本 · 均${metricOption.short} ${formatReading(topAvg ?? 0)}`
         : '暂无匹配数据',
       icon: Flame,
       accent: 'bg-red-50 text-coral-500',

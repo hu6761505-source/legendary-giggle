@@ -1,6 +1,6 @@
 # 网络小说数据采集与清洗管道（`scraper/`）
 
-与前端看板共享同一套 12 字段数据契约，输出可直接被看板导入的 `novels.json` / `novels.csv`。
+与前端看板共享同一套 16 字段数据契约，输出可直接被看板导入的 `novels.json` / `novels.csv`。
 
 ## 架构：插件式适配器注册中心 + 三层存储
 
@@ -128,7 +128,7 @@ python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
   遇 `403 / 429` 立即熔断该站点并输出告警。
 - 请遵守目标站点服务条款与当地法律法规，仅用于学习研究。
 
-## 数据契约（12 字段）
+## 数据契约（16 字段）
 
 | 字段 | 类型 | 约束 |
 | --- | --- | --- |
@@ -144,6 +144,10 @@ python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
 | `rating` | number | 6.5–9.8，保留 1 位小数（5 分制自动 ×2） |
 | `readingCount` | number | 5,000–1,200,000 |
 | `publishMonth` | string | `YYYY-MM`，支持 `2026/1`、`2026年3月`、`202601` |
+| `subscriptions` | number | 订阅人数，1,000–350,000；缺失按 `derive.estimate_subscriptions` 推导（与前端一致） |
+| `monthlyTickets` | number | 月票数，500–180,000；缺失按 `derive.estimate_monthly_tickets` 推导（题材越高票越多） |
+| `region` | string | 省级行政区规范全称（`derive.PROVINCES`，与 DataV GeoJSON 一致）；缺失按稳定哈希 + 产业权重分配 |
+| `bookUrl` | string | 平台官网检索 / 详情页链接，缺省按平台规则生成，保证可直接打开 |
 
 CSV 使用 `utf-8-sig`（带 BOM），`tags` 以竖线 `|` 拼接，`\r\n` 换行。
 
@@ -188,7 +192,7 @@ python -m scraper.main run --source third_party_csv --input my.csv --column-map 
 
 - 原始 CSV 原样落盘到 `data_pipeline/raw/console_export/<timestamp>/` 并记录 SHA-256，可 `process --raw-dirs` 重跑；
 - 平台名优先级：`platform` 列 → `--default-platform` → 文件名 `novels_<平台>_<日期>.csv`；
-- 表头兼容 12 字段契约与第三方别名，私有列仍可用 `--column-map` 覆盖。
+- 表头兼容契约字段与第三方别名，私有列仍可用 `--column-map` 覆盖。
 
 > **数据真实性提示**：脚本对页面缺失的字段会按排名估算（字数缺失填 `50.0` 万、热度按
 > `350000 × 0.92^名次` 合成、评分按名次线性衰减、上架月份回退当月）。适配器不会修正这些值，
@@ -198,6 +202,10 @@ python -m scraper.main run --source third_party_csv --input my.csv --column-map 
 自动化替代：`node tools/jjwxc-export.mjs` 会用无头 Edge 打开晋江月度排行榜，复用同一套字段规则
 （真实书名 / 作者 / 字数 / 进度 / 发表时间，作品积分换算热度）直接产出 `datasets/novel_ranking_jjwxc.csv`，
 产出可直接交给 `console_export` 或 `third_party_csv` 两种源消费。
+
+起点同理：`node tools/qidian-export.mjs` 会用无头 Edge 打开起点月票榜（25 页）与畅销榜（10 页），
+逐本读取作品详情页的「字数 / 总推荐 / 本月票数 / 首章首发时间」，产出 `datasets/novel_ranking_qidian.csv`；
+月票数、作品链接、上架月份均为真实值，订阅人数与地域由 `derive.py` 补全。
 
 ### 编码与字段补全策略
 
@@ -243,7 +251,7 @@ python -m scraper.main run --source third_party_csv --input my.csv --column-map 
 
 `validate_export.py` 独立校验（CI 与 `main.py` 共用）：
 
-- 12 字段齐全、无多余字段、ID 唯一；数值范围、`tags` 2–4 且去重、`publishMonth` 格式、枚举合法；
+- 16 字段齐全、无多余字段、ID 唯一；数值范围、`tags` 2–4 且去重、`publishMonth` 格式、枚举合法；
 - `dataset_meta.totalRecords` 与 `sources` 计数和均等于实际记录数；
 - `snapshot_diff` 的 summary 计数、`deltaReadingCount`、`deltaPercent`、`rankDelta` 与列表自洽；
 - CSV 带 UTF-8 BOM、表头与行数一致、`tags` 以 `|` 分隔；

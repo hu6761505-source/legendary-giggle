@@ -312,7 +312,7 @@ def run_quality_gate(args: argparse.Namespace) -> int:
         for message in errors[:30]:
             print(f"  - {message}", file=sys.stderr)
         return 1
-    print("[质量门禁] 通过：12 字段契约 / 元信息 / 两期差分 / CSV BOM 一致")
+    print("[质量门禁] 通过：16 字段契约 / 元信息 / 两期差分 / CSV BOM 一致")
     return 0
 
 
@@ -378,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
     if code != 0:
         return code
 
-    print("\n[完成] JSON / CSV 字段与前端数据契约（12 字段）完全一致。")
+    print("\n[完成] JSON / CSV 字段与前端数据契约（16 字段）完全一致。")
     return 0
 
 

@@ -234,7 +234,8 @@ def test_export_all_matches_frontend_contract(tmp_path: Path) -> None:
     csv_text = paths["csv"].read_text(encoding="utf-8-sig")
     header = csv_text.splitlines()[0]
     assert header == (
-        "id,title,author,platform,channel,category,tags,wordCount,status,rating,readingCount,publishMonth"
+        "id,title,author,platform,channel,category,tags,wordCount,status,rating,readingCount,"
+        "publishMonth,subscriptions,monthlyTickets,region,bookUrl"
     )
     assert "末世|生存|群像" in csv_text
     assert paths["csv"].read_bytes().startswith(b"\xef\xbb\xbf")
@@ -416,6 +417,10 @@ def test_cli_run_csv_import(capsys, tmp_path: Path) -> None:
             "rating",
             "readingCount",
             "publishMonth",
+            "subscriptions",
+            "monthlyTickets",
+            "region",
+            "bookUrl",
         }
         for record in payload
     )

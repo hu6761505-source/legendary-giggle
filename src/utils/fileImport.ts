@@ -7,6 +7,14 @@ import type {
   Platform,
   SortKey,
 } from '../types/novel';
+import {
+  buildBookUrl,
+  defaultRegion,
+  ensureBookUrl,
+  estimateMonthlyTickets,
+  estimateSubscriptions,
+  normalizeProvince,
+} from './derive';
 
 export const CSV_HEADERS: Array<keyof Novel> = [
   'id',
@@ -21,6 +29,10 @@ export const CSV_HEADERS: Array<keyof Novel> = [
   'rating',
   'readingCount',
   'publishMonth',
+  'subscriptions',
+  'monthlyTickets',
+  'region',
+  'bookUrl',
 ];
 
 const HEADER_ALIASES: Record<string, keyof Novel> = {
@@ -73,6 +85,30 @@ const HEADER_ALIASES: Record<string, keyof Novel> = {
   上架月份: 'publishMonth',
   上架时间: 'publishMonth',
   月份: 'publishMonth',
+  subscriptions: 'subscriptions',
+  subscribers: 'subscriptions',
+  订阅: 'subscriptions',
+  订阅人数: 'subscriptions',
+  订阅数: 'subscriptions',
+  monthlytickets: 'monthlyTickets',
+  tickets: 'monthlyTickets',
+  月票: 'monthlyTickets',
+  月票数: 'monthlyTickets',
+  region: 'region',
+  province: 'region',
+  area: 'region',
+  地域: 'region',
+  省份: 'region',
+  地区: 'region',
+  所属地域: 'region',
+  受众地域: 'region',
+  bookurl: 'bookUrl',
+  booklink: 'bookUrl',
+  url: 'bookUrl',
+  link: 'bookUrl',
+  链接: 'bookUrl',
+  作品链接: 'bookUrl',
+  详情页: 'bookUrl',
 };
 
 const CATEGORY_ALIASES: Record<string, Category> = {
@@ -300,6 +336,11 @@ function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
   const providedId = textOf(raw.id);
   const id = providedId || stableNovelId(platform, title, author);
 
+  // ---- 新增字段兼容层：旧版 12 字段数据按确定性规则补齐，绝不报错 ----
+  const seed = `${title}|${author}`;
+  const subscriptionsRaw = toNumber(raw.subscriptions);
+  const ticketsRaw = toNumber(raw.monthlyTickets);
+
   return {
     novel: {
       id,
@@ -314,6 +355,16 @@ function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
       rating: Math.round(rating * 10) / 10,
       readingCount: Math.round(readingCount),
       publishMonth,
+      subscriptions:
+        subscriptionsRaw === null
+          ? estimateSubscriptions(readingCount, rating, seed)
+          : Math.min(350_000, Math.max(1_000, Math.round(subscriptionsRaw))),
+      monthlyTickets:
+        ticketsRaw === null
+          ? estimateMonthlyTickets(readingCount, rating, category, seed)
+          : Math.min(180_000, Math.max(500, Math.round(ticketsRaw))),
+      region: normalizeProvince(textOf(raw.region)) ?? defaultRegion(seed),
+      bookUrl: ensureBookUrl(textOf(raw.bookUrl), platform, title),
     },
   };
 }
@@ -525,6 +576,10 @@ const SAMPLE_NOVELS: Novel[] = [
     rating: 8.7,
     readingCount: 386000,
     publishMonth: '2026-01',
+    subscriptions: 68400,
+    monthlyTickets: 32500,
+    region: '广东省',
+    bookUrl: buildBookUrl('番茄小说', '星海拾荒者'),
   },
   {
     id: stableNovelId('晋江文学城', '长安食肆手札', '市井烟火'),
@@ -539,6 +594,10 @@ const SAMPLE_NOVELS: Novel[] = [
     rating: 9.1,
     readingCount: 254000,
     publishMonth: '2026-02',
+    subscriptions: 41800,
+    monthlyTickets: 18600,
+    region: '江苏省',
+    bookUrl: buildBookUrl('晋江文学城', '长安食肆手札'),
   },
   {
     id: stableNovelId('起点中文网', '我的系统只卖假货', '快乐星球'),
@@ -553,6 +612,10 @@ const SAMPLE_NOVELS: Novel[] = [
     rating: 8.4,
     readingCount: 712000,
     publishMonth: '2026-03',
+    subscriptions: 148000,
+    monthlyTickets: 76200,
+    region: '北京市',
+    bookUrl: buildBookUrl('起点中文网', '我的系统只卖假货'),
   },
 ];
 

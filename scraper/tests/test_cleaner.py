@@ -227,6 +227,10 @@ def test_csv_and_json_export_contract(tmp_path) -> None:
         "rating",
         "readingCount",
         "publishMonth",
+        "subscriptions",
+        "monthlyTickets",
+        "region",
+        "bookUrl",
     }
     verify_export(json_path, expected=1)
 

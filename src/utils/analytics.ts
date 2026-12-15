@@ -1,4 +1,5 @@
-import type { FilterState, Novel, NovelStatus, Platform } from '../types/novel';
+import type { FilterState, MetricKey, MonthRange, Novel, NovelStatus, Platform } from '../types/novel';
+import { normalizeProvince } from './derive';
 
 /* ------------------------------------------------------------------ */
 /* 通用聚合工具                                                        */
@@ -29,6 +30,20 @@ export function formatReading(value: number): string {
   return String(Math.round(value));
 }
 
+/** 核心度量取数（热度 / 订阅人数 / 月票数）。 */
+export function metricOf(novel: Novel, metric: MetricKey): number {
+  return novel[metric];
+}
+
+/** 度量数值展示：统一使用「万」缩写，与表格 / Tooltip 口径一致。 */
+export function formatMetric(value: number, _metric: MetricKey = 'readingCount'): string {
+  return formatReading(value);
+}
+
+export function metricUnit(metric: MetricKey): string {
+  return metric === 'monthlyTickets' ? '票' : '人';
+}
+
 export function formatPercent(value: number, digits = 1): string {
   return `${value.toFixed(digits)}%`;
 }
@@ -54,6 +69,7 @@ export const ALL_FILTERS: FilterState = {
   channel: 'all',
   category: 'all',
   status: 'all',
+  region: 'all',
 };
 
 export function countActiveFilters(filters: FilterState): number {
@@ -67,6 +83,7 @@ export function filterNovels(novels: Novel[], filters: FilterState): Novel[] {
     if (filters.channel !== 'all' && novel.channel !== filters.channel) return false;
     if (filters.category !== 'all' && novel.category !== filters.category) return false;
     if (filters.status !== 'all' && novel.status !== filters.status) return false;
+    if (filters.region !== 'all' && normalizeProvince(novel.region) !== filters.region) return false;
     return true;
   });
 }
@@ -79,6 +96,8 @@ export interface TopCategoryInfo {
   name: string;
   count: number;
   avgReading: number;
+  avgSubscriptions: number;
+  avgMonthlyTickets: number;
   share: number;
 }
 
@@ -89,6 +108,8 @@ export interface KpiSummary {
   avgRating: number;
   avgWordCount: number;
   totalReading: number;
+  totalSubscriptions: number;
+  totalMonthlyTickets: number;
   finishRate: number;
   topCategory: TopCategoryInfo | null;
 }
@@ -96,6 +117,7 @@ export interface KpiSummary {
 export function computeKpis(filtered: Novel[], all: Novel[]): KpiSummary {
   const stats = computeCategoryStats(filtered);
   const top = [...stats].sort((a, b) => b.count - a.count)[0];
+  const sum = (key: MetricKey) => filtered.reduce((total, novel) => total + novel[key], 0);
 
   return {
     total: filtered.length,
@@ -103,7 +125,9 @@ export function computeKpis(filtered: Novel[], all: Novel[]): KpiSummary {
     share: all.length === 0 ? 0 : round1((filtered.length / all.length) * 100),
     avgRating: round1(mean(filtered.map((n) => n.rating))),
     avgWordCount: round1(mean(filtered.map((n) => n.wordCount))),
-    totalReading: filtered.reduce((sum, n) => sum + n.readingCount, 0),
+    totalReading: sum('readingCount'),
+    totalSubscriptions: sum('subscriptions'),
+    totalMonthlyTickets: sum('monthlyTickets'),
     finishRate:
       filtered.length === 0
         ? 0
@@ -113,6 +137,8 @@ export function computeKpis(filtered: Novel[], all: Novel[]): KpiSummary {
           name: top.category,
           count: top.count,
           avgReading: top.avgReading,
+          avgSubscriptions: top.avgSubscriptions,
+          avgMonthlyTickets: top.avgMonthlyTickets,
           share: top.share,
         }
       : null,
@@ -127,6 +153,11 @@ export interface CategoryStat {
   category: string;
   count: number;
   avgReading: number;
+  avgSubscriptions: number;
+  avgMonthlyTickets: number;
+  totalReading: number;
+  totalSubscriptions: number;
+  totalMonthlyTickets: number;
   avgRating: number;
   finishedRate: number;
   share: number;
@@ -147,11 +178,23 @@ export function computeCategoryStats(novels: Novel[]): CategoryStat[] {
       category,
       count: list.length,
       avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+      avgSubscriptions: Math.round(mean(list.map((n) => n.subscriptions))),
+      avgMonthlyTickets: Math.round(mean(list.map((n) => n.monthlyTickets))),
+      totalReading: list.reduce((sum, n) => sum + n.readingCount, 0),
+      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
+      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
       avgRating: round1(mean(list.map((n) => n.rating))),
       finishedRate: round1((list.filter((n) => n.status === '已完结').length / list.length) * 100),
       share: round1((list.length / total) * 100),
     }))
     .sort((a, b) => b.count - a.count);
+}
+
+/** 题材维度按当前度量聚合（柱状图使用）。 */
+export function categoryMetricValue(stat: CategoryStat, metric: MetricKey): number {
+  if (metric === 'subscriptions') return stat.totalSubscriptions;
+  if (metric === 'monthlyTickets') return stat.totalMonthlyTickets;
+  return stat.totalReading;
 }
 
 /* ------------------------------------------------------------------ */
@@ -205,11 +248,24 @@ export interface MonthlyPoint {
   label: string;
   newCount: number;
   avgReading: number;
+  avgSubscriptions: number;
+  avgMonthlyTickets: number;
+  totalSubscriptions: number;
+  totalMonthlyTickets: number;
   avgRating: number;
 }
 
-/** 以数据中的最新月份为终点，向前回溯 12 个月。 */
-export function computeMonthlyTrend(novels: Novel[]): MonthlyPoint[] {
+/**
+ * 月度趋势：
+ * - 传入 `range` 时严格按用户选择的时间段（含端点）逐月展开，空月份补 0；
+ * - 未传时以数据中的最新月份为终点，向前回溯 12 个月。
+ */
+export function computeMonthlyTrend(novels: Novel[], range?: MonthRange | null): MonthlyPoint[] {
+  if (range && range.from && range.to) {
+    if (novels.length === 0 && monthsBetween(range.from, range.to) <= 0) return [];
+    return buildMonthlySeries(novels, listMonths(range.from, range.to));
+  }
+
   if (novels.length === 0) return [];
 
   const months = novels
@@ -218,8 +274,10 @@ export function computeMonthlyTrend(novels: Novel[]): MonthlyPoint[] {
     .sort();
 
   const anchor = months.length > 0 ? months[months.length - 1] : currentMonth();
-  const keys = trailingMonths(anchor, 12);
+  return buildMonthlySeries(novels, trailingMonths(anchor, 12));
+}
 
+function buildMonthlySeries(novels: Novel[], keys: string[]): MonthlyPoint[] {
   const buckets = new Map<string, Novel[]>();
   for (const novel of novels) {
     const list = buckets.get(novel.publishMonth);
@@ -234,14 +292,77 @@ export function computeMonthlyTrend(novels: Novel[]): MonthlyPoint[] {
       label: formatMonthLabel(month),
       newCount: list.length,
       avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+      avgSubscriptions: Math.round(mean(list.map((n) => n.subscriptions))),
+      avgMonthlyTickets: Math.round(mean(list.map((n) => n.monthlyTickets))),
+      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
+      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
       avgRating: round1(mean(list.map((n) => n.rating))),
     };
   });
 }
 
-function currentMonth(): string {
+/* ------------------------------------------------------------------ */
+/* 时间段工具                                                          */
+/* ------------------------------------------------------------------ */
+
+export function currentMonth(): string {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** 数据集上架月份区间（用于生成时间段选择器选项）。 */
+export function datasetMonthBounds(novels: Novel[]): MonthRange {
+  const months = novels
+    .map((n) => n.publishMonth)
+    .filter((m) => /^\d{4}-\d{2}$/.test(m))
+    .sort();
+  if (months.length === 0) {
+    const now = currentMonth();
+    return { from: now, to: now };
+  }
+  return { from: months[0], to: months[months.length - 1] };
+}
+
+/** 计算两个月份之间的月数差（to - from，可为负）。 */
+export function monthsBetween(from: string, to: string): number {
+  const [fromYear, fromMonth] = from.split('-').map(Number);
+  const [toYear, toMonth] = to.split('-').map(Number);
+  if ([fromYear, fromMonth, toYear, toMonth].some((value) => !Number.isFinite(value))) return 0;
+  return (toYear - fromYear) * 12 + (toMonth - fromMonth);
+}
+
+/** 月份偏移，offset 可为负。 */
+export function shiftMonth(month: string, offset: number): string {
+  const [year, monthNumber] = month.split('-').map(Number);
+  const date = new Date(year, monthNumber - 1 + offset, 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** 展开 [from, to] 之间的全部月份（含端点）。 */
+export function listMonths(from: string, to: string): string[] {
+  const span = monthsBetween(from, to);
+  if (span < 0) return [from];
+  return Array.from({ length: span + 1 }, (_, index) => shiftMonth(from, index));
+}
+
+/**
+ * 时间段预设：全部 / 近 3 / 6 / 12 个月。
+ * 锚点取数据集最新上架月份，保证演示时始终有数据。
+ */
+export type MonthPresetKey = 'all' | '3m' | '6m' | '12m';
+
+export const MONTH_PRESETS: Array<{ key: MonthPresetKey; label: string }> = [
+  { key: 'all', label: '全部' },
+  { key: '3m', label: '近 3 个月' },
+  { key: '6m', label: '近 6 个月' },
+  { key: '12m', label: '近 12 个月' },
+];
+
+export function presetMonthRange(preset: MonthPresetKey, bounds: MonthRange): MonthRange {
+  if (preset === 'all') return { ...bounds };
+  const span = preset === '3m' ? 3 : preset === '6m' ? 6 : 12;
+  const from = shiftMonth(bounds.to, -(span - 1));
+  return { from: from < bounds.from ? bounds.from : from, to: bounds.to };
 }
 
 function trailingMonths(anchor: string, count: number): string[] {
@@ -252,6 +373,95 @@ function trailingMonths(anchor: string, count: number): string[] {
     keys.push(`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`);
   }
   return keys;
+}
+
+/* ------------------------------------------------------------------ */
+/* 中国地图：省级行政区聚合                                            */
+/* ------------------------------------------------------------------ */
+
+export interface RegionStat {
+  /** 省级行政区规范全称 */
+  name: string;
+  count: number;
+  totalReading: number;
+  totalSubscriptions: number;
+  totalMonthlyTickets: number;
+  /** 当前度量下的代表作品 */
+  topNovel: { title: string; author: string; value: number } | null;
+}
+
+export function computeRegionStats(novels: Novel[], metric: MetricKey): RegionStat[] {
+  const buckets = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    const name = normalizeProvince(novel.region);
+    if (!name) continue;
+    const list = buckets.get(name);
+    if (list) list.push(novel);
+    else buckets.set(name, [novel]);
+  }
+
+  return Array.from(buckets.entries()).map(([name, list]) => {
+    const top = [...list].sort((a, b) => b[metric] - a[metric])[0];
+    return {
+      name,
+      count: list.length,
+      totalReading: list.reduce((sum, n) => sum + n.readingCount, 0),
+      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
+      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
+      topNovel: top ? { title: top.title, author: top.author, value: top[metric] } : null,
+    };
+  });
+}
+
+export function regionMetricValue(stat: RegionStat, metric: MetricKey): number {
+  if (metric === 'subscriptions') return stat.totalSubscriptions;
+  if (metric === 'monthlyTickets') return stat.totalMonthlyTickets;
+  return stat.totalReading;
+}
+
+/* ------------------------------------------------------------------ */
+/* 环形饼图：题材 / 频道 / 连载状态占比                                  */
+/* ------------------------------------------------------------------ */
+
+export type ShareDimension = 'category' | 'channel' | 'status';
+
+export const SHARE_DIMENSIONS: Array<{ key: ShareDimension; label: string }> = [
+  { key: 'category', label: '题材占比' },
+  { key: 'channel', label: '频道占比' },
+  { key: 'status', label: '连载状态占比' },
+];
+
+export interface ShareSlice {
+  name: string;
+  count: number;
+  share: number;
+  totalReading: number;
+  totalSubscriptions: number;
+  totalMonthlyTickets: number;
+}
+
+export function computeShareStats(novels: Novel[], dimension: ShareDimension): ShareSlice[] {
+  const buckets = new Map<string, Novel[]>();
+  for (const novel of novels) {
+    const key =
+      dimension === 'category' ? novel.category : dimension === 'channel' ? novel.channel : novel.status;
+    const list = buckets.get(key);
+    if (list) list.push(novel);
+    else buckets.set(key, [novel]);
+  }
+
+  const total = novels.length || 1;
+
+  return Array.from(buckets.entries())
+    .map(([name, list]) => ({
+      name,
+      count: list.length,
+      share: round1((list.length / total) * 100),
+      totalReading: list.reduce((sum, n) => sum + n.readingCount, 0),
+      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
+      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
+    }))
+    .sort((a, b) => b.count - a.count);
 }
 
 /* ------------------------------------------------------------------ */
@@ -695,6 +905,8 @@ export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketIns
           name: categoryStats[0].category,
           count: categoryStats[0].count,
           avgReading: categoryStats[0].avgReading,
+          avgSubscriptions: categoryStats[0].avgSubscriptions,
+          avgMonthlyTickets: categoryStats[0].avgMonthlyTickets,
           share: categoryStats[0].share,
         }
       : null,
@@ -725,6 +937,7 @@ export function describeScope(filters: FilterState, count: number): string {
   if (filters.channel !== 'all') parts.push(filters.channel as string);
   if (filters.category !== 'all') parts.push(filters.category as string);
   if (filters.status !== 'all') parts.push(filters.status as string);
+  if (filters.region !== 'all') parts.push(filters.region as string);
   if (parts.length === 0) parts.push('全量数据');
   return `${parts.join(' · ')} · 共 ${count} 本作品`;
 }

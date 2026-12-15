@@ -4,8 +4,11 @@ import {
   BookOpen,
   CalendarDays,
   Flame,
+  MapPin,
   Star,
+  Ticket,
   TrendingUp,
+  Users,
   X,
   Zap,
 } from 'lucide-react';
@@ -131,6 +134,9 @@ export function NovelDetailModal({ novel, allNovels, onClose }: NovelDetailModal
   const stats = [
     { label: '站内评分', value: novel.rating.toFixed(1), icon: Star },
     { label: '在读人数', value: formatReading(novel.readingCount), icon: TrendingUp },
+    { label: '订阅人数', value: formatReading(novel.subscriptions), icon: Users },
+    { label: '月票数', value: formatReading(novel.monthlyTickets), icon: Ticket },
+    { label: '所属地域', value: novel.region, icon: MapPin },
     { label: '字数体量', value: `${novel.wordCount.toFixed(1)} 万`, icon: BookOpen },
     { label: '上架月份', value: novel.publishMonth, icon: CalendarDays },
   ];
@@ -155,17 +161,29 @@ export function NovelDetailModal({ novel, allNovels, onClose }: NovelDetailModal
               《{novel.title}》
             </h2>
             <p className="mt-0.5 text-xs text-ink-500">
-              {novel.author} · {novel.publishMonth} 上架
+              {novel.author} · {novel.publishMonth} 上架 · {novel.platform}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="关闭详情"
-            className="shrink-0 rounded-md p-1.5 text-ink-500 transition-colors hover:bg-slate-100 hover:text-ink-900"
-          >
-            <X size={18} />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <a
+              href={novel.bookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="前往起点/平台查看"
+              className="inline-flex items-center gap-1 rounded-lg border border-ink-900/10 bg-ink-900 px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-ink-700 sm:text-xs"
+            >
+              前往原站查看
+              <ArrowUpRight size={12} />
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="关闭详情"
+              className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-slate-100 hover:text-ink-900"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </header>
 
         <div className="scroll-thin flex-1 overflow-y-auto px-4 py-4 sm:px-6">
@@ -206,7 +224,9 @@ export function NovelDetailModal({ novel, allNovels, onClose }: NovelDetailModal
                     <Icon size={12} />
                     {item.label}
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-ink-900">{item.value}</p>
+                  <p className="mt-1 truncate text-sm font-semibold text-ink-900" title={item.value}>
+                    {item.value}
+                  </p>
                 </div>
               );
             })}

@@ -26,7 +26,7 @@ export type Category =
 
 export type NovelStatus = '连载中' | '已完结';
 
-/** 12 个字段，严禁增删或改名。 */
+/** 16 个字段，严禁增删或改名。 */
 export interface Novel {
   id: string;
   title: string;
@@ -44,6 +44,36 @@ export interface Novel {
   readingCount: number;
   /** YYYY-MM */
   publishMonth: string;
+  /** 订阅人数（起点站内订阅口径），1000 - 350000 */
+  subscriptions: number;
+  /** 月票数（月度月票口径），500 - 180000 */
+  monthlyTickets: number;
+  /** 热门受众 / 作者所属省级行政区规范全称，如「广东省」 */
+  region: string;
+  /** 作品外链（平台官网搜索 / 详情页），保证可直接打开 */
+  bookUrl: string;
+}
+
+/** 全局核心度量维度：KPI / 柱状图 / 折线图 / 地图 / 明细表同步切换。 */
+export type MetricKey = 'readingCount' | 'subscriptions' | 'monthlyTickets';
+
+export interface MetricOption {
+  key: MetricKey;
+  label: string;
+  short: string;
+  unit: string;
+}
+
+export const METRIC_OPTIONS: MetricOption[] = [
+  { key: 'readingCount', label: '综合热度', short: '热度', unit: '人' },
+  { key: 'subscriptions', label: '订阅人数', short: '订阅', unit: '人' },
+  { key: 'monthlyTickets', label: '月票数', short: '月票', unit: '票' },
+];
+
+/** 时间段筛选（含端点，YYYY-MM）。 */
+export interface MonthRange {
+  from: string;
+  to: string;
 }
 
 export const PLATFORMS: Platform[] = ['番茄小说', '起点中文网', '晋江文学城', '七猫免费小说'];
@@ -70,9 +100,17 @@ export interface FilterState {
   channel: Channel | 'all';
   category: Category | 'all';
   status: NovelStatus | 'all';
+  /** 省级行政区规范全称；'all' 表示全国 */
+  region: string | 'all';
 }
 
-export type SortKey = 'rating' | 'readingCount' | 'wordCount' | 'efficiency';
+export type SortKey =
+  | 'rating'
+  | 'readingCount'
+  | 'subscriptions'
+  | 'monthlyTickets'
+  | 'wordCount'
+  | 'efficiency';
 
 export interface SortConfig {
   key: SortKey;
@@ -205,4 +243,8 @@ export const NOVEL_FIELD_LABELS: Record<keyof Novel, string> = {
   rating: '评分',
   readingCount: '在读人数',
   publishMonth: '上架月份',
+  subscriptions: '订阅人数',
+  monthlyTickets: '月票数',
+  region: '所属地域',
+  bookUrl: '作品链接',
 };

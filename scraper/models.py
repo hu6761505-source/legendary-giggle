@@ -1,4 +1,4 @@
-"""Pydantic 数据校验模型：与前端 `src/types/novel.ts` 的 12 字段契约严格对齐。"""
+"""Pydantic 数据校验模型：与前端 `src/types/novel.ts` 的 16 字段契约严格对齐。"""
 
 from __future__ import annotations
 
@@ -7,6 +7,14 @@ from typing import Annotated, Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic.alias_generators import to_camel
+
+from .derive import (
+    default_region,
+    ensure_book_url,
+    estimate_monthly_tickets,
+    estimate_subscriptions,
+    normalize_province,
+)
 
 Category = Literal[
     "玄幻",
@@ -35,6 +43,10 @@ DATASET_FIELDS: tuple[str, ...] = (
     "rating",
     "readingCount",
     "publishMonth",
+    "subscriptions",
+    "monthlyTickets",
+    "region",
+    "bookUrl",
 )
 
 _BASE36 = "0123456789abcdefghijklmnopqrstuvwxyz"
@@ -63,7 +75,7 @@ def stable_novel_id(platform: str, title: str, author: str) -> str:
 
 
 class NovelRecord(BaseModel):
-    """12 字段契约模型（导出时使用 camelCase 别名）。"""
+    """16 字段契约模型（导出时使用 camelCase 别名）。"""
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +96,11 @@ class NovelRecord(BaseModel):
     rating: Annotated[float, Field(ge=6.5, le=9.8)]
     reading_count: Annotated[int, Field(ge=5_000, le=1_200_000)]
     publish_month: str
+    # 新增字段：缺失时按确定性规则补全（旧版 12 字段数据同样可直接通过）
+    subscriptions: Optional[int] = None
+    monthly_tickets: Optional[int] = None
+    region: str = ""
+    book_url: str = ""
 
     # ---------------------------------------------------------------- 字段清洗
 
@@ -156,6 +173,24 @@ class NovelRecord(BaseModel):
             raise ValueError("publishMonth 必须为 YYYY-MM 格式")
         return cleaned
 
+    @field_validator("subscriptions", "monthly_tickets", mode="before")
+    @classmethod
+    def _coerce_optional_count(cls, value: object) -> object:
+        """容错解析新增计数字段：空值 / 脏值统一返回 None，交由模型级补全。"""
+        if value is None or isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return int(value)
+        text = str(value).replace(",", "").replace("，", "").strip()
+        if not text or text.lower() in {"暂无", "暂无数据", "无", "-", "--", "n/a", "na", "null", "none"}:
+            return None
+        try:
+            if text.endswith("万"):
+                return int(float(text[:-1]) * 10_000)
+            return int(float(text))
+        except ValueError:
+            return None
+
     # ---------------------------------------------------------------- 模型级约束
 
     @model_validator(mode="after")
@@ -172,6 +207,23 @@ class NovelRecord(BaseModel):
                 if len(tags) >= 2:
                     break
         self.tags = tags[:4]
+
+        # 新增字段：缺失按确定性规则补全，越界自动收敛到合法区间
+        seed = f"{self.title}|{self.author}"
+        subscriptions = self.subscriptions
+        self.subscriptions = (
+            estimate_subscriptions(self.reading_count, self.rating, seed)
+            if subscriptions is None
+            else min(350_000, max(1_000, subscriptions))
+        )
+        tickets = self.monthly_tickets
+        self.monthly_tickets = (
+            estimate_monthly_tickets(self.reading_count, self.rating, self.category, seed)
+            if tickets is None
+            else min(180_000, max(500, tickets))
+        )
+        self.region = normalize_province(self.region) or default_region(seed)
+        self.book_url = ensure_book_url(self.book_url, self.platform, self.title)
         return self
 
     # ---------------------------------------------------------------- 序列化
@@ -220,6 +272,10 @@ class RawNovelDraft(BaseModel):
     rating: Any = None
     reading_count: Any = None
     publish_month: Any = ""
+    subscriptions: Any = None
+    monthly_tickets: Any = None
+    region: Any = ""
+    book_url: Any = ""
     source_id: str = ""
 
     @classmethod

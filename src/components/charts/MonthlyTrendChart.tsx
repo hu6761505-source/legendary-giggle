@@ -5,34 +5,56 @@ import type { EChartsOption } from 'echarts';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
+import type { MetricKey, MonthRange } from '../../types/novel';
 import type { MonthlyPoint } from '../../utils/analytics';
 import { formatReading } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface MonthlyTrendChartProps {
   data: MonthlyPoint[];
+  metric: MetricKey;
+  range: MonthRange;
   chartRef: RefObject<EChartHandle>;
 }
 
-export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
+const SERIES_COLORS = {
+  reading: '#ef4444',
+  subscriptions: '#334155',
+  tickets: '#0e7490',
+};
+
+export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTrendChartProps) {
   const isMobile = useIsMobile();
+
   const option = useMemo<EChartsOption>(() => {
     const labels = data.map((point) => point.label);
     const counts = data.map((point) => point.newCount);
-    const heat = data.map((point) => (point.newCount === 0 ? null : point.avgReading));
+    const nullIfEmpty = (value: number, count: number) => (count === 0 ? null : value);
+    const heat = data.map((point) => nullIfEmpty(point.avgReading, point.newCount));
+    const subscriptions = data.map((point) => nullIfEmpty(point.avgSubscriptions, point.newCount));
+    const tickets = data.map((point) => nullIfEmpty(point.avgMonthlyTickets, point.newCount));
+
+    const legendData = ['新作上架数', '平均热度', '平均订阅人数', '平均月票数'];
+    const seriesOpacity = (key: MetricKey) => (metric === key ? 1 : 0.45);
 
     return {
       animationDuration: 600,
-      grid: { left: 4, right: 4, top: isMobile ? 12 : 36, bottom: isMobile ? 28 : 4, containLabel: true },
+      grid: {
+        left: 4,
+        right: 4,
+        top: isMobile ? 16 : 36,
+        bottom: isMobile ? 62 : 56,
+        containLabel: true,
+      },
       legend: isMobile
         ? {
-            bottom: 0,
+            bottom: 26,
             left: 'center',
             type: 'scroll',
             itemWidth: 10,
             itemHeight: 8,
             textStyle: { color: '#64748b', fontSize: 10 },
-            data: ['新作上架数', '平均热度'],
+            data: legendData,
           }
         : {
             top: 0,
@@ -40,7 +62,7 @@ export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
             itemWidth: 10,
             itemHeight: 8,
             textStyle: { color: '#64748b', fontSize: 11 },
-            data: ['新作上架数', '平均热度'],
+            data: legendData,
           },
       tooltip: {
         trigger: 'axis',
@@ -57,10 +79,13 @@ export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
           const index = list?.[0]?.dataIndex ?? 0;
           const point = data[index];
           if (!point) return '';
+          const dash = (value: number) => (point.newCount === 0 ? '—' : formatReading(value));
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${point.month}</div>`,
             `<div>新作上架：<b>${point.newCount}</b> 本</div>`,
-            `<div>平均热度：<b>${point.newCount === 0 ? '—' : formatReading(point.avgReading)}</b></div>`,
+            `<div>平均热度：<b>${dash(point.avgReading)}</b></div>`,
+            `<div>平均订阅：<b>${dash(point.avgSubscriptions)}</b> 人</div>`,
+            `<div>平均月票：<b>${dash(point.avgMonthlyTickets)}</b> 票</div>`,
             `<div>平均评分：<b>${point.newCount === 0 ? '—' : point.avgRating.toFixed(1)}</b></div>`,
           ].join('');
         },
@@ -80,17 +105,50 @@ export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
       yAxis: [
         {
           type: 'value',
+          name: '作品数',
+          nameTextStyle: { color: '#94a3b8', fontSize: 10 },
           minInterval: 1,
           splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } },
           axisLabel: { color: '#94a3b8', fontSize: 10 },
         },
         {
           type: 'value',
+          name: '均值',
+          nameTextStyle: { color: '#94a3b8', fontSize: 10 },
           splitLine: { show: false },
           axisLabel: {
             color: '#94a3b8',
             fontSize: 10,
             formatter: (value: number) => formatReading(value),
+          },
+        },
+      ],
+      dataZoom: [
+        {
+          type: 'inside',
+          xAxisIndex: 0,
+          start: 0,
+          end: 100,
+          zoomOnMouseWheel: false,
+          moveOnMouseMove: true,
+        },
+        {
+          type: 'slider',
+          xAxisIndex: 0,
+          start: 0,
+          end: 100,
+          height: 16,
+          bottom: 6,
+          borderColor: 'transparent',
+          backgroundColor: '#f1f5f9',
+          fillerColor: 'rgba(51,65,85,0.12)',
+          handleSize: '110%',
+          handleStyle: { color: '#334155' },
+          moveHandleStyle: { color: '#94a3b8' },
+          textStyle: { color: '#94a3b8', fontSize: 9 },
+          dataBackground: {
+            lineStyle: { color: '#cbd5e1' },
+            areaStyle: { color: '#e2e8f0' },
           },
         },
       ],
@@ -103,11 +161,11 @@ export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
           itemStyle: {
             borderRadius: [4, 4, 0, 0],
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: '#475569' },
-              { offset: 1, color: '#94a3b8' },
+              { offset: 0, color: '#94a3b8' },
+              { offset: 1, color: '#e2e8f0' },
             ]),
           },
-          emphasis: { itemStyle: { color: '#0f172a' } },
+          emphasis: { itemStyle: { color: '#64748b' } },
         },
         {
           name: '平均热度',
@@ -118,23 +176,56 @@ export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
           connectNulls: false,
           symbol: 'circle',
           symbolSize: 6,
-          lineStyle: { color: '#ef4444', width: 2.2 },
-          itemStyle: { color: '#ef4444', borderColor: '#ffffff', borderWidth: 1.5 },
+          lineStyle: { color: SERIES_COLORS.reading, width: 2.2, opacity: seriesOpacity('readingCount') },
+          itemStyle: { color: SERIES_COLORS.reading, borderColor: '#ffffff', borderWidth: 1.5 },
           areaStyle: {
+            opacity: metric === 'readingCount' ? 1 : 0,
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(239,68,68,0.18)' },
+              { offset: 0, color: 'rgba(239,68,68,0.16)' },
               { offset: 1, color: 'rgba(239,68,68,0)' },
             ]),
           },
         },
+        {
+          name: '平均订阅人数',
+          type: 'line',
+          yAxisIndex: 1,
+          data: subscriptions,
+          smooth: true,
+          connectNulls: false,
+          symbol: 'circle',
+          symbolSize: 6,
+          lineStyle: {
+            color: SERIES_COLORS.subscriptions,
+            width: 2.2,
+            opacity: seriesOpacity('subscriptions'),
+          },
+          itemStyle: { color: SERIES_COLORS.subscriptions, borderColor: '#ffffff', borderWidth: 1.5 },
+        },
+        {
+          name: '平均月票数',
+          type: 'line',
+          yAxisIndex: 1,
+          data: tickets,
+          smooth: true,
+          connectNulls: false,
+          symbol: 'circle',
+          symbolSize: 6,
+          lineStyle: {
+            color: SERIES_COLORS.tickets,
+            width: 2.2,
+            opacity: seriesOpacity('monthlyTickets'),
+          },
+          itemStyle: { color: SERIES_COLORS.tickets, borderColor: '#ffffff', borderWidth: 1.5 },
+        },
       ],
     };
-  }, [data, isMobile]);
+  }, [data, isMobile, metric]);
 
   return (
     <ChartCard
-      title="近 12 个月新作上架与热度趋势"
-      subtitle="柱状为新作数量，右轴暖红折线为平均在读热度"
+      title="月度趋势：热度 / 订阅 / 月票"
+      subtitle={`${range.from} 至 ${range.to} · 拖动底部滑块可细看任意月份区间`}
       chartRef={chartRef}
       bodyClassName="h-64 sm:h-80"
     >
@@ -143,7 +234,7 @@ export function MonthlyTrendChart({ data, chartRef }: MonthlyTrendChartProps) {
           当前筛选无月度数据
         </div>
       ) : (
-        <EChart ref={chartRef} option={option} ariaLabel="近12个月新作上架与热度趋势组合图" />
+        <EChart ref={chartRef} option={option} ariaLabel="月度热度、订阅人数与月票趋势组合图" />
       )}
     </ChartCard>
   );

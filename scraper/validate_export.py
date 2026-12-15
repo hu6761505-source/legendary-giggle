@@ -1,4 +1,4 @@
-"""导出质量门禁：校验 12 字段契约、数值范围、元信息与两期差分一致性。
+"""导出质量门禁：校验 16 字段契约、数值范围、元信息与两期差分一致性。
 
 独立可执行（CI 使用）：
     python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
@@ -16,7 +16,10 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .config import EXPORTED_DIR, FRONTEND_DATA_DIR, MIN_EXPORT_RECORDS
+from .derive import PROVINCES
 from .models import DATASET_FIELDS
+
+_PROVINCES = set(PROVINCES)
 
 _MONTH_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 _CATEGORIES = {
@@ -99,6 +102,14 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             errors.append(f"{prefix}：readingCount 超出 5,000-1,200,000")
         if not isinstance(row["publishMonth"], str) or not _MONTH_PATTERN.match(row["publishMonth"]):
             errors.append(f"{prefix}：publishMonth 需为 YYYY-MM")
+        if not _is_number(row["subscriptions"]) or not 1_000 <= row["subscriptions"] <= 350_000:
+            errors.append(f"{prefix}：subscriptions 超出 1,000-350,000")
+        if not _is_number(row["monthlyTickets"]) or not 500 <= row["monthlyTickets"] <= 180_000:
+            errors.append(f"{prefix}：monthlyTickets 超出 500-180,000")
+        if not isinstance(row["region"], str) or row["region"] not in _PROVINCES:
+            errors.append(f"{prefix}：region「{row['region']}」不是省级行政区规范全称")
+        if not isinstance(row["bookUrl"], str) or not row["bookUrl"].startswith(("http://", "https://")):
+            errors.append(f"{prefix}：bookUrl 需为 http/https 链接")
 
     return errors
 
@@ -333,7 +344,7 @@ def validate_export_dir(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scraper.validate_export",
-        description="校验导出数据是否满足 12 字段契约、元信息、两期差分与前端一致性",
+        description="校验导出数据是否满足 16 字段契约、元信息、两期差分与前端一致性",
     )
     parser.add_argument("--dir", type=Path, default=EXPORTED_DIR, help="导出目录")
     parser.add_argument("--min-records", type=int, default=MIN_EXPORT_RECORDS, help="最少记录数")

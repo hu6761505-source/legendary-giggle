@@ -187,6 +187,10 @@ jobs:
               if [ -f "datasets/novel_ranking_jjwxc.csv" ]; then
                 inputs+=(--input "datasets/novel_ranking_jjwxc.csv")
               fi
+              # 起点真实榜单数据集（起点为作品数最多的主力平台）
+              if [ -f "datasets/novel_ranking_qidian.csv" ]; then
+                inputs+=(--input "datasets/novel_ranking_qidian.csv")
+              fi
               python -m scraper.main run \
                 --source third_party_csv \
                 "${inputs[@]}" \

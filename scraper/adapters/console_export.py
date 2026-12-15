@@ -5,7 +5,7 @@
 `novels_<平台>_<YYYY-MM-DD>.csv`，再交给本适配器纳入正式三层管道。
 
 约定：
-- 表头即 12 字段契约（tags 用 `|` 连接），同时兼容第三方表头别名与 `--column-map`；
+- 表头即 16 字段契约（tags 用 `|` 连接），同时兼容第三方表头别名与 `--column-map`；
 - 平台名取值优先级：`platform` 列 → `--default-platform` → 文件名中的平台名；
 - 原始文件原样落盘到 `raw/console_export/<timestamp>/`，解析完全离线，
   可随时 `process --raw-dirs` 重跑；
@@ -135,7 +135,7 @@ class ConsoleExportAdapter(BaseSourceAdapter):
 
         if not drafts:
             raise ValueError(
-                f"未从 {target.name} 解析出作品行，请确认表头为 12 字段契约或传入 --column-map"
+                f"未从 {target.name} 解析出作品行，请确认表头为契约字段或传入 --column-map"
             )
         return drafts
 

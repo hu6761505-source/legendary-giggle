@@ -231,6 +231,10 @@ COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
         "发布时间",
         "月份",
     ),
+    "subscriptions": ("subscriptions", "subscribers", "订阅", "订阅人数", "订阅数"),
+    "monthlyTickets": ("monthlytickets", "monthly_tickets", "tickets", "月票", "月票数"),
+    "region": ("region", "province", "area", "地域", "省份", "地区", "所属地域", "受众地域"),
+    "bookUrl": ("bookurl", "book_url", "booklink", "url", "link", "链接", "作品链接", "详情页"),
 }
 
 # 第三方数据集常见平台名归一化

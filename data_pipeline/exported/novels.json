@@ -15,7 +15,11 @@
     "status": "连载中",
     "rating": 9.6,
     "readingCount": 5000,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 1330,
+    "monthlyTickets": 590,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/so/%E9%9B%AA%E5%A4%9C%E5%B1%B1%E7%A5%9E%E5%BA%99.html"
   },
   {
     "id": "nv_1p2ehl3",
@@ -33,7 +37,11 @@
     "status": "连载中",
     "rating": 8.0,
     "readingCount": 5000,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%AD%A6%E7%94%9F%E4%BC%9A%E9%95%BF%E7%9A%84%E7%A7%98%E5%AF%86%E7%88%B1%E5%A5%BD"
   },
   {
     "id": "nv_15s274k",
@@ -51,7 +59,11 @@
     "status": "连载中",
     "rating": 7.2,
     "readingCount": 5000,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8D%97%E6%B8%A1"
   },
   {
     "id": "nv_lcki75",
@@ -69,7 +81,11 @@
     "status": "已完结",
     "rating": 8.4,
     "readingCount": 5326,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 1150,
+    "monthlyTickets": 500,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%95%9C%E7%95%8C%E5%9B%9E%E5%BB%8A"
   },
   {
     "id": "nv_13jcvxw",
@@ -87,7 +103,11 @@
     "status": "已完结",
     "rating": 8.4,
     "readingCount": 5427,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1160,
+    "monthlyTickets": 500,
+    "region": "重庆市",
+    "bookUrl": "https://fanqienovel.com/search/%E6%97%A0%E9%99%90%E6%81%90%E6%80%96%E7%9B%B4%E6%92%AD"
   },
   {
     "id": "nv_ybhqfd",
@@ -105,7 +125,11 @@
     "status": "连载中",
     "rating": 8.8,
     "readingCount": 5523,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 1280,
+    "monthlyTickets": 600,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E9%93%81%E8%A1%80%E5%A4%A7%E7%A7%A6"
   },
   {
     "id": "nv_30qrza",
@@ -123,7 +147,11 @@
     "status": "已完结",
     "rating": 7.1,
     "readingCount": 5548,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "河南省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E7%99%BE%E9%AC%BC%E5%A4%9C%E8%A1%8C%E5%88%97%E8%BD%A6"
   },
   {
     "id": "nv_1ctfzte",
@@ -141,7 +169,11 @@
     "status": "已完结",
     "rating": 9.6,
     "readingCount": 5786,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 1530,
+    "monthlyTickets": 700,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%8F%B7%E7%A0%81%E5%B7%B2%E5%81%9C%E6%9C%BA"
   },
   {
     "id": "nv_9i2oz2",
@@ -159,7 +191,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6070,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 1040,
+    "monthlyTickets": 500,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%B5%81%E6%B5%AA%E7%9A%84%E5%85%BD%E5%8C%BB"
   },
   {
     "id": "nv_tj8w4p",
@@ -177,7 +213,11 @@
     "status": "连载中",
     "rating": 8.2,
     "readingCount": 6139,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 1190,
+    "monthlyTickets": 560,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/so/%E6%B1%89%E6%9C%AB%E7%83%BD%E7%83%9F.html"
   },
   {
     "id": "nv_nd89by",
@@ -195,7 +235,11 @@
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 6297,
-    "publishMonth": "2026-05"
+    "publishMonth": "2026-05",
+    "subscriptions": 1320,
+    "monthlyTickets": 500,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%86%B7%E5%AE%AB%E7%BE%8E%E4%BA%BA%E7%BF%BB%E8%BA%AB%E8%AE%B0"
   },
   {
     "id": "nv_1g1v08p",
@@ -213,7 +257,11 @@
     "status": "连载中",
     "rating": 7.9,
     "readingCount": 6335,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 1130,
+    "monthlyTickets": 500,
+    "region": "河南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%96%E5%AD%90%E5%A6%83%E4%BB%8A%E5%A4%A9%E4%B9%9F%E5%9C%A8%E8%A3%85%E5%82%BB"
   },
   {
     "id": "nv_195kaii",
@@ -231,7 +279,11 @@
     "status": "连载中",
     "rating": 9.3,
     "readingCount": 6337,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 1600,
+    "monthlyTickets": 690,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/search/%E8%BD%AE%E5%9B%9E%E4%B9%90%E5%9B%AD%E7%9A%84%E7%BC%96%E5%A4%96%E4%BA%BA%E5%91%98"
   },
   {
     "id": "nv_kh0t5h",
@@ -249,7 +301,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6539,
-    "publishMonth": "2026-05"
+    "publishMonth": "2026-05",
+    "subscriptions": 1140,
+    "monthlyTickets": 500,
+    "region": "吉林省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E7%9A%84%E7%A4%BE%E6%81%90%E7%94%B7%E5%8F%8B"
   },
   {
     "id": "nv_bjmx8p",
@@ -267,7 +323,11 @@
     "status": "已完结",
     "rating": 8.5,
     "readingCount": 6544,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 1400,
+    "monthlyTickets": 580,
+    "region": "北京市",
+    "bookUrl": "https://fanqienovel.com/search/%E6%9C%AB%E6%97%A5%E7%AC%AC%E4%B8%83%E5%A4%A9"
   },
   {
     "id": "nv_1l4vz93",
@@ -285,7 +345,11 @@
     "status": "连载中",
     "rating": 7.9,
     "readingCount": 6585,
-    "publishMonth": "2026-05"
+    "publishMonth": "2026-05",
+    "subscriptions": 1220,
+    "monthlyTickets": 530,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%89%93%E5%B7%A5%E4%BA%BA%E6%8B%AF%E6%95%91%E4%B8%96%E7%95%8C%E6%8C%87%E5%8D%97"
   },
   {
     "id": "nv_63wu",
@@ -303,7 +367,11 @@
     "status": "已完结",
     "rating": 7.4,
     "readingCount": 6679,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 1060,
+    "monthlyTickets": 500,
+    "region": "河南省",
+    "bookUrl": "https://fanqienovel.com/search/%E7%81%B5%E6%A0%B9%E5%B0%BD%E5%BA%9F%E5%90%8E%E6%88%91%E6%88%90%E4%BA%86%E7%82%BC%E4%B8%B9%E5%AE%97%E5%B8%88"
   },
   {
     "id": "nv_1eu1jqn",
@@ -321,7 +389,11 @@
     "status": "已完结",
     "rating": 6.8,
     "readingCount": 6684,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/search/%E8%BD%AC%E7%94%9F%E6%88%90%E4%B8%BA%E8%83%8C%E6%99%AF%E6%9D%BF%E8%B7%AF%E4%BA%BA"
   },
   {
     "id": "nv_xotamx",
@@ -339,7 +411,11 @@
     "status": "连载中",
     "rating": 8.3,
     "readingCount": 6697,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1370,
+    "monthlyTickets": 740,
+    "region": "安徽省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E9%9D%92%E4%BA%91%E4%BB%99%E8%B7%AF"
   },
   {
     "id": "nv_1wz2rb9",
@@ -357,7 +433,11 @@
     "status": "已完结",
     "rating": 7.8,
     "readingCount": 6845,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 1100,
+    "monthlyTickets": 500,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/so/%E4%BA%BA%E7%B1%BB%E6%9C%80%E5%90%8E%E7%9A%84%E5%AE%9E%E9%AA%8C%E5%AE%A4.html"
   },
   {
     "id": "nv_1f1w1dd",
@@ -375,7 +455,11 @@
     "status": "连载中",
     "rating": 7.0,
     "readingCount": 7282,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/so/%E5%86%B0%E5%B0%81%E7%BA%AA%E5%85%83.html"
   },
   {
     "id": "nv_aafxte",
@@ -393,7 +477,11 @@
     "status": "已完结",
     "rating": 9.5,
     "readingCount": 7635,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 1890,
+    "monthlyTickets": 830,
+    "region": "香港特别行政区",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E8%B4%B5%E5%A5%B3%E4%B8%8D%E4%B8%BA%E5%A6%BE"
   },
   {
     "id": "nv_1jb8hm7",
@@ -411,7 +499,11 @@
     "status": "连载中",
     "rating": 9.2,
     "readingCount": 7751,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 1970,
+    "monthlyTickets": 860,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/so/%E6%88%91%E5%9C%A8%E6%97%A0%E9%99%90%E4%B8%96%E7%95%8C%E5%BC%80%E4%BE%BF%E5%88%A9%E5%BA%97.html"
   },
   {
     "id": "nv_12kw9l4",
@@ -429,7 +521,11 @@
     "status": "已完结",
     "rating": 8.0,
     "readingCount": 8426,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 1490,
+    "monthlyTickets": 500,
+    "region": "安徽省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E8%B6%B3%E7%90%83%E6%95%99%E7%BB%83%E7%9A%84%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B9%9D%E5%9C%BA"
   },
   {
     "id": "nv_1wc44l9",
@@ -447,7 +543,11 @@
     "status": "已完结",
     "rating": 9.1,
     "readingCount": 8497,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 2160,
+    "monthlyTickets": 1320,
+    "region": "安徽省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E5%9C%A8%E5%AE%97%E9%97%A8%E5%BD%93%E6%89%AB%E5%9C%B0%E5%83%A7%E4%B8%89%E5%8D%81%E5%B9%B4"
   },
   {
     "id": "nv_pqcy3s",
@@ -465,7 +565,11 @@
     "status": "已完结",
     "rating": 9.0,
     "readingCount": 9012,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 2110,
+    "monthlyTickets": 1060,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/so/%E9%AD%8F%E5%9B%BD%E5%B0%8F%E5%90%8F%E7%9A%84%E6%97%A5%E5%B8%B8.html"
   },
   {
     "id": "nv_koa6jx",
@@ -483,7 +587,11 @@
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 9334,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 1960,
+    "monthlyTickets": 820,
+    "region": "江苏省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E6%AD%BB%E4%BA%A1%E6%B8%B8%E6%88%8F%EF%BC%9A%E7%AC%AC%E4%B8%80%E5%85%B3"
   },
   {
     "id": "nv_2tnmzc",
@@ -501,7 +609,11 @@
     "status": "连载中",
     "rating": 6.9,
     "readingCount": 9382,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 1210,
+    "monthlyTickets": 580,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/so/%E4%B8%87%E5%8F%A4%E7%A5%9E%E5%B8%9D%E5%BD%95.html"
   },
   {
     "id": "nv_119ipuv",
@@ -519,7 +631,11 @@
     "status": "已完结",
     "rating": 9.0,
     "readingCount": 10108,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 2340,
+    "monthlyTickets": 930,
+    "region": "河北省",
+    "bookUrl": "https://www.qidian.com/so/%E6%97%A0%E9%99%90%EF%BC%9A%E4%BB%8E%E6%AE%A1%E4%BB%AA%E9%A6%86%E5%BC%80%E5%A7%8B.html"
   },
   {
     "id": "nv_bl7cbs",
@@ -537,7 +653,11 @@
     "status": "连载中",
     "rating": 8.3,
     "readingCount": 10484,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 2020,
+    "monthlyTickets": 580,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E5%9C%A8%E5%87%BA%E7%89%88%E7%A4%BE%E5%BD%93%E7%BC%96%E8%BE%91"
   },
   {
     "id": "nv_1rdykvt",
@@ -555,7 +675,11 @@
     "status": "已完结",
     "rating": 7.4,
     "readingCount": 10725,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 1550,
+    "monthlyTickets": 610,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/so/%E5%BA%9F%E5%9C%9F%E6%8B%BE%E8%8D%92%E8%80%85%E6%89%8B%E5%86%8C.html"
   },
   {
     "id": "nv_ef7rq8",
@@ -573,7 +697,11 @@
     "status": "连载中",
     "rating": 8.0,
     "readingCount": 10753,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 2010,
+    "monthlyTickets": 650,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%A4%BE%E5%9B%A2%E6%8B%9B%E6%96%B0%EF%BC%9A%E5%BC%82%E4%B8%96%E7%95%8C%E7%A0%94%E7%A9%B6%E9%83%A8"
   },
   {
     "id": "nv_10exnfk",
@@ -591,7 +719,11 @@
     "status": "连载中",
     "rating": 7.6,
     "readingCount": 10916,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 1710,
+    "monthlyTickets": 570,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/so/%E5%86%9C%E5%AE%B6%E5%AD%90%E7%9A%84%E7%A7%91%E4%B8%BE%E8%B7%AF.html"
   },
   {
     "id": "nv_dddj0k",
@@ -609,7 +741,11 @@
     "status": "连载中",
     "rating": 8.1,
     "readingCount": 11669,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 2250,
+    "monthlyTickets": 820,
+    "region": "广东省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E5%8C%BB%E5%A6%83%E6%9C%89%E6%AF%92"
   },
   {
     "id": "nv_7wtkvp",
@@ -627,7 +763,11 @@
     "status": "连载中",
     "rating": 9.2,
     "readingCount": 13921,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 3300,
+    "monthlyTickets": 1060,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/so/%E5%9B%B4%E6%A3%8B%E5%B0%91%E5%B9%B4%E4%B8%8E%E6%9C%BA%E5%99%A8.html"
   },
   {
     "id": "nv_1jbqvmf",
@@ -645,7 +785,11 @@
     "status": "已完结",
     "rating": 8.1,
     "readingCount": 14591,
-    "publishMonth": "2026-05"
+    "publishMonth": "2026-05",
+    "subscriptions": 2900,
+    "monthlyTickets": 1520,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/so/%E5%B8%9D%E9%AA%A8.html"
   },
   {
     "id": "nv_1gvml2y",
@@ -663,7 +807,11 @@
     "status": "已完结",
     "rating": 9.2,
     "readingCount": 16051,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 4210,
+    "monthlyTickets": 1520,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/so/%E6%97%A0%E4%BA%BA%E7%94%9F%E8%BF%98%E7%9A%84%E8%91%AC%E7%A4%BC.html"
   },
   {
     "id": "nv_ybeb4x",
@@ -681,7 +829,11 @@
     "status": "连载中",
     "rating": 7.5,
     "readingCount": 17009,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 2520,
+    "monthlyTickets": 1330,
+    "region": "四川省",
+    "bookUrl": "https://fanqienovel.com/search/%E8%84%91%E6%B4%9E%E5%A4%A7%E5%BC%80%E7%9A%84100%E7%A7%8D%E6%AD%BB%E6%B3%95"
   },
   {
     "id": "nv_16e70yj",
@@ -699,7 +851,11 @@
     "status": "已完结",
     "rating": 8.6,
     "readingCount": 17019,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 3830,
+    "monthlyTickets": 1340,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%98%A5%E9%97%B1%E5%90%8E%E6%88%91%E5%AB%81%E4%BA%86%E6%8E%A2%E8%8A%B1%E9%83%8E"
   },
   {
     "id": "nv_1y6wbwr",
@@ -717,7 +873,11 @@
     "status": "已完结",
     "rating": 7.9,
     "readingCount": 18301,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 3200,
+    "monthlyTickets": 1100,
+    "region": "甘肃省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%8E%E5%90%9B%E5%85%B1%E9%95%BF%E5%AE%89"
   },
   {
     "id": "nv_18721qs",
@@ -735,7 +895,11 @@
     "status": "连载中",
     "rating": 7.6,
     "readingCount": 18482,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 3050,
+    "monthlyTickets": 1290,
+    "region": "河南省",
+    "bookUrl": "https://fanqienovel.com/search/%E4%B8%89%E5%9B%BD%EF%BC%9A%E6%88%91%E7%9A%84%E8%B0%8B%E5%A3%AB%E8%BF%87%E4%BA%8E%E7%A6%BB%E8%B0%B1"
   },
   {
     "id": "nv_1jodng0",
@@ -753,7 +917,11 @@
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 18571,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 4100,
+    "monthlyTickets": 1920,
+    "region": "浙江省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E6%88%91%E5%9C%A8%E5%8E%BF%E5%9F%8E%E5%BC%80%E4%BA%86%E4%B8%80%E5%AE%B6%E4%B8%87%E4%BA%8B%E5%B1%8B"
   },
   {
     "id": "nv_14ufpo7",
@@ -771,7 +939,11 @@
     "status": "已完结",
     "rating": 8.7,
     "readingCount": 18932,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 4330,
+    "monthlyTickets": 1600,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E6%B1%9F%E5%8D%97%E8%AF%A1%E4%BA%8B%E5%BD%95"
   },
   {
     "id": "nv_1tx2ak3",
@@ -789,7 +961,11 @@
     "status": "已完结",
     "rating": 9.0,
     "readingCount": 20001,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 4490,
+    "monthlyTickets": 2040,
+    "region": "吉林省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%8D%88%E5%A4%9C%E5%87%BA%E7%A7%9F%E8%BD%A6"
   },
   {
     "id": "nv_8l8zm5",
@@ -807,7 +983,11 @@
     "status": "已完结",
     "rating": 6.9,
     "readingCount": 20282,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 2400,
+    "monthlyTickets": 630,
+    "region": "湖南省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E4%BE%BF%E5%88%A9%E5%BA%97%E9%AD%94%E6%B3%95%E4%BD%BF"
   },
   {
     "id": "nv_y1pqqu",
@@ -825,7 +1005,11 @@
     "status": "连载中",
     "rating": 7.7,
     "readingCount": 21535,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 3600,
+    "monthlyTickets": 1800,
+    "region": "陕西省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E8%83%BD%E5%90%AC%E8%A7%81%E5%AE%83%E4%BB%AC%E7%9A%84%E6%8A%B1%E6%80%A8"
   },
   {
     "id": "nv_kgoj3h",
@@ -843,7 +1027,11 @@
     "status": "连载中",
     "rating": 8.5,
     "readingCount": 23906,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 5300,
+    "monthlyTickets": 2090,
+    "region": "山东省",
+    "bookUrl": "https://fanqienovel.com/search/%E9%98%B4%E5%8F%B8%E5%80%9F%E5%91%BD"
   },
   {
     "id": "nv_1gialm4",
@@ -861,7 +1049,11 @@
     "status": "已完结",
     "rating": 7.5,
     "readingCount": 25750,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 4020,
+    "monthlyTickets": 2240,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/so/%E9%95%BF%E7%94%9F%E4%BB%8E%E5%AE%88%E5%A2%93%E4%BA%BA%E5%BC%80%E5%A7%8B.html"
   },
   {
     "id": "nv_13idm7c",
@@ -879,7 +1071,11 @@
     "status": "已完结",
     "rating": 9.0,
     "readingCount": 26678,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 6050,
+    "monthlyTickets": 2050,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%AB%98%E8%80%83%E5%80%92%E8%AE%A1%E6%97%B6%E4%B8%80%E7%99%BE%E5%A4%A9"
   },
   {
     "id": "nv_1u6xgk9",
@@ -897,7 +1093,11 @@
     "status": "已完结",
     "rating": 8.2,
     "readingCount": 28276,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 5780,
+    "monthlyTickets": 1620,
+    "region": "陕西省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E5%BD%93%E6%88%91%E6%AD%BB%E5%90%8E%E6%88%90%E4%BA%86%E6%A0%A1%E5%9B%AD%E4%BC%A0%E8%AF%B4"
   },
   {
     "id": "nv_jssvy0",
@@ -915,7 +1115,11 @@
     "status": "已完结",
     "rating": 7.6,
     "readingCount": 31634,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 5060,
+    "monthlyTickets": 2080,
+    "region": "广东省",
+    "bookUrl": "https://fanqienovel.com/search/%E4%B8%A7%E5%B0%B8%E5%9B%B4%E5%9F%8E%EF%BC%9A%E6%88%91%E7%9A%84%E8%B6%85%E5%B8%82%E6%97%A0%E9%99%90%E8%A1%A5%E8%B4%A7"
   },
   {
     "id": "nv_fz37fo",
@@ -933,7 +1137,11 @@
     "status": "已完结",
     "rating": 8.6,
     "readingCount": 32351,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 6590,
+    "monthlyTickets": 2200,
+    "region": "江西省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E7%9A%84%E5%A6%B9%E5%A6%B9%E6%98%AFAI"
   },
   {
     "id": "nv_7pc8fh",
@@ -951,7 +1159,11 @@
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 34615,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 7350,
+    "monthlyTickets": 3800,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/so/%E5%A4%A7%E6%98%8E%EF%BC%9A%E4%BB%8E%E5%8E%BF%E8%A1%99%E5%B0%8F%E5%90%8F%E5%BC%80%E5%A7%8B.html"
   },
   {
     "id": "nv_uvr2o1",
@@ -969,7 +1181,11 @@
     "status": "连载中",
     "rating": 7.3,
     "readingCount": 42001,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 5670,
+    "monthlyTickets": 2570,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E7%9A%84%E7%B3%BB%E7%BB%9F%E5%8F%AA%E5%8D%96%E5%81%87%E8%B4%A7"
   },
   {
     "id": "nv_2uyx4q",
@@ -987,7 +1203,11 @@
     "status": "已完结",
     "rating": 8.4,
     "readingCount": 44635,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 9360,
+    "monthlyTickets": 5280,
+    "region": "青海省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%B1%B1%E6%B5%B7%E8%AF%A1%E9%97%BB%E5%BD%95"
   },
   {
     "id": "nv_1nizhk4",
@@ -1005,7 +1225,11 @@
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 47971,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 9980,
+    "monthlyTickets": 4080,
+    "region": "四川省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E6%B6%88%E5%A4%B1%E7%9A%84%E7%AC%AC%E4%B8%83%E5%B1%82"
   },
   {
     "id": "nv_jsp2c5",
@@ -1023,7 +1247,11 @@
     "status": "已完结",
     "rating": 7.1,
     "readingCount": 62658,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 7980,
+    "monthlyTickets": 3110,
+    "region": "河南省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%85%A8%E5%9F%9F%E5%81%9C%E7%94%B5%E4%B9%8B%E5%90%8E"
   },
   {
     "id": "nv_1707lbq",
@@ -1041,7 +1269,11 @@
     "status": "连载中",
     "rating": 8.5,
     "readingCount": 65716,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 13740,
+    "monthlyTickets": 6720,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E7%9A%84%E9%82%BB%E5%B1%85%E6%98%AF%E9%A1%B6%E6%B5%81"
   },
   {
     "id": "nv_1allcy9",
@@ -1059,7 +1291,11 @@
     "status": "连载中",
     "rating": 6.9,
     "readingCount": 66240,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 8390,
+    "monthlyTickets": 3840,
+    "region": "山西省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E5%90%BE%E4%B9%83%E9%95%87%E4%B8%96%E6%AD%A6%E7%A5%9E"
   },
   {
     "id": "nv_tgahb9",
@@ -1077,7 +1313,11 @@
     "status": "连载中",
     "rating": 7.1,
     "readingCount": 73993,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 10020,
+    "monthlyTickets": 3940,
+    "region": "海南省",
+    "bookUrl": "https://www.qidian.com/so/%E9%87%8D%E7%94%9F%E4%B9%8B%E8%B5%84%E6%9C%AC%E5%8D%9A%E5%BC%88.html"
   },
   {
     "id": "nv_1c2zhcr",
@@ -1095,7 +1335,11 @@
     "status": "连载中",
     "rating": 8.1,
     "readingCount": 74231,
-    "publishMonth": "2026-02"
+    "publishMonth": "2026-02",
+    "subscriptions": 13350,
+    "monthlyTickets": 5770,
+    "region": "重庆市",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E7%81%AB%E6%98%9F%E6%AE%96%E6%B0%91%E5%A4%B1%E8%B4%A5%E6%8A%A5%E5%91%8A"
   },
   {
     "id": "nv_uorhna",
@@ -1113,7 +1357,11 @@
     "status": "已完结",
     "rating": 8.2,
     "readingCount": 76931,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 14530,
+    "monthlyTickets": 4080,
+    "region": "陕西省",
+    "bookUrl": "https://fanqienovel.com/search/%E4%B8%80%E5%AE%B6%E5%BC%80%E5%9C%A8%E6%B7%B1%E5%A4%9C%E7%9A%84%E7%90%86%E5%8F%91%E5%BA%97"
   },
   {
     "id": "nv_1pdjpaj",
@@ -1131,7 +1379,11 @@
     "status": "已完结",
     "rating": 8.2,
     "readingCount": 80911,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 16530,
+    "monthlyTickets": 5940,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%95%BF%E5%AE%89%E9%A3%9F%E8%82%86%E6%89%8B%E6%9C%AD"
   },
   {
     "id": "nv_1acqflt",
@@ -1149,7 +1401,11 @@
     "status": "已完结",
     "rating": 7.4,
     "readingCount": 81442,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 11900,
+    "monthlyTickets": 6550,
+    "region": "安徽省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%90%9E%E5%A4%A9%E7%86%94%E7%82%89"
   },
   {
     "id": "nv_1gd5bxl",
@@ -1167,7 +1423,11 @@
     "status": "已完结",
     "rating": 8.4,
     "readingCount": 86157,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 17020,
+    "monthlyTickets": 8680,
+    "region": "江苏省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E5%9C%A8%E8%B4%9E%E8%A7%82%E5%BC%80%E4%B9%A6%E9%99%A2"
   },
   {
     "id": "nv_1bayx50",
@@ -1185,7 +1445,11 @@
     "status": "已完结",
     "rating": 8.5,
     "readingCount": 86992,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 17280,
+    "monthlyTickets": 7520,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%95%9C%E4%B8%AD%E4%BA%BA"
   },
   {
     "id": "nv_95fmhv",
@@ -1203,7 +1467,11 @@
     "status": "已完结",
     "rating": 7.7,
     "readingCount": 99912,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 17360,
+    "monthlyTickets": 7020,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/so/%E5%B8%9D%E5%9B%BD%E9%BB%84%E6%98%8F.html"
   },
   {
     "id": "nv_ybe822",
@@ -1221,7 +1489,11 @@
     "status": "已完结",
     "rating": 8.4,
     "readingCount": 119257,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 25260,
+    "monthlyTickets": 8380,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8D%81%E5%B9%B3%E7%B1%B3%E7%9A%84%E5%92%96%E5%95%A1%E4%B8%8E%E5%AE%87%E5%AE%99"
   },
   {
     "id": "nv_fjo38u",
@@ -1239,7 +1511,11 @@
     "status": "已完结",
     "rating": 8.2,
     "readingCount": 141999,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 26000,
+    "monthlyTickets": 12250,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/so/%E5%8C%97%E5%AE%8B%E5%B8%82%E4%BA%95%E7%94%9F%E6%B4%BB%E5%BD%95.html"
   },
   {
     "id": "nv_10s3i5w",
@@ -1257,7 +1533,11 @@
     "status": "连载中",
     "rating": 7.0,
     "readingCount": 162394,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 21080,
+    "monthlyTickets": 10200,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/so/%E5%89%91%E6%9D%A5%E4%B9%9D%E5%B7%9E.html"
   },
   {
     "id": "nv_3y1n7v",
@@ -1275,7 +1555,11 @@
     "status": "连载中",
     "rating": 7.6,
     "readingCount": 204950,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 31150,
+    "monthlyTickets": 17520,
+    "region": "浙江省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E5%9C%A8%E8%82%89%E8%BA%AB%E6%A8%AA%E6%8E%A8%E7%A5%9E%E9%AD%94"
   },
   {
     "id": "nv_1mk9h5",
@@ -1293,7 +1577,11 @@
     "status": "连载中",
     "rating": 8.6,
     "readingCount": 209487,
-    "publishMonth": "2026-04"
+    "publishMonth": "2026-04",
+    "subscriptions": 45840,
+    "monthlyTickets": 17010,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%8A%98%E6%9E%9D%E8%AE%B0"
   },
   {
     "id": "nv_s7ispb",
@@ -1311,7 +1599,11 @@
     "status": "连载中",
     "rating": 9.0,
     "readingCount": 234353,
-    "publishMonth": "2026-01"
+    "publishMonth": "2026-01",
+    "subscriptions": 56500,
+    "monthlyTickets": 20520,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/so/%E6%B0%91%E4%BF%97%E8%B0%83%E6%9F%A5%E7%AC%94%E8%AE%B0.html"
   },
   {
     "id": "nv_jsmggm",
@@ -1329,7 +1621,11 @@
     "status": "连载中",
     "rating": 6.9,
     "readingCount": 274911,
-    "publishMonth": "2026-03"
+    "publishMonth": "2026-03",
+    "subscriptions": 33150,
+    "monthlyTickets": 13480,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/so/%E5%BF%83%E8%84%8F%E7%A7%BB%E6%A4%8D%E5%90%8E%E6%88%91%E7%BB%A7%E6%89%BF%E4%BA%86%E5%88%AB%E4%BA%BA%E7%9A%84%E8%AE%B0%E5%BF%86.html"
   },
   {
     "id": "nv_t8a8ff",
@@ -1347,7 +1643,11 @@
     "status": "已完结",
     "rating": 9.0,
     "readingCount": 332057,
-    "publishMonth": "2026-06"
+    "publishMonth": "2026-06",
+    "subscriptions": 82410,
+    "monthlyTickets": 45990,
+    "region": "澳门特别行政区",
+    "bookUrl": "https://www.qidian.com/so/%E4%B9%9D%E5%B9%BD%E9%95%87%E9%AD%82%E5%A1%94.html"
   },
   {
     "id": "nv_1k4hflr",
@@ -1365,7 +1665,11 @@
     "status": "已完结",
     "rating": 8.9,
     "readingCount": 333609,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 78570,
+    "monthlyTickets": 43590,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%A7%9F%E4%B8%AA%E7%94%B7%E5%8F%8B%E5%9B%9E%E5%AE%B6%E8%BF%87%E5%B9%B4"
   },
   {
     "id": "nv_1j738rq",
@@ -1383,7 +1687,11 @@
     "status": "连载中",
     "rating": 8.4,
     "readingCount": 334489,
-    "publishMonth": "2026-05"
+    "publishMonth": "2026-05",
+    "subscriptions": 66070,
+    "monthlyTickets": 35030,
+    "region": "重庆市",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E4%B8%87%E9%87%8C%E6%B5%B7%E7%96%86"
   },
   {
     "id": "nv_19lt1g7",
@@ -1401,7 +1709,11 @@
     "status": "已完结",
     "rating": 7.8,
     "readingCount": 407141,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 73060,
+    "monthlyTickets": 25230,
+    "region": "上海市",
+    "bookUrl": "https://fanqienovel.com/search/%E8%A7%84%E5%88%99%E6%80%AA%E8%B0%88%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97"
   },
   {
     "id": "nv_afrblb",
@@ -1419,7 +1731,11 @@
     "status": "连载中",
     "rating": 7.4,
     "readingCount": 408324,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 64530,
+    "monthlyTickets": 20870,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%9A%87%E5%90%8E%E5%A5%B9%E5%8F%AA%E6%83%B3%E9%80%80%E4%BC%91"
   },
   {
     "id": "nv_12k0iw2",
@@ -1437,7 +1753,11 @@
     "status": "已完结",
     "rating": 9.0,
     "readingCount": 592002,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 146920,
+    "monthlyTickets": 56410,
+    "region": "重庆市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%91%84%E6%94%BF%E7%8E%8B%E7%9A%84%E6%9A%97%E5%8D%AB"
   },
   {
     "id": "nv_8bgmfv",
@@ -1455,7 +1775,11 @@
     "status": "已完结",
     "rating": 8.9,
     "readingCount": 600874,
-    "publishMonth": "2026-08"
+    "publishMonth": "2026-08",
+    "subscriptions": 140130,
+    "monthlyTickets": 74810,
+    "region": "四川省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E9%83%BD%E5%B8%82%EF%BC%9A%E4%BB%8E%E9%80%81%E5%A4%96%E5%8D%96%E5%BC%80%E5%A7%8B%E6%9A%B4%E5%AF%8C"
   },
   {
     "id": "nv_js5icq",
@@ -1473,7 +1797,11 @@
     "status": "已完结",
     "rating": 8.8,
     "readingCount": 641633,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 149000,
+    "monthlyTickets": 47980,
+    "region": "陕西省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%94%BE%E5%AD%A6%E5%90%8E%E7%9A%84%E5%A4%A9%E5%8F%B0%E4%BC%9A%E8%AE%AE"
   },
   {
     "id": "nv_17sxgmi",
@@ -1491,7 +1819,11 @@
     "status": "已完结",
     "rating": 9.3,
     "readingCount": 666491,
-    "publishMonth": "2026-10"
+    "publishMonth": "2026-10",
+    "subscriptions": 173490,
+    "monthlyTickets": 80370,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E5%9C%A8%E6%9C%AB%E4%B8%96%E5%85%BB%E4%BA%86%E4%B8%80%E7%BE%A4%E7%8C%AB"
   },
   {
     "id": "nv_16o0s43",
@@ -1509,7 +1841,11 @@
     "status": "已完结",
     "rating": 9.3,
     "readingCount": 715742,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 171840,
+    "monthlyTickets": 72670,
+    "region": "河北省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E6%B7%B1%E5%AE%AB%E6%A3%8B%E5%B1%80"
   },
   {
     "id": "nv_1d0ee77",
@@ -1527,7 +1863,11 @@
     "status": "已完结",
     "rating": 7.4,
     "readingCount": 795023,
-    "publishMonth": "2026-05"
+    "publishMonth": "2026-05",
+    "subscriptions": 118530,
+    "monthlyTickets": 44120,
+    "region": "福建省",
+    "bookUrl": "https://fanqienovel.com/search/%E5%89%AF%E6%9C%AC%E9%80%9A%E5%85%B3%E5%90%8E%E6%88%91%E6%88%90%E4%BA%86%E7%AE%A1%E7%90%86%E5%91%98"
   },
   {
     "id": "nv_o4awk2",
@@ -1545,7 +1885,11 @@
     "status": "连载中",
     "rating": 7.4,
     "readingCount": 901083,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 131660,
+    "monthlyTickets": 66260,
+    "region": "河南省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%88%91%E5%9C%A8%E5%86%99%E5%AD%97%E6%A5%BC%E5%85%BB%E4%BA%86%E6%9D%A1%E9%BE%99"
   },
   {
     "id": "nv_1awzgco",
@@ -1563,7 +1907,11 @@
     "status": "已完结",
     "rating": 8.7,
     "readingCount": 1166416,
-    "publishMonth": "2026-07"
+    "publishMonth": "2026-07",
+    "subscriptions": 261740,
+    "monthlyTickets": 143420,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%91%A8%E4%B8%89%E9%99%90%E5%AE%9A%E7%94%B7%E5%8F%8B"
   },
   {
     "id": "nv_18gupit",
@@ -1581,7 +1929,11 @@
     "status": "已完结",
     "rating": 9.1,
     "readingCount": 1200000,
-    "publishMonth": "2026-09"
+    "publishMonth": "2026-09",
+    "subscriptions": 272770,
+    "monthlyTickets": 167620,
+    "region": "山东省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E8%AF%B7%E5%8F%AB%E6%88%91%E6%B2%88%E6%80%BB"
   },
   {
     "id": "nv_demo_new01",
@@ -1599,7 +1951,11 @@
     "status": "连载中",
     "rating": 8.7,
     "readingCount": 486000,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 102640,
+    "monthlyTickets": 45240,
+    "region": "河北省",
+    "bookUrl": "https://fanqienovel.com/search/%E6%B7%B1%E6%B8%8A%E5%9B%9E%E5%93%8D"
   },
   {
     "id": "nv_demo_new02",
@@ -1617,7 +1973,11 @@
     "status": "连载中",
     "rating": 8.3,
     "readingCount": 312500,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 61930,
+    "monthlyTickets": 28010,
+    "region": "吉林省",
+    "bookUrl": "https://www.qimao.com/search?keyword=%E6%88%91%E5%9C%A8%E5%BA%9F%E5%9C%9F%E5%BC%80%E5%BD%93%E9%93%BA"
   },
   {
     "id": "nv_1vm0iye",
@@ -1635,7 +1995,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 661406,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 107390,
+    "monthlyTickets": 51220,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%98%8E%E6%9C%88%E7%8B%AC%E7%85%A7%E6%88%91"
   },
   {
     "id": "nv_bwkmu1",
@@ -1653,7 +2017,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 550116,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 96840,
+    "monthlyTickets": 49020,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%BA%91%E6%B5%B7%E5%B0%8F%E9%95%87%E7%9A%84%E5%86%AC%E5%A4%A9"
   },
   {
     "id": "nv_v8f746",
@@ -1671,7 +2039,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 457433,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 82870,
+    "monthlyTickets": 39850,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%B0%8F%E5%B8%88%E5%A6%B9"
   },
   {
     "id": "nv_1uo7bn9",
@@ -1689,7 +2061,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 421353,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 69130,
+    "monthlyTickets": 36490,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%80%B3%E8%AF%AD"
   },
   {
     "id": "nv_xf3yg",
@@ -1707,7 +2083,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 317804,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 57570,
+    "monthlyTickets": 28580,
+    "region": "云南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%B9%B4%E4%BB%A3%E7%A9%BF%E4%B9%A6%E6%96%87%E7%9A%84%E5%8E%9F%E9%85%8D%E4%B8%8D%E6%83%B3%E8%A2%AB%E7%A9%BF"
   },
   {
     "id": "nv_1osi17h",
@@ -1725,7 +2105,11 @@
     "status": "已完结",
     "rating": 7.8,
     "readingCount": 288067,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 47260,
+    "monthlyTickets": 24470,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%BD%91%E6%81%8B%E5%AF%B9%E8%B1%A1%E4%B8%8D%E6%98%AF%E4%BA%BA"
   },
   {
     "id": "nv_qor2o1",
@@ -1743,7 +2127,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 237773,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 41860,
+    "monthlyTickets": 14870,
+    "region": "台湾省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%AB%98%E9%97%A8%E5%A4%AB%E5%A6%87%E5%85%BB%E5%A8%83%E6%97%A5%E5%B8%B8"
   },
   {
     "id": "nv_1de2dno",
@@ -1761,7 +2149,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 199103,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 34370,
+    "monthlyTickets": 12450,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%8D%A2%E5%A9%9A"
   },
   {
     "id": "nv_1w9eyqz",
@@ -1779,7 +2171,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 104420,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 17850,
+    "monthlyTickets": 6410,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%B7%B1%E5%B1%B1%E9%87%87%E8%8D%AF%E5%A5%B3"
   },
   {
     "id": "nv_2s6jrk",
@@ -1797,7 +2193,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 96265,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 15790,
+    "monthlyTickets": 5510,
+    "region": "黑龙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%B9%B8%E7%A6%8F%E7%B3%BB%E7%BB%9F%EF%BC%8C%E4%BD%86%E5%AE%BF%E4%B8%BB%E5%AE%87%E6%99%BA%E6%B3%A2"
   },
   {
     "id": "nv_bb7uqb",
@@ -1815,7 +2215,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 95810,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 16370,
+    "monthlyTickets": 8380,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%AE%A0%E7%89%A9%E6%8B%9B%E9%AD%82%E5%B8%88%20%E7%9B%B4%E6%92%AD%E7%AD%94%E7%96%91"
   },
   {
     "id": "nv_1h0ju1n",
@@ -1833,7 +2237,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 92692,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 15840,
+    "monthlyTickets": 5360,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%94%B7%E4%B8%BB%E4%BB%AC%E5%AF%B9%E6%88%91%E6%81%8B%E7%88%B1%E8%84%91"
   },
   {
     "id": "nv_1pcb8m",
@@ -1851,7 +2259,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 74021,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 12650,
+    "monthlyTickets": 4720,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%99%AE%E9%80%9A%E7%9A%84%E6%88%91%E8%8E%B7%E5%BE%97%E7%89%B9%E6%AE%8A%E6%83%85%E9%A6%99%E5%90%8E"
   },
   {
     "id": "nv_1aolep8",
@@ -1869,7 +2281,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 59997,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 10560,
+    "monthlyTickets": 5150,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%A2%AB%E6%94%BB%E7%95%A5%E7%9A%84%E5%A8%87%E5%BC%B1%E6%A0%A1%E8%8A%B1%EF%BC%BB%E5%8F%8C%E7%B3%BB%E7%BB%9F%EF%BC%BD"
   },
   {
     "id": "nv_1vlhdx7",
@@ -1887,7 +2303,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 56027,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 9770,
+    "monthlyTickets": 3070,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%89%80%E4%BB%A5%E5%92%8C%E7%94%B7%E9%85%8Dhe%E4%BA%86%EF%BC%88gb%EF%BC%89"
   },
   {
     "id": "nv_h5bmcn",
@@ -1905,7 +2325,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 55946,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 10140,
+    "monthlyTickets": 3300,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%81%AB%E8%91%AC%E5%9C%BA%E6%96%87%E5%A5%B3%E4%B8%BB%E5%92%8C%E5%85%BB%E5%85%84he%E4%BA%86"
   },
   {
     "id": "nv_1bw0ne1",
@@ -1923,7 +2347,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 49882,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 8950,
+    "monthlyTickets": 4490,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8D%81%E4%B8%80%E5%B9%B4%E5%86%AC%E5%8F%88%E8%87%B3"
   },
   {
     "id": "nv_1ce705s",
@@ -1941,7 +2369,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 48792,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 8170,
+    "monthlyTickets": 4140,
+    "region": "陕西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%A6%99%E6%B1%9F%E5%9B%9E%E5%BD%92%E5%90%8E%E4%B8%8D%E5%87%86%E9%A3%9E%E5%8D%87%EF%BC%81"
   },
   {
     "id": "nv_l6ozee",
@@ -1959,7 +2391,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 47555,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 7720,
+    "monthlyTickets": 4280,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%88%AB%E7%88%B1%E6%88%91"
   },
   {
     "id": "nv_e9inbn",
@@ -1977,7 +2413,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 45740,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 8290,
+    "monthlyTickets": 3810,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%9C%A8%E7%8E%B0%E4%BB%A3%E7%A4%BE%E4%BC%9A%E5%A4%8D%E5%85%B4%E6%B1%9F%E6%B9%96%E9%97%A8%E6%B4%BE"
   },
   {
     "id": "nv_f3uyuu",
@@ -1995,7 +2435,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 41385,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 6860,
+    "monthlyTickets": 3690,
+    "region": "宁夏回族自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%83%E9%9B%B6%E4%B9%8B%E6%88%91%E5%9C%A8%E5%A6%87%E8%81%94%E6%90%9E%E4%BA%8B"
   },
   {
     "id": "nv_h3fe9h",
@@ -2013,7 +2457,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 41288,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 6920,
+    "monthlyTickets": 3200,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%A6%99%E6%B1%9F%E6%A8%A1%E8%8C%83%E5%A4%AB%E5%A6%BB%E6%97%A5%E5%B8%B8%5B%E5%85%AB%E9%9B%B6%5D"
   },
   {
     "id": "nv_bf8if2",
@@ -2031,7 +2479,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 40439,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 6910,
+    "monthlyTickets": 4090,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%89%A3%E9%9D%92%E7%BF%8E"
   },
   {
     "id": "nv_1cebnut",
@@ -2049,7 +2501,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 40133,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 6450,
+    "monthlyTickets": 3280,
+    "region": "吉林省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%9C%B8%E6%80%BB%E4%BB%96%E9%94%99%E7%BB%91%E4%BA%86%E5%A8%87%E5%A6%BB%E7%B3%BB%E7%BB%9F"
   },
   {
     "id": "nv_1u2ofqa",
@@ -2067,7 +2523,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 35953,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 6080,
+    "monthlyTickets": 2690,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%9D%9E%E4%BA%BA%E7%B1%BB%E5%95%86%E4%B8%9A%E8%A1%97%E7%BB%8F%E8%90%A5%E6%8C%87%E5%8D%97"
   },
   {
     "id": "nv_19bl680",
@@ -2085,7 +2545,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 33205,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 5790,
+    "monthlyTickets": 1920,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%B0%8F%E6%9D%91%E5%A7%91"
   },
   {
     "id": "nv_1b8au1d",
@@ -2103,7 +2567,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 30983,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 5350,
+    "monthlyTickets": 2480,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%85%A8%E8%B1%AA%E9%97%A8%E9%83%BD%E4%BB%A5%E4%B8%BA%E6%88%91%E4%BB%AC%E8%A6%81%E7%A6%BB%E5%A9%9A"
   },
   {
     "id": "nv_d7hiyc",
@@ -2121,7 +2589,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 29649,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 5170,
+    "monthlyTickets": 1730,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%95%86%E7%B1%8D%E4%BB%95%E5%AD%90%E4%B8%8A%E9%9D%92%E4%BA%91"
   },
   {
     "id": "nv_3dm30q",
@@ -2139,7 +2611,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 28963,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4800,
+    "monthlyTickets": 2880,
+    "region": "天津市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%BB%99%E7%8C%AB%E7%BB%9D%E8%82%B2%E5%90%8E%E6%88%90%E4%BA%86%E5%AE%83%E9%81%93%E4%BE%A3"
   },
   {
     "id": "nv_182ggz3",
@@ -2157,7 +2633,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 28199,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4580,
+    "monthlyTickets": 1820,
+    "region": "河北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%BD%A0%E7%AE%A1%E8%BF%99%E5%8F%ABF%E7%BA%A7%EF%BC%9F"
   },
   {
     "id": "nv_e87dan",
@@ -2175,7 +2655,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 27927,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4820,
+    "monthlyTickets": 1630,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%86%A4%E7%A7%8D%E5%A4%AB%E5%A6%BB%E7%9A%84%E5%B8%82%E4%BA%95%E6%97%A5%E5%B8%B8%EF%BC%88%E7%A9%BF%E4%B9%A6%EF%BC%89"
   },
   {
     "id": "nv_1jny4et",
@@ -2193,7 +2677,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 26636,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4280,
+    "monthlyTickets": 2040,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%AE%BA%E5%92%92%E6%9C%AF%E4%B8%8E%E6%81%90%E6%80%96%E7%89%87%E7%9A%84%E9%80%82%E9%85%8D%E6%80%A7"
   },
   {
     "id": "nv_zjz93t",
@@ -2211,7 +2699,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 26055,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4500,
+    "monthlyTickets": 1440,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%BD%A0%E6%80%8E%E4%B9%88%E5%92%8C%E6%88%91%E5%8F%94%E5%8F%94%E6%88%90%E4%BA%B2%E4%BA%86"
   },
   {
     "id": "nv_1j7anzs",
@@ -2229,7 +2721,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 25423,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4210,
+    "monthlyTickets": 1970,
+    "region": "吉林省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%80%E9%A2%97%E7%BB%BF%E6%A9%98"
   },
   {
     "id": "nv_1lreu34",
@@ -2247,7 +2743,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 25311,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 4150,
+    "monthlyTickets": 1650,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E7%9A%84%E8%80%81%E5%85%AC%E5%A5%BD%E5%83%8F%E4%B8%8D%E6%98%AF%E4%BA%BA"
   },
   {
     "id": "nv_tmlf15",
@@ -2265,7 +2765,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 25250,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4060,
+    "monthlyTickets": 2100,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%80%AA%E5%88%98%E6%B5%B7DK%E8%A2%AB%E5%81%B7%E5%AE%B6%E5%95%A6%EF%BC%81"
   },
   {
     "id": "nv_1ab31m3",
@@ -2283,7 +2787,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 24967,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4310,
+    "monthlyTickets": 1910,
+    "region": "河南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%94%B7%E9%A2%91%E6%96%87%E9%87%8C%E7%9A%84%E7%82%AE%E7%81%B0%E5%A6%BB%E5%AD%90%5B%E5%BF%AB%E7%A9%BF%5D"
   },
   {
     "id": "nv_cuy6nf",
@@ -2301,7 +2809,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 24633,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4210,
+    "monthlyTickets": 1950,
+    "region": "湖北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B9%9D%E9%9B%B6%E7%A5%9E%E5%A9%86%E6%8A%93%E9%AC%BC%E6%97%A5%E5%B8%B8"
   },
   {
     "id": "nv_jrvhph",
@@ -2319,7 +2831,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 24064,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4150,
+    "monthlyTickets": 1350,
+    "region": "河南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%87%8D%E7%94%9F%E5%90%8E%E6%88%90%E4%BA%86%E5%89%8D%E5%A4%AB%E7%9A%84%E7%BB%A7%E5%A6%B9"
   },
   {
     "id": "nv_rp619w",
@@ -2337,7 +2853,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 23673,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4090,
+    "monthlyTickets": 2090,
+    "region": "山东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%A2%8E%E7%B3%96"
   },
   {
     "id": "nv_7ik6qw",
@@ -2355,7 +2875,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 23152,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3760,
+    "monthlyTickets": 1930,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%84%A6%E7%B3%96%E6%83%85%E4%BA%8B"
   },
   {
     "id": "nv_1mdx3my",
@@ -2373,7 +2897,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 22719,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3920,
+    "monthlyTickets": 1850,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%90%9F%E6%B8%B8"
   },
   {
     "id": "nv_1e3h4rt",
@@ -2391,7 +2919,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 22089,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 4000,
+    "monthlyTickets": 1240,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%85%84%E9%95%BF%E4%B8%8E%E6%88%91"
   },
   {
     "id": "nv_mrb4ue",
@@ -2409,7 +2941,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 21738,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3940,
+    "monthlyTickets": 1940,
+    "region": "台湾省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B9%9D%E9%9B%B6%E9%BB%84%E9%87%91%E4%B8%87%E4%B8%A4"
   },
   {
     "id": "nv_l53inz",
@@ -2427,7 +2963,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 20922,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3360,
+    "monthlyTickets": 1230,
+    "region": "云南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%B5%81%E6%94%BE%E6%B5%B7%E5%8D%97%E5%90%8E%EF%BC%8C%E5%8F%A4%E4%BB%8A%E6%91%86%E6%91%8A%E5%85%BB%E5%AE%B6%E8%AE%A1"
   },
   {
     "id": "nv_1xi9jta",
@@ -2445,7 +2985,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 20339,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3340,
+    "monthlyTickets": 1610,
+    "region": "天津市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%9B%AA%E5%A4%9C%E5%AE%9C%E5%A9%9A%EF%BC%BB%E5%85%88%E5%A9%9A%E5%90%8E%E7%88%B1%EF%BC%BD"
   },
   {
     "id": "nv_5rre9v",
@@ -2463,7 +3007,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 20219,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3520,
+    "monthlyTickets": 1910,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%A5%9E%E6%98%8E%E4%BB%AC%E6%80%8E%E4%B9%88%E9%83%BD%E5%9C%A8%E6%B3%A1%E9%B1%BC"
   },
   {
     "id": "nv_mo2b2f",
@@ -2481,7 +3029,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 20178,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3410,
+    "monthlyTickets": 1950,
+    "region": "西藏自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%80%81%E5%AE%9E%E4%BA%BA%E7%A9%BF%E6%88%90%E6%81%B6%E6%AF%92%E5%A5%B3%E9%85%8D%E5%90%8E"
   },
   {
     "id": "nv_nyssrw",
@@ -2499,7 +3051,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 19558,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3380,
+    "monthlyTickets": 1690,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%85%AB%E9%9B%B6%E4%BD%A0%E5%AA%B3%E5%A6%87%E5%B8%A6%E5%B4%BD%E8%BF%9B%E5%9F%8E%E5%96%BD"
   },
   {
     "id": "nv_1svnyx",
@@ -2517,7 +3073,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 18844,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3380,
+    "monthlyTickets": 1060,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E9%9D%A0%E7%8B%97%E8%A1%80%E8%AF%9D%E6%9C%AC%E7%81%AB%E7%88%86%E5%85%A8%E4%BA%AC%E5%9F%8E"
   },
   {
     "id": "nv_12in6ze",
@@ -2535,7 +3095,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 18635,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3090,
+    "monthlyTickets": 1110,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A4%BA%E5%93%91%E5%A6%BB"
   },
   {
     "id": "nv_2xg4ko",
@@ -2553,7 +3117,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 18317,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3320,
+    "monthlyTickets": 1630,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%BD%AD%E6%A0%BC%E5%88%97%E5%A4%B4%E5%8F%B7%E5%A5%B3%E4%BB%86%E9%95%BF"
   },
   {
     "id": "nv_2d3obt",
@@ -2571,7 +3139,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 17640,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2950,
+    "monthlyTickets": 1450,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%87%89%E9%A3%8E%E6%B8%90%E5%85%A5%E6%99%9A%E9%97%B4%E6%9E%97"
   },
   {
     "id": "nv_vkz8qv",
@@ -2589,7 +3161,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 17579,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2910,
+    "monthlyTickets": 1280,
+    "region": "甘肃省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%B7%A7%E5%8F%96%E4%BA%86%E6%BC%82%E4%BA%AE%E8%BD%AE%E6%A4%85%E7%94%B7%EF%BC%AF%5BGB%5D"
   },
   {
     "id": "nv_1ok3zpf",
@@ -2607,7 +3183,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 17573,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3030,
+    "monthlyTickets": 950,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8F%A4%E4%BB%A3%E4%BE%AF%E5%BA%9C%E7%A9%B7%E4%BA%B2%E6%88%9A%E7%9A%84%E6%97%A5%E5%B8%B8"
   },
   {
     "id": "nv_1ngoc6c",
@@ -2625,7 +3205,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 17541,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3180,
+    "monthlyTickets": 1480,
+    "region": "山东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%97%A5%E5%87%BA%E6%97%B6%E8%AE%A9%E6%81%8B%E7%88%B1%E7%BB%88%E7%BB%93"
   },
   {
     "id": "nv_zme38i",
@@ -2643,7 +3227,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 17500,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 3050,
+    "monthlyTickets": 1500,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E5%9C%A8%E6%AE%A1%E4%BB%AA%E9%A6%86%E5%BD%93%E5%A4%A9%E5%B8%88%E7%9A%84%E6%97%A5%E5%AD%90%5B%E7%8E%84%E5%AD%A6%5D"
   },
   {
     "id": "nv_cylmo9",
@@ -2661,7 +3249,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 16978,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 3020,
+    "monthlyTickets": 1270,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%BF%99%E8%B5%9B%E5%8D%9A%E5%81%B6%E5%83%8F%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E5%BD%93%E5%95%8A"
   },
   {
     "id": "nv_n88tq9",
@@ -2679,7 +3271,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 16803,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2840,
+    "monthlyTickets": 1410,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%83%E9%9B%B6%E6%9D%91%E8%8A%B1%E5%A4%A7%E9%98%9F%E9%95%BF"
   },
   {
     "id": "nv_1ufogfs",
@@ -2697,7 +3293,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 16419,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2860,
+    "monthlyTickets": 1480,
+    "region": "海南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%BB%9D%E8%89%B2%E7%BE%8E%E4%BA%BA%E5%88%B0%E6%B8%AF%E5%9F%8E%E5%90%8E"
   },
   {
     "id": "nv_x2if1r",
@@ -2715,7 +3315,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 16222,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2630,
+    "monthlyTickets": 1030,
+    "region": "湖北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%80%80%E5%A9%9A%E5%89%8D%E5%A4%9C"
   },
   {
     "id": "nv_1wtn7co",
@@ -2733,7 +3337,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 16156,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 2710,
+    "monthlyTickets": 910,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%BA%A2%E6%A5%BC%E4%B9%8B%E5%8F%8C%E8%B5%A2"
   },
   {
     "id": "nv_1125ujq",
@@ -2751,7 +3359,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 16075,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2580,
+    "monthlyTickets": 1390,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%A9%98%E8%89%B2%E6%A9%99%E5%9F%8E"
   },
   {
     "id": "nv_6x2lug",
@@ -2769,7 +3381,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 15974,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2700,
+    "monthlyTickets": 1410,
+    "region": "湖北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%BC%80%E5%B1%80%E6%94%B6%E5%85%BB%E4%BA%94%E5%B2%81%E7%9A%84%E8%87%AA%E5%B7%B1%5B%E4%B9%9D%E9%9B%B6%5D"
   },
   {
     "id": "nv_k1xqe0",
@@ -2787,7 +3403,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 14308,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2420,
+    "monthlyTickets": 850,
+    "region": "河北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%BA%B2%E4%BA%86%E9%97%BA%E8%9C%9C%E7%9A%84%E6%AE%8B%E7%96%BE%E5%B0%8F%E5%8F%94"
   },
   {
     "id": "nv_12an9x7",
@@ -2805,7 +3425,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 13514,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2220,
+    "monthlyTickets": 1130,
+    "region": "澳门特别行政区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A4%A7%E9%99%A2%E6%9D%A5%E4%BA%86%E4%B8%AA%E5%A8%87%E7%BE%8E%E4%BA%BA"
   },
   {
     "id": "nv_1974cmv",
@@ -2823,7 +3447,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 13437,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2160,
+    "monthlyTickets": 860,
+    "region": "澳门特别行政区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A6%B9%E5%A6%B9"
   },
   {
     "id": "nv_eygzhb",
@@ -2841,7 +3469,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 13227,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2400,
+    "monthlyTickets": 1160,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%9D%92%E6%A2%85%E8%A6%81%E6%9D%A5%E6%89%93%E7%94%B5%E7%AB%9E"
   },
   {
     "id": "nv_1ioy0w6",
@@ -2859,7 +3491,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 13172,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2120,
+    "monthlyTickets": 1050,
+    "region": "辽宁省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%81%8F%E6%83%B9%E9%A3%8E%E6%83%85"
   },
   {
     "id": "nv_fbhvgr",
@@ -2877,7 +3513,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 12828,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2300,
+    "monthlyTickets": 730,
+    "region": "河南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%5B%E6%B8%85%E7%A9%BF%E7%BA%A2%E6%A5%BC%5D%E6%9E%97%E5%AE%B6%E9%95%BF%E5%A5%B3%E4%B8%8A%E4%BA%A4%E7%B3%BB%E7%BB%9F%E5%90%8E"
   },
   {
     "id": "nv_aqhvb8",
@@ -2895,7 +3535,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 12266,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2080,
+    "monthlyTickets": 1200,
+    "region": "云南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%BC%80%E5%B1%80%E9%81%AD%E9%B2%A8%E5%A6%BB%E8%AF%81%E9%81%93%EF%BC%8C%E6%88%91%E5%BE%A1%E5%85%BD%E5%8F%8D%E6%9D%80"
   },
   {
     "id": "nv_bp9dq8",
@@ -2913,7 +3557,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 11963,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2110,
+    "monthlyTickets": 700,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B9%B1%E4%B8%96%E5%AF%A1%E5%A6%87%E9%80%83%E8%8D%92%E6%97%A5%E5%B8%B8"
   },
   {
     "id": "nv_18k4xa",
@@ -2931,7 +3579,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 11927,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 2020,
+    "monthlyTickets": 1040,
+    "region": "海南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%EF%BC%BB%E7%BE%8E%E5%A8%B1%2B%E8%B6%B3%E7%90%83%EF%BC%BD%E8%8D%86%E6%A3%98%E7%8E%AB%E7%91%B0"
   },
   {
     "id": "nv_1c0x9bk",
@@ -2949,7 +3601,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 11287,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1950,
+    "monthlyTickets": 860,
+    "region": "山西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%9D%92%E8%8A%92"
   },
   {
     "id": "nv_mxleaj",
@@ -2967,7 +3623,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 11091,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1800,
+    "monthlyTickets": 710,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%90%E4%B8%BA%E5%A4%AA%E5%AD%90%E9%80%9A%E6%88%BF%E5%90%8E"
   },
   {
     "id": "nv_b5h8ux",
@@ -2985,7 +3645,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10756,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1840,
+    "monthlyTickets": 850,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%5B%E5%A8%B1%E4%B9%90%E5%9C%88%5D%E9%A1%B6%E7%BA%A7%E7%BC%96%E5%89%A7%EF%BC%8C%E4%BD%86%E6%BC%94%E5%88%B0%E5%B7%A8%E6%98%9F%E6%B5%81%E6%B3%AA"
   },
   {
     "id": "nv_p3qhsr",
@@ -3003,7 +3667,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10707,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1880,
+    "monthlyTickets": 630,
+    "region": "山西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%97%B4%E6%81%8B%E6%88%91%E7%9A%84%E5%A6%BB%E5%AD%90%E5%8F%AA%E6%8A%8A%E6%88%91%E5%BD%93%E6%9B%BF%E8%BA%AB"
   },
   {
     "id": "nv_npcvla",
@@ -3021,7 +3689,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10630,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1930,
+    "monthlyTickets": 890,
+    "region": "河南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%5B%E7%BB%BC%E8%8B%B1%E7%BE%8E%5D80%25%E9%A2%86%E4%B8%BB%EF%BC%8C20%25%E8%B6%85%E4%BA%BA"
   },
   {
     "id": "nv_1bkbrrl",
@@ -3039,7 +3711,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10616,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1910,
+    "monthlyTickets": 900,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A6%82%E6%9E%9C%E6%98%9F%E5%85%89%E7%81%BF%E7%83%82"
   },
   {
     "id": "nv_1wp5rt1",
@@ -3057,7 +3733,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10359,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1790,
+    "monthlyTickets": 630,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%86%9C%E9%97%A8%E7%A7%91%E4%B8%BE"
   },
   {
     "id": "nv_g5aego",
@@ -3075,7 +3755,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10202,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1830,
+    "monthlyTickets": 830,
+    "region": "河北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%88%B1%EF%BC%8C%E9%A5%A5%E9%A5%BF%EF%BC%8C%E5%AD%98%E5%9C%A8"
   },
   {
     "id": "nv_q8p7qi",
@@ -3093,7 +3777,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 10144,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1700,
+    "monthlyTickets": 790,
+    "region": "陕西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8E%86%E5%8F%B2%E5%AE%BF%E6%95%8C%EF%BC%8C%E5%86%8D%E8%A7%81%E7%BB%BC%E8%89%BA"
   },
   {
     "id": "nv_o14tcf",
@@ -3111,7 +3799,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9868,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1590,
+    "monthlyTickets": 790,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%82%AE%E7%81%B0%E6%8A%8A%E5%89%A7%E6%83%85%E5%8F%88%E5%B4%A9%E4%BA%86%5B%E5%BF%AB%E7%A9%BF%5D"
   },
   {
     "id": "nv_1vjkd3b",
@@ -3129,7 +3821,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9630,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1710,
+    "monthlyTickets": 830,
+    "region": "山东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%98%A5%E5%A4%9C%E5%96%9C%E9%9B%A8"
   },
   {
     "id": "nv_1rblkh3",
@@ -3147,7 +3843,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9316,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1540,
+    "monthlyTickets": 570,
+    "region": "辽宁省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E5%9C%A8%E5%90%84%E6%9C%9D%E5%BD%93%E5%92%B8%E9%B1%BC%EF%BC%88%E7%BB%BC%E7%A9%BF%EF%BC%89"
   },
   {
     "id": "nv_14v5lby",
@@ -3165,7 +3865,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9206,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1510,
+    "monthlyTickets": 800,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%80%81%E5%AE%9E%E4%BA%BA%E6%89%AE%E6%BC%94%E6%B8%A3%E5%A5%B3%E5%89%8D%E5%A6%BB%E5%90%8E%5Bgb%5D"
   },
   {
     "id": "nv_108gfbz",
@@ -3183,7 +3887,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9202,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1540,
+    "monthlyTickets": 590,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%A5%BF%E5%9B%BD%E7%AC%AC%E4%B8%80%E5%AE%B6%E5%BA%AD"
   },
   {
     "id": "nv_1xl3bw8",
@@ -3201,7 +3909,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9202,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1600,
+    "monthlyTickets": 800,
+    "region": "重庆市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A6%82%E6%9E%9C%E4%BD%A0%E4%B9%9F%E5%88%9A%E5%A5%BD%E6%8A%AC%E5%A4%B4%E7%9C%8B%E6%88%91"
   },
   {
     "id": "nv_14rocrk",
@@ -3219,7 +3931,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9118,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1530,
+    "monthlyTickets": 770,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%8E%8C%E6%9C%88%E9%9A%BE%E9%80%83"
   },
   {
     "id": "nv_ip27a8",
@@ -3237,7 +3953,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9063,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 1550,
+    "monthlyTickets": 710,
+    "region": "江西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8D%8A%E7%86%9F%E6%83%85%E4%BA%BA"
   },
   {
     "id": "nv_3rznll",
@@ -3255,7 +3975,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 9025,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1470,
+    "monthlyTickets": 740,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%87%8D%E7%94%9F%E5%85%AB%E9%9B%B6%E6%9E%81%E5%93%81%E7%99%BD%E5%AF%8C%E7%BE%8E%E5%B0%8F%E5%AA%B3%E5%A6%87"
   },
   {
     "id": "nv_jhrx1u",
@@ -3273,7 +3997,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8959,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1530,
+    "monthlyTickets": 520,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%AE%8B%E7%96%BE%E5%A4%AB%E5%90%9B%E8%A2%AB%E8%BF%AB%E5%8D%B7%E8%B5%B7%E6%9D%A5%E4%BA%86"
   },
   {
     "id": "nv_4rsgqy",
@@ -3291,7 +4019,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8661,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1450,
+    "monthlyTickets": 500,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A6%B9%E5%A6%B9%E4%BD%A0%E5%A5%BD%E5%9D%8F"
   },
   {
     "id": "nv_m95nht",
@@ -3309,7 +4041,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8611,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1430,
+    "monthlyTickets": 600,
+    "region": "甘肃省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%A2%AB%E8%83%8C%E5%8F%9B%E7%9A%84Alpha%5BGB%5D"
   },
   {
     "id": "nv_1ihq94x",
@@ -3327,7 +4063,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8412,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1520,
+    "monthlyTickets": 710,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B9%B4%E5%A4%8F"
   },
   {
     "id": "nv_ruy22k",
@@ -3345,7 +4085,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8216,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1330,
+    "monthlyTickets": 710,
+    "region": "陕西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%90%E4%BA%86%E4%BB%96%E7%9A%84%E7%8C%AB"
   },
   {
     "id": "nv_5csrif",
@@ -3363,7 +4107,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8122,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1460,
+    "monthlyTickets": 500,
+    "region": "四川省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%BA%E5%A4%AB%E4%B9%8B%E9%81%93"
   },
   {
     "id": "nv_1wkncen",
@@ -3381,7 +4129,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8118,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1470,
+    "monthlyTickets": 510,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%9B%BF%E5%AB%81%E4%B8%89%E5%B9%B4%E5%90%8E"
   },
   {
     "id": "nv_1r4bwpd",
@@ -3399,7 +4151,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 8053,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1320,
+    "monthlyTickets": 500,
+    "region": "云南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A4%BA%E8%8A%99%E8%95%96"
   },
   {
     "id": "nv_2ox2hu",
@@ -3417,7 +4173,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7874,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1390,
+    "monthlyTickets": 640,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%81%92%E6%B8%A9%E9%81%90%E6%83%B3"
   },
   {
     "id": "nv_nii100",
@@ -3435,7 +4195,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7814,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1350,
+    "monthlyTickets": 660,
+    "region": "重庆市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%83%E9%9B%B6%E4%B9%8B%E9%AB%98%E5%AB%81%E4%BA%8C%E5%A9%9A"
   },
   {
     "id": "nv_9s7l6j",
@@ -3453,7 +4217,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7710,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1250,
+    "monthlyTickets": 670,
+    "region": "天津市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%A4%BE%E7%95%9C%E4%B8%AD%E4%BA%86%E4%B8%80%E4%B8%AA%E4%BA%BF"
   },
   {
     "id": "nv_36hpzv",
@@ -3471,7 +4239,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7680,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1310,
+    "monthlyTickets": 700,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%A2%AB%E9%A3%9E%E5%8D%87%E4%BB%99%E5%90%9B%E5%A7%8B%E4%B9%B1%E7%BB%88%E5%BC%83%E5%90%8E"
   },
   {
     "id": "nv_1tsg2ba",
@@ -3489,7 +4261,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7647,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1250,
+    "monthlyTickets": 680,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%98%A5%E6%BD%AE%E6%AC%B2%E6%80%A5"
   },
   {
     "id": "nv_1i7r0ug",
@@ -3507,7 +4283,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7594,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1320,
+    "monthlyTickets": 590,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%9B%9E%E5%BD%92%E5%B9%BB%E6%83%B3"
   },
   {
     "id": "nv_1fl2cue",
@@ -3525,7 +4305,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7548,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1260,
+    "monthlyTickets": 500,
+    "region": "四川省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%8D%E5%B0%8F%E5%BF%83%E6%A0%87%E8%AE%B0Omega%E5%90%8E%5Bgb%5D"
   },
   {
     "id": "nv_3unvv1",
@@ -3543,7 +4327,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7491,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1360,
+    "monthlyTickets": 560,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%BA%9F%E9%9B%8C%E5%B4%9B%E8%B5%B7%EF%BC%8C%E4%BB%8E%E5%90%83%E8%BD%AF%E9%A5%AD%E5%BC%80%E5%A7%8B%5B%E6%98%9F%E9%99%85%E5%85%BD%E4%B8%96%5D"
   },
   {
     "id": "nv_wztrve",
@@ -3561,7 +4349,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7322,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1300,
+    "monthlyTickets": 570,
+    "region": "河南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%8E%8F%E9%87%91%E9%A3%8E%E6%9C%88"
   },
   {
     "id": "nv_fm0xb9",
@@ -3579,7 +4371,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7167,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1180,
+    "monthlyTickets": 570,
+    "region": "河北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%BD%9C%E5%AD%BD"
   },
   {
     "id": "nv_jyhp8a",
@@ -3597,7 +4393,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7102,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1240,
+    "monthlyTickets": 610,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E5%9C%A8%E9%82%AA%E7%A5%9F%E4%B8%96%E7%95%8C%E5%BD%93%E8%B5%84%E6%9C%AC%E5%AE%B6%EF%BC%BB%E7%BB%8F%E8%90%A5%EF%BC%BD"
   },
   {
     "id": "nv_1mqqkjg",
@@ -3615,7 +4415,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 7070,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1170,
+    "monthlyTickets": 500,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%8B%9B%E6%83%B9%E5%BC%9F%E5%BC%9F%E5%A5%BD%E5%8F%8B%E5%90%8E"
   },
   {
     "id": "nv_t8938w",
@@ -3633,7 +4437,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6955,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1180,
+    "monthlyTickets": 580,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%96%84%E6%83%85%E7%9C%BC"
   },
   {
     "id": "nv_owxqe",
@@ -3651,7 +4459,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6953,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1160,
+    "monthlyTickets": 660,
+    "region": "西藏自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%BD%92%E9%9E%98"
   },
   {
     "id": "nv_qhckg8",
@@ -3669,7 +4481,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6864,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1180,
+    "monthlyTickets": 500,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%85%B8%E7%8B%B1%E4%BD%BF%E7%9A%84%E7%BE%8E%E4%BA%BA"
   },
   {
     "id": "nv_11uq5ri",
@@ -3687,7 +4503,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6832,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1240,
+    "monthlyTickets": 500,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%92%8C%E8%A1%A8%E5%85%84%E4%B8%80%E8%B5%B7%E4%B8%AD%E6%83%85%E8%9B%8A%E5%90%8E"
   },
   {
     "id": "nv_1wfsmxm",
@@ -3705,7 +4525,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6829,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1140,
+    "monthlyTickets": 570,
+    "region": "陕西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E9%9D%A0%E7%A0%B4%E6%A1%88%E6%9F%AF%E5%AD%A6%E7%BB%AD%E5%91%BD"
   },
   {
     "id": "nv_136dioi",
@@ -3723,7 +4547,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6722,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1220,
+    "monthlyTickets": 500,
+    "region": "天津市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%AD%8F%E6%99%8B%E6%89%93%E5%B7%A5%EF%BC%8C%E4%B8%89%E5%9B%BD%E5%8F%AC%E5%94%A4"
   },
   {
     "id": "nv_4x3ffr",
@@ -3741,7 +4569,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6569,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1080,
+    "monthlyTickets": 500,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%90%AC%E8%AF%B4%E6%98%8E%E5%A4%A9%E4%BC%9A%E4%B8%8B%E9%9B%A8"
   },
   {
     "id": "nv_1hell1b",
@@ -3759,7 +4591,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6503,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1100,
+    "monthlyTickets": 620,
+    "region": "四川省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%80%81%E5%AE%9E%E5%A5%B3%E5%A4%A7%E8%A2%AB%E8%BF%AB%E9%9B%A8%E9%9C%B2%E5%9D%87%E6%B2%BE%E5%90%8E"
   },
   {
     "id": "nv_1i4ueth",
@@ -3777,7 +4613,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6492,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1050,
+    "monthlyTickets": 540,
+    "region": "河北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%9C%8B%E5%8F%8B%E5%B0%B1%E6%98%AF%E6%9C%8B%E5%8F%8B"
   },
   {
     "id": "nv_ynxze6",
@@ -3795,7 +4635,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6388,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1140,
+    "monthlyTickets": 560,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A6%BB%E5%AD%90%E4%BB%8A%E5%A4%A9%E4%B9%9F%E4%B8%8D%E5%96%9C%E6%AC%A2%E6%88%91"
   },
   {
     "id": "nv_12cvztg",
@@ -3813,7 +4657,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 6079,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1100,
+    "monthlyTickets": 500,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%98%A5%E5%AE%AB"
   },
   {
     "id": "nv_1mi28xr",
@@ -3831,7 +4679,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5984,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%8F%AF%E7%88%B1%E7%9A%84%E4%BD%A0%5B%E5%85%88%E5%A9%9A%E5%90%8E%E7%88%B1%5D"
   },
   {
     "id": "nv_zd76ae",
@@ -3849,7 +4701,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5948,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "辽宁省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%80%81%E5%A9%86%E5%86%8D%E7%88%B1%E6%88%91%E4%B8%80%E6%AC%A1"
   },
   {
     "id": "nv_1x9nvg4",
@@ -3867,7 +4723,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5804,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E8%80%81%E5%85%AC%E5%8D%A0%E6%9C%89%E6%AC%B2%E8%B6%85%E5%BC%BA%EF%BC%81%5B%E8%AF%BB%E5%BF%83%5D"
   },
   {
     "id": "nv_1ah7cgs",
@@ -3885,7 +4745,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5796,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1040,
+    "monthlyTickets": 500,
+    "region": "福建省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%A4%A7%E4%BD%AC%E5%A4%B1%E5%BF%86%E5%90%8E%E8%B5%96%E4%B8%8A%E6%88%91%E4%BA%86"
   },
   {
     "id": "nv_4k5ljp",
@@ -3903,7 +4767,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5791,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1020,
+    "monthlyTickets": 500,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%BD%93%E9%AD%85%E9%AD%94%E7%AA%81%E5%8F%91%E9%A5%BF%E7%96%BE%5BGB%5D"
   },
   {
     "id": "nv_1jaypm3",
@@ -3921,7 +4789,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5770,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "湖南省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E5%BD%93%E6%98%8F%E5%90%9B%E6%80%8E%E4%B9%88%E7%BB%9F%E4%B8%80%E6%98%9F%E9%99%85%E4%BA%86"
   },
   {
     "id": "nv_xxtxor",
@@ -3939,7 +4811,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5709,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 520,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%B0%81%E7%9F%A5%E9%81%93%E8%B7%AF%E8%BE%B9%E8%BA%BA%E7%9D%80%E5%A4%A7%E5%8F%8D%E6%B4%BE%E5%95%8A"
   },
   {
     "id": "nv_7wrj3h",
@@ -3957,7 +4833,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5586,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "江苏省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%85%AB%E4%B8%A4%E9%87%91"
   },
   {
     "id": "nv_1ersm6c",
@@ -3975,7 +4855,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5534,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "上海市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%B0%8B%E5%A4%BA%E9%9D%92%E6%A2%85"
   },
   {
     "id": "nv_1wda77f",
@@ -3993,7 +4877,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5500,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "辽宁省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%5B%E5%85%A8%E8%81%8C%E9%AB%98%E6%89%8B%5D%E8%AF%BB%E6%A1%A3%E6%95%91%E4%B8%8D%E4%BA%86%E5%BE%AE%E8%8D%89"
   },
   {
     "id": "nv_1dwy0mf",
@@ -4011,7 +4899,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5472,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "广东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%B0%E8%85%B4%E7%BE%8E%E4%BA%BA%E4%BA%8C%E5%A9%9A%E7%BE%8E%E9%A3%9F%E5%8F%91%E5%AE%B6%5B%E5%85%AB%E9%9B%B6%5D"
   },
   {
     "id": "nv_942upf",
@@ -4029,7 +4921,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5470,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%8A%84%E5%AE%B6%E5%90%8E%EF%BC%8C%E5%85%A8%E5%AE%B6%E7%A7%8D%E7%94%B0%E4%B8%9C%E5%B1%B1%E5%86%8D%E8%B5%B7"
   },
   {
     "id": "nv_112vr97",
@@ -4047,7 +4943,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5388,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "山西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E4%BB%A5%E9%98%B4%E6%B9%BF%E6%B5%87%E7%81%8C%E4%BB%96"
   },
   {
     "id": "nv_1x3fakd",
@@ -4065,7 +4965,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5190,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "香港特别行政区",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%9B%BD%E8%BF%90%E6%B1%82%E7%94%9F%EF%BC%8C%E4%BB%8E%E4%B8%80%E6%9C%B5%E8%98%91%E8%8F%87%E5%BC%80%E5%A7%8B"
   },
   {
     "id": "nv_4qqn2r",
@@ -4083,7 +4987,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5035,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "湖北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%81%83%E5%AE%A0%E8%80%8C%E9%AA%84"
   },
   {
     "id": "nv_nqr3mz",
@@ -4101,7 +5009,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "湖北省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%81%87%E5%8D%83%E9%87%91%EF%BC%8C%E4%BD%86%E7%9C%9F%E5%85%AC%E4%B8%BB"
   },
   {
     "id": "nv_1838ql8",
@@ -4119,7 +5031,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "山东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%A2%AB%E8%BF%AB%E6%8D%A2%E4%BA%B2%E5%AB%81%E7%BB%99%E5%A7%90%E5%A4%AB%E5%90%8E"
   },
   {
     "id": "nv_8k8q7a",
@@ -4137,7 +5053,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "四川省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%88%91%E6%AD%BB%E5%90%8E%E7%9A%84%E7%AC%AC%E5%85%AB%E5%B9%B4"
   },
   {
     "id": "nv_18qadzh",
@@ -4155,7 +5075,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "浙江省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E9%87%8D%E7%94%9F%E7%A9%BA%E9%97%B4%E4%B9%8B%E7%81%BE%E8%8D%92%E7%94%9F%E6%B4%BB"
   },
   {
     "id": "nv_gux7tu",
@@ -4173,7 +5097,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-12"
+    "publishMonth": "2026-12",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%89%AE%E6%BC%94%E6%AD%A3%E9%81%93%E4%BB%99%E5%90%9B%E7%9A%84%E4%BA%A1%E5%A6%BB%E5%90%8E"
   },
   {
     "id": "nv_1wgleox",
@@ -4191,7 +5119,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "安徽省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E6%B8%85%E7%A9%BF%EF%BC%9A%E9%9D%A0%E6%89%93%E5%8D%A1%E7%B3%BB%E7%BB%9F%E5%BD%93%E5%AE%A0%E5%A6%83"
   },
   {
     "id": "nv_4si03d",
@@ -4209,7 +5141,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "天津市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%92%92%E6%9C%AF%E5%B8%88%EF%BC%8C%E4%BD%86%E6%88%91%E8%A6%81%E5%BD%93%E7%8C%8E%E4%BA%BA"
   },
   {
     "id": "nv_1e1moum",
@@ -4227,7 +5163,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "四川省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E5%90%BB%E7%9C%89%E7%97%A3"
   },
   {
     "id": "nv_ccq6er",
@@ -4245,7 +5185,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "山东省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E4%B8%8D%E8%A6%81%E5%9C%A8%E8%AF%95%E5%8D%B7%E8%83%8C%E9%9D%A2%E7%94%BB%E5%B0%8F%E7%8C%AA"
   },
   {
     "id": "nv_1wgnor6",
@@ -4263,7 +5207,11 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "北京市",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E8%A5%BF%E5%B9%BB%E5%85%BB%E6%88%90%E6%B8%B8%E6%88%8F%E4%BD%86%E4%B8%87%E4%BA%BA%E8%BF%B7%E7%89%88"
   },
   {
     "id": "nv_1ny8yat",
@@ -4281,6 +5229,4378 @@
     "status": "连载中",
     "rating": 7.8,
     "readingCount": 5000,
-    "publishMonth": "2026-11"
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 500,
+    "region": "陕西省",
+    "bookUrl": "https://www.jjwxc.net/search.php?kw=%E7%BB%93%E5%B7%B4%E5%B0%86%E5%86%9B%E4%BB%96%E5%8F%88%E4%BA%89%E5%8F%88%E6%8A%A2"
+  },
+  {
+    "id": "nv_wrn52c",
+    "title": "请勿高考时渡劫",
+    "author": "最白的乌鸦",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市异能"
+    ],
+    "wordCount": 75.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 160500,
+    "publishMonth": "2026-07",
+    "subscriptions": 26330,
+    "monthlyTickets": 54123,
+    "region": "宁夏回族自治区",
+    "bookUrl": "https://www.qidian.com/book/1049898328/"
+  },
+  {
+    "id": "nv_108rpw1",
+    "title": "让仙门再次伟大",
+    "author": "鹤守月满池",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 249.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 66725,
+    "publishMonth": "2026-06",
+    "subscriptions": 11290,
+    "monthlyTickets": 40602,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1049107474/"
+  },
+  {
+    "id": "nv_btotce",
+    "title": "神宠供应商",
+    "author": "轻泉流响",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 110.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 107150,
+    "publishMonth": "2026-08",
+    "subscriptions": 17760,
+    "monthlyTickets": 31755,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1050460263/"
+  },
+  {
+    "id": "nv_8d73lg",
+    "title": "剑烛大荒",
+    "author": "爱潜水的乌贼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 115.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 516125,
+    "publishMonth": "2026-05",
+    "subscriptions": 87330,
+    "monthlyTickets": 21630,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1048862481/"
+  },
+  {
+    "id": "nv_hkpqsj",
+    "title": "原来我是仙道天骄",
+    "author": "醋六香",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 171.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 44425,
+    "publishMonth": "2026-07",
+    "subscriptions": 7740,
+    "monthlyTickets": 21004,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1050032171/"
+  },
+  {
+    "id": "nv_1yifucy",
+    "title": "千秋契",
+    "author": "姬叉",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 48.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 42025,
+    "publishMonth": "2026-10",
+    "subscriptions": 6750,
+    "monthlyTickets": 13773,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.qidian.com/book/1050046338/"
+  },
+  {
+    "id": "nv_44ja9i",
+    "title": "廓晋",
+    "author": "榴弹怕水",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两晋隋唐"
+    ],
+    "wordCount": 186.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 252850,
+    "publishMonth": "2026-02",
+    "subscriptions": 44080,
+    "monthlyTickets": 13323,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1047881102/"
+  },
+  {
+    "id": "nv_purctu",
+    "title": "武道！",
+    "author": "田隶",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "高武世界"
+    ],
+    "wordCount": 195.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 56350,
+    "publishMonth": "2026-06",
+    "subscriptions": 10110,
+    "monthlyTickets": 13085,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1049534879/"
+  },
+  {
+    "id": "nv_6l8oy9",
+    "title": "1980潮起潮落",
+    "author": "米饭的米",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 100.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 40600,
+    "publishMonth": "2026-08",
+    "subscriptions": 7010,
+    "monthlyTickets": 11810,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1050208156/"
+  },
+  {
+    "id": "nv_1m7j2t9",
+    "title": "万朝之劫",
+    "author": "余弦公式",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "游戏异界"
+    ],
+    "wordCount": 169.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 46875,
+    "publishMonth": "2025-10",
+    "subscriptions": 8490,
+    "monthlyTickets": 11160,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1046770618/"
+  },
+  {
+    "id": "nv_e5kvq0",
+    "title": "有仙则名",
+    "author": "金色茉莉花",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 50.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 68375,
+    "publishMonth": "2026-09",
+    "subscriptions": 11800,
+    "monthlyTickets": 10924,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1049003034/"
+  },
+  {
+    "id": "nv_1n4g4r",
+    "title": "姐姐，我也要一起当女仆吗？",
+    "author": "电子熊猫",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 160.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 81000,
+    "publishMonth": "2026-03",
+    "subscriptions": 14400,
+    "monthlyTickets": 10893,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1045463939/"
+  },
+  {
+    "id": "nv_btdm5c",
+    "title": "还不起学贷的我只好兼职猎魔",
+    "author": "小夕岁",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 168.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 38375,
+    "publishMonth": "2026-06",
+    "subscriptions": 6620,
+    "monthlyTickets": 10617,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/book/1049836819/"
+  },
+  {
+    "id": "nv_10a8pqm",
+    "title": "我的魔法没有上限！",
+    "author": "瑟瑟发抖梨花猫",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "剑与魔法"
+    ],
+    "wordCount": 191.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 43375,
+    "publishMonth": "2025-09",
+    "subscriptions": 7640,
+    "monthlyTickets": 10346,
+    "region": "澳门特别行政区",
+    "bookUrl": "https://www.qidian.com/book/1040840487/"
+  },
+  {
+    "id": "nv_1124p6k",
+    "title": "星河之主",
+    "author": "烽仙",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "高武世界"
+    ],
+    "wordCount": 212.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 76625,
+    "publishMonth": "2026-03",
+    "subscriptions": 12310,
+    "monthlyTickets": 10065,
+    "region": "西藏自治区",
+    "bookUrl": "https://www.qidian.com/book/1047654482/"
+  },
+  {
+    "id": "nv_ofkw8x",
+    "title": "那就让她们臣服吧！",
+    "author": "常世",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 33.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 8696,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1051527654/"
+  },
+  {
+    "id": "nv_1vf1w3w",
+    "title": "急急如律令",
+    "author": "黑山老鬼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "进化变异"
+    ],
+    "wordCount": 112.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 51625,
+    "publishMonth": "2026-07",
+    "subscriptions": 9090,
+    "monthlyTickets": 7979,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1049745989/"
+  },
+  {
+    "id": "nv_opt43a",
+    "title": "天父",
+    "author": "赶茶",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "异世大陆"
+    ],
+    "wordCount": 100.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 28600,
+    "publishMonth": "2026-07",
+    "subscriptions": 4790,
+    "monthlyTickets": 7933,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1050282911/"
+  },
+  {
+    "id": "nv_18u0hyb",
+    "title": "报告祖国，我穿越了！",
+    "author": "众猩之猪",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "时空穿梭"
+    ],
+    "wordCount": 67.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 19750,
+    "publishMonth": "2026-08",
+    "subscriptions": 3480,
+    "monthlyTickets": 7668,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1050582851/"
+  },
+  {
+    "id": "nv_8vc5p3",
+    "title": "无人死寂",
+    "author": "滚开",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 26.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 32050,
+    "publishMonth": "2026-11",
+    "subscriptions": 5700,
+    "monthlyTickets": 7003,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1051494950/"
+  },
+  {
+    "id": "nv_1mpe3sh",
+    "title": "九君齐天",
+    "author": "风凌天下",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 104.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 56900,
+    "publishMonth": "2026-09",
+    "subscriptions": 10310,
+    "monthlyTickets": 6818,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1033999771/"
+  },
+  {
+    "id": "nv_8g41oa",
+    "title": "国民律师",
+    "author": "青衫仗剑行天涯",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 195.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 26575,
+    "publishMonth": "2026-03",
+    "subscriptions": 4810,
+    "monthlyTickets": 6735,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1047321972/"
+  },
+  {
+    "id": "nv_12x71zw",
+    "title": "诳言法师的十三试炼",
+    "author": "王子2326",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 170.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 44425,
+    "publishMonth": "2026-03",
+    "subscriptions": 7590,
+    "monthlyTickets": 6563,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1048302379/"
+  },
+  {
+    "id": "nv_1d1kx1d",
+    "title": "临圣",
+    "author": "卖报小郎君",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "修真文明"
+    ],
+    "wordCount": 79.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 193125,
+    "publishMonth": "2026-04",
+    "subscriptions": 32020,
+    "monthlyTickets": 6491,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1048640442/"
+  },
+  {
+    "id": "nv_1alsbgs",
+    "title": "夜夜行歌",
+    "author": "关关公子",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 78.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 82750,
+    "publishMonth": "2026-09",
+    "subscriptions": 13860,
+    "monthlyTickets": 6326,
+    "region": "云南省",
+    "bookUrl": "https://www.qidian.com/book/1048859382/"
+  },
+  {
+    "id": "nv_parexo",
+    "title": "北望江山",
+    "author": "孤独麦客",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 241.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 204875,
+    "publishMonth": "2026-01",
+    "subscriptions": 33960,
+    "monthlyTickets": 5915,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1044750637/"
+  },
+  {
+    "id": "nv_lgbtp9",
+    "title": "青山",
+    "author": "会说话的肘子",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 284.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 899825,
+    "publishMonth": "2024-05",
+    "subscriptions": 161480,
+    "monthlyTickets": 5728,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1033014772/"
+  },
+  {
+    "id": "nv_1pfidkp",
+    "title": "老实进化很枯燥吧？",
+    "author": "杯面21",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 43.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8500,
+    "publishMonth": "2026-10",
+    "subscriptions": 1480,
+    "monthlyTickets": 5511,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1051206874/"
+  },
+  {
+    "id": "nv_1nqbbmj",
+    "title": "道临寰宇",
+    "author": "阎ZK",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "高武世界"
+    ],
+    "wordCount": 37.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8975,
+    "publishMonth": "2026-10",
+    "subscriptions": 1520,
+    "monthlyTickets": 5377,
+    "region": "台湾省",
+    "bookUrl": "https://www.qidian.com/book/1051326047/"
+  },
+  {
+    "id": "nv_3b4sj2",
+    "title": "我，枪神！",
+    "author": "如水意",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 218.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 152400,
+    "publishMonth": "2025-12",
+    "subscriptions": 25790,
+    "monthlyTickets": 5357,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1047166699/"
+  },
+  {
+    "id": "nv_10qqhaj",
+    "title": "清光宝鉴",
+    "author": "一片苏叶",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 202.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 85725,
+    "publishMonth": "2026-04",
+    "subscriptions": 13770,
+    "monthlyTickets": 5096,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1048817253/"
+  },
+  {
+    "id": "nv_1l7rnso",
+    "title": "成尊",
+    "author": "白虚罗",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 55.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11425,
+    "publishMonth": "2026-09",
+    "subscriptions": 2030,
+    "monthlyTickets": 4789,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1050920027/"
+  },
+  {
+    "id": "nv_465unc",
+    "title": "谁把遗言落这了？",
+    "author": "南山予鹿",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "现代魔法"
+    ],
+    "wordCount": 271.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 26100,
+    "publishMonth": "2025-07",
+    "subscriptions": 4420,
+    "monthlyTickets": 4766,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.qidian.com/book/1045525701/"
+  },
+  {
+    "id": "nv_18eojvk",
+    "title": "我的超能道具随机刷新",
+    "author": "一片雪饼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 71.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-08",
+    "subscriptions": 1000,
+    "monthlyTickets": 4720,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1050638853/"
+  },
+  {
+    "id": "nv_t2nyv",
+    "title": "超人灭绝指南",
+    "author": "汐尺",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 141.8,
+    "status": "已完结",
+    "rating": 7.8,
+    "readingCount": 26150,
+    "publishMonth": "2026-03",
+    "subscriptions": 4470,
+    "monthlyTickets": 4707,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1048522709/"
+  },
+  {
+    "id": "nv_1iaip2c",
+    "title": "仙道尽头",
+    "author": "怕辣的红椒",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 240.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 97475,
+    "publishMonth": "2025-06",
+    "subscriptions": 17490,
+    "monthlyTickets": 4673,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1044334449/"
+  },
+  {
+    "id": "nv_1fpvo8f",
+    "title": "谁说我不是正经冒险者",
+    "author": "NK狐NK",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 222.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 22450,
+    "publishMonth": "2026-01",
+    "subscriptions": 3610,
+    "monthlyTickets": 4386,
+    "region": "贵州省",
+    "bookUrl": "https://www.qidian.com/book/1047882236/"
+  },
+  {
+    "id": "nv_16nuxrd",
+    "title": "仙朝鹰犬",
+    "author": "平层",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 235.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 38075,
+    "publishMonth": "2025-09",
+    "subscriptions": 6700,
+    "monthlyTickets": 4114,
+    "region": "宁夏回族自治区",
+    "bookUrl": "https://www.qidian.com/book/1046310214/"
+  },
+  {
+    "id": "nv_11knf5a",
+    "title": "谁在造谣我和她们友情变质啦",
+    "author": "水花澄",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 48.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 7700,
+    "publishMonth": "2026-10",
+    "subscriptions": 1300,
+    "monthlyTickets": 3855,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1051308255/"
+  },
+  {
+    "id": "nv_gvlsb0",
+    "title": "我的学习群里全是真大佬",
+    "author": "胖胖的小橘",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 281.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 48625,
+    "publishMonth": "2026-02",
+    "subscriptions": 8640,
+    "monthlyTickets": 3773,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1047956575/"
+  },
+  {
+    "id": "nv_svz7uh",
+    "title": "2000我的时代",
+    "author": "三月麻竹",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 17.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12725,
+    "publishMonth": "2026-11",
+    "subscriptions": 2310,
+    "monthlyTickets": 3681,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1051700966/"
+  },
+  {
+    "id": "nv_5xdwtu",
+    "title": "武圣：功不负我",
+    "author": "想见江南",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 115.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14725,
+    "publishMonth": "2026-07",
+    "subscriptions": 2570,
+    "monthlyTickets": 3641,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1050216371/"
+  },
+  {
+    "id": "nv_zj8q7n",
+    "title": "白衣卿相",
+    "author": "王梓钧",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 156.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 86025,
+    "publishMonth": "2026-05",
+    "subscriptions": 14850,
+    "monthlyTickets": 3599,
+    "region": "海南省",
+    "bookUrl": "https://www.qidian.com/book/1047634306/"
+  },
+  {
+    "id": "nv_1qjv07j",
+    "title": "东京：崇华的我竟成了日娱之王",
+    "author": "96捞鱼费舍尔",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 187.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 30650,
+    "publishMonth": "2026-04",
+    "subscriptions": 4920,
+    "monthlyTickets": 3592,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1048777322/"
+  },
+  {
+    "id": "nv_rjfbsv",
+    "title": "多子多福：开创仙朝",
+    "author": "齐可休",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "修真文明"
+    ],
+    "wordCount": 46.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 42775,
+    "publishMonth": "2026-09",
+    "subscriptions": 6870,
+    "monthlyTickets": 3337,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1050738484/"
+  },
+  {
+    "id": "nv_1jok9bo",
+    "title": "这个邪修太刑了！",
+    "author": "踏雪真人",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "神话修真"
+    ],
+    "wordCount": 148.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 28650,
+    "publishMonth": "2026-05",
+    "subscriptions": 5090,
+    "monthlyTickets": 3260,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1047403999/"
+  },
+  {
+    "id": "nv_1whvdkr",
+    "title": "没人相信我曾拯救世界",
+    "author": "衍坤",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 29.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 3178,
+    "region": "江西省",
+    "bookUrl": "https://www.qidian.com/book/1051384277/"
+  },
+  {
+    "id": "nv_1vbi83o",
+    "title": "尸祸一六四四",
+    "author": "稚嫩小菠萝",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "架空历史"
+    ],
+    "wordCount": 115.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 30375,
+    "publishMonth": "2026-04",
+    "subscriptions": 5350,
+    "monthlyTickets": 3105,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1048675924/"
+  },
+  {
+    "id": "nv_waoa3j",
+    "title": "我在1984当祥子",
+    "author": "坐望敬亭",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 148.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13925,
+    "publishMonth": "2026-05",
+    "subscriptions": 2310,
+    "monthlyTickets": 3010,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1049311236/"
+  },
+  {
+    "id": "nv_1in2ww4",
+    "title": "我能活化技能",
+    "author": "四诗风雅颂",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 199.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 30775,
+    "publishMonth": "2026-06",
+    "subscriptions": 4940,
+    "monthlyTickets": 2855,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1049458319/"
+  },
+  {
+    "id": "nv_nks1ax",
+    "title": "异常病理科",
+    "author": "给您添蘑菇啦",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 70.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 16175,
+    "publishMonth": "2026-08",
+    "subscriptions": 2710,
+    "monthlyTickets": 2802,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1050317496/"
+  },
+  {
+    "id": "nv_1qqmqqm",
+    "title": "旧生物",
+    "author": "穿黄衣的阿肥",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "进化变异"
+    ],
+    "wordCount": 43.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9325,
+    "publishMonth": "2026-10",
+    "subscriptions": 1690,
+    "monthlyTickets": 2797,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1051209423/"
+  },
+  {
+    "id": "nv_8z5vmv",
+    "title": "说好体验人生，仙子你怎么成真了",
+    "author": "红烧油焖虾",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 222.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 50675,
+    "publishMonth": "2025-06",
+    "subscriptions": 9010,
+    "monthlyTickets": 2795,
+    "region": "海南省",
+    "bookUrl": "https://www.qidian.com/book/1044988737/"
+  },
+  {
+    "id": "nv_121iwn6",
+    "title": "神的模仿犯",
+    "author": "青衫取醉",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市异能"
+    ],
+    "wordCount": 216.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 135625,
+    "publishMonth": "2025-07",
+    "subscriptions": 24570,
+    "monthlyTickets": 2779,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.qidian.com/book/1045354296/"
+  },
+  {
+    "id": "nv_1128xq5",
+    "title": "今天他飞升了吗",
+    "author": "裴不了",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "修真文明"
+    ],
+    "wordCount": 251.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 69675,
+    "publishMonth": "2025-10",
+    "subscriptions": 12270,
+    "monthlyTickets": 2695,
+    "region": "江西省",
+    "bookUrl": "https://www.qidian.com/book/1042665043/"
+  },
+  {
+    "id": "nv_1jujohs",
+    "title": "浊世游戏",
+    "author": "不落鱼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "游戏异界"
+    ],
+    "wordCount": 97.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12875,
+    "publishMonth": "2026-08",
+    "subscriptions": 2200,
+    "monthlyTickets": 2654,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1050342614/"
+  },
+  {
+    "id": "nv_1isy66l",
+    "title": "我在美国搞内战",
+    "author": "捕梦者",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "异术超能"
+    ],
+    "wordCount": 185.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 37725,
+    "publishMonth": "2026-01",
+    "subscriptions": 6130,
+    "monthlyTickets": 2613,
+    "region": "江西省",
+    "bookUrl": "https://www.qidian.com/book/1047777980/"
+  },
+  {
+    "id": "nv_1qcsju",
+    "title": "流窜诸天的灾厄",
+    "author": "万象初心",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "无限"
+    ],
+    "wordCount": 182.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 25650,
+    "publishMonth": "2026-08",
+    "subscriptions": 4340,
+    "monthlyTickets": 2560,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.qidian.com/book/1050294789/"
+  },
+  {
+    "id": "nv_3cq0aa",
+    "title": "这一定不是克苏鲁！",
+    "author": "烟火成城",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "未来世界"
+    ],
+    "wordCount": 89.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12575,
+    "publishMonth": "2026-08",
+    "subscriptions": 2110,
+    "monthlyTickets": 2511,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.qidian.com/book/1050715039/"
+  },
+  {
+    "id": "nv_1j8stx1",
+    "title": "战锤：群星与蝼蚁",
+    "author": "枯灯夜话",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 144.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 17975,
+    "publishMonth": "2026-06",
+    "subscriptions": 3010,
+    "monthlyTickets": 2485,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1049347239/"
+  },
+  {
+    "id": "nv_1nlhliu",
+    "title": "冬日重现",
+    "author": "雪梨炖茶",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 214.3,
+    "status": "已完结",
+    "rating": 7.8,
+    "readingCount": 129250,
+    "publishMonth": "2025-04",
+    "subscriptions": 21430,
+    "monthlyTickets": 2463,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1044572097/"
+  },
+  {
+    "id": "nv_1468ggb",
+    "title": "我在乱世开无双",
+    "author": "不会飞的笔",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 108.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 10150,
+    "publishMonth": "2026-06",
+    "subscriptions": 1750,
+    "monthlyTickets": 2399,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1049683620/"
+  },
+  {
+    "id": "nv_nthfx2",
+    "title": "领袖",
+    "author": "三脚架",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 185.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 19175,
+    "publishMonth": "2026-07",
+    "subscriptions": 3280,
+    "monthlyTickets": 2366,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1049872897/"
+  },
+  {
+    "id": "nv_dyuo0n",
+    "title": "哥布林重度依赖",
+    "author": "絮理",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "剑与魔法"
+    ],
+    "wordCount": 280.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 162825,
+    "publishMonth": "2024-12",
+    "subscriptions": 26440,
+    "monthlyTickets": 2330,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1042786143/"
+  },
+  {
+    "id": "nv_sf3uad",
+    "title": "我的赊刀人生",
+    "author": "白刃斩春风",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 90.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 26775,
+    "publishMonth": "2026-07",
+    "subscriptions": 4390,
+    "monthlyTickets": 2301,
+    "region": "江西省",
+    "bookUrl": "https://www.qidian.com/book/1050267828/"
+  },
+  {
+    "id": "nv_1feafc2",
+    "title": "剑主！",
+    "author": "乘风御剑",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 76.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 17025,
+    "publishMonth": "2026-09",
+    "subscriptions": 2820,
+    "monthlyTickets": 2222,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1050952183/"
+  },
+  {
+    "id": "nv_xnb0wt",
+    "title": "战锤：我也要坐黄金王座吗？",
+    "author": "犹格在码字",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 129.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 18225,
+    "publishMonth": "2026-05",
+    "subscriptions": 3150,
+    "monthlyTickets": 2218,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1049053040/"
+  },
+  {
+    "id": "nv_1fkmxtr",
+    "title": "仙人之上",
+    "author": "zhttty",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 61.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14250,
+    "publishMonth": "2026-10",
+    "subscriptions": 2510,
+    "monthlyTickets": 2141,
+    "region": "江西省",
+    "bookUrl": "https://www.qidian.com/book/1051119597/"
+  },
+  {
+    "id": "nv_1ybvmef",
+    "title": "日本战国：功名十字路",
+    "author": "吉良上总介",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "外国历史"
+    ],
+    "wordCount": 231.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 25725,
+    "publishMonth": "2026-05",
+    "subscriptions": 4310,
+    "monthlyTickets": 2088,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1049112947/"
+  },
+  {
+    "id": "nv_1q1x9jn",
+    "title": "百世修长生",
+    "author": "饭不吃肉",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 103.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13725,
+    "publishMonth": "2026-06",
+    "subscriptions": 2390,
+    "monthlyTickets": 2066,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1049750201/"
+  },
+  {
+    "id": "nv_pthtd",
+    "title": "道诡异仙",
+    "author": "狐尾的笔",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 221.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 449075,
+    "publishMonth": "2021-12",
+    "subscriptions": 75980,
+    "monthlyTickets": 2000,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1031794030/"
+  },
+  {
+    "id": "nv_boqnxu",
+    "title": "是，伟大魔女2077",
+    "author": "宇宙鸽",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 275.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 33600,
+    "publishMonth": "2026-04",
+    "subscriptions": 5570,
+    "monthlyTickets": 1987,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1048775987/"
+  },
+  {
+    "id": "nv_1syu4yy",
+    "title": "东方既白",
+    "author": "猪头七",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "军事",
+      "谍战特工"
+    ],
+    "wordCount": 168.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 27725,
+    "publishMonth": "2026-01",
+    "subscriptions": 4690,
+    "monthlyTickets": 1988,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.qidian.com/book/1047497993/"
+  },
+  {
+    "id": "nv_1sdhznd",
+    "title": "谁的钱你都敢抢啊？！",
+    "author": "嘟嘟雪球来啦",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 47.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5200,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 1977,
+    "region": "吉林省",
+    "bookUrl": "https://www.qidian.com/book/1051304088/"
+  },
+  {
+    "id": "nv_1b0b4ry",
+    "title": "蜀山之三眼神君",
+    "author": "红炉煮鱼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 91.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8800,
+    "publishMonth": "2026-08",
+    "subscriptions": 1470,
+    "monthlyTickets": 1976,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1050279916/"
+  },
+  {
+    "id": "nv_10di1tl",
+    "title": "绝夜之旅",
+    "author": "Andlao",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "剑与魔法"
+    ],
+    "wordCount": 256.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 33750,
+    "publishMonth": "2025-08",
+    "subscriptions": 5880,
+    "monthlyTickets": 1971,
+    "region": "辽宁省",
+    "bookUrl": "https://www.qidian.com/book/1041632376/"
+  },
+  {
+    "id": "nv_110ap9c",
+    "title": "这个武圣太谨慎了",
+    "author": "九灯和善",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 271.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 29400,
+    "publishMonth": "2026-04",
+    "subscriptions": 4970,
+    "monthlyTickets": 1934,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1048675282/"
+  },
+  {
+    "id": "nv_29zi85",
+    "title": "美漫：喽啰公会，不收杂鱼",
+    "author": "驿路羁旅",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "游戏异界"
+    ],
+    "wordCount": 74.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 1915,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1051580915/"
+  },
+  {
+    "id": "nv_o38srz",
+    "title": "我，影帝！",
+    "author": "江公子阿宝",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 241.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 45275,
+    "publishMonth": "2026-03",
+    "subscriptions": 7350,
+    "monthlyTickets": 1874,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1044155341/"
+  },
+  {
+    "id": "nv_1g1upvy",
+    "title": "作家手册",
+    "author": "听日",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 87.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 18850,
+    "publishMonth": "2026-06",
+    "subscriptions": 3410,
+    "monthlyTickets": 1837,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1049543990/"
+  },
+  {
+    "id": "nv_1bkgemg",
+    "title": "你也是我的未来女友吗？",
+    "author": "蜜汁姬",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 118.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 19225,
+    "publishMonth": "2026-06",
+    "subscriptions": 3090,
+    "monthlyTickets": 1806,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1047345167/"
+  },
+  {
+    "id": "nv_2x1d5g",
+    "title": "绍宋",
+    "author": "榴弹怕水",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "架空历史"
+    ],
+    "wordCount": 275.8,
+    "status": "已完结",
+    "rating": 7.8,
+    "readingCount": 910950,
+    "publishMonth": "2019-12",
+    "subscriptions": 149460,
+    "monthlyTickets": 1794,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1017281778/"
+  },
+  {
+    "id": "nv_1xc3tix",
+    "title": "异界法师也要参加进化游戏",
+    "author": "切开的柠檬",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "异世大陆"
+    ],
+    "wordCount": 81.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-09",
+    "subscriptions": 1000,
+    "monthlyTickets": 1792,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1050945617/"
+  },
+  {
+    "id": "nv_16125ox",
+    "title": "魔头升职记",
+    "author": "开荒",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "现代修真"
+    ],
+    "wordCount": 38.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 7650,
+    "publishMonth": "2026-10",
+    "subscriptions": 1330,
+    "monthlyTickets": 1781,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1051383559/"
+  },
+  {
+    "id": "nv_1x9ji5c",
+    "title": "夺嫡在嘉靖朝",
+    "author": "夜星月语",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 110.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 36800,
+    "publishMonth": "2026-04",
+    "subscriptions": 6100,
+    "monthlyTickets": 1739,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1039931006/"
+  },
+  {
+    "id": "nv_1i5ybx0",
+    "title": "青梅消失那天",
+    "author": "伊巍蟹",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 153.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 24075,
+    "publishMonth": "2026-03",
+    "subscriptions": 4030,
+    "monthlyTickets": 1710,
+    "region": "云南省",
+    "bookUrl": "https://www.qidian.com/book/1047172002/"
+  },
+  {
+    "id": "nv_m3ada2",
+    "title": "登神长阶",
+    "author": "葛洛夫街兄弟",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "体育",
+      "篮球运动"
+    ],
+    "wordCount": 74.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5775,
+    "publishMonth": "2026-09",
+    "subscriptions": 1030,
+    "monthlyTickets": 1701,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1051104819/"
+  },
+  {
+    "id": "nv_2sv9u6",
+    "title": "诸天大邪修",
+    "author": "白菜官",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 90.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 19950,
+    "publishMonth": "2026-06",
+    "subscriptions": 3610,
+    "monthlyTickets": 1640,
+    "region": "贵州省",
+    "bookUrl": "https://www.qidian.com/book/1049789492/"
+  },
+  {
+    "id": "nv_137sz4z",
+    "title": "1979西北往事",
+    "author": "羁中马",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 123.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13575,
+    "publishMonth": "2026-07",
+    "subscriptions": 2230,
+    "monthlyTickets": 1621,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1050235787/"
+  },
+  {
+    "id": "nv_zjds1a",
+    "title": "仙醮",
+    "author": "火药很沉",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 91.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13400,
+    "publishMonth": "2026-05",
+    "subscriptions": 2240,
+    "monthlyTickets": 1602,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1049297578/"
+  },
+  {
+    "id": "nv_xv8gp2",
+    "title": "华娱2008：从分手快乐开始",
+    "author": "百步印文",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 255.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14650,
+    "publishMonth": "2025-10",
+    "subscriptions": 2350,
+    "monthlyTickets": 1573,
+    "region": "山西省",
+    "bookUrl": "https://www.qidian.com/book/1041172788/"
+  },
+  {
+    "id": "nv_15r7g9g",
+    "title": "现实编程协会",
+    "author": "木也马",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "末世危机"
+    ],
+    "wordCount": 135.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 84150,
+    "publishMonth": "2025-12",
+    "subscriptions": 13520,
+    "monthlyTickets": 1565,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1047535456/"
+  },
+  {
+    "id": "nv_1h3zld1",
+    "title": "我的民俗游戏机",
+    "author": "夜半探窗",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 140.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 21675,
+    "publishMonth": "2026-04",
+    "subscriptions": 3520,
+    "monthlyTickets": 1555,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1048724084/"
+  },
+  {
+    "id": "nv_1rxm0t7",
+    "title": "登神",
+    "author": "蝶舞桃花",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "高武世界"
+    ],
+    "wordCount": 288.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 48925,
+    "publishMonth": "2025-01",
+    "subscriptions": 8780,
+    "monthlyTickets": 1527,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1043112448/"
+  },
+  {
+    "id": "nv_1x4oua5",
+    "title": "我名黄天，苍天已死什么鬼？",
+    "author": "玉庭君",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 246.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 42400,
+    "publishMonth": "2025-09",
+    "subscriptions": 7680,
+    "monthlyTickets": 1525,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1046261802/"
+  },
+  {
+    "id": "nv_nmzggd",
+    "title": "孤主",
+    "author": "错哪儿了",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 64.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14675,
+    "publishMonth": "2026-07",
+    "subscriptions": 2580,
+    "monthlyTickets": 1497,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1050102892/"
+  },
+  {
+    "id": "nv_189ti0t",
+    "title": "这个武侠太对味儿了！",
+    "author": "爽文大侠",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 30.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6575,
+    "publishMonth": "2026-10",
+    "subscriptions": 1090,
+    "monthlyTickets": 1488,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1050051332/"
+  },
+  {
+    "id": "nv_jy2rax",
+    "title": "太尊！",
+    "author": "莫默",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 245.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 43775,
+    "publishMonth": "2026-04",
+    "subscriptions": 7260,
+    "monthlyTickets": 1484,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1046978342/"
+  },
+  {
+    "id": "nv_vj0m6w",
+    "title": "律师重生：开局高考滑档武大",
+    "author": "快出栏的猪",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 24.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 1453,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1051616264/"
+  },
+  {
+    "id": "nv_1qqwxkh",
+    "title": "谁说这里有怪谈的？",
+    "author": "你是不是笨蛋",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "悬疑灵异",
+    "tags": [
+      "悬疑灵异",
+      "诡异神秘"
+    ],
+    "wordCount": 287.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12775,
+    "publishMonth": "2025-10",
+    "subscriptions": 2070,
+    "monthlyTickets": 1438,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1042290063/"
+  },
+  {
+    "id": "nv_1ibvdr",
+    "title": "逆旅",
+    "author": "陈风笑",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "进化变异"
+    ],
+    "wordCount": 126.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 44675,
+    "publishMonth": "2026-06",
+    "subscriptions": 7790,
+    "monthlyTickets": 1432,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1049560588/"
+  },
+  {
+    "id": "nv_1od3q4n",
+    "title": "明日之神",
+    "author": "凤嘲凰",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 213.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 42850,
+    "publishMonth": "2026-04",
+    "subscriptions": 7400,
+    "monthlyTickets": 1415,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1048661750/"
+  },
+  {
+    "id": "nv_fis3xg",
+    "title": "绝对之门",
+    "author": "魔性沧月",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "异术超能"
+    ],
+    "wordCount": 298.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 87650,
+    "publishMonth": "2025-09",
+    "subscriptions": 14980,
+    "monthlyTickets": 1416,
+    "region": "西藏自治区",
+    "bookUrl": "https://www.qidian.com/book/1045076310/"
+  },
+  {
+    "id": "nv_t3y8yt",
+    "title": "同学，你也要攻略修仙的我吗",
+    "author": "黑黑的犬",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 63.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6800,
+    "publishMonth": "2026-09",
+    "subscriptions": 1150,
+    "monthlyTickets": 1412,
+    "region": "澳门特别行政区",
+    "bookUrl": "https://www.qidian.com/book/1050868804/"
+  },
+  {
+    "id": "nv_gmt526",
+    "title": "在修仙文字游戏里当劫修",
+    "author": "渊妖",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 169.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8650,
+    "publishMonth": "2026-01",
+    "subscriptions": 1450,
+    "monthlyTickets": 1379,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1047589194/"
+  },
+  {
+    "id": "nv_1k7qk39",
+    "title": "明末，我冒充建文后裔",
+    "author": "白日做梦幻想家",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 129.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-07",
+    "subscriptions": 1000,
+    "monthlyTickets": 1364,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1049757000/"
+  },
+  {
+    "id": "nv_1jga9o8",
+    "title": "我伯父是康熙",
+    "author": "大司空",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "清史民国"
+    ],
+    "wordCount": 104.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11175,
+    "publishMonth": "2025-12",
+    "subscriptions": 1890,
+    "monthlyTickets": 1357,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1047244791/"
+  },
+  {
+    "id": "nv_1ltep2s",
+    "title": "江左伪郎",
+    "author": "历史系之狼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两晋隋唐"
+    ],
+    "wordCount": 196.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 35525,
+    "publishMonth": "2026-03",
+    "subscriptions": 5830,
+    "monthlyTickets": 1350,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1048305155/"
+  },
+  {
+    "id": "nv_wztr54",
+    "title": "入赘百年，我大限将至",
+    "author": "雨下的好大",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 44.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-08",
+    "subscriptions": 1000,
+    "monthlyTickets": 1319,
+    "region": "江西省",
+    "bookUrl": "https://www.qidian.com/book/1049986528/"
+  },
+  {
+    "id": "nv_9k0fuj",
+    "title": "LOL：老实辅助很枯燥吧？",
+    "author": "五分想象",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "电子竞技"
+    ],
+    "wordCount": 63.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5325,
+    "publishMonth": "2026-08",
+    "subscriptions": 1000,
+    "monthlyTickets": 1306,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1050490656/"
+  },
+  {
+    "id": "nv_5km85b",
+    "title": "三国：末将俞涉，百世轮回",
+    "author": "许君.",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "秦汉三国"
+    ],
+    "wordCount": 103.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8900,
+    "publishMonth": "2026-06",
+    "subscriptions": 1600,
+    "monthlyTickets": 1298,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1049659986/"
+  },
+  {
+    "id": "nv_1qgkqzj",
+    "title": "玄鉴：从魔宗开始当人材",
+    "author": "不更党",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 90.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 17250,
+    "publishMonth": "2026-06",
+    "subscriptions": 2770,
+    "monthlyTickets": 1284,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1049340249/"
+  },
+  {
+    "id": "nv_1exax4g",
+    "title": "全职猎人：从头号玩家开始",
+    "author": "紫蓝色的猪",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 47.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 10725,
+    "publishMonth": "2026-09",
+    "subscriptions": 1830,
+    "monthlyTickets": 1255,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1050994130/"
+  },
+  {
+    "id": "nv_1vfu716",
+    "title": "人在美洲，从保安到使命召唤",
+    "author": "耗子爱吃鸡腿",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 97.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9175,
+    "publishMonth": "2026-09",
+    "subscriptions": 1490,
+    "monthlyTickets": 1249,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/book/1050753864/"
+  },
+  {
+    "id": "nv_ijz70f",
+    "title": "半岛：我成了锦鲤",
+    "author": "月下风笛声",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 183.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 23350,
+    "publishMonth": "2026-04",
+    "subscriptions": 3790,
+    "monthlyTickets": 1227,
+    "region": "吉林省",
+    "bookUrl": "https://www.qidian.com/book/1048825144/"
+  },
+  {
+    "id": "nv_zlb2ha",
+    "title": "人在诸天，你这天庭正经吗？",
+    "author": "星之煌",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 85.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9600,
+    "publishMonth": "2026-07",
+    "subscriptions": 1640,
+    "monthlyTickets": 1225,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1050290964/"
+  },
+  {
+    "id": "nv_22tgcb",
+    "title": "战锤：开局撞残瓦半仙",
+    "author": "一只爱洗澡的鳄鱼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 173.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9975,
+    "publishMonth": "2026-03",
+    "subscriptions": 1720,
+    "monthlyTickets": 1225,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1048244034/"
+  },
+  {
+    "id": "nv_1e5pkq9",
+    "title": "斗罗：龙王之霍雨浩活在万年后",
+    "author": "星辰宇宙观",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 152.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 68025,
+    "publishMonth": "2025-02",
+    "subscriptions": 11390,
+    "monthlyTickets": 1224,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1043350600/"
+  },
+  {
+    "id": "nv_135ezg5",
+    "title": "龙游令",
+    "author": "鱼狱圄",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 101.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 16300,
+    "publishMonth": "2026-04",
+    "subscriptions": 2700,
+    "monthlyTickets": 1219,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1048659461/"
+  },
+  {
+    "id": "nv_eowkia",
+    "title": "圈中之兽",
+    "author": "黑环",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "神秘幻想"
+    ],
+    "wordCount": 67.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 15375,
+    "publishMonth": "2026-08",
+    "subscriptions": 2520,
+    "monthlyTickets": 1218,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1050436454/"
+  },
+  {
+    "id": "nv_1vvhc04",
+    "title": "万历明君",
+    "author": "鹤招",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 189.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 188100,
+    "publishMonth": "2024-04",
+    "subscriptions": 31830,
+    "monthlyTickets": 1199,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/book/1039807042/"
+  },
+  {
+    "id": "nv_131p8iu",
+    "title": "下班，然后变成魔法少女",
+    "author": "弧盐",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 158.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 154575,
+    "publishMonth": "2023-01",
+    "subscriptions": 26150,
+    "monthlyTickets": 1196,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1036077914/"
+  },
+  {
+    "id": "nv_1c98d4d",
+    "title": "半岛：失眠艺人连线中",
+    "author": "夏雨打蝉",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 140.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5800,
+    "publishMonth": "2026-07",
+    "subscriptions": 1000,
+    "monthlyTickets": 1185,
+    "region": "辽宁省",
+    "bookUrl": "https://www.qidian.com/book/1050119292/"
+  },
+  {
+    "id": "nv_lqbd30",
+    "title": "苟圣！",
+    "author": "不偷半日闲",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 284.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 20725,
+    "publishMonth": "2025-10",
+    "subscriptions": 3330,
+    "monthlyTickets": 1172,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/book/1046792278/"
+  },
+  {
+    "id": "nv_qrjo6m",
+    "title": "大宋文豪",
+    "author": "西湖遇雨",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 287.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 53600,
+    "publishMonth": "2025-04",
+    "subscriptions": 9250,
+    "monthlyTickets": 1165,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/book/1044368784/"
+  },
+  {
+    "id": "nv_1j0lcbw",
+    "title": "天才只是我的门槛！",
+    "author": "碳烤竹笋",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 170.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 22150,
+    "publishMonth": "2026-04",
+    "subscriptions": 3630,
+    "monthlyTickets": 1163,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1048960312/"
+  },
+  {
+    "id": "nv_k6c82e",
+    "title": "民国武神，来自仙界",
+    "author": "八月飞鹰",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 68.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 10200,
+    "publishMonth": "2026-09",
+    "subscriptions": 1710,
+    "monthlyTickets": 1139,
+    "region": "甘肃省",
+    "bookUrl": "https://www.qidian.com/book/1051044216/"
+  },
+  {
+    "id": "nv_1tc2onq",
+    "title": "星宫少主加入聊天群",
+    "author": "天际白",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 23.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 1122,
+    "region": "河北省",
+    "bookUrl": "https://www.qidian.com/book/1051611138/"
+  },
+  {
+    "id": "nv_l5wz3f",
+    "title": "从效法万妖开始成就真仙",
+    "author": "陆月十九",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 137.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 53400,
+    "publishMonth": "2026-04",
+    "subscriptions": 9310,
+    "monthlyTickets": 1105,
+    "region": "黑龙江省",
+    "bookUrl": "https://www.qidian.com/book/1048535619/"
+  },
+  {
+    "id": "nv_tg6f9f",
+    "title": "盖世双谐",
+    "author": "三天两觉",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "武侠",
+      "武侠幻想"
+    ],
+    "wordCount": 278.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 758275,
+    "publishMonth": "2020-01",
+    "subscriptions": 129600,
+    "monthlyTickets": 1097,
+    "region": "贵州省",
+    "bookUrl": "https://www.qidian.com/book/1017371184/"
+  },
+  {
+    "id": "nv_elo6xf",
+    "title": "古代修士炼魔手记",
+    "author": "亲吻指尖",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 22.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 1069,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1051451921/"
+  },
+  {
+    "id": "nv_ickt41",
+    "title": "东京：从假冒男友开始",
+    "author": "我的大树出无尽",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 136.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11375,
+    "publishMonth": "2026-06",
+    "subscriptions": 1920,
+    "monthlyTickets": 1068,
+    "region": "天津市",
+    "bookUrl": "https://www.qidian.com/book/1049461865/"
+  },
+  {
+    "id": "nv_ap6fea",
+    "title": "升格耀变体",
+    "author": "深度绯红",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "游戏异界"
+    ],
+    "wordCount": 102.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8350,
+    "publishMonth": "2026-06",
+    "subscriptions": 1510,
+    "monthlyTickets": 1066,
+    "region": "河北省",
+    "bookUrl": "https://www.qidian.com/book/1049699858/"
+  },
+  {
+    "id": "nv_1ler32s",
+    "title": "从魔法少女开始独断万古",
+    "author": "绿茶藨子",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 242.3,
+    "status": "已完结",
+    "rating": 7.8,
+    "readingCount": 81100,
+    "publishMonth": "2025-08",
+    "subscriptions": 14140,
+    "monthlyTickets": 1067,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1045929618/"
+  },
+  {
+    "id": "nv_18eyh91",
+    "title": "人在美利坚：我的叔叔堂吉诃德",
+    "author": "喜欢吃圣代",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "异术超能"
+    ],
+    "wordCount": 207.3,
+    "status": "已完结",
+    "rating": 7.8,
+    "readingCount": 53300,
+    "publishMonth": "2025-12",
+    "subscriptions": 9470,
+    "monthlyTickets": 1044,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1047259146/"
+  },
+  {
+    "id": "nv_gphuq1",
+    "title": "华娱：顶流没有假期",
+    "author": "顾屈",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 211.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11450,
+    "publishMonth": "2026-04",
+    "subscriptions": 2020,
+    "monthlyTickets": 1041,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1031033733/"
+  },
+  {
+    "id": "nv_177g39o",
+    "title": "重启：1992",
+    "author": "石章鱼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 29.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5375,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 1027,
+    "region": "台湾省",
+    "bookUrl": "https://www.qidian.com/book/1051307399/"
+  },
+  {
+    "id": "nv_1vg8h48",
+    "title": "重生的我超有追求",
+    "author": "鲸鱼禅师",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 216.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 44750,
+    "publishMonth": "2025-10",
+    "subscriptions": 7880,
+    "monthlyTickets": 1025,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1046796152/"
+  },
+  {
+    "id": "nv_1c1nlkq",
+    "title": "虐菜就会变强？我连夜加盟中超",
+    "author": "30岁高中生",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "体育",
+      "足球运动"
+    ],
+    "wordCount": 45.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-09",
+    "subscriptions": 1000,
+    "monthlyTickets": 1011,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1051094406/"
+  },
+  {
+    "id": "nv_x45frm",
+    "title": "我正经学生，每天只吃九种魔药",
+    "author": "鬼谷道长",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 166.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 25175,
+    "publishMonth": "2026-04",
+    "subscriptions": 4350,
+    "monthlyTickets": 997,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.qidian.com/book/1048827563/"
+  },
+  {
+    "id": "nv_enylbc",
+    "title": "家父汉武帝",
+    "author": "夜不说",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "秦汉三国"
+    ],
+    "wordCount": 55.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5675,
+    "publishMonth": "2026-09",
+    "subscriptions": 1030,
+    "monthlyTickets": 987,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1050725440/"
+  },
+  {
+    "id": "nv_fjoe93",
+    "title": "法师归来，速通地球！",
+    "author": "没想好吃啥",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "超级科技"
+    ],
+    "wordCount": 90.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9075,
+    "publishMonth": "2026-07",
+    "subscriptions": 1500,
+    "monthlyTickets": 981,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1050033909/"
+  },
+  {
+    "id": "nv_1dvjlwi",
+    "title": "红楼：我和黛玉互穿了",
+    "author": "喜欢喝豆浆",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "架空历史"
+    ],
+    "wordCount": 202.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 45875,
+    "publishMonth": "2025-10",
+    "subscriptions": 7680,
+    "monthlyTickets": 972,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.qidian.com/book/1046401080/"
+  },
+  {
+    "id": "nv_1dl7y44",
+    "title": "天生仙种，从魔门培育灵植开始",
+    "author": "于无夜",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 107.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6600,
+    "publishMonth": "2026-06",
+    "subscriptions": 1110,
+    "monthlyTickets": 961,
+    "region": "天津市",
+    "bookUrl": "https://www.qidian.com/book/1049673430/"
+  },
+  {
+    "id": "nv_11sxuuk",
+    "title": "循规蹈矩能叫重生吗？",
+    "author": "法学院新生",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 258.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 32825,
+    "publishMonth": "2025-03",
+    "subscriptions": 5550,
+    "monthlyTickets": 957,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1044127792/"
+  },
+  {
+    "id": "nv_mmg50d",
+    "title": "首富从AI浪潮开始",
+    "author": "路大头",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "商战职场"
+    ],
+    "wordCount": 177.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 30350,
+    "publishMonth": "2026-02",
+    "subscriptions": 5290,
+    "monthlyTickets": 956,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1047996831/"
+  },
+  {
+    "id": "nv_1homopt",
+    "title": "别再破坏世界观了",
+    "author": "翟南",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "搞笑吐槽"
+    ],
+    "wordCount": 71.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13125,
+    "publishMonth": "2026-08",
+    "subscriptions": 2130,
+    "monthlyTickets": 938,
+    "region": "山西省",
+    "bookUrl": "https://www.qidian.com/book/1050467159/"
+  },
+  {
+    "id": "nv_1w1frhc",
+    "title": "华娱：乐子人在线吃瓜！",
+    "author": "灌江之主",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 44.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11550,
+    "publishMonth": "2026-09",
+    "subscriptions": 2010,
+    "monthlyTickets": 930,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1051008079/"
+  },
+  {
+    "id": "nv_1e6vq08",
+    "title": "诡秘：罗塞尔，叫我女皇陛下",
+    "author": "囧囧哟",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "史诗奇幻"
+    ],
+    "wordCount": 107.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14625,
+    "publishMonth": "2026-06",
+    "subscriptions": 2370,
+    "monthlyTickets": 930,
+    "region": "天津市",
+    "bookUrl": "https://www.qidian.com/book/1049692674/"
+  },
+  {
+    "id": "nv_1mzetdn",
+    "title": "重生2012：神奇物品在哪里",
+    "author": "枕头与猫",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 59.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-08",
+    "subscriptions": 1000,
+    "monthlyTickets": 923,
+    "region": "海南省",
+    "bookUrl": "https://www.qidian.com/book/1050700210/"
+  },
+  {
+    "id": "nv_prn461",
+    "title": "西游：成了方寸山首席",
+    "author": "天地有缺",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 217.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11850,
+    "publishMonth": "2026-03",
+    "subscriptions": 2030,
+    "monthlyTickets": 923,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1048614415/"
+  },
+  {
+    "id": "nv_1gtxncp",
+    "title": "长生羽化仙",
+    "author": "有雀归巢",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "修真文明"
+    ],
+    "wordCount": 271.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2025-04",
+    "subscriptions": 1000,
+    "monthlyTickets": 915,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1044488301/"
+  },
+  {
+    "id": "nv_qncqm3",
+    "title": "方仙外道",
+    "author": "布谷聊",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 203.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 37225,
+    "publishMonth": "2025-08",
+    "subscriptions": 6490,
+    "monthlyTickets": 906,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1046012796/"
+  },
+  {
+    "id": "nv_3yvwpe",
+    "title": "谢邀，人在箱庭，刚成主角",
+    "author": "皮球不是球",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "综漫"
+    ],
+    "wordCount": 104.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8950,
+    "publishMonth": "2026-09",
+    "subscriptions": 1580,
+    "monthlyTickets": 894,
+    "region": "内蒙古自治区",
+    "bookUrl": "https://www.qidian.com/book/1050743203/"
+  },
+  {
+    "id": "nv_1likuwp",
+    "title": "永不独行！",
+    "author": "成丽来啦",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "体育",
+      "足球运动"
+    ],
+    "wordCount": 175.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12675,
+    "publishMonth": "2026-06",
+    "subscriptions": 2300,
+    "monthlyTickets": 870,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1049457309/"
+  },
+  {
+    "id": "nv_vlq0bj",
+    "title": "永劫飞升",
+    "author": "南虞十六声",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 245.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9075,
+    "publishMonth": "2026-05",
+    "subscriptions": 1490,
+    "monthlyTickets": 855,
+    "region": "辽宁省",
+    "bookUrl": "https://www.qidian.com/book/1049095484/"
+  },
+  {
+    "id": "nv_qsrd6",
+    "title": "我有一本任务日志",
+    "author": "底栖咸鱼",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "剑与魔法"
+    ],
+    "wordCount": 195.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 17900,
+    "publishMonth": "2025-09",
+    "subscriptions": 3030,
+    "monthlyTickets": 854,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1046179234/"
+  },
+  {
+    "id": "nv_b08sdk",
+    "title": "重生高中毕业时",
+    "author": "周一口鸟",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 45.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5025,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 851,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1051264429/"
+  },
+  {
+    "id": "nv_urfr8q",
+    "title": "阿斯塔特家的计事本",
+    "author": "无能的王",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 256.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13200,
+    "publishMonth": "2025-06",
+    "subscriptions": 2260,
+    "monthlyTickets": 840,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1045286278/"
+  },
+  {
+    "id": "nv_1205i2g",
+    "title": "同时穿越：从诡秘开始的命途行者",
+    "author": "私斋拌鲜葱",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 96.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 15125,
+    "publishMonth": "2026-05",
+    "subscriptions": 2430,
+    "monthlyTickets": 834,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1049179878/"
+  },
+  {
+    "id": "nv_1f16ddy",
+    "title": "500万还是谋生技能，选哪个",
+    "author": "中秋月明",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市异能"
+    ],
+    "wordCount": 141.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 20200,
+    "publishMonth": "2026-07",
+    "subscriptions": 3420,
+    "monthlyTickets": 828,
+    "region": "台湾省",
+    "bookUrl": "https://www.qidian.com/book/1048412192/"
+  },
+  {
+    "id": "nv_ktcb4p",
+    "title": "都天兵马总司",
+    "author": "东海镇守",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 21.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 824,
+    "region": "山西省",
+    "bookUrl": "https://www.qidian.com/book/1051739547/"
+  },
+  {
+    "id": "nv_1i5vh3r",
+    "title": "美利坚：游戏制作教父",
+    "author": "哈娜欧菲手",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "游戏系统"
+    ],
+    "wordCount": 239.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13825,
+    "publishMonth": "2025-12",
+    "subscriptions": 2410,
+    "monthlyTickets": 822,
+    "region": "天津市",
+    "bookUrl": "https://www.qidian.com/book/1047411403/"
+  },
+  {
+    "id": "nv_191grr",
+    "title": "伊塔纪元",
+    "author": "虾写",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "无限"
+    ],
+    "wordCount": 239.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 130775,
+    "publishMonth": "2025-06",
+    "subscriptions": 23690,
+    "monthlyTickets": 818,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1045057570/"
+  },
+  {
+    "id": "nv_c64sws",
+    "title": "神秘复苏：鬼催更",
+    "author": "棋解",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "悬疑灵异",
+    "tags": [
+      "悬疑灵异",
+      "诡异神秘"
+    ],
+    "wordCount": 68.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5775,
+    "publishMonth": "2026-08",
+    "subscriptions": 1000,
+    "monthlyTickets": 818,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1050151672/"
+  },
+  {
+    "id": "nv_1kvw79l",
+    "title": "成为路明非的白月光",
+    "author": "羽生萌萌香",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 69.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6425,
+    "publishMonth": "2026-08",
+    "subscriptions": 1040,
+    "monthlyTickets": 815,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1050425077/"
+  },
+  {
+    "id": "nv_xa90ij",
+    "title": "末日边缘",
+    "author": "冰火六重天",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "末世危机"
+    ],
+    "wordCount": 201.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 29550,
+    "publishMonth": "2025-10",
+    "subscriptions": 5350,
+    "monthlyTickets": 811,
+    "region": "广西壮族自治区",
+    "bookUrl": "https://www.qidian.com/book/1046554394/"
+  },
+  {
+    "id": "nv_196qq5b",
+    "title": "诡秘：最后一个牧羊人",
+    "author": "日暮途远锦衣夜行",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "神秘幻想"
+    ],
+    "wordCount": 238.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 31800,
+    "publishMonth": "2025-02",
+    "subscriptions": 5380,
+    "monthlyTickets": 811,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1043433916/"
+  },
+  {
+    "id": "nv_1svcl9v",
+    "title": "药师门徒修仙笔记",
+    "author": "章帕克",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 249.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 15175,
+    "publishMonth": "2025-10",
+    "subscriptions": 2620,
+    "monthlyTickets": 810,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1046459040/"
+  },
+  {
+    "id": "nv_14e9f3e",
+    "title": "美警生存实录：以德服人",
+    "author": "夜叶总差",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 253.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 30600,
+    "publishMonth": "2025-04",
+    "subscriptions": 5390,
+    "monthlyTickets": 810,
+    "region": "云南省",
+    "bookUrl": "https://www.qidian.com/book/1044332906/"
+  },
+  {
+    "id": "nv_1fgnr5f",
+    "title": "九鼎",
+    "author": "上汤豆苗",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "架空历史"
+    ],
+    "wordCount": 59.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 8025,
+    "publishMonth": "2026-09",
+    "subscriptions": 1410,
+    "monthlyTickets": 804,
+    "region": "澳门特别行政区",
+    "bookUrl": "https://www.qidian.com/book/1050844450/"
+  },
+  {
+    "id": "nv_ak8xm0",
+    "title": "天才对决",
+    "author": "无机糖",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 199.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14650,
+    "publishMonth": "2026-05",
+    "subscriptions": 2550,
+    "monthlyTickets": 803,
+    "region": "吉林省",
+    "bookUrl": "https://www.qidian.com/book/1049137208/"
+  },
+  {
+    "id": "nv_qsopta",
+    "title": "宝可梦：我也要兴复汉室吗？",
+    "author": "更更更更到厌倦",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 62.9,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5100,
+    "publishMonth": "2026-08",
+    "subscriptions": 1000,
+    "monthlyTickets": 801,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1050477084/"
+  },
+  {
+    "id": "nv_1fssp8r",
+    "title": "重生后，我也有了白月光",
+    "author": "纯白的渡鸦",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 117.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-05",
+    "subscriptions": 1000,
+    "monthlyTickets": 795,
+    "region": "广东省",
+    "bookUrl": "https://www.qidian.com/book/1049176978/"
+  },
+  {
+    "id": "nv_4067qe",
+    "title": "都市大荒",
+    "author": "楚山幽",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市异能"
+    ],
+    "wordCount": 186.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6000,
+    "publishMonth": "2026-03",
+    "subscriptions": 1090,
+    "monthlyTickets": 795,
+    "region": "重庆市",
+    "bookUrl": "https://www.qidian.com/book/1048239420/"
+  },
+  {
+    "id": "nv_yzfzfg",
+    "title": "你也不想秘密满朝皆知吧",
+    "author": "十万菜团",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 244.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 25575,
+    "publishMonth": "2025-10",
+    "subscriptions": 4150,
+    "monthlyTickets": 792,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1046604493/"
+  },
+  {
+    "id": "nv_1d16t04",
+    "title": "狗头人的巫师日志",
+    "author": "立寸山",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "剑与魔法"
+    ],
+    "wordCount": 275.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 40500,
+    "publishMonth": "2025-03",
+    "subscriptions": 6710,
+    "monthlyTickets": 783,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1043807613/"
+  },
+  {
+    "id": "nv_vnwsev",
+    "title": "你的技能很好，现在我也有了",
+    "author": "明前云雾",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "末世科幻",
+    "tags": [
+      "科幻",
+      "未来世界"
+    ],
+    "wordCount": 160.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9050,
+    "publishMonth": "2026-04",
+    "subscriptions": 1450,
+    "monthlyTickets": 773,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1048538381/"
+  },
+  {
+    "id": "nv_19vvuh",
+    "title": "这个地下城长蘑菇了",
+    "author": "生吃菌子",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "剑与魔法"
+    ],
+    "wordCount": 199.9,
+    "status": "已完结",
+    "rating": 7.8,
+    "readingCount": 168125,
+    "publishMonth": "2025-03",
+    "subscriptions": 29020,
+    "monthlyTickets": 773,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1044050715/"
+  },
+  {
+    "id": "nv_6hrzmo",
+    "title": "贫民窟的游戏王",
+    "author": "摸鱼阿唯2号",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 211.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 18700,
+    "publishMonth": "2025-12",
+    "subscriptions": 3130,
+    "monthlyTickets": 772,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1044415965/"
+  },
+  {
+    "id": "nv_1n9hxw4",
+    "title": "朝廷鹰犬的一万种死法",
+    "author": "宝谷山",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "幻想修仙"
+    ],
+    "wordCount": 149.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2025-12",
+    "subscriptions": 1000,
+    "monthlyTickets": 762,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1047297274/"
+  },
+  {
+    "id": "nv_thj3rv",
+    "title": "大唐贞观逆孙：请陛下称太子！",
+    "author": "盒子里的鸽",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两晋隋唐"
+    ],
+    "wordCount": 111.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-04",
+    "subscriptions": 1000,
+    "monthlyTickets": 760,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1048654519/"
+  },
+  {
+    "id": "nv_dv7yqv",
+    "title": "东京刑事1962",
+    "author": "一碗龙虾酱",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 128.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6375,
+    "publishMonth": "2026-06",
+    "subscriptions": 1120,
+    "monthlyTickets": 753,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1049801166/"
+  },
+  {
+    "id": "nv_1gnzhr5",
+    "title": "发财！",
+    "author": "将不在外",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 56.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 750,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1051032331/"
+  },
+  {
+    "id": "nv_1gouf0s",
+    "title": "亚龙人生活日志",
+    "author": "皮到飞起来",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 38.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 745,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1050921662/"
+  },
+  {
+    "id": "nv_e4yq2l",
+    "title": "我，死灵法师，超爱美利坚",
+    "author": "最爱铁板烧",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市异能"
+    ],
+    "wordCount": 217.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 11150,
+    "publishMonth": "2026-04",
+    "subscriptions": 1910,
+    "monthlyTickets": 734,
+    "region": "河北省",
+    "bookUrl": "https://www.qidian.com/book/1048915778/"
+  },
+  {
+    "id": "nv_eal0yb",
+    "title": "冒牌领主",
+    "author": "盲候",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "史诗奇幻"
+    ],
+    "wordCount": 212.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 14150,
+    "publishMonth": "2026-03",
+    "subscriptions": 2540,
+    "monthlyTickets": 733,
+    "region": "安徽省",
+    "bookUrl": "https://www.qidian.com/book/1048325455/"
+  },
+  {
+    "id": "nv_1h8rz45",
+    "title": "半岛：从女装主播到顶流偶像",
+    "author": "昆西西西西",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "娱乐明星"
+    ],
+    "wordCount": 77.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-07",
+    "subscriptions": 1000,
+    "monthlyTickets": 730,
+    "region": "浙江省",
+    "bookUrl": "https://www.qidian.com/book/1050226525/"
+  },
+  {
+    "id": "nv_z3fvl9",
+    "title": "诡秘：纯路人，但在塔罗会兼职",
+    "author": "哈基米公爵",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "神秘幻想"
+    ],
+    "wordCount": 150.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 7050,
+    "publishMonth": "2026-05",
+    "subscriptions": 1270,
+    "monthlyTickets": 724,
+    "region": "上海市",
+    "bookUrl": "https://www.qidian.com/book/1049068105/"
+  },
+  {
+    "id": "nv_1jcbn2l",
+    "title": "无职转生：少女，魔物与冒险者",
+    "author": "意外火灾",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "衍生同人"
+    ],
+    "wordCount": 19.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-11",
+    "subscriptions": 1000,
+    "monthlyTickets": 722,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1049939990/"
+  },
+  {
+    "id": "nv_79ac85",
+    "title": "异维囚笼",
+    "author": "躺摆混",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "游戏",
+      "游戏异界"
+    ],
+    "wordCount": 206.2,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 25175,
+    "publishMonth": "2025-06",
+    "subscriptions": 4260,
+    "monthlyTickets": 722,
+    "region": "江苏省",
+    "bookUrl": "https://www.qidian.com/book/1045135144/"
+  },
+  {
+    "id": "nv_13ajl4t",
+    "title": "修仙界唯一出马仙",
+    "author": "尼禄2077",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 126.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12000,
+    "publishMonth": "2026-04",
+    "subscriptions": 1970,
+    "monthlyTickets": 721,
+    "region": "天津市",
+    "bookUrl": "https://www.qidian.com/book/1048721558/"
+  },
+  {
+    "id": "nv_2ekuiq",
+    "title": "天理协议",
+    "author": "海棠灯",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "异术超能"
+    ],
+    "wordCount": 283.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 32000,
+    "publishMonth": "2025-08",
+    "subscriptions": 5360,
+    "monthlyTickets": 720,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1045928363/"
+  },
+  {
+    "id": "nv_d1xr40",
+    "title": "你做的副本是给人玩的吗？",
+    "author": "献歌",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 203.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 23400,
+    "publishMonth": "2026-03",
+    "subscriptions": 4200,
+    "monthlyTickets": 720,
+    "region": "山东省",
+    "bookUrl": "https://www.qidian.com/book/1048439244/"
+  },
+  {
+    "id": "nv_18x2i43",
+    "title": "没钱制什么卡？",
+    "author": "北川南海",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "原生幻想"
+    ],
+    "wordCount": 27.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-10",
+    "subscriptions": 1000,
+    "monthlyTickets": 711,
+    "region": "台湾省",
+    "bookUrl": "https://www.qidian.com/book/1051448589/"
+  },
+  {
+    "id": "nv_1u5dmpv",
+    "title": "剑宗外门",
+    "author": "其声喵喵然",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "修真文明"
+    ],
+    "wordCount": 297.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 28325,
+    "publishMonth": "2025-02",
+    "subscriptions": 4740,
+    "monthlyTickets": 695,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1043445225/"
+  },
+  {
+    "id": "nv_1jq170e",
+    "title": "我的抽象角色每周刷新",
+    "author": "快码加编丶",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 160.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5200,
+    "publishMonth": "2025-12",
+    "subscriptions": 1000,
+    "monthlyTickets": 688,
+    "region": "福建省",
+    "bookUrl": "https://www.qidian.com/book/1047384192/"
+  },
+  {
+    "id": "nv_1aq1l8g",
+    "title": "矢车菊魔女",
+    "author": "青空乐章",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "史诗奇幻"
+    ],
+    "wordCount": 239.8,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 50300,
+    "publishMonth": "2025-08",
+    "subscriptions": 8340,
+    "monthlyTickets": 686,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1046166626/"
+  },
+  {
+    "id": "nv_1dmglk5",
+    "title": "从出马仙开始窃位成神",
+    "author": "呱呱不拉呱",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "仙侠",
+      "古典仙侠"
+    ],
+    "wordCount": 98.5,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6950,
+    "publishMonth": "2026-07",
+    "subscriptions": 1210,
+    "monthlyTickets": 689,
+    "region": "陕西省",
+    "bookUrl": "https://www.qidian.com/book/1049876609/"
+  },
+  {
+    "id": "nv_negcmg",
+    "title": "水浒第一狠人，开局打爆林冲",
+    "author": "王袍",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "两宋元明"
+    ],
+    "wordCount": 165.6,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 13775,
+    "publishMonth": "2026-03",
+    "subscriptions": 2380,
+    "monthlyTickets": 683,
+    "region": "河南省",
+    "bookUrl": "https://www.qidian.com/book/1048410796/"
+  },
+  {
+    "id": "nv_1m31lsd",
+    "title": "从大学球探开始",
+    "author": "肉末大茄子",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "其他",
+    "tags": [
+      "体育",
+      "篮球运动"
+    ],
+    "wordCount": 149.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 12525,
+    "publishMonth": "2026-05",
+    "subscriptions": 2180,
+    "monthlyTickets": 682,
+    "region": "湖北省",
+    "bookUrl": "https://www.qidian.com/book/1049362685/"
+  },
+  {
+    "id": "nv_ukap4t",
+    "title": "我在俄国当文豪",
+    "author": "卡拉马佐夫",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "历史架空",
+    "tags": [
+      "历史",
+      "外国历史"
+    ],
+    "wordCount": 268.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 43275,
+    "publishMonth": "2025-03",
+    "subscriptions": 6950,
+    "monthlyTickets": 682,
+    "region": "海南省",
+    "bookUrl": "https://www.qidian.com/book/1044119887/"
+  },
+  {
+    "id": "nv_12hzd7d",
+    "title": "蜥蜴人的任务日志",
+    "author": "乡下的秋夜",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "奇幻",
+      "史诗奇幻"
+    ],
+    "wordCount": 129.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-05",
+    "subscriptions": 1000,
+    "monthlyTickets": 677,
+    "region": "贵州省",
+    "bookUrl": "https://www.qidian.com/book/1049371111/"
+  },
+  {
+    "id": "nv_1mt30qt",
+    "title": "诸天：一切从拜师石坚开始！",
+    "author": "待得繁星化大日",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 159.7,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 7875,
+    "publishMonth": "2026-06",
+    "subscriptions": 1370,
+    "monthlyTickets": 675,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1049745230/"
+  },
+  {
+    "id": "nv_hhy5e2",
+    "title": "杀穿美漫：从黑袍开始",
+    "author": "千舟万山",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "无限流",
+    "tags": [
+      "诸天无限",
+      "诸天"
+    ],
+    "wordCount": 89.3,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 6900,
+    "publishMonth": "2026-06",
+    "subscriptions": 1130,
+    "monthlyTickets": 674,
+    "region": "西藏自治区",
+    "bookUrl": "https://www.qidian.com/book/1049790413/"
+  },
+  {
+    "id": "nv_1kkv1cy",
+    "title": "东京：从租借男友开始当完美男神",
+    "author": "圭寸笔",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "轻小说",
+    "tags": [
+      "轻小说",
+      "恋爱日常"
+    ],
+    "wordCount": 106.4,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 17050,
+    "publishMonth": "2026-04",
+    "subscriptions": 2830,
+    "monthlyTickets": 674,
+    "region": "北京市",
+    "bookUrl": "https://www.qidian.com/book/1048857105/"
+  },
+  {
+    "id": "nv_1s5fhtq",
+    "title": "人在七十二家房客当文豪",
+    "author": "落木大叔",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "都市脑洞",
+    "tags": [
+      "都市",
+      "都市生活"
+    ],
+    "wordCount": 58.0,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 5000,
+    "publishMonth": "2026-09",
+    "subscriptions": 1000,
+    "monthlyTickets": 669,
+    "region": "湖南省",
+    "bookUrl": "https://www.qidian.com/book/1050802799/"
+  },
+  {
+    "id": "nv_1ppvzfb",
+    "title": "天噬圣魔",
+    "author": "逆苍天",
+    "platform": "起点中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "东方玄幻"
+    ],
+    "wordCount": 101.1,
+    "status": "连载中",
+    "rating": 7.8,
+    "readingCount": 9850,
+    "publishMonth": "2026-08",
+    "subscriptions": 1600,
+    "monthlyTickets": 666,
+    "region": "四川省",
+    "bookUrl": "https://www.qidian.com/book/1050421341/"
   }
 ]

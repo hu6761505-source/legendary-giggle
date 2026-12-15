@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T00:30:06+00:00",
-  "totalRecords": 238,
+  "generatedAt": "2026-12-15T01:25:55+00:00",
+  "totalRecords": 446,
   "sources": [
     {
       "sourceId": "third_party_csv",
-      "count": 238
+      "count": 446
     }
   ]
 }

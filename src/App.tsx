@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { FilterState, Novel, NovelLoadResult, SortConfig } from './types/novel';
+import type {
+  FilterState,
+  MetricKey,
+  MonthRange,
+  Novel,
+  NovelLoadResult,
+  SortConfig,
+} from './types/novel';
 import { CATEGORIES, PLATFORMS } from './types/novel';
 import { useIsMobile } from './hooks/useIsMobile';
 import {
@@ -15,11 +22,15 @@ import {
   computeKpis,
   computeMonthlyTrend,
   computePlatformStructure,
+  computeRegionStats,
   computeScatterData,
+  computeShareStats,
   computeTagFrequency,
+  datasetMonthBounds,
   distinctValues,
   filterNovels,
 } from './utils/analytics';
+import type { ShareDimension } from './utils/analytics';
 import { downloadCsvTemplate, importNovelFile } from './utils/fileImport';
 import type { EChartHandle } from './components/common/EChart';
 import { DashboardSkeleton } from './components/common/DashboardSkeleton';
@@ -31,6 +42,8 @@ import { SnapshotDiffPanel } from './components/dashboard/SnapshotDiffPanel';
 import { NovelDetailModal } from './components/dashboard/NovelDetailModal';
 import { AiBriefingDrawer } from './components/dashboard/AiBriefingDrawer';
 import { CategoryBarChart, type CategoryRankMode } from './components/charts/CategoryBarChart';
+import { ChinaRegionMap } from './components/charts/ChinaRegionMap';
+import { SharePieChart } from './components/charts/SharePieChart';
 import { WordRatingScatterChart } from './components/charts/WordRatingScatterChart';
 import { MonthlyTrendChart } from './components/charts/MonthlyTrendChart';
 import { TagTreemapChart } from './components/charts/TagTreemapChart';
@@ -43,6 +56,9 @@ export default function App() {
   const [filters, setFilters] = useState<FilterState>(ALL_FILTERS);
   const [sort, setSort] = useState<SortConfig>({ key: 'rating', order: 'desc' });
   const [rankMode, setRankMode] = useState<CategoryRankMode>('count');
+  const [metric, setMetric] = useState<MetricKey>('readingCount');
+  const [shareDimension, setShareDimension] = useState<ShareDimension>('category');
+  const [monthRange, setMonthRange] = useState<MonthRange>(() => datasetMonthBounds([]));
   const [selectedNovel, setSelectedNovel] = useState<Novel | null>(null);
   const [aiOpen, setAiOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -55,6 +71,8 @@ export default function App() {
   const monthlyChartRef = useRef<EChartHandle>(null);
   const tagChartRef = useRef<EChartHandle>(null);
   const platformChartRef = useRef<EChartHandle>(null);
+  const mapChartRef = useRef<EChartHandle>(null);
+  const pieChartRef = useRef<EChartHandle>(null);
   const toastSeed = useRef(0);
 
   const pushToast = useCallback((type: ToastType, title: string, description?: string) => {
@@ -115,14 +133,42 @@ export default function App() {
   }, [applyLoaded]);
 
   const novels = dataset?.novels ?? [];
+  const monthBounds = useMemo(() => datasetMonthBounds(novels), [novels]);
 
-  const filtered = useMemo(() => filterNovels(novels, filters), [novels, filters]);
+  const inMonthRange = useCallback(
+    (month: string) => month >= monthRange.from && month <= monthRange.to,
+    [monthRange],
+  );
+
+  /** 地图口径：忽略地域筛选，保证任意省份都能被点击选中。 */
+  const regionScope = useMemo(
+    () => filterNovels(novels, { ...filters, region: 'all' }).filter((n) => inMonthRange(n.publishMonth)),
+    [novels, filters, inMonthRange],
+  );
+
+  const filtered = useMemo(
+    () => filterNovels(novels, filters).filter((n) => inMonthRange(n.publishMonth)),
+    [novels, filters, inMonthRange],
+  );
+
   const kpis = useMemo(() => computeKpis(filtered, novels), [filtered, novels]);
   const categoryStats = useMemo(() => computeCategoryStats(filtered), [filtered]);
   const scatterData = useMemo(() => computeScatterData(filtered), [filtered]);
-  const monthlyTrend = useMemo(() => computeMonthlyTrend(filtered), [filtered]);
+  const monthlyTrend = useMemo(() => computeMonthlyTrend(filtered, monthRange), [filtered, monthRange]);
   const tagStats = useMemo(() => computeTagFrequency(filtered, 15), [filtered]);
   const platformStats = useMemo(() => computePlatformStructure(filtered), [filtered]);
+  const regionStats = useMemo(() => computeRegionStats(regionScope, metric), [regionScope, metric]);
+  const shareStats = useMemo(
+    () => computeShareStats(filtered, shareDimension),
+    [filtered, shareDimension],
+  );
+
+  const activeShareName =
+    shareDimension === 'category'
+      ? String(filters.category)
+      : shareDimension === 'channel'
+        ? String(filters.channel)
+        : String(filters.status);
 
   const platformOptions = useMemo(() => {
     const present = distinctValues(novels.map((novel) => novel.platform as string));
@@ -147,14 +193,45 @@ export default function App() {
     [dataset?.sourceMode, dataset?.sourceUrl, dataset?.loadedAt, novels.length],
   );
 
+  // 数据集切换（刷新 / 远程 / 导入）后，时间段自动对齐到新的数据区间
+  useEffect(() => {
+    setMonthRange(datasetMonthBounds(novels));
+  }, [datasetKey]);
+
   const handleFilterChange = useCallback((patch: Partial<FilterState>) => {
     setFilters((prev) => ({ ...prev, ...patch }));
   }, []);
 
   const handleResetFilters = useCallback(() => {
     setFilters(ALL_FILTERS);
+    setMonthRange(datasetMonthBounds(novels));
     pushToast('info', '已重置筛选条件');
-  }, [pushToast]);
+  }, [pushToast, novels]);
+
+  const handleMetricChange = useCallback((next: MetricKey) => {
+    setMetric(next);
+  }, []);
+
+  /** 地图省份点击：再次点击同一省份取消筛选。 */
+  const handleRegionClick = useCallback((region: string) => {
+    setFilters((prev) => ({ ...prev, region: prev.region === region ? 'all' : region }));
+  }, []);
+
+  /** 饼图扇区点击：按当前维度（题材 / 频道 / 状态）联动全局筛选。 */
+  const handleShareClick = useCallback(
+    (name: string) => {
+      setFilters((prev) => {
+        if (shareDimension === 'category') {
+          return { ...prev, category: prev.category === name ? 'all' : (name as FilterState['category']) };
+        }
+        if (shareDimension === 'channel') {
+          return { ...prev, channel: prev.channel === name ? 'all' : (name as FilterState['channel']) };
+        }
+        return { ...prev, status: prev.status === name ? 'all' : (name as FilterState['status']) };
+      });
+    },
+    [shareDimension],
+  );
 
   const handleCategoryDrilldown = useCallback((category: string) => {
     setFilters((prev) => ({
@@ -303,9 +380,14 @@ export default function App() {
           total={novels.length}
           onChange={handleFilterChange}
           onReset={handleResetFilters}
+          metric={metric}
+          onMetricChange={handleMetricChange}
+          monthBounds={monthBounds}
+          monthRange={monthRange}
+          onMonthRangeChange={setMonthRange}
         />
 
-        <KpiCards kpis={kpis} />
+        <KpiCards kpis={kpis} metric={metric} />
 
         <div className="mt-3">
           <SnapshotDiffPanel
@@ -320,20 +402,46 @@ export default function App() {
         </div>
 
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="lg:col-span-2">
+            <ChinaRegionMap
+              regions={regionStats}
+              metric={metric}
+              activeRegion={String(filters.region)}
+              onRegionClick={handleRegionClick}
+              chartRef={mapChartRef}
+            />
+          </div>
           <CategoryBarChart
             stats={categoryStats}
             mode={rankMode}
             onModeChange={setRankMode}
+            metric={metric}
             activeCategory={filters.category === 'all' ? 'all' : String(filters.category)}
             onCategoryClick={handleCategoryDrilldown}
             chartRef={categoryChartRef}
           />
-          <MonthlyTrendChart data={monthlyTrend} chartRef={monthlyChartRef} />
+          <MonthlyTrendChart
+            data={monthlyTrend}
+            metric={metric}
+            range={monthRange}
+            chartRef={monthlyChartRef}
+          />
+          <SharePieChart
+            slices={shareStats}
+            dimension={shareDimension}
+            onDimensionChange={setShareDimension}
+            activeName={activeShareName}
+            onSliceClick={handleShareClick}
+            metric={metric}
+            chartRef={pieChartRef}
+          />
+          <TagTreemapChart tags={tagStats} chartRef={tagChartRef} />
           <div className="lg:col-span-2">
             <WordRatingScatterChart data={scatterData} chartRef={scatterChartRef} />
           </div>
-          <TagTreemapChart tags={tagStats} chartRef={tagChartRef} />
-          <PlatformStructureChart stats={platformStats} chartRef={platformChartRef} />
+          <div className="lg:col-span-2">
+            <PlatformStructureChart stats={platformStats} chartRef={platformChartRef} />
+          </div>
         </div>
 
         <div className="mt-3">
@@ -349,7 +457,7 @@ export default function App() {
 
         <footer className="mt-5 flex flex-col items-center justify-between gap-1 text-[11px] text-ink-300 sm:flex-row">
           <p>
-            数据契约 12 字段 · 前端导入器与 Python 管道（scraper/）100% 对齐 · 导出编码 UTF-8-SIG
+            数据契约 16 字段 · 前端导入器与 Python 管道（scraper/）100% 对齐 · 导出编码 UTF-8-SIG
           </p>
           <p>
             {importing
