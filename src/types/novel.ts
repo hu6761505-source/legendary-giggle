@@ -5,10 +5,13 @@
 
 /** 主流平台；开放扩展以兼容其他公开榜单 / 第三方数据集来源名。 */
 export type Platform =
+  | '番茄'
   | '番茄小说'
   | '起点中文网'
   | '晋江文学城'
   | '七猫免费小说'
+  | '纵横中文网'
+  | 'SF轻小说'
   | (string & {});
 
 export type Channel = '男频' | '女频';
@@ -76,7 +79,18 @@ export interface MonthRange {
   to: string;
 }
 
-export const PLATFORMS: Platform[] = ['番茄小说', '起点中文网', '晋江文学城', '七猫免费小说'];
+/**
+ * 平台展示优先级顺序（仅用于排序；筛选项最终以 novels.json 中实际出现的平台为准）。
+ * 未列出的平台会自动追加在末尾，因此新增数据源无需改动此处即可显示。
+ */
+export const PLATFORMS: Platform[] = [
+  '番茄',
+  '起点中文网',
+  '晋江文学城',
+  '七猫免费小说',
+  '纵横中文网',
+  'SF轻小说',
+];
 
 export const CHANNELS: Channel[] = ['男频', '女频'];
 

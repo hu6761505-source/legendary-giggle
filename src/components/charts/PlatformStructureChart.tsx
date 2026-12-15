@@ -6,6 +6,7 @@ import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
 import type { PlatformStat } from '../../utils/analytics';
 import { formatPercent } from '../../utils/analytics';
+import { platformColor, platformShort } from '../../utils/platformTheme';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface PlatformStructureChartProps {
@@ -18,9 +19,31 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
   const option = useMemo<EChartsOption>(() => {
     const totals = new Map(stats.map((item) => [item.platform, item.total]));
 
+    // 6 平台时用「平台色简称 + 数量」两行富文本，移动端一律用简称避免重叠
+    const rich: Record<
+      string,
+      { color: string; fontSize: number; fontWeight: number; lineHeight: number; align: 'center' }
+    > = {};
+    stats.forEach((item, index) => {
+      rich[`p${index}`] = {
+        color: platformColor(item.platform),
+        fontSize: isMobile ? 9 : 10,
+        fontWeight: 600,
+        lineHeight: isMobile ? 12 : 14,
+        align: 'center',
+      };
+    });
+    rich.count = {
+      color: '#94a3b8',
+      fontSize: isMobile ? 8 : 9,
+      fontWeight: 400,
+      lineHeight: isMobile ? 11 : 12,
+      align: 'center',
+    };
+
     return {
       animationDuration: 500,
-      grid: { left: '4%', right: '4%', top: isMobile ? 8 : 36, bottom: isMobile ? 26 : 4, containLabel: true },
+      grid: { left: '4%', right: '4%', top: isMobile ? 8 : 36, bottom: isMobile ? 44 : 6, containLabel: true },
       legend: isMobile
         ? {
             bottom: 0,
@@ -70,12 +93,13 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
         axisTick: { show: false },
         axisLine: { lineStyle: { color: '#e2e8f0' } },
         axisLabel: {
-          color: '#64748b',
-          fontSize: isMobile ? 9 : 10,
           interval: 0,
+          rich,
           formatter: (value: string) => {
-            const label = isMobile && value.length > 3 ? `${value.slice(0, 3)}…` : value;
-            return `${label}\n${totals.get(value) ?? 0} 本`;
+            const index = stats.findIndex((item) => item.platform === value);
+            if (index < 0) return value;
+            const label = isMobile ? platformShort(value) : value;
+            return `{p${index}|${label}}\n{count|${totals.get(value) ?? 0}本}`;
           },
         },
       },

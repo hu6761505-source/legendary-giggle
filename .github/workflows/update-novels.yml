@@ -1,13 +1,17 @@
-name: Update Web Novel Rankings (Qidian + Fanqie)
+name: Update Web Novel Rankings (6 Platforms)
 
-# 每日北京时间 06:00（UTC 22:00）刷新番茄榜单，并与仓库内起点快照合并，
-# 提交单一的 data/novels.json（同时镜像到 src/data/ 供前端构建）。
+# 每日北京时间 06:00（UTC 22:00）刷新 6 个平台的公开榜单，合并为单一的
+# data/novels.json（同时镜像到 src/data/ 供前端构建）。
 #
-# 说明：
-# - 番茄：通过 WindXRan/fanqie-radar 的采集器实时抓取男频/女频 × 阅读榜/新书榜。
-# - 起点：起点榜单有 probe.js 反爬，CI 内无法直接抓取；因此沿用仓库内
-#   scripts/qidian_novels.json 快照（本地更新方式见 scripts/parse_qidian_markdown.py）。
-# - 与 sync-data.yml 共用 concurrency group，避免两个任务同时改写 src/data/。
+# 平台与采集方式：
+# - 番茄：WindXRan/fanqie-radar 采集男频/女频 × 阅读榜/新书榜
+# - 晋江 / 七猫 / 纵横 / SF轻小说：scripts/fetch_platforms.py 采集公开排行榜
+# - 起点：起点榜单有 probe.js 反爬，CI 内无法直接抓取，沿用仓库内
+#   scripts/qidian_novels.json 快照（本地更新方式见 scripts/parse_qidian_markdown.py）
+#
+# 故障隔离：任一平台采集失败不会中断任务，scripts/build_novels.py 会自动从
+# 当前 data/novels.json 中提取该平台上一批数据参与合并，并在
+# src/data/dataset_meta.json 中标记为 fallback。仅当 6 个平台全部失败时才报错。
 
 on:
   schedule:
@@ -37,7 +41,7 @@ env:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -54,7 +58,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/novel_backup
-          for path in data/novels.json src/data/novels.json src/data/dataset_meta.json scripts/fanqie_novels.json; do
+          for path in data/novels.json src/data/novels.json src/data/dataset_meta.json \
+                      scripts/fanqie_novels.json scripts/jjwxc_novels.json scripts/qimao_novels.json \
+                      scripts/zongheng_novels.json scripts/sfacg_novels.json scripts/platforms_status.json; do
             if [ -f "$path" ]; then
               mkdir -p "/tmp/novel_backup/$(dirname "$path")"
               cp "$path" "/tmp/novel_backup/$path"
@@ -67,15 +73,28 @@ jobs:
         env:
           LIMIT: ${{ github.event.inputs.limit }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           SPLIT_LIMIT="${LIMIT:-30}"
           echo "番茄采集上限：$SPLIT_LIMIT"
-          python scripts/fetch_fanqie.py --limit "$SPLIT_LIMIT" --sleep 1 --strict
-          COUNT=$(python -c "import json;print(len(json.load(open('scripts/fanqie_novels.json',encoding='utf-8'))))")
+          # 失败不中断任务：合并阶段会自动回退旧快照
+          if python scripts/fetch_fanqie.py --limit "$SPLIT_LIMIT" --sleep 1; then
+            COUNT=$(python -c "import json;print(len(json.load(open('scripts/fanqie_novels.json',encoding='utf-8'))))")
+            echo "番茄有效书目：$COUNT"
+          else
+            COUNT=0
+            echo "::warning::番茄采集失败，将在合并阶段回退旧快照"
+          fi
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-          echo "番茄有效书目：$COUNT"
 
-      - name: 合并起点 + 番茄 → data/novels.json
+      - name: 采集晋江 / 七猫 / 纵横 / SF轻小说
+        id: platforms
+        run: |
+          set -uo pipefail
+          # 单平台失败不返回非零码；build_novels.py 负责逐平台回退
+          python scripts/fetch_platforms.py --budget 120
+          echo "各平台采集完成，状态见 scripts/platforms_status.json"
+
+      - name: 合并 6 平台 → data/novels.json
         run: python scripts/build_novels.py
 
       - name: 质量门禁
@@ -87,14 +106,20 @@ jobs:
           from collections import Counter
 
           data = json.load(open("data/novels.json", encoding="utf-8"))
+          meta = json.load(open("src/data/dataset_meta.json", encoding="utf-8"))
           platforms = Counter(n["platform"] for n in data)
+          live = [s for s in meta["sources"] if s["status"] == "live"]
           print(f"records={len(data)} platforms={dict(platforms)}")
+          print(f"live={len(live)} statuses={[(s['platform'], s['status'], s['count']) for s in meta['sources']]}")
 
-          if len(data) < 100:
-              print("::error::合并后记录数少于 100，疑似数据异常")
+          if len(data) < 500:
+              print(f"::error::合并后记录数 {len(data)} 少于 500，疑似数据异常")
               sys.exit(1)
-          if "番茄" not in platforms:
-              print("::error::缺少番茄数据源")
+          if len(live) == 0:
+              print("::error::6 个平台本次全部采集失败")
+              sys.exit(1)
+          if len(platforms) < 4:
+              print(f"::error::平台数 {len(platforms)} 少于 4，数据覆盖异常")
               sys.exit(1)
 
           required = {"id", "title", "author", "platform", "channel", "category",
@@ -109,7 +134,11 @@ jobs:
           if len(ids) != len(set(ids)):
               print("::error::合并结果存在重复 id")
               sys.exit(1)
-          print("✓ 16 字段契约与 id 唯一性校验通过")
+          bad_url = [n["id"] for n in data if not str(n["bookUrl"]).startswith("http")]
+          if bad_url:
+              print(f"::error::{len(bad_url)} 条记录 bookUrl 非法")
+              sys.exit(1)
+          print("✓ 16 字段契约、id 唯一性、bookUrl 合法性校验通过")
           PY
 
       - name: 提交变更
@@ -121,7 +150,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/novels.json src/data/novels.json src/data/dataset_meta.json scripts/fanqie_novels.json
+          git add data/novels.json src/data/novels.json src/data/dataset_meta.json \
+                  scripts/fanqie_novels.json scripts/jjwxc_novels.json scripts/qimao_novels.json \
+                  scripts/zongheng_novels.json scripts/sfacg_novels.json scripts/platforms_status.json
 
           if git diff --cached --quiet; then
             echo "无实质变化，跳过提交"
@@ -131,7 +162,8 @@ jobs:
 
           DATE=$(date -u +%F)
           TOTAL=$(python -c "import json;print(len(json.load(open('data/novels.json',encoding='utf-8'))))")
-          MESSAGE="chore(data): 更新起点+番茄榜单 ($DATE, $TOTAL records)"
+          PLAT=$(python -c "import json;print(len(json.load(open('src/data/dataset_meta.json',encoding='utf-8'))['platforms']))")
+          MESSAGE="chore(data): 更新 6 平台榜单 ($DATE, ${PLAT} platforms, $TOTAL records)"
           if [ "${SKIP_CI:-true}" = "true" ]; then
             MESSAGE="$MESSAGE [skip ci]"
           fi
@@ -152,30 +184,51 @@ jobs:
           if [ -d /tmp/novel_backup ]; then
             cp -r /tmp/novel_backup/. . || true
           fi
-          git checkout -- data src/data scripts/fanqie_novels.json 2>/dev/null || true
+          git checkout -- data src/data scripts 2>/dev/null || true
 
       - name: 运行摘要
         if: always()
         env:
-          FANQIE_COUNT: ${{ steps.fanqie.outputs.count }}
           COMMITTED: ${{ steps.commit.outputs.committed }}
           COMMIT_SHA: ${{ steps.commit.outputs.sha }}
           JOB_STATUS: ${{ job.status }}
         run: |
           set -euo pipefail
-          TOTAL="—"
-          if [ -f data/novels.json ]; then
-            TOTAL=$(python -c "import json;print(len(json.load(open('data/novels.json',encoding='utf-8'))))")
-          fi
-          {
-            echo "## 网文榜单数据更新"
-            echo ""
-            echo "| 项目 | 值 |"
-            echo "| --- | --- |"
-            echo "| 日期 | $(date -u +%F) |"
-            echo "| 番茄书目 | ${FANQIE_COUNT:-0} |"
-            echo "| 合并总数 | ${TOTAL} |"
-            echo "| 是否提交 | $([ "${COMMITTED:-}" = "true" ] && echo 是 || echo 否) |"
-            echo "| Commit | ${COMMIT_SHA:-—} |"
-            echo "| 运行状态 | ${JOB_STATUS:-unknown} |"
-          } >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import os
+          from datetime import datetime, timezone
+
+          STATUS_LABEL = {"live": "实时更新", "fallback": "沿用旧快照", "missing": "无数据"}
+          try:
+              meta = json.load(open("src/data/dataset_meta.json", encoding="utf-8"))
+              data = json.load(open("data/novels.json", encoding="utf-8"))
+          except Exception as exc:  # noqa: BLE001
+              print("## 网文榜单数据更新")
+              print("")
+              print(f"读取数据失败：`{exc}`")
+              raise SystemExit(0)
+
+          committed = os.environ.get("COMMITTED", "") == "true"
+          print("## 网文榜单数据更新（6 平台）")
+          print("")
+          print(f"- 日期：{datetime.now(timezone.utc).strftime('%Y-%m-%d')}")
+          print(f"- 合并总数：**{len(data)}** 本")
+          print(f"- 覆盖平台：**{len(meta.get('platforms', {}))}** 个")
+          print(f"- 是否提交：{'是' if committed else '否'}（`{os.environ.get('COMMIT_SHA', '—')}`）")
+          print(f"- 运行状态：{os.environ.get('JOB_STATUS', 'unknown')}")
+          print("")
+          print("| 平台 | 入库条数 | 更新状态 | 备注 |")
+          print("| --- | ---: | --- | --- |")
+          for source in meta.get("sources", []):
+              label = STATUS_LABEL.get(source.get("status"), source.get("status"))
+              note = source.get("note") or ""
+              print(f"| {source['platform']} | {source['count']} | {label} | {note} |")
+
+          notes = meta.get("notes") or []
+          if notes:
+              print("")
+              print("**告警**")
+              for note in notes:
+                  print(f"- {note}")
+          PY

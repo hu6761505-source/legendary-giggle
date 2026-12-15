@@ -190,10 +190,15 @@ export function buildBookUrl(platform: string, title: string): string {
       return `https://www.qidian.com/so/${keyword}.html`;
     case '晋江文学城':
       return `https://www.jjwxc.net/search.php?kw=${keyword}`;
+    case '番茄':
     case '番茄小说':
       return `https://fanqienovel.com/search/${keyword}`;
     case '七猫免费小说':
       return `https://www.qimao.com/search?keyword=${keyword}`;
+    case '纵横中文网':
+      return `https://search.zongheng.com/s?keyword=${keyword}`;
+    case 'SF轻小说':
+      return `https://book.sfacg.com/Search/?keyword=${keyword}`;
     default:
       return `https://www.baidu.com/s?wd=${keyword}`;
   }
