@@ -1,9 +1,10 @@
 name: Sync Web Novel Dataset
 
-# 每日北京时间 04:00（UTC 20:00）自动同步；也支持手动触发并指定数据源
+# 每日数据更新已迁移至 update-novels.yml（起点+番茄合并 → data/novels.json），
+# 为避免两个工作流互相覆盖 src/data/，此处停用定时触发，仅保留手动运行。
 on:
-  schedule:
-    - cron: '0 20 * * *'
+  # schedule:
+  #   - cron: '0 20 * * *'
   workflow_dispatch:
     inputs:
       source:
