@@ -80,6 +80,13 @@ export function WordRatingScatterChart({
 
     const scatterBase = {
       type: 'scatter' as const,
+      // 大数据量渲染：≥800 点进入 ECharts large 模式（合并路径绘制），
+      // 配合 progressive 分片渲染，保证数千点在移动端缩放/拖拽不卡顿。
+      // 注意 large 模式下 symbolSize 回调与 emphasis 细粒度样式会被 ECharts 自动简化。
+      large: true,
+      largeThreshold: 800,
+      progressive: 400,
+      progressiveThreshold: 2000,
       symbolSize: bubbleSize,
       itemStyle: {
         opacity: 0.48,

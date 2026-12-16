@@ -41,6 +41,7 @@ import { FilterBar } from './components/layout/FilterBar';
 import { KpiCards } from './components/dashboard/KpiCards';
 import { SnapshotDiffPanel } from './components/dashboard/SnapshotDiffPanel';
 import { NovelDetailModal } from './components/dashboard/NovelDetailModal';
+import { BookCompareModal } from './components/dashboard/BookCompareModal';
 import { AiBriefingDrawer } from './components/dashboard/AiBriefingDrawer';
 import { CategoryBarChart, type CategoryRankMode } from './components/charts/CategoryBarChart';
 import { ChinaRegionMap } from './components/charts/ChinaRegionMap';
@@ -61,6 +62,8 @@ export default function App() {
   const [shareDimension, setShareDimension] = useState<ShareDimension>('category');
   const [monthRange, setMonthRange] = useState<MonthRange>(() => datasetMonthBounds([]));
   const [selectedNovel, setSelectedNovel] = useState<Novel | null>(null);
+  const [compareNovels, setCompareNovels] = useState<Novel[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [importing, setImporting] = useState(false);
@@ -91,6 +94,8 @@ export default function App() {
       setDataset(loaded);
       setFilters(ALL_FILTERS);
       setSelectedNovel(null);
+      setCompareNovels([]);
+      setCompareOpen(false);
 
       if (loaded.sourceMode === 'local-fallback') {
         pushToast(
@@ -317,6 +322,8 @@ export default function App() {
         });
         setFilters(ALL_FILTERS);
         setSelectedNovel(null);
+        setCompareNovels([]);
+        setCompareOpen(false);
         pushToast(
           'success',
           `已导入 ${result.imported} 本作品`,
@@ -359,6 +366,31 @@ export default function App() {
   );
 
   const closeDetail = useCallback(() => setSelectedNovel(null), []);
+
+  const handleCompareNovel = useCallback(
+    (novel: Novel) => {
+      const exists = compareNovels.some((item) => item.id === novel.id);
+      if (!exists && compareNovels.length >= 4) {
+        pushToast('warning', '最多同时对比 4 本作品', '请先移除一本，再加入新的作品');
+      } else if (!exists) {
+        setCompareNovels((prev) => [...prev, novel]);
+      }
+      setSelectedNovel(null);
+      setCompareOpen(true);
+    },
+    [compareNovels, pushToast],
+  );
+
+  const handleRemoveCompare = useCallback(
+    (id: string) => {
+      const next = compareNovels.filter((novel) => novel.id !== id);
+      setCompareNovels(next);
+      if (next.length === 0) setCompareOpen(false);
+    },
+    [compareNovels],
+  );
+
+  const closeCompare = useCallback(() => setCompareOpen(false), []);
   const openAi = useCallback(() => setAiOpen(true), []);
   const closeAi = useCallback(() => setAiOpen(false), []);
 
@@ -486,7 +518,20 @@ export default function App() {
         </footer>
       </main>
 
-      <NovelDetailModal novel={selectedNovel} allNovels={novels} onClose={closeDetail} />
+      <NovelDetailModal
+        novel={selectedNovel}
+        allNovels={novels}
+        onClose={closeDetail}
+        onCompare={handleCompareNovel}
+      />
+
+      {compareOpen && compareNovels.length > 0 ? (
+        <BookCompareModal
+          novels={compareNovels}
+          onClose={closeCompare}
+          onRemove={handleRemoveCompare}
+        />
+      ) : null}
 
       <AiBriefingDrawer
         open={aiOpen}

@@ -37,6 +37,7 @@ def _base_item(record: NovelRecord, change_type: ChangeType) -> SnapshotDiffItem
         current_rank=None,
         previous_rank=None,
         rank_delta=0,
+        cover_url=record.cover_url,
     )
 
 

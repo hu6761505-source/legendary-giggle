@@ -1,6 +1,4 @@
-import builtinNovelsRaw from '../data/novels.json';
-import builtinMetaRaw from '../data/dataset_meta.json';
-import builtinSnapshotRaw from '../data/snapshot_diff.json';
+import builtinNovelsRaw from '../data/fallback_novels.json';
 import type { DatasetMeta, Novel, NovelLoadResult, SnapshotDiff, SnapshotDiffItem } from '../types/novel';
 import { validateNovelPayload } from '../utils/fileImport';
 
@@ -10,9 +8,23 @@ export const DEFAULT_TIMEOUT_MS = 6000;
 const MIN_TIMEOUT_MS = 1500;
 const MAX_TIMEOUT_MS = 30000;
 
-const BUILTIN_NOVELS = builtinNovelsRaw as unknown as Novel[];
-const BUILTIN_META = builtinMetaRaw as unknown as DatasetMeta;
-const BUILTIN_SNAPSHOT = builtinSnapshotRaw as unknown as SnapshotDiff;
+/**
+ * 内置兜底数据：只打包约 100 条精简样本（src/data/fallback_novels.json），
+ * 完整数据集改为运行时异步加载 public/data/novels.json，避免大 JSON 拖慢首屏。
+ * 这里统一走一遍契约校验，顺带补齐省略的 bookUrl 并清洗 coverUrl。
+ */
+function normalizeBuiltin(raw: unknown): Novel[] {
+  try {
+    const outcome = validateNovelPayload(raw);
+    if (outcome.novels.length > 0) return outcome.novels;
+  } catch {
+    // 校验异常时退回原始数据，保证页面始终有内容
+  }
+  return (raw as Novel[]) ?? [];
+}
+
+const BUILTIN_NOVELS = normalizeBuiltin(builtinNovelsRaw);
+const BUILTIN_META = synthesizeMeta(BUILTIN_NOVELS);
 
 type EnvMap = Record<string, string | boolean | undefined>;
 
@@ -34,20 +46,36 @@ export function getEnvMetaUrl(): string {
   return envString('VITE_REMOTE_META_URL');
 }
 
-/**
- * 远程地址读取优先级：
- * localStorage(web_novel_remote_url) -> import.meta.env.VITE_REMOTE_NOVELS_URL -> 空（内置数据）。
- */
-export function getRemoteUrl(): string {
+/** 只读取用户在页面上热配置的地址（localStorage）。 */
+export function getStoredRemoteUrl(): string {
   if (typeof window !== 'undefined') {
     try {
       const stored = window.localStorage.getItem(REMOTE_URL_STORAGE_KEY);
       if (stored && stored.trim()) return stored.trim();
     } catch {
-      // localStorage 不可用时静默回退到环境变量
+      // localStorage 不可用时视为未配置
     }
   }
-  return getEnvRemoteUrl();
+  return '';
+}
+
+/** 页面热配置地址优先于构建期环境变量；实际数据候选顺序见 loadNovels。 */
+export function getRemoteUrl(): string {
+  return getStoredRemoteUrl() || getEnvRemoteUrl();
+}
+
+/**
+ * 同域完整数据集地址：public/data/novels.json 构建后位于站点 /data/ 下。
+ * 返回绝对 URL，便于复用 isRemoteUrl / deriveSiblingUrl 的现有实现。
+ */
+export function getSameOriginDataUrl(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const base = (import.meta.env.BASE_URL as string | undefined) ?? '/';
+    return new URL(`${base}data/novels.json`, window.location.origin).href;
+  } catch {
+    return '';
+  }
 }
 
 /** 保存页面热配置；返回归一化后的地址。 */
@@ -190,6 +218,7 @@ function validateDiffItem(value: unknown): SnapshotDiffItem | null {
     currentRank: asNumber(value.currentRank),
     previousRank: asNumber(value.previousRank),
     rankDelta: Number(value.rankDelta),
+    coverUrl: typeof value.coverUrl === 'string' && value.coverUrl ? value.coverUrl : undefined,
   } as SnapshotDiffItem;
 }
 
@@ -248,7 +277,7 @@ export function loadLocalDataset(): NovelLoadResult {
   return {
     novels: BUILTIN_NOVELS,
     meta: BUILTIN_META,
-    snapshotDiff: BUILTIN_SNAPSHOT,
+    snapshotDiff: null,
     sourceMode: 'local-default',
     sourceUrl: null,
     loadedAt: Date.now(),
@@ -259,7 +288,7 @@ function fallbackResult(sourceUrl: string, fallbackReason: string): NovelLoadRes
   return {
     novels: BUILTIN_NOVELS,
     meta: BUILTIN_META,
-    snapshotDiff: BUILTIN_SNAPSHOT,
+    snapshotDiff: null,
     sourceMode: 'local-fallback',
     sourceUrl,
     loadedAt: Date.now(),
@@ -274,68 +303,88 @@ export interface LoadNovelsOptions {
   timeoutMs?: number;
 }
 
+/** 拉取并校验单个候选地址，附带同目录的元信息与异动快照。 */
+async function fetchDataset(
+  url: string,
+  timeoutMs: number,
+  forceRefresh: boolean,
+): Promise<NovelLoadResult> {
+  const outcome = validateNovelPayload(await fetchJson(url, timeoutMs, forceRefresh));
+  if (outcome.total === 0) {
+    throw new Error('novels.json 为空或顶层不是数组');
+  }
+  if (outcome.novels.length === 0) {
+    throw new Error('数据未通过字段契约校验');
+  }
+
+  const metaUrl = getEnvMetaUrl() || deriveSiblingUrl(url, 'dataset_meta.json');
+  const snapshotUrl = deriveSiblingUrl(url, 'snapshot_diff.json');
+
+  let meta: DatasetMeta | null = null;
+  try {
+    meta = metaUrl ? validateMeta(await fetchJson(metaUrl, timeoutMs, forceRefresh)) : null;
+  } catch {
+    meta = null;
+  }
+
+  let snapshotDiff: SnapshotDiff | null = null;
+  try {
+    snapshotDiff = snapshotUrl
+      ? validateSnapshot(await fetchJson(snapshotUrl, timeoutMs, forceRefresh))
+      : null;
+  } catch {
+    snapshotDiff = null;
+  }
+
+  return {
+    novels: outcome.novels,
+    meta: meta ?? synthesizeMeta(outcome.novels),
+    snapshotDiff,
+    sourceMode: 'remote',
+    sourceUrl: url,
+    loadedAt: Date.now(),
+  };
+}
+
 /**
- * 远程动态拉取 + 自动降级：
- * 1) 未配置地址时直接返回内置数据（不发任何网络请求）；
- * 2) 仅 http/https 合法地址可发起请求，离线环境立即短路降级；
- * 3) AbortController 超时熔断，novels.json 走强 Schema 校验；
- * 4) 元信息与异动快照独立非阻塞拉取，失败不影响主数据；
- * 5) 任意主数据异常均无缝降级到内置数据并附带中文原因。
+ * 数据加载优先级（逐级回退，任一成功即返回）：
+ * 1) 用户在页面上热配置的远程地址（localStorage）；
+ * 2) 同域 /data/novels.json —— 默认路径，完整数据不再打进 JS 主包；
+ * 3) 构建期 VITE_REMOTE_NOVELS_URL；
+ * 4) 全部失败时回退到内置的约 100 条精简样本，并附带中文原因。
  */
 export async function loadNovels(options: LoadNovelsOptions = {}): Promise<NovelLoadResult> {
-  const url = getRemoteUrl();
   const timeoutMs = clampTimeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   const forceRefresh = options.forceRefresh === true;
+  const stored = getStoredRemoteUrl();
 
-  if (!url) return loadLocalDataset();
+  const candidates = stored
+    ? [stored]
+    : [...new Set([getSameOriginDataUrl(), getEnvRemoteUrl()].filter(Boolean))];
 
-  if (!isRemoteUrl(url)) {
-    return fallbackResult(url, '远程地址不是合法的 http/https 链接，已回退到内置演示数据');
-  }
+  if (candidates.length === 0) return loadLocalDataset();
 
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return fallbackResult(url, '当前设备处于离线状态，已回退到内置演示数据');
+    return fallbackResult(candidates[0], '当前设备处于离线状态，已回退到内置精简数据');
   }
 
-  try {
-    const outcome = validateNovelPayload(await fetchJson(url, timeoutMs, forceRefresh));
-    if (outcome.total === 0) {
-      throw new Error('远程 novels.json 为空或顶层不是数组');
+  let lastError = '';
+  for (const url of candidates) {
+    if (!isRemoteUrl(url)) {
+      lastError = '数据地址不是合法的 http/https 链接';
+      continue;
     }
-    if (outcome.novels.length === 0) {
-      throw new Error('远程数据未通过 12 字段契约校验');
-    }
-
-    const metaUrl = getEnvMetaUrl() || deriveSiblingUrl(url, 'dataset_meta.json');
-    const snapshotUrl = deriveSiblingUrl(url, 'snapshot_diff.json');
-
-    let meta: DatasetMeta | null = null;
     try {
-      meta = metaUrl ? validateMeta(await fetchJson(metaUrl, timeoutMs, forceRefresh)) : null;
-    } catch {
-      meta = null;
+      return await fetchDataset(url, timeoutMs, forceRefresh);
+    } catch (error) {
+      lastError = errorText(error);
     }
-
-    let snapshotDiff: SnapshotDiff | null = null;
-    try {
-      snapshotDiff = snapshotUrl
-        ? validateSnapshot(await fetchJson(snapshotUrl, timeoutMs, forceRefresh))
-        : null;
-    } catch {
-      snapshotDiff = null;
-    }
-
-    return {
-      novels: outcome.novels,
-      meta: meta ?? synthesizeMeta(outcome.novels),
-      snapshotDiff,
-      sourceMode: 'remote',
-      sourceUrl: url,
-      loadedAt: Date.now(),
-    };
-  } catch (error) {
-    return fallbackResult(url, `远程数据不可用（${errorText(error)}），已自动降级到内置数据`);
   }
+
+  return fallbackResult(
+    candidates[0],
+    `在线数据不可用（${lastError || '未知原因'}），已自动降级到内置精简数据`,
+  );
 }
 
 export const novelService = {
@@ -348,7 +397,7 @@ export const novelService = {
   deriveSiblingUrl,
   builtinNovels: BUILTIN_NOVELS,
   builtinMeta: BUILTIN_META,
-  builtinSnapshot: BUILTIN_SNAPSHOT,
+  builtinSnapshot: null,
 };
 
 export default novelService;

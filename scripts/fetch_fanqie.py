@@ -104,7 +104,7 @@ FANQIE_CATEGORY_MAP: dict[str, str] = {
 }
 
 # 榜型 → 评分/字数权重（阅读榜对标起点畅销榜，新书榜对标潜力榜）
-FANQIE_RANK_WEIGHT: dict[str, int] = {"阅读榜": 8, "新书榜": 4}
+FANQIE_RANK_WEIGHT: dict[str, int] = {"阅读榜": 8, "新书榜": 4, "巅峰榜": 9, "完结池": 6}
 
 # 状态归一化：与起点 STATUS_MAP 的输出保持一致
 FANQIE_STATUS_MAP: dict[str, str] = {
@@ -236,6 +236,7 @@ def run_scraper(repo: Path, data_dir: Path, limit: int, sleep_sec: float) -> Non
     # 上游在 cwd=repo 下解析 --data，必须传绝对路径，否则会落到仓库目录内
     data_dir = data_dir.resolve()
     data_dir.mkdir(parents=True, exist_ok=True)
+    sleep_sec = max(1.5, sleep_sec)
     env = os.environ.copy()
     src_dir = str(repo / "src")
     env["PYTHONPATH"] = src_dir + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
@@ -284,8 +285,8 @@ def collect_snapshots(data_dir: Path) -> list[tuple[Path, str, str]]:
         if not m:
             continue
         gender, rank, date_str = m.group(1), m.group(2), m.group(3)
-        if rank not in ("read", "new"):
-            continue  # 只取阅读榜 / 新书榜
+        if rank not in ("read", "new", "peak", "completed"):
+            continue
         key = (gender, rank)
         if key not in best or date_str > best[key][0]:
             best[key] = (date_str, path)
@@ -369,6 +370,7 @@ def build_novel(
         "monthlyTickets": derive_monthly_tickets(reading_count, rating, category, seed),
         "region": default_region(seed),
         "bookUrl": book_url,
+        "coverUrl": str(raw.get("cover") or raw.get("coverUrl") or "").strip(),
     }
 
 
@@ -403,7 +405,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", default="", help="采集输出目录（默认 scripts/.cache/fanqie_data）")
     parser.add_argument("--out", default="", help="输出 JSON（默认 scripts/fanqie_novels.json）")
     parser.add_argument("--limit", type=int, default=30, help="每个分类抓取上限（默认 30）")
-    parser.add_argument("--sleep", type=float, default=1.0, help="每分类采集间隔秒数（默认 1）")
+    parser.add_argument("--sleep", type=float, default=1.5, help="每分类采集间隔秒数（默认 1.5，最低合规间隔）")
     parser.add_argument("--no-scrape", action="store_true", help="不采集，只转换已有快照")
     parser.add_argument(
         "--strict",

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { Novel, SortConfig, SortKey } from '../../types/novel';
+import { BookCover } from '../common/BookCover';
 import {
   computeEfficiencyIndex,
   computeEfficiencyMetrics,
@@ -270,25 +271,35 @@ export function NovelTable({
                     className="cursor-pointer border-b border-slate-50 transition-colors last:border-0 hover:bg-slate-50/80"
                   >
                     <td className="max-w-[240px] px-4 py-3 sm:px-5">
-                      <p className="flex items-center gap-1 font-medium text-ink-900">
-                        <span className="truncate" title={novel.title}>
-                          {novel.title}
-                        </span>
-                        <a
-                          href={novel.bookUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="前往起点/平台查看"
-                          aria-label={`前往平台查看《${novel.title}》`}
-                          onClick={(event) => event.stopPropagation()}
-                          className="shrink-0 rounded p-0.5 text-ink-300 transition-colors hover:bg-red-50 hover:text-coral-500"
-                        >
-                          <ExternalLink size={12} />
-                        </a>
-                      </p>
-                      <p className="mt-0.5 truncate text-[11px] text-ink-500">
-                        {novel.author} · {novel.platform} · {novel.region}
-                      </p>
+                      <div className="flex items-center gap-2.5">
+                        <BookCover
+                          src={novel.coverUrl}
+                          title={novel.title}
+                          platform={novel.platform}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <p className="flex items-center gap-1 font-medium text-ink-900">
+                            <span className="truncate" title={novel.title}>
+                              {novel.title}
+                            </span>
+                            <a
+                              href={novel.bookUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="前往起点/平台查看"
+                              aria-label={`前往平台查看《${novel.title}》`}
+                              onClick={(event) => event.stopPropagation()}
+                              className="shrink-0 rounded p-0.5 text-ink-300 transition-colors hover:bg-red-50 hover:text-coral-500"
+                            >
+                              <ExternalLink size={12} />
+                            </a>
+                          </p>
+                          <p className="mt-0.5 truncate text-[11px] text-ink-500">
+                            {novel.author} · {novel.platform} · {novel.region}
+                          </p>
+                        </div>
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-xs text-ink-700">
                       <span className="rounded-md bg-slate-100 px-2 py-0.5">{novel.category}</span>
@@ -396,24 +407,32 @@ export function NovelTable({
                   className="w-full cursor-pointer px-3 py-3 text-left transition-colors active:bg-slate-50"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="flex items-center gap-1 text-[13px] font-medium text-ink-900">
-                        <span className="truncate">{novel.title}</span>
-                        <a
-                          href={novel.bookUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="前往起点/平台查看"
-                          aria-label={`前往平台查看《${novel.title}》`}
-                          onClick={(event) => event.stopPropagation()}
-                          className="shrink-0 rounded p-0.5 text-ink-300 transition-colors active:text-coral-500"
-                        >
-                          <ExternalLink size={12} />
-                        </a>
-                      </p>
-                      <p className="mt-0.5 truncate text-[11px] text-ink-500">
-                        {novel.author} · {novel.platform}
-                      </p>
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <BookCover
+                        src={novel.coverUrl}
+                        title={novel.title}
+                        platform={novel.platform}
+                        size="md"
+                      />
+                      <div className="min-w-0">
+                        <p className="flex items-center gap-1 text-[13px] font-medium text-ink-900">
+                          <span className="truncate">{novel.title}</span>
+                          <a
+                            href={novel.bookUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="前往起点/平台查看"
+                            aria-label={`前往平台查看《${novel.title}》`}
+                            onClick={(event) => event.stopPropagation()}
+                            className="shrink-0 rounded p-0.5 text-ink-300 transition-colors active:text-coral-500"
+                          >
+                            <ExternalLink size={12} />
+                          </a>
+                        </p>
+                        <p className="mt-0.5 truncate text-[11px] text-ink-500">
+                          {novel.author} · {novel.platform}
+                        </p>
+                      </div>
                     </div>
                     <span
                       className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusClass(

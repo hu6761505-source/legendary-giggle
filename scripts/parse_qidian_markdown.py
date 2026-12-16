@@ -557,6 +557,7 @@ def build_novel(raw: dict[str, Any]) -> dict[str, Any] | None:
         ) if tickets_val is None else min(180_000, max(500, tickets_val)),
         "region": default_region(seed),
         "bookUrl": raw.get("book_url", "") or "",
+        "coverUrl": raw.get("cover_url", "") or raw.get("coverUrl", "") or "",
     }
 
 

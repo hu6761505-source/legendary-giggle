@@ -5,6 +5,7 @@ import {
   CalendarDays,
   Flame,
   MapPin,
+  Plus,
   Star,
   Ticket,
   TrendingUp,
@@ -22,15 +23,17 @@ import {
   formatReading,
 } from '../../utils/analytics';
 import { EChart } from '../common/EChart';
+import { BookCover } from '../common/BookCover';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface NovelDetailModalProps {
   novel: Novel | null;
   allNovels: Novel[];
   onClose: () => void;
+  onCompare: (novel: Novel) => void;
 }
 
-export function NovelDetailModal({ novel, allNovels, onClose }: NovelDetailModalProps) {
+export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: NovelDetailModalProps) {
   const isMobile = useIsMobile();
   const radar = useMemo(
     () => (novel ? computeNovelRadarMetrics(novel, allNovels) : null),
@@ -156,15 +159,34 @@ export function NovelDetailModal({ novel, allNovels, onClose }: NovelDetailModal
 
       <div className="relative z-10 flex max-h-[92vh] w-full max-w-3xl animate-pop-in flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl">
         <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3.5 sm:px-6 sm:py-4">
-          <div className="min-w-0">
-            <h2 className="truncate text-base font-semibold text-ink-900 sm:text-lg">
-              《{novel.title}》
-            </h2>
-            <p className="mt-0.5 text-xs text-ink-500">
-              {novel.author} · {novel.publishMonth} 上架 · {novel.platform}
-            </p>
+          <div className="flex min-w-0 items-start gap-3">
+            <BookCover
+              src={novel.coverUrl}
+              title={novel.title}
+              platform={novel.platform}
+              size="lg"
+              className="mt-0.5"
+            />
+            <div className="min-w-0">
+              <h2 className="truncate text-base font-semibold text-ink-900 sm:text-lg">
+                《{novel.title}》
+              </h2>
+              <p className="mt-0.5 text-xs text-ink-500">
+                {novel.author} · {novel.publishMonth} 上架 · {novel.platform}
+              </p>
+            </div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onCompare(novel)}
+              title="加入多书同屏对比"
+              aria-label={`将 ${novel.title} 加入对比`}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-ink-700 transition-colors hover:bg-slate-50 sm:text-xs"
+            >
+              <Plus size={12} />
+              <span className="hidden sm:inline">加入对比</span>
+            </button>
             <a
               href={novel.bookUrl}
               target="_blank"

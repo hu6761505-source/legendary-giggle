@@ -21,7 +21,10 @@ DATA_PIPELINE_DIR = PROJECT_ROOT / "data_pipeline"
 RAW_DIR = DATA_PIPELINE_DIR / "raw"
 PROCESSED_DIR = DATA_PIPELINE_DIR / "processed"
 EXPORTED_DIR = DATA_PIPELINE_DIR / "exported"
-FRONTEND_DATA_DIR = PROJECT_ROOT / "src" / "data"
+PUBLIC_DATA_DIR = PROJECT_ROOT / "public" / "data"
+# 兼容既有导入名；新链路只写 public/data，不修改 src/。
+FRONTEND_DATA_DIR = PUBLIC_DATA_DIR
+MASTER_POOL = DATA_PIPELINE_DIR / "processed" / "master_pool.jsonl"
 
 # 向后兼容：旧入口默认输出到 exported
 OUTPUT_DIR = EXPORTED_DIR
@@ -40,8 +43,8 @@ MAX_INVALID_RATIO = 0.5
 DEFAULT_SOURCE_ID = "public_ranking"
 
 # 合规采集参数：单线程串行 + 随机抖动限速 + robots.txt 校验
-REQUEST_DELAY_MIN = 2.5  # 秒
-REQUEST_DELAY_MAX = 5.0  # 秒
+REQUEST_DELAY_MIN = 1.5  # 秒
+REQUEST_DELAY_MAX = 3.0  # 秒
 REQUEST_TIMEOUT = 20.0  # 秒
 MAX_PAGES_PER_SOURCE = 3
 MAX_RETRIES = 2
@@ -67,6 +70,7 @@ ALLOWED_FIELDS = (
     "rating",
     "readingCount",
     "publishMonth",
+    "coverUrl",
 )
 
 # ---------------------------------------------------------------------------
@@ -235,6 +239,7 @@ COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
     "monthlyTickets": ("monthlytickets", "monthly_tickets", "tickets", "月票", "月票数"),
     "region": ("region", "province", "area", "地域", "省份", "地区", "所属地域", "受众地域"),
     "bookUrl": ("bookurl", "book_url", "booklink", "url", "link", "链接", "作品链接", "详情页"),
+    "coverUrl": ("coverurl", "cover_url", "cover", "image", "imageurl", "封面", "封面链接", "封面地址"),
 }
 
 # 第三方数据集常见平台名归一化

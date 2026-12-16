@@ -7,7 +7,7 @@
        不抓正文、不绕过任何验证码、不做登录态请求。
     2. 每个平台独立 try/except 包裹并带总时间预算（默认 60 秒）；
        单平台失败不影响其他平台，也不删除该平台上一批快照文件。
-    3. 每个平台每次请求间隔 random.uniform(2.0, 4.0) 秒，避免给站点造成压力。
+    3. 每个平台每次请求间隔 random.uniform(1.5, 3.0) 秒，避免给站点造成压力。
 
 输出（各平台独立文件，便于故障隔离与旧快照回退）：
     scripts/jjwxc_novels.json
@@ -71,7 +71,7 @@ USER_AGENT = (
 )
 
 REQUEST_TIMEOUT = 25
-SLEEP_RANGE = (2.0, 4.0)
+SLEEP_RANGE = (1.5, 3.0)
 DEFAULT_BUDGET = 60.0
 DEFAULT_LIMIT = 150
 
@@ -430,6 +430,7 @@ def build_novel(
         "monthlyTickets": derive_monthly_tickets(reading_count, rating, category, seed),
         "region": default_region(seed),
         "bookUrl": str(raw.get("bookUrl") or ""),
+        "coverUrl": str(raw.get("coverUrl") or raw.get("cover") or ""),
     }
 
 

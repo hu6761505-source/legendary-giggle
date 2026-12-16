@@ -188,6 +188,21 @@ def clean_title(value: Any) -> str:
     return re.sub(r"\s+", " ", _BRACKETS.sub("", str(value or ""))).strip()
 
 
+def clean_cover_url(value: Any) -> str | None:
+    """清洗公开封面地址；占位图、data URI 与非 HTTP(S) 地址一律丢弃。"""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    if text.startswith("//"):
+        text = f"https:{text}"
+    lowered = text.lower()
+    if any(marker in lowered for marker in ("default", "no_cover", "placeholder", "data:image")):
+        return None
+    if not lowered.startswith(("http://", "https://")):
+        return None
+    return text
+
+
 def parse_tags(value: Any) -> list[str]:
     """兼容 list、竖线 / 逗号 / 斜杠 / 分号 / 空格，以及 "['玄幻', '系统']" 字符串。"""
     if isinstance(value, (list, tuple, set)):
@@ -265,6 +280,7 @@ def clean_record_with_meta(raw: dict[str, Any]) -> tuple[NovelRecord, set[str]]:
     raw_tickets = raw.get("monthlyTickets", raw.get("monthly_tickets"))
     raw_region = raw.get("region", raw.get("province"))
     raw_book_url = raw.get("bookUrl", raw.get("book_url"))
+    raw_cover_url = raw.get("coverUrl", raw.get("cover_url", raw.get("cover")))
 
     word_count = parse_word_count(raw_word_count)
     rating = parse_rating(raw_rating)
@@ -319,6 +335,7 @@ def clean_record_with_meta(raw: dict[str, Any]) -> tuple[NovelRecord, set[str]]:
         "monthlyTickets": raw_tickets,
         "region": str(raw_region or "").strip(),
         "bookUrl": str(raw_book_url or "").strip(),
+        "coverUrl": clean_cover_url(raw_cover_url),
     }
 
     # 新增字段缺失时的补全统计（具体数值由 NovelRecord 确定性推导）

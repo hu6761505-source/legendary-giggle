@@ -172,6 +172,7 @@ class ThirdPartyCsvAdapter(BaseSourceAdapter):
                     monthly_tickets=values.get("monthlyTickets", ""),
                     region=values.get("region", ""),
                     book_url=values.get("bookUrl", ""),
+                    cover_url=values.get("coverUrl", ""),
                 )
             )
         return novels

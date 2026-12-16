@@ -16,8 +16,8 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .config import EXPORTED_DIR, FRONTEND_DATA_DIR, MIN_EXPORT_RECORDS
-from .derive import PROVINCES
-from .models import DATASET_FIELDS
+from .derive import PROVINCES, build_book_url
+from .models import DATASET_FIELDS, OPTIONAL_DATASET_FIELDS
 
 _PROVINCES = set(PROVINCES)
 
@@ -59,8 +59,10 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             errors.append(f"{prefix}：不是 JSON 对象")
             continue
 
-        missing = [field for field in DATASET_FIELDS if field not in row]
-        extra = [field for field in row if field not in DATASET_FIELDS]
+        required = [field for field in DATASET_FIELDS if field != "bookUrl"]
+        missing = [field for field in required if field not in row]
+        allowed = set(DATASET_FIELDS) | set(OPTIONAL_DATASET_FIELDS)
+        extra = [field for field in row if field not in allowed]
         if missing:
             errors.append(f"{prefix}：缺少字段 {missing}")
         if extra:
@@ -108,8 +110,16 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             errors.append(f"{prefix}：monthlyTickets 超出 500-180,000")
         if not isinstance(row["region"], str) or row["region"] not in _PROVINCES:
             errors.append(f"{prefix}：region「{row['region']}」不是省级行政区规范全称")
-        if not isinstance(row["bookUrl"], str) or not row["bookUrl"].startswith(("http://", "https://")):
+        if "bookUrl" in row and (
+            not isinstance(row["bookUrl"], str)
+            or not row["bookUrl"].startswith(("http://", "https://"))
+        ):
             errors.append(f"{prefix}：bookUrl 需为 http/https 链接")
+        if "coverUrl" in row and row["coverUrl"] is not None and (
+            not isinstance(row["coverUrl"], str)
+            or not row["coverUrl"].startswith(("http://", "https://"))
+        ):
+            errors.append(f"{prefix}：coverUrl 需为 http/https 链接或 null")
 
     return errors
 
@@ -272,7 +282,8 @@ def validate_csv(path: Path, expected_rows: Sequence[dict[str, Any]]) -> list[st
         return ["novels.csv 为空"]
 
     header = reader[0]
-    if header != list(DATASET_FIELDS):
+    allowed_headers = (list(DATASET_FIELDS), list(DATASET_FIELDS + OPTIONAL_DATASET_FIELDS))
+    if header not in allowed_headers:
         errors.append(f"CSV 表头与契约不一致：{header}")
 
     body = [row for row in reader[1:] if any(cell.strip() for cell in row)]
@@ -281,7 +292,7 @@ def validate_csv(path: Path, expected_rows: Sequence[dict[str, Any]]) -> list[st
 
     tags_index = list(DATASET_FIELDS).index("tags")
     for index, row in enumerate(body, start=2):
-        if len(row) != len(DATASET_FIELDS):
+        if len(row) != len(header):
             errors.append(f"CSV 第 {index} 行列数异常")
             continue
         tags = [tag for tag in row[tags_index].split("|") if tag]
@@ -294,14 +305,36 @@ def validate_frontend_sync(
     directory: Path | str = EXPORTED_DIR,
     frontend_dir: Path | str = FRONTEND_DATA_DIR,
 ) -> list[str]:
-    """校验 `data_pipeline/exported/novels.json` 与 `src/data/novels.json` 字节一致。"""
+    """比较静态副本；允许公开版省略可按平台与书名重建的默认搜索链接。"""
     exported = Path(directory) / "novels.json"
     frontend = Path(frontend_dir) / "novels.json"
     if exported.resolve() == frontend.resolve():
         return []
     if not frontend.exists():
         return [f"前端内置数据缺失：{frontend}"]
-    if exported.read_bytes() != frontend.read_bytes():
+
+    def restore(rows: object) -> object:
+        if not isinstance(rows, list):
+            return rows
+        restored = []
+        for row in rows:
+            if not isinstance(row, dict):
+                return rows
+            item = dict(row)
+            if "bookUrl" not in item:
+                item["bookUrl"] = build_book_url(
+                    str(item.get("platform") or ""), str(item.get("title") or "")
+                )
+            restored.append(item)
+        return restored
+
+    try:
+        canonical = json.loads(exported.read_text(encoding="utf-8"))
+        public = json.loads(frontend.read_text(encoding="utf-8"))
+        matches = restore(public) == canonical
+    except (json.JSONDecodeError, OSError):
+        matches = False
+    if not matches:
         return [
             "导出数据与前端内置数据不一致："
             f"{exported} != {frontend}（请加 --sync-frontend 重新同步）"

@@ -18,6 +18,7 @@ import type {
   SnapshotDiffItem,
 } from '../../types/novel';
 import type { ToastType } from '../common/Toast';
+import { BookCover } from '../common/BookCover';
 import { formatReading } from '../../utils/analytics';
 
 type DiffTab = 'new' | 'surging' | 'dropped';
@@ -98,6 +99,13 @@ function DiffRow({
         >
           {isDropped ? item.previousRank ?? '—' : item.currentRank ?? '—'}
         </span>
+
+        <BookCover
+          src={item.coverUrl ?? novel?.coverUrl}
+          title={item.title}
+          platform={item.platform}
+          size="xs"
+        />
 
         <span className="min-w-0 flex-1">
           <span

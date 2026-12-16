@@ -1,4 +1,4 @@
-"""Pydantic 数据校验模型：与前端 `src/types/novel.ts` 的 16 字段契约严格对齐。"""
+"""Pydantic 数据校验模型：16 字段基础契约 + 可选 coverUrl。"""
 
 from __future__ import annotations
 
@@ -48,6 +48,7 @@ DATASET_FIELDS: tuple[str, ...] = (
     "region",
     "bookUrl",
 )
+OPTIONAL_DATASET_FIELDS: tuple[str, ...] = ("coverUrl",)
 
 _BASE36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 _TITLE_BRACKETS = re.compile(r"[《》「」“”\"]")
@@ -101,6 +102,7 @@ class NovelRecord(BaseModel):
     monthly_tickets: Optional[int] = None
     region: str = ""
     book_url: str = ""
+    cover_url: Optional[str] = None
 
     # ---------------------------------------------------------------- 字段清洗
 
@@ -229,9 +231,12 @@ class NovelRecord(BaseModel):
     # ---------------------------------------------------------------- 序列化
 
     def to_export_dict(self) -> dict[str, object]:
-        """按 camelCase 别名导出，字段顺序与数据契约一致。"""
+        """按 camelCase 别名导出；封面有有效值时追加可选字段。"""
         data = self.model_dump(by_alias=True)
-        return {field: data[field] for field in DATASET_FIELDS}
+        result = {field: data[field] for field in DATASET_FIELDS}
+        if self.cover_url:
+            result["coverUrl"] = self.cover_url
+        return result
 
     def to_csv_row(self) -> list[str]:
         data = self.to_export_dict()
@@ -276,6 +281,7 @@ class RawNovelDraft(BaseModel):
     monthly_tickets: Any = None
     region: Any = ""
     book_url: Any = ""
+    cover_url: Any = None
     source_id: str = ""
 
     @classmethod
@@ -327,6 +333,9 @@ class DatasetSourceCount(BaseModel):
 
     source_id: str
     count: int
+    platform: str = ""
+    status: str = ""
+    note: str = ""
 
     def to_export_dict(self) -> dict[str, Any]:
         return self.model_dump(by_alias=True)
@@ -367,6 +376,7 @@ class SnapshotDiffItem(BaseModel):
     current_rank: Optional[int] = None
     previous_rank: Optional[int] = None
     rank_delta: int = 0
+    cover_url: Optional[str] = None
 
     def to_export_dict(self) -> dict[str, Any]:
         return self.model_dump(by_alias=True)

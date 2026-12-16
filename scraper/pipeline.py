@@ -8,12 +8,13 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .adapters.base import BaseSourceAdapter
-from .cleaner import clean_records, summarize
+from .cleaner import CleanResult, clean_records, normalize_platform, summarize
 from .config import (
     EXPORTED_DIR,
     MAX_INVALID_RATIO,
@@ -22,6 +23,7 @@ from .config import (
 )
 from .diff_engine import build_snapshot_diff
 from .exporter import export_dataset
+from .master_pool import MasterPool
 from .models import DatasetMeta, DatasetSourceCount, NovelRecord, RawArtifact, SnapshotDiff
 from .storage import LayeredStorage, utc_now_iso
 
@@ -65,6 +67,73 @@ def _quality_payload(report: PipelineReport, captured_at: str) -> dict[str, Any]
     }
 
 
+def _build_sources(
+    adapters: Sequence[BaseSourceAdapter],
+    records: Sequence[NovelRecord],
+    live_source_counts: Mapping[str, int],
+) -> list[DatasetSourceCount]:
+    """按最终平台计数生成来源状态，计数之和始终等于导出记录数。"""
+    remaining = Counter(record.platform for record in records)
+    sources: list[DatasetSourceCount] = []
+    for adapter in adapters:
+        platform_map = getattr(adapter, "platforms", None)
+        if isinstance(platform_map, Mapping):
+            live_counts = getattr(adapter, "live_counts", {})
+            for key, raw_platform in platform_map.items():
+                platform = normalize_platform(raw_platform)
+                count = remaining.pop(platform, 0)
+                live = int(live_counts.get(key, 0)) > 0
+                sources.append(
+                    DatasetSourceCount(
+                        source_id=f"{key}_ranking",
+                        platform=platform,
+                        count=count,
+                        status="live" if live else ("fallback" if count else "missing"),
+                        note="" if live else "本次实时采集不可用，沿用历史池",
+                    )
+                )
+            continue
+
+        raw_platform = str(getattr(adapter, "platform", "") or "").strip()
+        live_count = int(live_source_counts.get(adapter.source_id, 0))
+        if raw_platform:
+            platform = normalize_platform(raw_platform)
+            count = remaining.pop(platform, 0)
+            sources.append(
+                DatasetSourceCount(
+                    source_id=adapter.source_id,
+                    platform=platform,
+                    count=count,
+                    status="live" if live_count else ("fallback" if count else "missing"),
+                    note="" if live_count else "沿用历史池",
+                )
+            )
+        else:
+            # CSV 等多平台来源无法从适配器静态拆分时，作为一个来源汇总。
+            count = sum(remaining.values())
+            remaining.clear()
+            sources.append(
+                DatasetSourceCount(
+                    source_id=adapter.source_id,
+                    count=count,
+                    status="live" if live_count else ("fallback" if count else "missing"),
+                    note="" if live_count else "沿用历史池",
+                )
+            )
+
+    for platform, count in sorted(remaining.items()):
+        sources.append(
+            DatasetSourceCount(
+                source_id="master_pool",
+                platform=platform,
+                count=count,
+                status="fallback",
+                note="历史池记录",
+            )
+        )
+    return sources
+
+
 def run_pipeline(
     adapters: Sequence[BaseSourceAdapter],
     export_dir: Path | str = EXPORTED_DIR,
@@ -101,6 +170,9 @@ def run_pipeline(
         try:
             artifact = preloaded or adapter.fetch_raw(store, captured_at=captured_at)
             drafts = adapter.parse_raw(artifact)
+            adapter_warnings = getattr(adapter, "warnings", [])
+            if isinstance(adapter_warnings, list):
+                warnings.extend(str(message) for message in adapter_warnings)
         except Exception as error:  # noqa: BLE001 - 单一源失败不中断整条管道
             warnings.append(f"{source_id} 采集 / 解析失败：{error}")
             continue
@@ -116,46 +188,45 @@ def run_pipeline(
         if isinstance(header_mapping, Mapping):
             mapping.update({str(key): str(value) for key, value in header_mapping.items()})
 
-    if not raw_records:
-        raise RuntimeError("没有采集到任何原始记录，管道终止")
-
-    result = clean_records(raw_records, raw_source_ids)
-    if not result.records:
-        raise ValueError("清洗后没有有效记录，请检查数据源字段与数值范围")
+    result = clean_records(raw_records, raw_source_ids) if raw_records else CleanResult()
+    pool = MasterPool(store.processed_dir / "master_pool.jsonl")
+    pool.load_pool()
+    if not result.records and not pool.records:
+        raise RuntimeError("没有采集到有效记录，且历史池为空，管道终止")
 
     invalid_ratio = result.skipped / max(1, result.total)
     if invalid_ratio > MAX_INVALID_RATIO:
+        if not pool.records:
+            raise ValueError(
+                f"质量门禁未通过：脏数据占比 {invalid_ratio:.0%} 超过上限 {MAX_INVALID_RATIO:.0%}"
+            )
+        warnings.append("本期脏数据比例过高，本次仅沿用历史池，未写入新的有效记录")
+    else:
+        pool.upsert(result.records)
+    final_records = pool.records
+    if len(final_records) < min_records:
         raise ValueError(
-            f"质量门禁未通过：脏数据占比 {invalid_ratio:.0%} 超过上限 {MAX_INVALID_RATIO:.0%}"
-        )
-    if len(result.records) < min_records:
-        raise ValueError(
-            f"质量门禁未通过：有效记录 {len(result.records)} 条低于下限 {min_records} 条"
+            f"质量门禁未通过：有效记录 {len(final_records)} 条低于下限 {min_records} 条"
         )
 
     snapshot = build_snapshot_diff(
-        result.records,
+        final_records,
         previous,
         current_at=captured_at,
         baseline_at=baseline_at,
         top_n=top_n,
     )
-
+    sources = _build_sources(adapters, final_records, result.source_counts)
     meta = DatasetMeta(
         generated_at=captured_at,
-        total_records=len(result.records),
-        sources=[
-            DatasetSourceCount(source_id=source_id, count=count)
-            for source_id, count in sorted(
-                result.source_counts.items(), key=lambda item: -item[1]
-            )
-        ]
-        or [DatasetSourceCount(source_id="pipeline", count=len(result.records))],
+        total_records=len(final_records),
+        sources=sources or [DatasetSourceCount(source_id="master_pool", count=len(final_records))],
     )
 
-    store.save_processed(result.records, rotate=use_baseline)
+    store.save_processed(final_records, rotate=use_baseline)
+    pool.save_pool()
     outputs = export_dataset(
-        result.records,
+        final_records,
         meta,
         snapshot,
         out_dir=export_dir,
@@ -174,7 +245,7 @@ def run_pipeline(
         meta=meta,
         snapshot=snapshot,
         outputs=outputs,
-        summary=summarize(result.records),
+        summary=summarize(final_records),
     )
     report.quality_path = store.save_quality_report(_quality_payload(report, captured_at))
 

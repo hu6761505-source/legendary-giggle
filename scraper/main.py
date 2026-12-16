@@ -24,10 +24,12 @@ from urllib.parse import urlparse
 
 from .adapters.base import BaseSourceAdapter
 from .adapters.registry import adapter_registry
+from .cleaner import clean_records
 from .compliance import RateLimiter
 from .config import MAX_PAGES_PER_SOURCE, MIN_EXPORT_RECORDS, OUTPUT_DIR
 from .diff_engine import build_snapshot_diff
 from .exporter import export_dataset
+from .master_pool import MasterPool
 from .models import DatasetMeta, DatasetSourceCount, RawArtifact
 from .pipeline import PipelineReport, run_pipeline
 from .storage import LayeredStorage, utc_now_iso
@@ -57,7 +59,7 @@ def _add_common_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--sync-frontend",
         action="store_true",
-        help="原子同步 novels.json / dataset_meta.json / snapshot_diff.json 到 src/data/",
+        help="原子同步 novels.json / dataset_meta.json / snapshot_diff.json 到 public/data/", 
     )
     parser.add_argument("--verbose", action="store_true", help="输出采集日志")
 
@@ -67,7 +69,13 @@ def build_parser() -> argparse.ArgumentParser:
         prog="python -m scraper.main",
         description="网络小说数据采集与多源清洗管道（合规、离线优先、两期差分）",
     )
-    subparsers = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument(
+        "--merge-csv",
+        type=Path,
+        default=None,
+        help="先把外部 CSV 清洗并 upsert 到 master_pool；可单独使用",
+    )
+    subparsers = parser.add_subparsers(dest="command", required=False)
 
     subparsers.add_parser("list-sources", help="列出所有已注册的数据源适配器")
 
@@ -90,7 +98,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=1,
         help=f"在线模式翻页数（上限 {MAX_PAGES_PER_SOURCE}）",
     )
-    run_parser.add_argument("--limit", type=int, default=100, help="最多处理的记录数")
+    run_parser.add_argument(
+        "--limit", type=int, default=None, help="记录上限（六平台默认 8000，其他来源默认 100）"
+    )
     run_parser.add_argument(
         "--default-platform",
         default="",
@@ -144,21 +154,31 @@ def _accepted_kwargs(adapter_class: type[BaseSourceAdapter]) -> set[str]:
 
 
 def build_adapters(args: argparse.Namespace) -> list[BaseSourceAdapter]:
+    limiter = RateLimiter()
+    if args.min_delay is not None:
+        limiter.min_delay = max(1.5, args.min_delay)
+    if args.max_delay is not None:
+        limiter.max_delay = max(limiter.min_delay, args.max_delay)
+
+    if args.source in {"six_platforms", "six"}:
+        from .adapters.six_platforms import SixPlatformsAdapter
+
+        return [
+            SixPlatformsAdapter(
+                pages=min(5, max(1, args.pages)),
+                limit=min(8_000, args.limit or 8_000),
+                limiter=limiter,
+            )
+        ]
+
     spec = adapter_registry.get(args.source)
     if spec is None:
         raise ValueError(
-            f"未知数据源 {args.source!r}，可选：{', '.join(adapter_registry.available())}"
+            f"未知数据源 {args.source!r}，可选：six_platforms, {', '.join(adapter_registry.available())}"
         )
 
     adapter_class = spec.factory
     accepted = _accepted_kwargs(adapter_class)
-
-    limiter = RateLimiter()
-    if args.min_delay is not None:
-        limiter.min_delay = args.min_delay
-    if args.max_delay is not None:
-        limiter.max_delay = args.max_delay
-
     candidates: dict[str, object] = {
         "platform": args.platform,
         "channel": args.channel,
@@ -166,7 +186,7 @@ def build_adapters(args: argparse.Namespace) -> list[BaseSourceAdapter]:
         "column_map": load_column_map(args.column_map),
         "url": args.url,
         "pages": min(max(1, args.pages), MAX_PAGES_PER_SOURCE),
-        "limit": args.limit,
+        "limit": args.limit if args.limit is not None else 100,
         "limiter": limiter,
     }
     kwargs = {key: value for key, value in candidates.items() if key in accepted}
@@ -211,6 +231,11 @@ def collect_artifacts(raw_dirs: list[Path]) -> list[RawArtifact]:
 def build_adapters_from_artifacts(artifacts: list[RawArtifact]) -> list[BaseSourceAdapter]:
     adapters: list[BaseSourceAdapter] = []
     for artifact in artifacts:
+        if artifact.source_id == "six_platforms":
+            from .adapters.six_platforms import SixPlatformsAdapter
+
+            adapters.append(SixPlatformsAdapter.from_artifact(artifact))
+            continue
         spec = adapter_registry.get(artifact.source_id)
         if spec is None:
             raise ValueError(f"raw 快照来源 {artifact.source_id!r} 未注册适配器")
@@ -223,7 +248,9 @@ def export_processed_layer(
     output_dir: Path,
     sync_frontend: bool,
 ) -> dict[str, Path]:
-    records = store.load_processed()
+    pool = MasterPool(store.processed_dir / "master_pool.jsonl")
+    pool.load_pool()
+    records = pool.records or store.load_processed()
     if not records:
         raise RuntimeError("processed 层没有可导出的记录，请先执行 run / process")
 
@@ -235,9 +262,23 @@ def export_processed_layer(
         current_at=captured_at,
         baseline_at=quality.get("generatedAt"),
     )
-    sources = quality.get("sources") or [
-        {"sourceId": "processed", "count": len(records)}
-    ]
+    sources = quality.get("sources") or []
+    source_total = sum(
+        int(item.get("count", 0)) for item in sources if isinstance(item, dict)
+    )
+    if not sources or source_total != len(records):
+        counts: dict[str, int] = {}
+        for record in records:
+            counts[record.platform] = counts.get(record.platform, 0) + 1
+        sources = [
+            {
+                "sourceId": "master_pool",
+                "platform": platform,
+                "count": count,
+                "status": "fallback",
+            }
+            for platform, count in sorted(counts.items())
+        ]
     meta = DatasetMeta(
         generated_at=captured_at,
         total_records=len(records),
@@ -246,6 +287,21 @@ def export_processed_layer(
     return export_dataset(
         records, meta, snapshot, out_dir=output_dir, sync_frontend=sync_frontend
     )
+
+
+def merge_csv_into_pool(path: Path, storage: LayeredStorage) -> tuple[int, int, int]:
+    from .adapters.third_party_csv import ThirdPartyCsvAdapter
+
+    adapter = ThirdPartyCsvAdapter(path)
+    artifact = adapter.fetch_raw(storage)
+    result = clean_records(adapter.parse_raw(artifact))
+    if not result.records:
+        raise ValueError("CSV 清洗后没有有效记录，历史池未修改")
+    pool = MasterPool(storage.processed_dir / "master_pool.jsonl")
+    pool.load_pool()
+    inserted, updated = pool.upsert(result.records)
+    pool.save_pool()
+    return len(pool), inserted, updated
 
 
 def print_pipeline_report(report: PipelineReport) -> None:
@@ -317,7 +373,8 @@ def run_quality_gate(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
     logging.basicConfig(
         level=logging.INFO if getattr(args, "verbose", False) else logging.WARNING,
         format="%(levelname)s %(message)s",
@@ -325,13 +382,29 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "list-sources":
         specs = adapter_registry.specs()
-        print(f"可用数据源（{len(specs)} 个）：")
+        print(f"可用数据源（{len(specs) + 1} 个）：")
+        print("  - six_platforms（别名：six）：六平台多榜单 + 封面 + 历史池")
         for spec in specs:
             alias = f"（别名：{', '.join(spec.aliases)}）" if spec.aliases else ""
             print(f"  - {spec.source_id}{alias}：{spec.description}")
         return 0
 
-    storage = LayeredStorage(args.pipeline_dir) if args.pipeline_dir else LayeredStorage()
+    pipeline_dir = getattr(args, "pipeline_dir", None)
+    storage = LayeredStorage(pipeline_dir) if pipeline_dir else LayeredStorage()
+
+    if args.merge_csv:
+        try:
+            total, inserted, updated = merge_csv_into_pool(args.merge_csv, storage)
+        except (RuntimeError, ValueError, FileNotFoundError) as error:
+            print(f"CSV 合并失败：{error}", file=sys.stderr)
+            return 1
+        print(f"CSV 已合并：新增 {inserted}，更新 {updated}，历史池共 {total} 条")
+        if not args.command:
+            return 0
+
+    if not args.command:
+        parser.print_help()
+        return 2
 
     if args.command == "export":
         try:

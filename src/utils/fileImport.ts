@@ -33,6 +33,7 @@ export const CSV_HEADERS: Array<keyof Novel> = [
   'monthlyTickets',
   'region',
   'bookUrl',
+  'coverUrl',
 ];
 
 const HEADER_ALIASES: Record<string, keyof Novel> = {
@@ -109,6 +110,15 @@ const HEADER_ALIASES: Record<string, keyof Novel> = {
   链接: 'bookUrl',
   作品链接: 'bookUrl',
   详情页: 'bookUrl',
+  coverurl: 'coverUrl',
+  cover: 'coverUrl',
+  coverimg: 'coverUrl',
+  image: 'coverUrl',
+  imageurl: 'coverUrl',
+  封面: 'coverUrl',
+  封面链接: 'coverUrl',
+  封面图: 'coverUrl',
+  书封: 'coverUrl',
 };
 
 const CATEGORY_ALIASES: Record<string, Category> = {
@@ -365,6 +375,7 @@ function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
           : Math.min(180_000, Math.max(500, Math.round(ticketsRaw))),
       region: normalizeProvince(textOf(raw.region)) ?? defaultRegion(seed),
       bookUrl: ensureBookUrl(textOf(raw.bookUrl), platform, title),
+      coverUrl: sanitizeCoverUrl(textOf(raw.coverUrl)),
     },
   };
 }
@@ -498,9 +509,66 @@ export function importFromJson(text: string, sourceName = 'custom.json'): Import
   return buildImportResult(records, sourceName, 'json');
 }
 
+/** 封面链接清洗：补全协议、剔除占位图与 data URI，非法值返回 undefined */
+export function sanitizeCoverUrl(value: string): string | undefined {
+  let url = value.trim();
+  if (!url) return undefined;
+  if (/^data:image/i.test(url)) return undefined;
+  if (/default|no_cover|placeholder/i.test(url)) return undefined;
+  if (url.startsWith('//')) url = `https:${url}`;
+  if (!/^https?:\/\//i.test(url)) return undefined;
+  return url;
+}
+
+/**
+ * 读取文件文本。部分手机浏览器 / 微信 X5 内核对 file.text() 支持不完整，
+ * 返回空串或直接抛错，因此失败时降级为 FileReader。
+ */
+async function readFileText(file: File): Promise<string> {
+  try {
+    const text = await file.text();
+    if (text && text.length > 0) return text;
+    if (file.size === 0) return '';
+  } catch {
+    // 落入 FileReader 兜底
+  }
+
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+    reader.onerror = () => reject(reader.error ?? new Error('文件读取失败'));
+    reader.readAsText(file, 'utf-8');
+  });
+}
+
 export async function importNovelFile(file: File): Promise<ImportResult> {
   const name = file.name.toLowerCase();
-  const text = await file.text();
+  let text: string;
+  try {
+    text = await readFileText(file);
+  } catch {
+    return {
+      novels: [],
+      total: 0,
+      imported: 0,
+      skipped: 0,
+      errors: ['文件读取失败，请检查文件是否损坏，或换个浏览器重试'],
+      sourceName: file.name,
+      format: 'csv',
+    };
+  }
+
+  if (!text.trim()) {
+    return {
+      novels: [],
+      total: 0,
+      imported: 0,
+      skipped: 0,
+      errors: ['文件内容为空，请选择包含数据的 CSV / JSON 文件'],
+      sourceName: file.name,
+      format: 'csv',
+    };
+  }
 
   if (name.endsWith('.json')) return importFromJson(text, file.name);
   if (name.endsWith('.csv') || name.endsWith('.txt')) return importFromCsv(text, file.name);
@@ -628,7 +696,7 @@ export function toCsv(novels: Novel[]): string {
   const header = CSV_HEADERS.join(',');
   const lines = novels.map((novel) =>
     CSV_HEADERS.map((field) => {
-      const value = field === 'tags' ? novel.tags.join('|') : String(novel[field]);
+      const value = field === 'tags' ? novel.tags.join('|') : String(novel[field] ?? '');
       return escapeCsvCell(value);
     }).join(','),
   );

@@ -225,7 +225,7 @@ function RemoteSourcePopover({
             远程小说数据源
           </p>
           <p className="mt-0.5 text-[10px] leading-4 text-ink-500">
-            留空则使用内置数据；配置保存在浏览器本地。支持 GitHub / jsDelivr / Gitee / OSS 直链。
+            留空则优先使用同域数据，失败时降级到内置样本；配置保存在浏览器本地。支持 GitHub / jsDelivr / Gitee / OSS 直链。
           </p>
         </div>
         <button
@@ -390,7 +390,6 @@ export function Header({
   onDownloadTemplate,
   onOpenAi,
 }: HeaderProps) {
-  const inputRef = useRef<HTMLInputElement | null>(null);
   const [configOpen, setConfigOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const badge = BADGE_STYLES[sourceMode];
@@ -414,15 +413,30 @@ export function Header({
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => inputRef.current?.click()}
-              className="btn px-2.5 sm:px-3"
+            {/*
+              移动端 / 微信 X5 内核会拦截「隐藏 input + ref.click()」的间接触发，
+              因此改用 label 包裹 + 透明原生 file input 覆盖整个按钮区域，
+              让手指触摸直接命中原生文件选择控件。
+            */}
+            <label
+              className="btn relative cursor-pointer overflow-hidden px-2.5 sm:px-3"
               title="导入 CSV / JSON"
             >
               <Upload size={14} />
               <span className="hidden sm:inline">导入数据</span>
-            </button>
+              <input
+                type="file"
+                accept=".csv,.json,.txt,text/csv,application/json,text/plain,*/*"
+                aria-label="选择要导入的 CSV 或 JSON 数据文件"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) onImportFile(file);
+                  // 重置以支持连续导入同名文件
+                  event.target.value = '';
+                }}
+              />
+            </label>
 
             <button
               type="button"
@@ -546,18 +560,6 @@ export function Header({
 
           <SharePopover open={shareOpen} onClose={() => setShareOpen(false)} />
         </div>
-
-        <input
-          ref={inputRef}
-          type="file"
-          accept=".json,.csv,application/json,text/csv"
-          className="hidden"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) onImportFile(file);
-            event.target.value = '';
-          }}
-        />
       </div>
     </header>
   );

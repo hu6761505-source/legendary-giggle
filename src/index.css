@@ -42,6 +42,24 @@
     @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-ink-900 outline-none transition-all placeholder:text-ink-500/60 focus:border-ink-700 focus:ring-2 focus:ring-ink-900/10;
   }
 
+  /* 配置面板紧凑控件：input / select 统一 32px 高度，避免原生下拉框比输入框高出一截 */
+  .field-sm {
+    @apply h-8 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-0 text-xs leading-4 text-ink-900 outline-none transition-all placeholder:text-ink-500/80 hover:border-slate-300 focus:border-ink-700 focus:ring-2 focus:ring-ink-900/15;
+  }
+
+  select.field-sm {
+    @apply cursor-pointer appearance-none pr-7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 12px 12px;
+  }
+
+  textarea.field-sm {
+    @apply h-auto py-1.5 leading-5;
+    resize: vertical;
+  }
+
   .scroll-thin {
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;

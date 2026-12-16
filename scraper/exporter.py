@@ -1,7 +1,7 @@
-"""数据集导出：UTF-8-SIG CSV（Excel 友好）+ 标准 JSON（前端直接消费）+ 数据质量报告。
+"""数据集导出：CSV、JSON、质量报告与 public/data 前端静态副本。
 
-所有落盘均为「同目录临时文件 + os.replace」原子写入；`--sync-frontend` 同步到
-`src/data/` 时同样原子替换，避免前端读到半截 JSON。
+所有落盘均为「同目录临时文件 + os.replace」原子写入；公开 JSON 支持可选封面、
+默认搜索链接省略和 Top100 精简回退样本。
 """
 
 from __future__ import annotations
@@ -14,9 +14,19 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .cleaner import CleanResult, summarize
-from .config import EXPORTED_DIR, FRONTEND_DATA_DIR, OUTPUT_DIR
-from .models import DATASET_FIELDS, DatasetMeta, NovelRecord, SnapshotDiff
+from .config import EXPORTED_DIR, FRONTEND_DATA_DIR, OUTPUT_DIR, PROJECT_ROOT
+from .derive import build_book_url
+from .models import (
+    DATASET_FIELDS,
+    OPTIONAL_DATASET_FIELDS,
+    DatasetMeta,
+    NovelRecord,
+    SnapshotDiff,
+)
 from .storage import atomic_write_bytes
+
+# 前端唯一直接打包的构建期样本；其他前端文件仍由主线程维护。
+BUILTIN_FALLBACK_PATH = PROJECT_ROOT / "src" / "data" / "fallback_novels.json"
 
 
 def _write_json(payload: object, path: Path) -> Path:
@@ -24,23 +34,92 @@ def _write_json(payload: object, path: Path) -> Path:
     return atomic_write_bytes(path, text.encode("utf-8"))
 
 
-def export_json(records: Sequence[NovelRecord], path: Path) -> Path:
-    return _write_json([record.to_export_dict() for record in records], path)
+def is_default_book_url(record: NovelRecord) -> bool:
+    return record.book_url == build_book_url(record.platform, record.title)
+
+
+def _json_row(record: NovelRecord, omit_default_book_url: bool = False) -> dict[str, object]:
+    row = record.to_export_dict()
+    if omit_default_book_url and is_default_book_url(record):
+        row.pop("bookUrl", None)
+    return row
+
+
+def export_json(
+    records: Sequence[NovelRecord],
+    path: Path,
+    omit_default_book_url: bool = False,
+) -> Path:
+    return _write_json(
+        [_json_row(record, omit_default_book_url) for record in records], path
+    )
 
 
 def export_csv(records: Sequence[NovelRecord], path: Path) -> Path:
-    """CSV 带 UTF-8 BOM，tags 以竖线拼接，兼容 Excel 与前端导入器。"""
+    """CSV 带 UTF-8 BOM；无封面数据保持旧 16 列，有封面时追加 coverUrl。"""
+    fields = list(DATASET_FIELDS)
+    if any(record.cover_url for record in records):
+        fields.extend(OPTIONAL_DATASET_FIELDS)
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\r\n")
-    writer.writerow(list(DATASET_FIELDS))
+    writer.writerow(fields)
     for record in records:
-        writer.writerow(record.to_csv_row())
+        data = record.to_export_dict()
+        writer.writerow(
+            ["|".join(record.tags) if field == "tags" else str(data.get(field, "")) for field in fields]
+        )
     return atomic_write_bytes(path, ("\ufeff" + buffer.getvalue()).encode("utf-8"))
+
+
+def export_fallback(records: Sequence[NovelRecord], path: Path, limit: int = 100) -> Path:
+    fields = (
+        "id", "title", "author", "platform", "channel", "category", "tags",
+        "wordCount", "status", "rating", "readingCount", "publishMonth", "coverUrl",
+    )
+    ordered = sorted(records, key=lambda record: record.reading_count, reverse=True)
+    rows: list[dict[str, object]] = []
+    seen: set[str] = set()
+    for record in ordered:
+        if record.id in seen:
+            continue
+        seen.add(record.id)
+        full = _json_row(record, omit_default_book_url=True)
+        row = {field: full.get(field) for field in fields}
+        rows.append(row)
+        if len(rows) >= limit:
+            break
+    return _write_json(rows, path)
 
 
 def _atomic_sync(source: Path, destination: Path) -> Path:
     """原子同步：先原子写目标文件，再返回目标路径。"""
     return atomic_write_bytes(destination, source.read_bytes())
+
+
+def _sync_public(
+    records: Sequence[NovelRecord],
+    meta_path: Path | None = None,
+    snapshot_path: Path | None = None,
+) -> dict[str, Path]:
+    paths = {
+        "frontend_json": export_json(
+            records, FRONTEND_DATA_DIR / "novels.json", omit_default_book_url=True
+        ),
+        "frontend_fallback": export_fallback(
+            records, FRONTEND_DATA_DIR / "fallback_novels.json"
+        ),
+    }
+    paths["frontend"] = paths["frontend_json"]
+    paths["builtin_fallback"] = _atomic_sync(
+        paths["frontend_fallback"], BUILTIN_FALLBACK_PATH
+    )
+    if meta_path is not None:
+        paths["frontend_meta"] = _atomic_sync(meta_path, FRONTEND_DATA_DIR / "dataset_meta.json")
+    if snapshot_path is not None:
+        paths["frontend_snapshot"] = _atomic_sync(
+            snapshot_path, FRONTEND_DATA_DIR / "snapshot_diff.json"
+        )
+    return paths
 
 
 def export_all(
@@ -49,16 +128,13 @@ def export_all(
     stem: str = "novels",
     sync_frontend: bool = False,
 ) -> dict[str, Path]:
-    """导出 JSON + CSV；可选同步到前端 `src/data/novels.json`。"""
+    """导出 JSON + CSV；可选同步到 `public/data/`。"""
     target_dir = Path(out_dir)
     json_path = export_json(records, target_dir / f"{stem}.json")
     csv_path = export_csv(records, target_dir / f"{stem}.csv")
-
     paths = {"json": json_path, "csv": csv_path}
-
     if sync_frontend:
-        paths["frontend"] = _atomic_sync(json_path, FRONTEND_DATA_DIR / "novels.json")
-
+        paths.update(_sync_public(records))
     return paths
 
 
@@ -69,34 +145,28 @@ def export_dataset(
     out_dir: Path | str = EXPORTED_DIR,
     sync_frontend: bool = False,
 ) -> dict[str, Path]:
-    """完整导出：novels.json / novels.csv / dataset_meta.json / snapshot_diff.json。"""
+    """完整导出四件套，并可选生成 public/data 静态数据与 Top100 样本。"""
     target_dir = Path(out_dir)
     paths = export_all(records, target_dir, sync_frontend=False)
-
     paths["meta"] = _write_json(meta.to_export_dict(), target_dir / "dataset_meta.json")
     paths["snapshot"] = _write_json(diff.to_export_dict(), target_dir / "snapshot_diff.json")
-
     if sync_frontend:
-        for key, name in (
-            ("json", "novels.json"),
-            ("meta", "dataset_meta.json"),
-            ("snapshot", "snapshot_diff.json"),
-        ):
-            paths[f"frontend_{key}"] = _atomic_sync(paths[key], FRONTEND_DATA_DIR / name)
-
+        paths.update(_sync_public(records, paths["meta"], paths["snapshot"]))
     return paths
 
 
 def verify_export(json_path: Path, expected: int, fields: Sequence[str] = DATASET_FIELDS) -> None:
-    """导出后自检：字段齐全、条目数一致，避免前后端契约漂移。"""
+    """导出后自检：coverUrl 与可动态重建的 bookUrl 均允许省略。"""
     payload = json.loads(json_path.read_text(encoding="utf-8"))
     if not isinstance(payload, list):
         raise ValueError("导出 JSON 顶层必须为数组")
     if len(payload) != expected:
         raise ValueError(f"导出行数不一致：{len(payload)} != {expected}")
+    required = [field for field in fields if field != "bookUrl"]
+    allowed = set(fields) | set(OPTIONAL_DATASET_FIELDS)
     for row in payload:
-        missing = [field for field in fields if field not in row]
-        extra = [key for key in row if key not in fields]
+        missing = [field for field in required if field not in row]
+        extra = [key for key in row if key not in allowed]
         if missing or extra:
             raise ValueError(f"字段契约不一致：缺失 {missing}，多余 {extra}")
 

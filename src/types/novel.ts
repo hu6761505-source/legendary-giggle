@@ -29,7 +29,7 @@ export type Category =
 
 export type NovelStatus = '连载中' | '已完结';
 
-/** 16 个字段，严禁增删或改名。 */
+/** 16 个核心字段 + 可选封面，严禁对核心字段增删或改名。 */
 export interface Novel {
   id: string;
   title: string;
@@ -53,8 +53,13 @@ export interface Novel {
   monthlyTickets: number;
   /** 热门受众 / 作者所属省级行政区规范全称，如「广东省」 */
   region: string;
-  /** 作品外链（平台官网搜索 / 详情页），保证可直接打开 */
+  /**
+   * 作品外链（平台官网搜索 / 详情页），保证可直接打开。
+   * 数据文件中允许省略以压缩体积，由 novelService 按 platform + title 自动补齐。
+   */
   bookUrl: string;
+  /** 真实书籍封面缩略图；缺失或加载失败时由 <BookCover /> 渲染排版书封兜底 */
+  coverUrl?: string;
 }
 
 /** 全局核心度量维度：KPI / 柱状图 / 折线图 / 地图 / 明细表同步切换。 */
@@ -273,6 +278,8 @@ export interface SnapshotDiffItem {
   previousRank: number | null;
   /** 正数表示排名上升（名次数字变小） */
   rankDelta: number;
+  /** 封面缩略图；为空时由面板按 id 从当前 novels 映射表回填 */
+  coverUrl?: string;
 }
 
 export interface SnapshotDiffSummary {
@@ -320,6 +327,7 @@ export interface NovelLoadResult {
 /** 字段中文名，用于导入器错误提示与表格表头。 */
 export const NOVEL_FIELD_LABELS: Record<keyof Novel, string> = {
   id: 'ID',
+  coverUrl: '封面链接',
   title: '书名',
   author: '作者',
   platform: '平台',

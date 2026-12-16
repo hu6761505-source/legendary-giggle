@@ -628,7 +628,7 @@ export function AiBriefingDrawer({
                 <label className="block min-w-0">
                   <span className="mb-0.5 block text-[10px] text-ink-500">服务商预设</span>
                   <select
-                    className="field w-full py-1.5 text-xs"
+                    className="field field-sm w-full"
                     value={config.presetId}
                     onChange={(event) => handlePresetChange(event.target.value as AiProviderPresetId)}
                   >
@@ -649,7 +649,7 @@ export function AiBriefingDrawer({
                 <label className="block min-w-0">
                   <span className="mb-0.5 block text-[10px] text-ink-500">Base URL</span>
                   <input
-                    className="field w-full py-1.5 text-xs"
+                    className="field field-sm w-full"
                     spellCheck={false}
                     placeholder={activePreset.baseUrl || 'https://your-host/v1'}
                     value={config.baseUrl}
@@ -661,7 +661,7 @@ export function AiBriefingDrawer({
                   <span className="mb-0.5 block text-[10px] text-ink-500">Model</span>
                   <div className="flex min-w-0 items-center gap-1.5">
                     <input
-                      className="field min-w-0 flex-1 py-1.5 text-xs"
+                      className="field field-sm min-w-0 flex-1"
                       spellCheck={false}
                       placeholder="如 deepseek-chat / gpt-4o-mini"
                       value={config.model}
@@ -671,7 +671,7 @@ export function AiBriefingDrawer({
                       type="button"
                       onClick={() => void pullModels()}
                       disabled={pullingModels}
-                      className="btn shrink-0 px-2 py-1 text-[11px]"
+                      className="btn h-8 shrink-0 px-2.5 py-0 text-[11px]"
                       title="从平台拉取可用模型列表"
                     >
                       {pullingModels ? (
@@ -707,7 +707,7 @@ export function AiBriefingDrawer({
                     <div className="mt-1.5 min-w-0 rounded-md border border-slate-200 bg-white p-1.5">
                       <div className="flex min-w-0 items-center gap-1.5">
                         <input
-                          className="field min-w-0 flex-1 py-1 text-[11px]"
+                          className="field field-sm h-7 min-w-0 flex-1 text-[11px]"
                           placeholder="筛选模型名"
                           value={modelQuery}
                           onChange={(event) => setModelQuery(event.target.value)}
@@ -770,7 +770,7 @@ export function AiBriefingDrawer({
                   <span className="mb-0.5 block text-[10px] text-ink-500">API Key</span>
                   <div className="relative min-w-0">
                     <input
-                      className="field w-full py-1.5 pr-14 text-xs"
+                      className="field field-sm w-full pr-14"
                       type={showKey ? 'text' : 'password'}
                       placeholder={keyOptional ? '当前预设免填 Key' : 'sk-...'}
                       value={config.apiKey}
@@ -814,7 +814,7 @@ export function AiBriefingDrawer({
                       <label className="block min-w-0">
                         <span className="mb-0.5 block text-[10px] text-ink-500">接口协议</span>
                         <select
-                          className="field w-full py-1.5 text-xs"
+                          className="field field-sm w-full"
                           value={config.protocol}
                           onChange={(event) =>
                             setConfig((prev) => ({ ...prev, protocol: event.target.value as AiProtocol }))
@@ -830,7 +830,7 @@ export function AiBriefingDrawer({
                       <label className="block min-w-0">
                         <span className="mb-0.5 block text-[10px] text-ink-500">鉴权方式</span>
                         <select
-                          className="field w-full py-1.5 text-xs"
+                          className="field field-sm w-full"
                           value={config.authType}
                           onChange={(event) =>
                             setConfig((prev) => ({ ...prev, authType: event.target.value as AiAuthType }))
@@ -849,7 +849,7 @@ export function AiBriefingDrawer({
                       <label className="block min-w-0">
                         <span className="mb-0.5 block text-[10px] text-ink-500">自定义鉴权头名称</span>
                         <input
-                          className="field w-full py-1.5 text-xs"
+                          className="field field-sm w-full"
                           placeholder="如 Api-Key / X-Token"
                           value={config.customAuthHeaderName ?? ''}
                           onChange={(event) =>
@@ -862,7 +862,7 @@ export function AiBriefingDrawer({
                     <label className="block min-w-0">
                       <span className="mb-0.5 block text-[10px] text-ink-500">自定义 Endpoint 路径（选填）</span>
                       <input
-                        className="field w-full py-1.5 text-xs"
+                        className="field field-sm w-full"
                         spellCheck={false}
                         placeholder="如 /v1/chat/completions"
                         value={config.customEndpointPath ?? ''}
@@ -876,7 +876,7 @@ export function AiBriefingDrawer({
                       <label className="block min-w-0">
                         <span className="mb-0.5 block text-[10px] text-ink-500">响应提取路径</span>
                         <input
-                          className="field w-full py-1.5 text-xs"
+                          className="field field-sm w-full"
                           spellCheck={false}
                           placeholder="如 data.reply 或 choices.0.message.content"
                           value={config.responseJsonPath ?? ''}
@@ -890,7 +890,7 @@ export function AiBriefingDrawer({
                     <label className="block min-w-0">
                       <span className="mb-0.5 block text-[10px] text-ink-500">CORS 代理前缀（选填）</span>
                       <input
-                        className="field w-full py-1.5 text-xs"
+                        className="field field-sm w-full"
                         spellCheck={false}
                         placeholder="如 https://your-proxy/ ，支持 {url} 占位符"
                         value={config.corsProxyUrl ?? ''}
@@ -903,7 +903,7 @@ export function AiBriefingDrawer({
                       <textarea
                         rows={2}
                         spellCheck={false}
-                        className={`field w-full py-1.5 font-mono text-[11px] ${
+                        className={`field field-sm w-full font-mono text-[11px] ${
                           headersError ? 'border-red-400' : ''
                         }`}
                         placeholder='{"HTTP-Referer":"https://example.com"}'
@@ -922,7 +922,7 @@ export function AiBriefingDrawer({
                       <textarea
                         rows={2}
                         spellCheck={false}
-                        className={`field w-full py-1.5 font-mono text-[11px] ${
+                        className={`field field-sm w-full font-mono text-[11px] ${
                           bodyError ? 'border-red-400' : ''
                         }`}
                         placeholder='{"top_p":0.9,"max_tokens":1024}'
