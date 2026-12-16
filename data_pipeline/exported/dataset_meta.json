@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-16T14:46:46+08:00",
-  "totalRecords": 2126,
+  "generatedAt": "2026-12-16T15:18:09+08:00",
+  "totalRecords": 2044,
   "sources": [
     {
-      "sourceId": "fanqie_ranking",
-      "count": 800,
-      "platform": "番茄小说",
-      "status": "live",
+      "sourceId": "master_pool",
+      "count": 250,
+      "platform": "SF轻小说",
+      "status": "fallback",
       "note": ""
     },
     {
-      "sourceId": "qidian_ranking",
-      "count": 454,
-      "platform": "起点中文网",
-      "status": "live",
-      "note": ""
-    },
-    {
-      "sourceId": "jjwxc_ranking",
-      "count": 500,
-      "platform": "晋江文学城",
-      "status": "live",
-      "note": ""
-    },
-    {
-      "sourceId": "qimao_ranking",
+      "sourceId": "master_pool",
       "count": 88,
       "platform": "七猫免费小说",
       "status": "fallback",
-      "note": "本次实时采集不可用，沿用历史池"
-    },
-    {
-      "sourceId": "zongheng_ranking",
-      "count": 34,
-      "platform": "纵横中文网",
-      "status": "live",
       "note": ""
     },
     {
-      "sourceId": "sfacg_ranking",
-      "count": 250,
-      "platform": "SF轻小说",
-      "status": "live",
+      "sourceId": "master_pool",
+      "count": 500,
+      "platform": "晋江文学城",
+      "status": "fallback",
+      "note": ""
+    },
+    {
+      "sourceId": "master_pool",
+      "count": 800,
+      "platform": "番茄小说",
+      "status": "fallback",
+      "note": ""
+    },
+    {
+      "sourceId": "master_pool",
+      "count": 34,
+      "platform": "纵横中文网",
+      "status": "fallback",
+      "note": ""
+    },
+    {
+      "sourceId": "master_pool",
+      "count": 372,
+      "platform": "起点中文网",
+      "status": "fallback",
       "note": ""
     }
   ]

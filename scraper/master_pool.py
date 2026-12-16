@@ -3,21 +3,48 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Iterable
 
-from .cleaner import clean_cover_url
+from .cleaner import clean_author, clean_cover_url
 from .config import MASTER_POOL, PLATFORM_QUOTAS
 from .derive import estimate_monthly_tickets, estimate_subscriptions, stable_hash
-from .models import NovelRecord
+from .models import NovelRecord, stable_novel_id
 from .storage import atomic_write_bytes
 
 PoolKey = tuple[str, str, str]
+
+# 从详情链接提取作品 id，作为跨作者字段污染的唯一身份。
+_BOOK_ID_PATTERNS = {
+    "起点中文网": re.compile(r"/(?:book|info)/(\d+)", re.I),
+    "七猫免费小说": re.compile(r"/shuku/(\d+)", re.I),
+    "纵横中文网": re.compile(r"/detail/(\d+)", re.I),
+    "SF轻小说": re.compile(r"/Novel/(\d+)", re.I),
+    "晋江文学城": re.compile(r"novelid=(\d+)", re.I),
+}
 
 # 旧版硬上限：历史池中等于这些值的记录属于被削平的平顶数据。
 LEGACY_READING_CAP = 1_200_000
 LEGACY_SUB_CAP = 350_000
 LEGACY_TICKET_CAP = 180_000
+
+
+def canonicalize_records(records: Iterable[NovelRecord]) -> list[NovelRecord]:
+    """把上一期快照映射到与本次一致的身份空间，避免作者清洗导致整批假异动。"""
+    merged: dict[tuple[str, str], NovelRecord] = {}
+    for record in records:
+        rec = record
+        author = clean_author(rec.author)
+        if author != rec.author:
+            rec = rec.model_copy(
+                update={"author": author, "id": stable_novel_id(rec.platform, rec.title, author)}
+            )
+        rec = MasterPool._align_cover(rec)
+        identity = MasterPool._identity(rec)
+        current = merged.get(identity)
+        merged[identity] = rec if current is None else MasterPool._merge_records(current, rec)
+    return list(merged.values())
 
 
 class MasterPool:
@@ -107,6 +134,71 @@ class MasterPool:
                 del self._records[self.key(record)]
             removed[platform] = removed.get(platform, 0) + len(records) - maximum
         return removed
+
+    def dedupe_identities(self) -> int:
+        """按作品 id 合并同书重复记录，并清洗被简介污染的 author 字段。"""
+        if not self._loaded:
+            self.load_pool()
+        merged: dict[tuple[str, str], NovelRecord] = {}
+        for record in list(self._records.values()):
+            author = clean_author(record.author)
+            if author != record.author:
+                record = record.model_copy(
+                    update={
+                        "author": author,
+                        "id": stable_novel_id(record.platform, record.title, author),
+                    }
+                )
+            record = self._align_cover(record)
+            identity = self._identity(record)
+            current = merged.get(identity)
+            merged[identity] = record if current is None else self._merge_records(current, record)
+
+        removed = len(self._records) - len(merged)
+        self._records = {self.key(record): record for record in merged.values()}
+        return max(0, removed)
+
+    @staticmethod
+    def _identity(record: NovelRecord) -> tuple[str, str]:
+        pattern = _BOOK_ID_PATTERNS.get(record.platform)
+        if pattern:
+            match = pattern.search(record.book_url or "")
+            if match:
+                return (record.platform, match.group(1))
+        return (record.platform, re.sub(r"\s+", "", record.title))
+
+    @staticmethod
+    def _merge_records(primary: NovelRecord, other: NovelRecord) -> NovelRecord:
+        """热度更高的记录为主，作者、封面与派生指标取两者更可信的一版。"""
+        if other.reading_count > primary.reading_count:
+            primary, other = other, primary
+        author = primary.author if primary.author != "佚名" else other.author
+        cover = primary.cover_url or other.cover_url
+        return primary.model_copy(
+            update={
+                "author": author,
+                "id": stable_novel_id(primary.platform, primary.title, author),
+                "cover_url": cover,
+                "subscriptions": max(primary.subscriptions, other.subscriptions),
+                "monthly_tickets": max(primary.monthly_tickets, other.monthly_tickets),
+                "rating": max(primary.rating, other.rating),
+            }
+        )
+
+    @staticmethod
+    def _align_cover(record: NovelRecord) -> NovelRecord:
+        """起点封面按作品 id 归一，避免同书串用他人封面。"""
+        if record.platform != "起点中文网":
+            return record
+        match = _BOOK_ID_PATTERNS["起点中文网"].search(record.book_url or "")
+        if not match:
+            return record
+        book_id = match.group(1)
+        if book_id in (record.cover_url or ""):
+            return record
+        return record.model_copy(
+            update={"cover_url": f"https://bookcover.yuewen.com/qdbimg/349573/{book_id}/180"}
+        )
 
     def recompute_truncated_metrics(self) -> int:
         """修复历史削平值：头部按幂律重建梯度，派生指标按新上限重算。"""

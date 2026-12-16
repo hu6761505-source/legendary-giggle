@@ -205,6 +205,25 @@ def clean_cover_url(value: Any) -> str | None:
     return text
 
 
+_TICKET_PREFIX = re.compile(r"^\s*[\d.]+\s*万?\s*月票")
+_SENTENCE_SPLIT = re.compile(r"[。！？；，,.!?;：:、\s]+")
+
+
+def clean_author(value: Any) -> str:
+    """清洗作者字段：剥离月票前缀与误抓的简介文本，取不到实名时统一为「佚名」。"""
+    text = str(value or "").strip()
+    if not text:
+        return "佚名"
+    text = _TICKET_PREFIX.sub("", text).strip()
+    if not text:
+        return "佚名"
+    # 正常笔名不含句读，超过 12 字基本可判定为简介误抓
+    if len(text) > 12 or _SENTENCE_SPLIT.search(text):
+        tail = _SENTENCE_SPLIT.split(text)[-1].strip()
+        return tail if 0 < len(tail) <= 12 else "佚名"
+    return text
+
+
 def parse_tags(value: Any) -> list[str]:
     """兼容 list、竖线 / 逗号 / 斜杠 / 分号 / 空格，以及 "['玄幻', '系统']" 字符串。"""
     if isinstance(value, (list, tuple, set)):

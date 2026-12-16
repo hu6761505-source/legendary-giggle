@@ -29,7 +29,7 @@ from .compliance import RateLimiter
 from .config import MAX_PAGES_PER_SOURCE, MIN_EXPORT_RECORDS, OUTPUT_DIR
 from .diff_engine import build_snapshot_diff
 from .exporter import export_dataset
-from .master_pool import MasterPool
+from .master_pool import MasterPool, canonicalize_records
 from .models import DatasetMeta, DatasetSourceCount, RawArtifact
 from .pipeline import PipelineReport, run_pipeline
 from .storage import LayeredStorage, now_iso, to_beijing_iso
@@ -250,8 +250,9 @@ def export_processed_layer(
 ) -> dict[str, Path]:
     pool = MasterPool(store.processed_dir / "master_pool.jsonl")
     pool.load_pool()
+    deduped = pool.dedupe_identities()
     rebalanced = pool.recompute_truncated_metrics()
-    if pool.enforce_platform_quotas() or rebalanced:
+    if pool.enforce_platform_quotas() or rebalanced or deduped:
         pool.save_pool()
     records = pool.records or store.load_processed()
     if not records:
@@ -261,7 +262,7 @@ def export_processed_layer(
     captured_at = now_iso()
     snapshot = build_snapshot_diff(
         records,
-        store.load_previous_records(),
+        canonicalize_records(store.load_previous_records()),
         current_at=captured_at,
         baseline_at=to_beijing_iso(quality.get("generatedAt")),
     )
@@ -287,9 +288,12 @@ def export_processed_layer(
         total_records=len(records),
         sources=[DatasetSourceCount.model_validate(item) for item in sources],
     )
-    return export_dataset(
+    result = export_dataset(
         records, meta, snapshot, out_dir=output_dir, sync_frontend=sync_frontend
     )
+    # 发布即固化基线：下次差分与本次线上快照对比，而不是与更早的中间产物对比。
+    store.save_processed(records, rotate=True)
+    return result
 
 
 def merge_csv_into_pool(path: Path, storage: LayeredStorage) -> tuple[int, int, int]:
