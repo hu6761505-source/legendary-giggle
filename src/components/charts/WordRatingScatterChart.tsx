@@ -21,9 +21,15 @@ interface WordRatingScatterChartProps {
 type PointDatum = ScatterPoint & { value: [number, number, number] };
 
 function toDatum(point: ScatterPoint): PointDatum {
+  let hash = 0;
+  for (let index = 0; index < point.id.length; index += 1) {
+    hash = (hash * 31 + point.id.charCodeAt(index)) >>> 0;
+  }
+  // 仅散点坐标做 ±0.02 的确定性微抖动，tooltip 与统计仍使用真实评分。
+  const jitter = ((hash % 21) - 10) * 0.002;
   return {
     ...point,
-    value: [point.wordCount, point.rating, point.readingCount],
+    value: [point.wordCount, point.rating + jitter, point.readingCount],
   };
 }
 
@@ -49,17 +55,15 @@ export function WordRatingScatterChart({
     return max;
   }, [data]);
 
-  // 平方根压缩映射，严格限制在 6~22px（移动端 5~16px）
+  // 平方根压缩映射，气泡尺寸严格限制在 5~14px。
   const bubbleSize = useCallback(
     (value: unknown): number => {
       const arr = value as [number, number, number];
       const reading = Array.isArray(arr) ? Number(arr[2]) || 0 : 0;
-      const minSize = isMobile ? 5 : 6;
-      const maxSize = isMobile ? 16 : 22;
       const ratio = maxReading > 0 ? Math.sqrt(Math.min(1, reading / maxReading)) : 0;
-      return Math.round((minSize + ratio * (maxSize - minSize)) * 10) / 10;
+      return Math.round((5 + ratio * 9) * 10) / 10;
     },
-    [isMobile, maxReading],
+    [maxReading],
   );
 
   const scatterOption = useMemo<EChartsOption>(() => {
@@ -80,17 +84,13 @@ export function WordRatingScatterChart({
 
     const scatterBase = {
       type: 'scatter' as const,
-      // 大数据量渲染：≥800 点进入 ECharts large 模式（合并路径绘制），
-      // 配合 progressive 分片渲染，保证数千点在移动端缩放/拖拽不卡顿。
-      // 注意 large 模式下 symbolSize 回调与 emphasis 细粒度样式会被 ECharts 自动简化。
-      large: true,
-      largeThreshold: 800,
+      // 标准 scatter 保留数据对象、动态 symbolSize 与逐项 tooltip。
       progressive: 400,
       progressiveThreshold: 2000,
       symbolSize: bubbleSize,
       itemStyle: {
-        opacity: 0.48,
-        borderColor: 'rgba(255,255,255,0.65)',
+        opacity: 0.42,
+        borderColor: 'rgba(255,255,255,0.6)',
         borderWidth: 1,
       },
       emphasis: {

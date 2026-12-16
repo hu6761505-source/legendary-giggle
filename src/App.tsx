@@ -12,7 +12,7 @@ import { useIsMobile } from './hooks/useIsMobile';
 import {
   clearRemoteUrl,
   getRemoteUrl,
-  loadLocalDataset,
+  isOfficialShareRequest,
   loadNovels,
   saveRemoteUrl,
 } from './services/novelService';
@@ -32,7 +32,7 @@ import {
   filterNovels,
 } from './utils/analytics';
 import type { ShareDimension } from './utils/analytics';
-import { downloadCsvTemplate, importNovelFile } from './utils/fileImport';
+import { importNovelFile } from './utils/fileImport';
 import type { EChartHandle } from './components/common/EChart';
 import { DashboardSkeleton } from './components/common/DashboardSkeleton';
 import { ToastStack, type ToastItem, type ToastType } from './components/common/Toast';
@@ -68,7 +68,9 @@ export default function App() {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [importing, setImporting] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [remoteUrl, setRemoteUrl] = useState<string>(() => getRemoteUrl());
+  const [remoteUrl, setRemoteUrl] = useState<string>(() =>
+    isOfficialShareRequest() ? '' : getRemoteUrl(),
+  );
 
   const categoryChartRef = useRef<EChartHandle>(null);
   const scatterChartRef = useRef<EChartHandle>(null);
@@ -261,6 +263,11 @@ export default function App() {
 
   const handleApplyRemote = useCallback(
     (url: string) => {
+      if (isOfficialShareRequest()) {
+        const current = new URL(window.location.href);
+        current.searchParams.delete('source');
+        window.history.replaceState(null, '', `${current.pathname}${current.search}${current.hash}`);
+      }
       const saved = saveRemoteUrl(url);
       setRemoteUrl(saved);
       setRefreshing(true);
@@ -283,16 +290,11 @@ export default function App() {
 
   const handleRestoreDefault = useCallback(() => {
     clearRemoteUrl();
-    const next = getRemoteUrl();
-    setRemoteUrl(next);
-    if (next) {
-      setRefreshing(true);
-      void loadNovels({ forceRefresh: true })
-        .then((loaded) => applyLoaded(loaded, true))
-        .finally(() => setRefreshing(false));
-      return;
-    }
-    applyLoaded(loadLocalDataset(), true);
+    setRemoteUrl(getRemoteUrl());
+    setRefreshing(true);
+    void loadNovels({ forceRefresh: true })
+      .then((loaded) => applyLoaded(loaded, true))
+      .finally(() => setRefreshing(false));
   }, [applyLoaded]);
 
   const handleImportFile = useCallback(
@@ -346,11 +348,6 @@ export default function App() {
     },
     [pushToast],
   );
-
-  const handleDownloadTemplate = useCallback(() => {
-    downloadCsvTemplate();
-    pushToast('success', 'CSV 模板已下载', '带 UTF-8 BOM，Excel 打开中文不乱码');
-  }, [pushToast]);
 
   const handleSelectNovel = useCallback((novel: Novel) => {
     setSelectedNovel(novel);
@@ -413,7 +410,6 @@ export default function App() {
         onClearRemote={handleClearRemote}
         onRestoreDefault={handleRestoreDefault}
         onImportFile={handleImportFile}
-        onDownloadTemplate={handleDownloadTemplate}
         onOpenAi={openAi}
       />
 

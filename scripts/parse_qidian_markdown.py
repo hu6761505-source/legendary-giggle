@@ -354,12 +354,7 @@ def to_tags(main_cat: str, sub_cat: str, title: str, intro: str = "") -> list[st
             if len(tags) >= 4:
                 break
 
-    # 兜底
-    if not tags:
-        tags = ["热门", "推荐"]
-    if len(tags) < 2:
-        if "热门" not in tags:
-            tags.append("热门")
+    # 无有效标签时交给数据契约按题材补具体流派词。
     return tags[:4]
 
 

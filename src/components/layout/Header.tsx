@@ -2,7 +2,6 @@ import {
   AlertTriangle,
   BarChart3,
   Database,
-  FileDown,
   Link2,
   RefreshCw,
   RotateCcw,
@@ -29,7 +28,6 @@ interface HeaderProps {
   onClearRemote: () => void;
   onRestoreDefault: () => void;
   onImportFile: (file: File) => void;
-  onDownloadTemplate: () => void;
   onOpenAi: () => void;
 }
 
@@ -387,7 +385,6 @@ export function Header({
   onClearRemote,
   onRestoreDefault,
   onImportFile,
-  onDownloadTemplate,
   onOpenAi,
 }: HeaderProps) {
   const [configOpen, setConfigOpen] = useState(false);
@@ -437,16 +434,6 @@ export function Header({
                 }}
               />
             </label>
-
-            <button
-              type="button"
-              onClick={onDownloadTemplate}
-              className="btn hidden px-3 lg:inline-flex"
-              title="下载 CSV 模板"
-            >
-              <FileDown size={14} />
-              下载 CSV 模板
-            </button>
 
             <button
               type="button"

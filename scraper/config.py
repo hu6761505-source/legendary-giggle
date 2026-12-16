@@ -39,6 +39,19 @@ SNAPSHOT_TOP_N = 15
 MIN_EXPORT_RECORDS = int(os.getenv("MIN_EXPORT_RECORDS") or 10)
 MAX_INVALID_RATIO = 0.5
 
+# 六平台健康目标区间；入库只强制执行上限，不用复制记录填补下限。
+PLATFORM_QUOTAS: dict[str, tuple[int, int]] = {
+    "起点中文网": (450, 700),
+    "番茄小说": (500, 800),
+    "晋江文学城": (350, 500),
+    "七猫免费小说": (250, 400),
+    "纵横中文网": (200, 350),
+    "SF轻小说": (0, 250),
+}
+
+INVALID_TAG_MARKERS = ("缺少", "未知", "暂无", "热门", "推荐", "精品", "完本", "连载")
+INVALID_TAG_VALUES = ("网文", "其他", "小说")
+
 # 适配器注册中心默认 source_id
 DEFAULT_SOURCE_ID = "public_ranking"
 

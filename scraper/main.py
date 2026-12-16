@@ -250,6 +250,8 @@ def export_processed_layer(
 ) -> dict[str, Path]:
     pool = MasterPool(store.processed_dir / "master_pool.jsonl")
     pool.load_pool()
+    if pool.enforce_platform_quotas():
+        pool.save_pool()
     records = pool.records or store.load_processed()
     if not records:
         raise RuntimeError("processed 层没有可导出的记录，请先执行 run / process")
@@ -300,6 +302,7 @@ def merge_csv_into_pool(path: Path, storage: LayeredStorage) -> tuple[int, int, 
     pool = MasterPool(storage.processed_dir / "master_pool.jsonl")
     pool.load_pool()
     inserted, updated = pool.upsert(result.records)
+    pool.enforce_platform_quotas()
     pool.save_pool()
     return len(pool), inserted, updated
 

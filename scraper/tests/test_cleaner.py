@@ -110,6 +110,8 @@ def test_tags_support_pipe_comma_slash_and_python_list() -> None:
     assert parse_tags("['玄幻', '系统']") == ["玄幻", "系统"]
     assert parse_tags('["群像", "智斗"]') == ["群像", "智斗"]
     assert parse_tags(["系统", "系统", "群像"]) == ["系统", "群像"]
+    assert parse_tags("玄幻|榜单缺少作者|热门|书荒推荐|精品完本|连载中|未知|暂无") == ["玄幻"]
+    assert parse_tags("网文|其他|小说|修仙") == ["修仙"]
     assert parse_tags("") == []
 
 
@@ -141,6 +143,12 @@ def test_clean_record_normalizes_all_fields() -> None:
 def test_clean_record_pads_tags_to_two() -> None:
     record = clean_record(_valid_raw(tags="末世"))
     assert len(record.tags) >= 2
+    assert not any("推荐" in tag or "热门" in tag for tag in record.tags)
+
+
+def test_clean_record_neutral_fallback_drops_noise_tags() -> None:
+    record = clean_record(_valid_raw(tags="榜单缺少作者|热门|推荐"))
+    assert record.tags == ["末世科幻", "末世"]
 
 
 def test_missing_rating_is_imputed_with_meta() -> None:

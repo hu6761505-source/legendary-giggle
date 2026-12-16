@@ -3,7 +3,14 @@ from __future__ import annotations
 import json
 
 from scraper import exporter
-from scraper.adapters.six_platforms import PAGE_CONFIGS, SixPlatformsAdapter, parse_sfacg_home
+from scraper.adapters.six_platforms import (
+    PAGE_CONFIGS,
+    SixPlatformsAdapter,
+    _attach_sfacg_metadata,
+    legacy_platforms,
+    parse_qidian_mobile,
+    parse_sfacg_home,
+)
 from scraper.cleaner import clean_cover_url, clean_record
 from scraper.master_pool import MasterPool
 from scraper.models import DatasetMeta, DatasetSourceCount, SnapshotDiff
@@ -80,6 +87,19 @@ def test_public_export_omits_default_url_and_keeps_cover(tmp_path, monkeypatch) 
     assert validate_export_dir(exported, min_records=1) == []
 
 
+def test_qidian_mobile_rank_extracts_real_book_metadata() -> None:
+    html = """
+    <a href="//m.qidian.com/book/1051681226/">1 每日情报：从表白熟女房东开始！ 半夜三更兽 · 都市 · 16.86万字</a>
+    <a href="//m.qidian.com/book/1050758747/">2 溯源神话：开局愚公移山 酒醉花间客 · 玄幻 · 41.22万字</a>
+    """
+    rows = parse_qidian_mobile(html, "移动公开榜")
+    assert len(rows) == 2
+    assert rows[0]["title"] == "每日情报：从表白熟女房东开始！"
+    assert rows[0]["author"] == "半夜三更兽"
+    assert rows[1]["main_cat"] == "玄幻"
+    assert rows[1]["book_url"] == "https://m.qidian.com/book/1050758747/"
+
+
 def test_sfacg_public_rankings_and_list_pagination() -> None:
     html = """
     <div class="tab"><div class="common-title"><span class="main-title">轻小说热榜</span></div>
@@ -106,3 +126,40 @@ def test_sfacg_public_rankings_and_list_pagination() -> None:
     assert SixPlatformsAdapter._page_url("sfacg", specs["all"], 2).endswith(
         "?PageIndex=2"
     )
+
+
+def test_sfacg_extracts_real_author_and_smooth_missing_heat() -> None:
+    html = """
+    <ul class="Comic_Pic_List"><li><a href="/Novel/791185/">战败龙族公主</a>
+    作 者：<a href="/Club/180961/" id="NovelList_AuthorLink_0">洛水清华f</a>
+    综合信息：<a href="/List/?tid=21">魔幻</a></li></ul>
+    """
+    rows = [{"title": "战败龙族公主", "author": "", "bookUrl": "/Novel/791185/"}]
+    _attach_sfacg_metadata(html, rows)
+    assert rows[0]["author"] == "洛水清华f"
+    assert rows[0]["rawCategory"] == "魔幻"
+
+    raw = {"title": "平滑热度", "author": "佚名", "readingCount": 0, "rawCategory": ""}
+    first = legacy_platforms.build_novel(raw, legacy_platforms.SPECS["sfacg"], 1)
+    second = legacy_platforms.build_novel(raw, legacy_platforms.SPECS["sfacg"], 2)
+    assert first and second
+    assert 0 < second["readingCount"] < first["readingCount"] < 900_000
+    assert "榜单缺少作者" not in first["tags"]
+    assert "热门" not in first["tags"]
+
+
+def test_master_pool_replaces_unknown_author_and_enforces_quota(tmp_path) -> None:
+    pool = MasterPool(tmp_path / "master_pool.jsonl")
+    pool.load_pool()
+    pool.upsert([_record(platform="SF轻小说", title="同书", author="佚名")])
+    pool.upsert(
+        [
+            _record(platform="SF轻小说", title="同书", author="真实作者", readingCount=110000),
+            _record(platform="SF轻小说", title="作品二", author="作者二", readingCount=120000),
+            _record(platform="SF轻小说", title="作品三", author="佚名", readingCount=5000),
+        ]
+    )
+    removed = pool.enforce_platform_quotas({"SF轻小说": (0, 2)})
+    assert removed["SF轻小说"] == 1
+    assert len(pool) == 2
+    assert all(record.author != "佚名" for record in pool.records)

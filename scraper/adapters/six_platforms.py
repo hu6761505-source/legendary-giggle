@@ -53,6 +53,21 @@ QIDIAN_PAGES = (
     PageSpec("hotsales", "畅销榜", "https://www.qidian.com/rank/hotsales/"),
     PageSpec("recom", "推荐榜", "https://www.qidian.com/rank/recom/"),
     PageSpec("finish", "完本榜", "https://www.qidian.com/rank/finish/"),
+    PageSpec("mobile_home", "移动公开榜", "https://m.qidian.com/rank/", parser="mobile"),
+    *(
+        PageSpec(f"mobile_{slug}", label, f"https://m.qidian.com/rank/{slug}/", parser="mobile")
+        for slug, label in (
+            ("yuepiao", "月票榜"),
+            ("hotsales", "畅销榜"),
+            ("readindex", "阅读指数榜"),
+            ("rec", "推荐榜"),
+            ("newbook", "新书榜"),
+            ("newauthor", "新人作者榜"),
+            ("newfans", "新书粉丝榜"),
+            ("sign", "签约新书榜"),
+            ("update", "更新榜"),
+        )
+    ),
 )
 JJWXC_PAGES = (
     PageSpec("quarter", "季度榜", "https://www.jjwxc.net/topten.php?orderstr=4&t=0", "gb18030"),
@@ -65,6 +80,36 @@ ZONGHENG_PAGES = (
     PageSpec("sales", "24小时畅销榜", "https://www.zongheng.com/rank?nav=one-day&rankType=3"),
     PageSpec("new", "新书榜", "https://www.zongheng.com/rank?nav=new-book&rankType=4"),
     PageSpec("finished", "完结榜", "https://www.zongheng.com/rank?nav=end&rankType=8"),
+    PageSpec("click", "点击榜", "https://www.zongheng.com/rank?nav=click&rankType=5"),
+    PageSpec("recommend", "推荐榜", "https://www.zongheng.com/rank?nav=recommend&rankType=6"),
+    PageSpec("claque", "捧场榜", "https://www.zongheng.com/rank?nav=claque&rankType=7"),
+    PageSpec(
+        "new_subscribe",
+        "新书订阅榜",
+        "https://www.zongheng.com/rank?nav=new-book-subscribe&rankType=9",
+    ),
+    PageSpec(
+        "daily_update",
+        "日更榜",
+        "https://www.zongheng.com/rank?nav=one-day-update&rankType=10",
+    ),
+    PageSpec(
+        "author_popularity",
+        "作者人气榜",
+        "https://www.zongheng.com/rank?nav=author-popularity&rankType=12",
+    ),
+    PageSpec(
+        "books",
+        "公开书库",
+        "https://www.zongheng.com/books?worksTypes=0&bookType=0&subWorksTypes=0&totalWord=0&serialStatus=0&vip=0",
+        parser="generic",
+    ),
+    PageSpec(
+        "books_finished",
+        "公开完结书库",
+        "https://www.zongheng.com/books?worksTypes=0&bookType=0&subWorksTypes=0&totalWord=0&serialStatus=9&vip=0",
+        parser="generic",
+    ),
 )
 QIMAO_PAGES = tuple(
     PageSpec(f"rank{index}", label, url, charset, parser, channel)
@@ -198,6 +243,34 @@ def _attach_covers(html: str, rows: list[dict[str, Any]], platform: str) -> None
             row["coverUrl"] = cover
 
 
+def _attach_sfacg_metadata(html: str, rows: list[dict[str, Any]]) -> None:
+    """从 SF 书库卡片提取真实笔名与公开分类。"""
+    soup = BeautifulSoup(html, "html.parser")
+    by_id: dict[str, dict[str, str]] = {}
+    for author_link in soup.select("a[href*='/Club/']"):
+        container = author_link.find_parent("ul") or author_link.find_parent("li")
+        if not isinstance(container, Tag):
+            continue
+        book_link = container.find("a", href=_BOOK_ID_PATTERNS["sfacg"])
+        if not isinstance(book_link, Tag):
+            continue
+        match = _BOOK_ID_PATTERNS["sfacg"].search(str(book_link.get("href") or ""))
+        author = _plain(author_link.get_text(" ", strip=True))
+        category_link = container.select_one("a[href*='/List/'][href*='tid=']")
+        category = _plain(category_link.get_text(" ", strip=True)) if category_link else ""
+        if match and (author or category):
+            by_id.setdefault(match.group(1), {"author": author, "category": category})
+    for row in rows:
+        match = _BOOK_ID_PATTERNS["sfacg"].search(str(row.get("bookUrl") or ""))
+        metadata = by_id.get(match.group(1)) if match else None
+        if not metadata:
+            continue
+        if metadata["author"]:
+            row["author"] = metadata["author"]
+        if metadata["category"]:
+            row["rawCategory"] = metadata["category"]
+
+
 def _parse_zongheng_nuxt(html: str, rank_label: str) -> list[dict[str, Any]]:
     """补充解析 Nuxt 中直接展开的公开书目；引用压缩项不猜测还原。"""
     json_string = r'"(?:\\.|[^"\\])*"'
@@ -208,9 +281,10 @@ def _parse_zongheng_nuxt(html: str, rank_label: str) -> list[dict[str, Any]]:
     )
     rows: list[dict[str, Any]] = []
     for match in pattern.finditer(html):
-        book_id, raw_title, _raw_author, raw_cover, tail = match.groups()
+        book_id, raw_title, raw_author, raw_cover, tail = match.groups()
         try:
             title = json.loads(raw_title)
+            author = json.loads(raw_author)
             cover = json.loads(raw_cover)
         except json.JSONDecodeError:
             continue
@@ -218,8 +292,7 @@ def _parse_zongheng_nuxt(html: str, rank_label: str) -> list[dict[str, Any]]:
         rows.append(
             {
                 "title": title,
-                # 与 scripts.parse_zongheng 保持一致，避免历史「佚名」键重复。
-                "author": "",
+                "author": author,
                 "bookUrl": f"https://www.zongheng.com/detail/{book_id}",
                 "readingCount": int(heat.group(1)) * 40 if heat else 0,
                 "rawCategory": "",
@@ -252,6 +325,45 @@ def parse_sfacg_home(html: str) -> list[dict[str, Any]]:
             continue
         records.extend(legacy_platforms.parse_generic(str(container), rank_label, "sfacg"))
     return records
+
+
+def parse_qidian_mobile(html: str, rank_label: str) -> list[dict[str, Any]]:
+    """解析起点移动公开榜的真实书名、作者、分类与详情链接。"""
+    soup = BeautifulSoup(html, "html.parser")
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    pattern = re.compile(r"^(\d+)\s+(.+?)\s+([^·]+?)\s*·\s*([^·]+?)\s*·\s*([\d.]+)万字$")
+    for anchor in soup.find_all("a", href=re.compile(r"/book/\d+", re.I)):
+        if not isinstance(anchor, Tag):
+            continue
+        match_text = pattern.match(anchor.get_text(" ", strip=True))
+        if not match_text:
+            continue
+        href = str(anchor.get("href") or "")
+        id_match = re.search(r"/book/(\d+)", href)
+        if not id_match or id_match.group(1) in seen:
+            continue
+        seen.add(id_match.group(1))
+        _position, title, author, category, _words = match_text.groups()
+        if href.startswith("//"):
+            href = f"https:{href}"
+        rows.append(
+            {
+                "title": title.strip(),
+                "author": author.strip(),
+                "main_cat": category.strip(),
+                "sub_cat": "",
+                "status_raw": "连载",
+                "book_url": href,
+                "ranking_type": rank_label,
+                "ranking_pos": len(rows) + 1,
+                "tickets_val": None,
+            }
+        )
+    _attach_covers(html, rows, "qidian")
+    for row in rows:
+        row["cover_url"] = row.pop("coverUrl", "")
+    return rows
 
 
 def parse_qidian_html(html: str, rank_label: str) -> list[dict[str, Any]]:
@@ -378,7 +490,7 @@ class SixPlatformsAdapter(BaseSourceAdapter):
         for spec in PAGE_CONFIGS[platform]:
             page_count = (
                 self.pages
-                if platform == "qidian" or (platform == "sfacg" and spec.parser == "generic")
+                if (platform == "qidian" and spec.slug != "mobile_home") or (platform == "sfacg" and spec.parser == "generic")
                 else 1
             )
             for page in range(1, page_count + 1):
@@ -394,9 +506,9 @@ class SixPlatformsAdapter(BaseSourceAdapter):
                     break
                 if self._is_challenge(html):
                     self.warnings.append(
-                        f"{PLATFORM_NAMES[platform]} 返回安全校验 / 验证码页，已停止该平台采集"
+                        f"{PLATFORM_NAMES[platform]} · {spec.label} 返回安全校验，跳过该榜单"
                     )
-                    return files
+                    break
                 name = f"{platform}_{spec.slug}_p{page}.html"
                 files[name] = html.encode("utf-8")
         return files
@@ -496,7 +608,7 @@ class SixPlatformsAdapter(BaseSourceAdapter):
         for spec in PAGE_CONFIGS[platform]:
             page_count = (
                 self.pages
-                if platform == "qidian" or (platform == "sfacg" and spec.parser == "generic")
+                if (platform == "qidian" and spec.slug != "mobile_home") or (platform == "sfacg" and spec.parser == "generic")
                 else 1
             )
             for page in range(1, page_count + 1):
@@ -505,7 +617,13 @@ class SixPlatformsAdapter(BaseSourceAdapter):
                     continue
                 html = path.read_text(encoding="utf-8", errors="replace")
                 if platform == "qidian":
-                    raw_rows = parse_qidian_html(html, spec.label)
+                    raw_rows = (
+                        parse_qidian_mobile(html, spec.label)
+                        if spec.parser == "mobile"
+                        else parse_qidian_html(html, spec.label)
+                    )
+                    for raw in raw_rows:
+                        raw["ranking_pos"] = int(raw.get("ranking_pos") or 1) + (page - 1) * 20
                     built = [qidian_parser.build_novel(row) for row in raw_rows]
                     records.extend(row for row in built if row)
                     continue
@@ -517,6 +635,8 @@ class SixPlatformsAdapter(BaseSourceAdapter):
                     raw_rows = legacy_platforms.PARSERS[platform](html, spec.label)
                 if platform == "zongheng" and not raw_rows:
                     raw_rows = _parse_zongheng_nuxt(html, spec.label)
+                if platform == "sfacg":
+                    _attach_sfacg_metadata(html, raw_rows)
                 _attach_covers(html, raw_rows, platform)
                 if platform == "jjwxc":
                     for row in raw_rows:
@@ -527,9 +647,10 @@ class SixPlatformsAdapter(BaseSourceAdapter):
                                 + match.group(1)
                             )
                 spec_info = legacy_platforms.SPECS[platform]
+                page_offset = (page - 1) * 20 if platform == "sfacg" and spec.parser == "generic" else 0
                 for position, raw in enumerate(raw_rows, start=1):
                     built = legacy_platforms.build_novel(
-                        raw, spec_info, position, spec.channel
+                        raw, spec_info, page_offset + position, spec.channel
                     )
                     if built:
                         records.append(built)

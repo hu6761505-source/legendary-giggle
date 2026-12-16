@@ -7,8 +7,8 @@ import type {
   Platform,
   SortKey,
 } from '../types/novel';
+import { sanitizeNovelTags } from './analytics';
 import {
-  buildBookUrl,
   defaultRegion,
   ensureBookUrl,
   estimateMonthlyTickets,
@@ -207,7 +207,7 @@ export function parseTags(raw: string): string[] {
     tags.push(tag);
     if (tags.length >= 4) break;
   }
-  return tags;
+  return sanitizeNovelTags(tags);
 }
 
 /**
@@ -628,64 +628,7 @@ export function validateNovelPayload(payload: unknown): NovelPayloadValidation {
   return { novels, invalid, total: list.length };
 }
 
-/* --------------------------- CSV 模板下载 --------------------------- */
-
-const SAMPLE_NOVELS: Novel[] = [
-  {
-    id: stableNovelId('番茄小说', '星海拾荒者', '荒原信使'),
-    title: '星海拾荒者',
-    author: '荒原信使',
-    platform: '番茄小说',
-    channel: '男频',
-    category: '末世科幻',
-    tags: ['末世', '生存', '群像'],
-    wordCount: 128.6,
-    status: '连载中',
-    rating: 8.7,
-    readingCount: 386000,
-    publishMonth: '2026-01',
-    subscriptions: 68400,
-    monthlyTickets: 32500,
-    region: '广东省',
-    bookUrl: buildBookUrl('番茄小说', '星海拾荒者'),
-  },
-  {
-    id: stableNovelId('晋江文学城', '长安食肆手札', '市井烟火'),
-    title: '长安食肆手札',
-    author: '市井烟火',
-    platform: '晋江文学城',
-    channel: '女频',
-    category: '古言',
-    tags: ['古言', '美食', '治愈'],
-    wordCount: 96.4,
-    status: '已完结',
-    rating: 9.1,
-    readingCount: 254000,
-    publishMonth: '2026-02',
-    subscriptions: 41800,
-    monthlyTickets: 18600,
-    region: '江苏省',
-    bookUrl: buildBookUrl('晋江文学城', '长安食肆手札'),
-  },
-  {
-    id: stableNovelId('起点中文网', '我的系统只卖假货', '快乐星球'),
-    title: '我的系统只卖假货',
-    author: '快乐星球',
-    platform: '起点中文网',
-    channel: '男频',
-    category: '都市脑洞',
-    tags: ['系统', '搞笑', '脑洞'],
-    wordCount: 210.3,
-    status: '连载中',
-    rating: 8.4,
-    readingCount: 712000,
-    publishMonth: '2026-03',
-    subscriptions: 148000,
-    monthlyTickets: 76200,
-    region: '北京市',
-    bookUrl: buildBookUrl('起点中文网', '我的系统只卖假货'),
-  },
-];
+/* --------------------------- CSV 导出 --------------------------- */
 
 function escapeCsvCell(value: string): string {
   if (/[",\n\r]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
@@ -701,10 +644,6 @@ export function toCsv(novels: Novel[]): string {
     }).join(','),
   );
   return `\uFEFF${[header, ...lines].join('\r\n')}\r\n`;
-}
-
-export function downloadCsvTemplate(): void {
-  downloadTextFile('novels_template.csv', toCsv(SAMPLE_NOVELS), 'text/csv;charset=utf-8');
 }
 
 export function downloadTextFile(filename: string, content: string, mime = 'text/plain;charset=utf-8'): void {

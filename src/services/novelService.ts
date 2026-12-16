@@ -1,10 +1,11 @@
 import builtinNovelsRaw from '../data/fallback_novels.json';
 import type { DatasetMeta, Novel, NovelLoadResult, SnapshotDiff, SnapshotDiffItem } from '../types/novel';
 import { validateNovelPayload } from '../utils/fileImport';
+import { sanitizeNovelTags } from '../utils/analytics';
 
 /** 页面热配置的 localStorage key：优先级高于构建期环境变量。 */
 export const REMOTE_URL_STORAGE_KEY = 'web_novel_remote_url';
-export const DEFAULT_TIMEOUT_MS = 6000;
+export const DEFAULT_TIMEOUT_MS = 15000;
 const MIN_TIMEOUT_MS = 1500;
 const MAX_TIMEOUT_MS = 30000;
 
@@ -78,6 +79,12 @@ export function getSameOriginDataUrl(): string {
   }
 }
 
+/** 官方分享链接只展示站内数据集，避免微信沿用自身保存的旧远程地址。 */
+export function isOfficialShareRequest(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('source') === 'official';
+}
+
 /** 保存页面热配置；返回归一化后的地址。 */
 export function saveRemoteUrl(url: string): string {
   const normalized = url.trim();
@@ -136,7 +143,8 @@ async function fetchJson(url: string, timeoutMs: number, forceRefresh: boolean):
     const response = await fetch(forceRefresh ? withCacheBuster(url) : url, {
       headers: { Accept: 'application/json' },
       signal: controller.signal,
-      cache: forceRefresh ? 'no-store' : 'default',
+      // 普通打开也强制向源站校验，避免手机浏览器 / 微信长期复用旧 JSON。
+      cache: forceRefresh ? 'no-store' : 'no-cache',
       mode: 'cors',
     });
     if (!response.ok) {
@@ -299,7 +307,7 @@ function fallbackResult(sourceUrl: string, fallbackReason: string): NovelLoadRes
 export interface LoadNovelsOptions {
   /** 跳过缓存并重新拉取（附带时间戳参数，规避 CDN 缓存） */
   forceRefresh?: boolean;
-  /** 请求超时（毫秒），默认 6000ms */
+  /** 请求超时（毫秒），默认 15000ms；移动网络下载 MB 级 JSON 需要更宽裕的窗口 */
   timeoutMs?: number;
 }
 
@@ -316,6 +324,11 @@ async function fetchDataset(
   if (outcome.novels.length === 0) {
     throw new Error('数据未通过字段契约校验');
   }
+
+  const novels = outcome.novels.map((novel) => ({
+    ...novel,
+    tags: sanitizeNovelTags(novel.tags),
+  }));
 
   const metaUrl = getEnvMetaUrl() || deriveSiblingUrl(url, 'dataset_meta.json');
   const snapshotUrl = deriveSiblingUrl(url, 'snapshot_diff.json');
@@ -337,8 +350,8 @@ async function fetchDataset(
   }
 
   return {
-    novels: outcome.novels,
-    meta: meta ?? synthesizeMeta(outcome.novels),
+    novels,
+    meta: meta ?? synthesizeMeta(novels),
     snapshotDiff,
     sourceMode: 'remote',
     sourceUrl: url,
@@ -348,15 +361,16 @@ async function fetchDataset(
 
 /**
  * 数据加载优先级（逐级回退，任一成功即返回）：
- * 1) 用户在页面上热配置的远程地址（localStorage）；
- * 2) 同域 /data/novels.json —— 默认路径，完整数据不再打进 JS 主包；
- * 3) 构建期 VITE_REMOTE_NOVELS_URL；
- * 4) 全部失败时回退到内置的约 100 条精简样本，并附带中文原因。
+ * 1) 官方分享链接（source=official）强制使用同域数据，忽略微信内保存的旧地址；
+ * 2) 用户在页面上热配置的远程地址（localStorage）；
+ * 3) 同域 /data/novels.json —— 默认路径，完整数据不再打进 JS 主包；
+ * 4) 构建期 VITE_REMOTE_NOVELS_URL；
+ * 5) 全部失败时回退到内置的约 100 条精简样本，并附带中文原因。
  */
 export async function loadNovels(options: LoadNovelsOptions = {}): Promise<NovelLoadResult> {
   const timeoutMs = clampTimeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   const forceRefresh = options.forceRefresh === true;
-  const stored = getStoredRemoteUrl();
+  const stored = isOfficialShareRequest() ? '' : getStoredRemoteUrl();
 
   const candidates = stored
     ? [stored]

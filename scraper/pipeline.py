@@ -60,6 +60,7 @@ def _quality_payload(report: PipelineReport, captured_at: str) -> dict[str, Any]
         "reasons": report.reasons,
         "imputed": report.imputed,
         "mapping": report.mapping,
+        "warnings": report.warnings,
         "summary": report.summary,
         "sources": [item.to_export_dict() for item in report.meta.sources],
         "hasBaseline": report.snapshot.has_baseline,
@@ -203,6 +204,9 @@ def run_pipeline(
         warnings.append("本期脏数据比例过高，本次仅沿用历史池，未写入新的有效记录")
     else:
         pool.upsert(result.records)
+    removed = pool.enforce_platform_quotas()
+    for platform, count in sorted(removed.items()):
+        warnings.append(f"{platform} 清理佚名重复或超配额历史记录 {count} 条")
     final_records = pool.records
     if len(final_records) < min_records:
         raise ValueError(

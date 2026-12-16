@@ -25,6 +25,22 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
+const INVALID_TAG_PATTERN = /缺少|未知|暂无|热门|推荐|精品|完本|连载/;
+const INVALID_TAG_VALUES = new Set(['网文', '其他', '小说']);
+
+/** 清除采集告警与营销占位词，并对单书标签稳定去重。 */
+export function sanitizeNovelTags(tags: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const cleaned: string[] = [];
+  for (const rawTag of tags) {
+    const tag = rawTag.trim();
+    if (!tag || INVALID_TAG_VALUES.has(tag) || INVALID_TAG_PATTERN.test(tag) || seen.has(tag)) continue;
+    seen.add(tag);
+    cleaned.push(tag);
+  }
+  return cleaned;
+}
+
 export function formatReading(value: number): string {
   if (value >= 10000) return `${round1(value / 10000)}万`;
   return String(Math.round(value));
@@ -227,7 +243,7 @@ export function computeScatterData(novels: Novel[]): ScatterSeries {
     category: novel.category,
     platform: novel.platform,
     status: novel.status,
-    tags: novel.tags,
+    tags: sanitizeNovelTags(novel.tags),
     wordCount: novel.wordCount,
     rating: novel.rating,
     readingCount: novel.readingCount,
@@ -638,9 +654,7 @@ export interface TagStat {
 export function computeTagFrequency(novels: Novel[], limit = 15): TagStat[] {
   const buckets = new Map<string, Novel[]>();
   for (const novel of novels) {
-    for (const rawTag of novel.tags) {
-      const tag = rawTag.trim();
-      if (!tag) continue;
+    for (const tag of sanitizeNovelTags(novel.tags)) {
       const list = buckets.get(tag);
       if (list) list.push(novel);
       else buckets.set(tag, [novel]);

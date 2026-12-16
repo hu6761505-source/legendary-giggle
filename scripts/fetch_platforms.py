@@ -25,7 +25,7 @@
     readingCount  —— 有公开热度（月票/票数）时按系数换算，无热度时按榜单名次衰减估算；
     subscriptions / monthlyTickets —— 复用 parse_qidian_markdown 的 derive_* 规则；
     wordCount / rating / publishMonth / region —— 同样复用 derive_* 确定性推导；
-    author        —— 纵横/SF 榜单页不提供作者，统一填「佚名」并在 tags 中标注；
+    author        —— 榜单页确实不提供作者时统一填「佚名」，告警只写入质量报告；
     category      —— 平台榜单页无统一分类字段，按平台调性给出默认大类，
                      能识别关键词时优先使用识别结果。
 """
@@ -61,6 +61,7 @@ from parse_qidian_markdown import (  # noqa: E402
     derive_rating,
     derive_subscriptions,
     derive_word_count,
+    stable_hash,
     stable_novel_id,
     to_tags,
 )
@@ -221,7 +222,7 @@ def resolve_category(raw_category: str, default_category: str) -> str:
 
 def rank_based_reads(position: int, base: int = 900_000, decay: float = 0.94) -> int:
     """无公开热度指标时，按榜单名次做指数衰减估算（第 1 名 ≈ base）。"""
-    return max(3_000, int(base * (decay ** max(0, position - 1))))
+    return max(6_000, int(base * (decay ** max(0, position - 1))))
 
 
 # ---------------------------------------------------------------------------
@@ -401,17 +402,17 @@ def build_novel(
 
     reading_count = int(raw.get("readingCount") or 0)
     if reading_count <= 0:
-        # 分类/列表页无公开热度，用较低基准估算，避免压过官方榜单名次
-        is_category_page = "分类" in str(raw.get("rankLabel") or "")
-        reading_count = rank_based_reads(position, base=180_000 if is_category_page else 900_000)
+        # 无公开热度时按名次平滑衰减，并以书名哈希加入 ±3% 微小扰动，避免整批同值。
+        reading_count = rank_based_reads(position, base=180_000)
+        seed = f"reading|{title}|{author}"
+        scale = 0.97 + (stable_hash(seed) % 601) / 10_000
+        reading_count = max(5_000, int(reading_count * scale))
 
     status = "已完结" if "完结" in str(raw.get("rankLabel") or "") else "连载中"
     seed = f"{title}|{author}"
     rating = derive_rating(title, author, category, spec.rank_weight)
 
     tags = to_tags(str(raw.get("rawCategory") or ""), category, title, "")
-    if author == "佚名" and "榜单缺少作者" not in tags:
-        tags = (tags + ["榜单缺少作者"])[:4]
 
     return {
         "id": stable_novel_id(spec.platform, title, author),

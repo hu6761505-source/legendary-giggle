@@ -12,10 +12,18 @@ import io
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any, Sequence
 
-from .config import EXPORTED_DIR, FRONTEND_DATA_DIR, MIN_EXPORT_RECORDS
+from .config import (
+    EXPORTED_DIR,
+    FRONTEND_DATA_DIR,
+    INVALID_TAG_MARKERS,
+    INVALID_TAG_VALUES,
+    MIN_EXPORT_RECORDS,
+    PLATFORM_QUOTAS,
+)
 from .derive import PROVINCES, build_book_url
 from .models import DATASET_FIELDS, OPTIONAL_DATASET_FIELDS
 
@@ -95,6 +103,10 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             errors.append(f"{prefix}：tags 数量 {len(tags)} 不在 2-4 范围")
         elif len(set(tags)) != len(tags):
             errors.append(f"{prefix}：tags 存在重复项")
+        elif any(tag in INVALID_TAG_VALUES for tag in tags) or any(
+            marker in tag for tag in tags for marker in INVALID_TAG_MARKERS
+        ):
+            errors.append(f"{prefix}：tags 含告警、营销或泛化占位词")
 
         if not _is_number(row["wordCount"]) or not 5 <= row["wordCount"] <= 300:
             errors.append(f"{prefix}：wordCount 超出 5-300 万字")
@@ -120,6 +132,13 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             or not row["coverUrl"].startswith(("http://", "https://"))
         ):
             errors.append(f"{prefix}：coverUrl 需为 http/https 链接或 null")
+
+    platform_counts = Counter(
+        row.get("platform") for row in rows if isinstance(row, dict) and isinstance(row.get("platform"), str)
+    )
+    for platform, (_minimum, maximum) in PLATFORM_QUOTAS.items():
+        if platform_counts[platform] > maximum:
+            errors.append(f"平台 {platform} 数量 {platform_counts[platform]} 超过健康上限 {maximum}")
 
     return errors
 

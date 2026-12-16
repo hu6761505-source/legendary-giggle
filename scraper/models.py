@@ -8,6 +8,7 @@ from typing import Annotated, Any, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
+from .config import INVALID_TAG_MARKERS, INVALID_TAG_VALUES
 from .derive import (
     default_region,
     ensure_book_url,
@@ -146,7 +147,12 @@ class NovelRecord(BaseModel):
         tags: list[str] = []
         for tag in value:
             cleaned = re.sub(r"\s+", "", str(tag))
-            if not cleaned or cleaned in seen:
+            if (
+                not cleaned
+                or cleaned in seen
+                or cleaned in INVALID_TAG_VALUES
+                or any(marker in cleaned for marker in INVALID_TAG_MARKERS)
+            ):
                 continue
             seen.add(cleaned)
             tags.append(cleaned)
@@ -200,10 +206,21 @@ class NovelRecord(BaseModel):
         if not self.id:
             self.id = stable_novel_id(self.platform, self.title, self.author)
 
-        # 数据契约要求每本书 2-4 个标签：不足时用题材补齐，超出时截断。
+        # 数据契约要求每本书 2-4 个标签：使用具体流派词，而非营销或泛化占位词。
+        fallback_by_category = {
+            "玄幻": ("玄幻", "修仙"),
+            "都市脑洞": ("都市脑洞", "都市"),
+            "末世科幻": ("末世科幻", "末世"),
+            "悬疑灵异": ("悬疑灵异", "悬疑"),
+            "无限流": ("无限流", "无限"),
+            "古言": ("古言", "古代言情"),
+            "轻小说": ("轻小说", "二次元"),
+            "历史架空": ("历史架空", "架空"),
+            "其他": ("剧情", "群像"),
+        }
         tags = list(self.tags)
         if len(tags) < 2:
-            for fallback in (self.category, "书荒推荐"):
+            for fallback in fallback_by_category[self.category]:
                 if fallback not in tags:
                     tags.append(fallback)
                 if len(tags) >= 2:

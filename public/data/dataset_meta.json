@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-16T01:18:53+00:00",
-  "totalRecords": 3484,
+  "generatedAt": "2026-12-16T03:32:03+00:00",
+  "totalRecords": 2126,
   "sources": [
     {
       "sourceId": "fanqie_ranking",
-      "count": 821,
+      "count": 800,
       "platform": "番茄小说",
       "status": "live",
       "note": ""
     },
     {
       "sourceId": "qidian_ranking",
-      "count": 199,
+      "count": 454,
       "platform": "起点中文网",
-      "status": "fallback",
-      "note": "本次实时采集不可用，沿用历史池"
+      "status": "live",
+      "note": ""
     },
     {
       "sourceId": "jjwxc_ranking",
-      "count": 671,
+      "count": 500,
       "platform": "晋江文学城",
       "status": "live",
       "note": ""
     },
     {
       "sourceId": "qimao_ranking",
-      "count": 115,
+      "count": 88,
       "platform": "七猫免费小说",
       "status": "fallback",
       "note": "本次实时采集不可用，沿用历史池"
@@ -39,7 +39,7 @@
     },
     {
       "sourceId": "sfacg_ranking",
-      "count": 1644,
+      "count": 250,
       "platform": "SF轻小说",
       "status": "live",
       "note": ""

@@ -10,15 +10,24 @@ interface SharePopoverProps {
 const LOCAL_HOST_PATTERN = /^(localhost|127(\.\d+){3}|0\.0\.0\.0|\[::1\])$/i;
 const TRIGGER_SELECTOR = 'button[aria-label="分享看板（生成二维码）"]';
 
+function createOfficialShareUrl(): string {
+  if (typeof window === 'undefined') return '';
+  const url = new URL(window.location.href);
+  url.searchParams.set('source', 'official');
+  // 微信会按完整 URL 缓存页面，版本参数确保新二维码打开最新构建。
+  url.searchParams.set('v', Date.now().toString(36));
+  return url.toString();
+}
+
 export function SharePopover({ open, onClose }: SharePopoverProps) {
-  const [url, setUrl] = useState(() => (typeof window === 'undefined' ? '' : window.location.href));
+  const [url, setUrl] = useState(createOfficialShareUrl);
   const [copied, setCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    setUrl(window.location.href);
+    setUrl(createOfficialShareUrl());
     setCopied(false);
   }, [open]);
 

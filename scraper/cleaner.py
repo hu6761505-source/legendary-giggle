@@ -25,6 +25,8 @@ from .config import (
     DEFAULT_RATING,
     IMPUTE_MISSING_MONTH,
     IMPUTE_MISSING_RATING,
+    INVALID_TAG_MARKERS,
+    INVALID_TAG_VALUES,
     PLATFORM_ALIASES,
     STATUS_ALIASES,
 )
@@ -228,7 +230,12 @@ def parse_tags(value: Any) -> list[str]:
     tags: list[str] = []
     for part in parts:
         tag = _TAG_TRIM.sub("", str(part))
-        if not tag or tag in seen:
+        if (
+            not tag
+            or tag in seen
+            or tag in INVALID_TAG_VALUES
+            or any(marker in tag for marker in INVALID_TAG_MARKERS)
+        ):
             continue
         seen.add(tag)
         tags.append(tag)
