@@ -45,6 +45,7 @@ const TABS: Array<{
 ];
 
 const MOBILE_PREVIEW_COUNT = 5;
+const DESKTOP_PREVIEW_COUNT = 8;
 
 /** MM-DD HH:mm（北京时间） */
 function minuteLabel(iso: string | null): string {
@@ -230,7 +231,8 @@ export function SnapshotDiffPanel({
 
   const unavailable = !snapshot || !snapshot.hasBaseline || sourceMode === 'custom-file';
   const items = tab === 'new' ? lists.new : tab === 'surging' ? lists.surging : lists.dropped;
-  const visibleItems = isMobile && !expanded ? items.slice(0, MOBILE_PREVIEW_COUNT) : items;
+  const previewCount = isMobile ? MOBILE_PREVIEW_COUNT : DESKTOP_PREVIEW_COUNT;
+  const visibleItems = expanded ? items : items.slice(0, previewCount);
 
   const activate = (item: SnapshotDiffItem, novel: Novel | undefined) => {
     if (item.changeType === 'dropped') {
@@ -330,7 +332,11 @@ export function SnapshotDiffPanel({
               <p className="text-sm text-ink-500">当前筛选下暂无该类型异动</p>
             </div>
           ) : (
-            <ul className="scroll-thin mt-2 divide-y divide-slate-50">
+            <ul
+              className={`scroll-thin mt-2 divide-y divide-slate-50 ${
+                expanded ? 'max-h-[520px] overflow-y-auto pr-1' : ''
+              }`}
+            >
               {visibleItems.map((item, index) => (
                 <DiffRow
                   key={`${item.changeType}-${item.id}`}
@@ -343,13 +349,13 @@ export function SnapshotDiffPanel({
             </ul>
           )}
 
-          {isMobile && items.length > MOBILE_PREVIEW_COUNT && !expanded ? (
+          {items.length > previewCount ? (
             <button
               type="button"
-              onClick={() => setExpanded(true)}
+              onClick={() => setExpanded((prev) => !prev)}
               className="mt-2 w-full rounded-lg border border-slate-200 bg-white py-1.5 text-[11px] font-medium text-ink-700 hover:bg-slate-50"
             >
-              展开全部 {items.length} 条
+              {expanded ? `收起（仅显示前 ${previewCount} 条）` : `展开全部 ${items.length} 条`}
             </button>
           ) : null}
 
