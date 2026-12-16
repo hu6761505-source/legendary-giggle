@@ -47,9 +47,9 @@ export interface Novel {
   readingCount: number;
   /** YYYY-MM */
   publishMonth: string;
-  /** 订阅人数（起点站内订阅口径），1000 - 350000 */
+  /** 订阅人数（起点站内订阅口径），1000 - 5000000 */
   subscriptions: number;
-  /** 月票数（月度月票口径），500 - 180000 */
+  /** 月票数（月度月票口径），500 - 2000000 */
   monthlyTickets: number;
   /** 热门受众 / 作者所属省级行政区规范全称，如「广东省」 */
   region: string;

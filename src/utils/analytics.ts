@@ -25,8 +25,59 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
-const INVALID_TAG_PATTERN = /缺少|未知|暂无|热门|推荐|精品|完本|连载/;
+const INVALID_TAG_PATTERN = /缺少|未知|暂无|热门|推荐|精品|爽文|完本|连载/;
 const INVALID_TAG_VALUES = new Set(['网文', '其他', '小说']);
+
+export const BEIJING_TIME_ZONE = 'Asia/Shanghai';
+
+function beijingParts(iso: string): Record<string, string> | null {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  const formatter = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: BEIJING_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+  const parts: Record<string, string> = {};
+  for (const part of formatter.formatToParts(date)) {
+    if (part.type !== 'literal') parts[part.type] = part.value;
+  }
+  return parts;
+}
+
+/** 北京时间 MM/DD HH:mm，用于顶栏数据时间展示。 */
+export function formatBeijingShort(iso?: string | null): string {
+  if (!iso) return '—';
+  const parts = beijingParts(iso);
+  if (!parts) return iso;
+  return `${parts.month}/${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+/** 北京时间 MM-DD HH:mm，用于异动基线与拉取时间的紧凑描述。 */
+export function formatBeijingMinute(iso?: string | null): string {
+  if (!iso) return '—';
+  const parts = beijingParts(iso);
+  if (!parts) return iso;
+  return `${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+/** 北京时间 YYYY-MM-DD HH:mm:ss，用于 Tooltip 精确说明。 */
+export function formatBeijingFull(iso?: string | null): string {
+  if (!iso) return '—';
+  const parts = beijingParts(iso);
+  if (!parts) return iso;
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+}
+
+/** 毫秒时间戳 → 北京时间 YYYY-MM-DD HH:mm:ss。 */
+export function formatBeijingFromMs(ms: number): string {
+  return formatBeijingFull(new Date(ms).toISOString());
+}
 
 /** 清除采集告警与营销占位词，并对单书标签稳定去重。 */
 export function sanitizeNovelTags(tags: readonly string[]): string[] {

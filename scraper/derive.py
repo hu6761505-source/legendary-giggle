@@ -162,13 +162,13 @@ def default_region(seed: str) -> str:
 
 def estimate_subscriptions(reading_count: int, rating: float, seed: str) -> int:
     value = reading_count * (0.1 + 0.18 * _rating_factor(rating)) * _jitter(f"sub|{seed}")
-    return int(min(350_000, max(1_000, round(value / 10) * 10)))
+    return int(min(5_000_000, max(1_000, round(value / 10) * 10)))
 
 
 def estimate_monthly_tickets(reading_count: int, rating: float, category: str, seed: str) -> int:
     weight = CATEGORY_TICKET_WEIGHTS.get(category, 0.8)
     value = reading_count * (0.03 + 0.1 * _rating_factor(rating)) * weight * _jitter(f"ticket|{seed}", 8)
-    return int(min(180_000, max(500, round(value / 10) * 10)))
+    return int(min(2_000_000, max(500, round(value / 10) * 10)))
 
 
 def build_book_url(platform: str, title: str) -> str:

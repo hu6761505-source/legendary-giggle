@@ -330,8 +330,8 @@ function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
 
   const readingCount = toNumber(raw.readingCount);
   if (readingCount === null) return { error: `《${title}》在读人数 readingCount 非数字` };
-  if (readingCount < 5000 || readingCount > 1200000) {
-    return { error: `《${title}》在读人数 ${Math.round(readingCount)} 超出 5,000-1,200,000 范围` };
+  if (readingCount < 5000 || readingCount > 20000000) {
+    return { error: `《${title}》在读人数 ${Math.round(readingCount)} 超出 5,000-20,000,000 范围` };
   }
 
   const statusRaw = textOf(raw.status);
@@ -368,11 +368,11 @@ function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
       subscriptions:
         subscriptionsRaw === null
           ? estimateSubscriptions(readingCount, rating, seed)
-          : Math.min(350_000, Math.max(1_000, Math.round(subscriptionsRaw))),
+          : Math.min(5_000_000, Math.max(1_000, Math.round(subscriptionsRaw))),
       monthlyTickets:
         ticketsRaw === null
           ? estimateMonthlyTickets(readingCount, rating, category, seed)
-          : Math.min(180_000, Math.max(500, Math.round(ticketsRaw))),
+          : Math.min(2_000_000, Math.max(500, Math.round(ticketsRaw))),
       region: normalizeProvince(textOf(raw.region)) ?? defaultRegion(seed),
       bookUrl: ensureBookUrl(textOf(raw.bookUrl), platform, title),
       coverUrl: sanitizeCoverUrl(textOf(raw.coverUrl)),

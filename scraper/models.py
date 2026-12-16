@@ -96,7 +96,7 @@ class NovelRecord(BaseModel):
     word_count: Annotated[float, Field(ge=5, le=300)]
     status: NovelStatus = "连载中"
     rating: Annotated[float, Field(ge=6.5, le=9.8)]
-    reading_count: Annotated[int, Field(ge=5_000, le=1_200_000)]
+    reading_count: Annotated[int, Field(ge=5_000, le=20_000_000)]
     publish_month: str
     # 新增字段：缺失时按确定性规则补全（旧版 12 字段数据同样可直接通过）
     subscriptions: Optional[int] = None
@@ -233,13 +233,13 @@ class NovelRecord(BaseModel):
         self.subscriptions = (
             estimate_subscriptions(self.reading_count, self.rating, seed)
             if subscriptions is None
-            else min(350_000, max(1_000, subscriptions))
+            else min(5_000_000, max(1_000, subscriptions))
         )
         tickets = self.monthly_tickets
         self.monthly_tickets = (
             estimate_monthly_tickets(self.reading_count, self.rating, self.category, seed)
             if tickets is None
-            else min(180_000, max(500, tickets))
+            else min(2_000_000, max(500, tickets))
         )
         self.region = normalize_province(self.region) or default_region(seed)
         self.book_url = ensure_book_url(self.book_url, self.platform, self.title)

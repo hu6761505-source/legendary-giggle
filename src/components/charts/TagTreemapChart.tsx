@@ -13,26 +13,33 @@ interface TagTreemapChartProps {
   chartRef: RefObject<EChartHandle>;
 }
 
+/** 深石板蓝渐变 + 暖珊瑚红高亮，仅在首位强调，其余保持克制。 */
 const TAG_COLORS = [
+  '#dc2626',
   '#0f172a',
   '#1e293b',
   '#334155',
   '#475569',
   '#64748b',
   '#94a3b8',
-  '#be123c',
   '#ef4444',
-  '#f97316',
-  '#f59e0b',
-  '#0e7490',
-  '#155e75',
-  '#7c3aed',
-  '#6d28d9',
-  '#9f1239',
+  '#f87171',
+  '#cbd5e1',
 ];
+
+/** 手机端 TOP 8、桌面端 TOP 10，剔除长尾避免出现无字空色块。 */
+const MOBILE_TAG_LIMIT = 8;
+const DESKTOP_TAG_LIMIT = 10;
 
 export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
   const isMobile = useIsMobile();
+  const limit = isMobile ? MOBILE_TAG_LIMIT : DESKTOP_TAG_LIMIT;
+  const visibleTags = useMemo(() => tags.slice(0, limit), [tags, limit]);
+  const totalValue = useMemo(
+    () => visibleTags.reduce((sum, tag) => sum + tag.value, 0) || 1,
+    [visibleTags],
+  );
+
   const option = useMemo<EChartsOption>(
     () => ({
       animationDuration: 500,
@@ -61,11 +68,11 @@ export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
           roam: false,
           nodeClick: false,
           breadcrumb: { show: false },
-          left: 0,
-          right: 0,
-          top: 0,
-          bottom: 0,
-          data: tags.map((tag, index) => ({
+          left: 2,
+          right: 2,
+          top: 2,
+          bottom: 2,
+          data: visibleTags.map((tag, index) => ({
             ...tag,
             itemStyle: { color: TAG_COLORS[index % TAG_COLORS.length] },
           })),
@@ -75,18 +82,18 @@ export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
             fontSize: isMobile ? 10 : 11,
             lineHeight: 15,
             formatter: (params: unknown) => {
-              const item = params as { name?: string; value?: number };
-              const name = item.name ?? '';
-              const shortName =
-                isMobile && name.length > 3 ? `${name.slice(0, 3)}…` : name;
-              return `${shortName}\n${item.value ?? 0} 本`;
+              const item = (params as { data?: TagStat }).data;
+              if (!item) return '';
+              const ratio = item.value / totalValue;
+              // 尾部小方块只显示单行标签，避免双行文字上下都被裁切。
+              return ratio < 0.06 ? item.name : `${item.name}\n${item.value} 本`;
             },
           },
           itemStyle: {
             borderColor: '#ffffff',
             borderWidth: 2,
-            gapWidth: 2,
-            borderRadius: 4,
+            gapWidth: 4,
+            borderRadius: 6,
           },
           emphasis: {
             label: { fontSize: 12, fontWeight: 'bold' as const },
@@ -95,17 +102,17 @@ export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
         },
       ],
     }),
-    [tags, isMobile],
+    [visibleTags, totalValue, isMobile],
   );
 
   return (
     <ChartCard
-      title="高频热门标签分布 TOP 15"
+      title={`高频热门标签分布 TOP ${limit}`}
       subtitle="矩形面积映射标签出现频次"
       chartRef={chartRef}
       bodyClassName="h-64 sm:h-80"
     >
-      {tags.length === 0 ? (
+      {visibleTags.length === 0 ? (
         <div className="flex h-full items-center justify-center text-sm text-ink-500">
           当前筛选无标签数据
         </div>

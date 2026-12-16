@@ -14,12 +14,14 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import type { DataSourceMode } from '../../types/novel';
 import { SharePopover } from './SharePopover';
+import { formatBeijingFromMs, formatBeijingFull, formatBeijingShort } from '../../utils/analytics';
 
 interface HeaderProps {
   sourceMode: DataSourceMode;
   sourceUrl: string | null;
   novelCount: number;
   syncAt: string | null;
+  fetchedAt?: number | null;
   fallbackReason?: string;
   remoteUrl: string;
   refreshing: boolean;
@@ -32,16 +34,7 @@ interface HeaderProps {
 }
 
 function formatMoment(iso?: string | null): string {
-  if (!iso) return '未知';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString('zh-CN', {
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
+  return formatBeijingShort(iso);
 }
 
 const BADGE_STYLES: Record<DataSourceMode, { dot: string; text: string; label: string }> = {
@@ -386,6 +379,7 @@ export function Header({
   onRestoreDefault,
   onImportFile,
   onOpenAi,
+  fetchedAt,
 }: HeaderProps) {
   const [configOpen, setConfigOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -451,7 +445,14 @@ export function Header({
         <div className="relative flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium ${badge.text}`}
-            title={fallbackReason ?? sourceUrl ?? '内置演示数据'}
+            title={[
+              `数据生成时间（北京时间）：${formatBeijingFull(syncAt)}`,
+              fetchedAt ? `页面本次拉取时间（北京时间）：${formatBeijingFromMs(fetchedAt)}` : '',
+              fallbackReason ?? '',
+              sourceUrl ?? '',
+            ]
+              .filter(Boolean)
+              .join('\n')}
           >
             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${badge.dot}`} />
             <Database size={11} className="shrink-0 text-ink-300" />
@@ -460,8 +461,8 @@ export function Header({
 
             {sourceMode === 'remote' ? (
               <>
-                <span className="hidden text-[10px] text-emerald-600/80 sm:inline">
-                  同步 {formatMoment(syncAt)}
+                <span className="truncate text-[10px] text-emerald-600/80">
+                  数据 {formatMoment(syncAt)}
                 </span>
                 <button
                   type="button"

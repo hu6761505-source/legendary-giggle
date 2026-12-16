@@ -30,6 +30,7 @@ import {
   datasetMonthBounds,
   distinctValues,
   filterNovels,
+  formatBeijingShort,
 } from './utils/analytics';
 import type { ShareDimension } from './utils/analytics';
 import { importNovelFile } from './utils/fileImport';
@@ -255,11 +256,17 @@ export default function App() {
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      applyLoaded(await loadNovels({ forceRefresh: true }), true);
+      const loaded = await loadNovels({ forceRefresh: true });
+      applyLoaded(loaded, true);
+      pushToast(
+        'success',
+        '已重新拉取最新远端数据',
+        `数据生成于 ${formatBeijingShort(loaded.meta?.generatedAt)}（北京时间）`,
+      );
     } finally {
       setRefreshing(false);
     }
-  }, [applyLoaded]);
+  }, [applyLoaded, pushToast]);
 
   const handleApplyRemote = useCallback(
     (url: string) => {
@@ -402,6 +409,7 @@ export default function App() {
         sourceUrl={dataset.sourceUrl}
         novelCount={novels.length}
         syncAt={dataset.meta?.generatedAt ?? new Date(dataset.loadedAt).toISOString()}
+        fetchedAt={dataset.loadedAt}
         fallbackReason={dataset.fallbackReason}
         remoteUrl={remoteUrl}
         refreshing={refreshing}

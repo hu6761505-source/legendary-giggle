@@ -150,11 +150,11 @@ export function defaultRegion(seed: string): string {
   return PROVINCE_POOL[stableHash(`region|${seed}`) % PROVINCE_POOL.length];
 }
 
-/** 订阅人数估算：与热度、评分正相关，区间 1,000 - 350,000。 */
+/** 订阅人数估算：与热度、评分正相关，异常防御上限 5,000,000。 */
 export function estimateSubscriptions(readingCount: number, rating: number, seed: string): number {
   const factor = ratingFactor(rating);
   const value = readingCount * (0.1 + 0.18 * factor) * jitterOf(`sub|${seed}`);
-  return clamp(Math.round(value / 10) * 10, 1_000, 350_000);
+  return clamp(Math.round(value / 10) * 10, 1_000, 5_000_000);
 }
 
 const CATEGORY_TICKET_WEIGHTS: Record<string, number> = {
@@ -179,7 +179,7 @@ export function estimateMonthlyTickets(
   const factor = ratingFactor(rating);
   const weight = CATEGORY_TICKET_WEIGHTS[category] ?? 0.8;
   const value = readingCount * (0.03 + 0.1 * factor) * weight * jitterOf(`ticket|${seed}`, 8);
-  return clamp(Math.round(value / 10) * 10, 500, 180_000);
+  return clamp(Math.round(value / 10) * 10, 500, 2_000_000);
 }
 
 /** 各平台官网检索页；未收录平台降级为搜索引擎直达，保证不出现 404 死链。 */

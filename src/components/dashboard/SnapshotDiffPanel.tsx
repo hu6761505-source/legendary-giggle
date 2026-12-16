@@ -19,7 +19,7 @@ import type {
 } from '../../types/novel';
 import type { ToastType } from '../common/Toast';
 import { BookCover } from '../common/BookCover';
-import { formatReading } from '../../utils/analytics';
+import { formatBeijingMinute, formatReading } from '../../utils/analytics';
 
 type DiffTab = 'new' | 'surging' | 'dropped';
 
@@ -46,12 +46,39 @@ const TABS: Array<{
 
 const MOBILE_PREVIEW_COUNT = 5;
 
-/** MM-DD */
-function monthDay(iso: string | null): string {
-  if (!iso) return '—';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+/** MM-DD HH:mm（北京时间） */
+function minuteLabel(iso: string | null): string {
+  return formatBeijingMinute(iso);
+}
+
+/** 同热度时按总榜名次升序、评分降序、书名升序，杜绝名次倒挂。 */
+function compareDiffItems(
+  a: SnapshotDiffItem,
+  b: SnapshotDiffItem,
+  novelMap: Map<string, Novel>,
+): number {
+  const heatOf = (item: SnapshotDiffItem): number =>
+    item.changeType === 'dropped' ? item.previousReadingCount : item.currentReadingCount;
+  const heatDelta = heatOf(b) - heatOf(a);
+  if (heatDelta !== 0) return heatDelta;
+
+  const rankOf = (item: SnapshotDiffItem): number =>
+    (item.changeType === 'dropped' ? item.previousRank : item.currentRank) ?? Number.MAX_SAFE_INTEGER;
+  const rankDelta = rankOf(a) - rankOf(b);
+  if (rankDelta !== 0) return rankDelta;
+
+  const ratingDelta = (novelMap.get(b.id)?.rating ?? 0) - (novelMap.get(a.id)?.rating ?? 0);
+  if (ratingDelta !== 0) return ratingDelta;
+
+  return a.title.localeCompare(b.title, 'zh-CN');
+}
+
+/** 分榜位次徽章：前三名分级配色，其余为克制的中性底色。 */
+function rankBadgeClass(index: number): string {
+  if (index === 1) return 'bg-red-500 text-white shadow-xs';
+  if (index === 2) return 'bg-slate-900 text-white';
+  if (index === 3) return 'bg-amber-600 text-white';
+  return 'bg-slate-100 text-slate-600 border border-slate-200/80';
 }
 
 function RankDelta({ value }: { value: number }) {
@@ -73,14 +100,17 @@ function RankDelta({ value }: { value: number }) {
 function DiffRow({
   item,
   novel,
+  position,
   onActivate,
 }: {
   item: SnapshotDiffItem;
   novel: Novel | undefined;
+  position: number;
   onActivate: (item: SnapshotDiffItem, novel: Novel | undefined) => void;
 }) {
   const isDropped = item.changeType === 'dropped';
   const clickable = !isDropped && Boolean(novel);
+  const totalRank = isDropped ? item.previousRank : item.currentRank;
 
   return (
     <li>
@@ -92,12 +122,10 @@ function DiffRow({
         }`}
       >
         <span
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold tabular-nums ${
-            isDropped ? 'bg-slate-100 text-ink-500' : 'bg-ink-900 text-white'
-          }`}
-          title={isDropped ? `上期第 ${item.previousRank ?? '—'} 名` : `本期第 ${item.currentRank ?? '—'} 名`}
+          className={`inline-flex h-7 min-w-[28px] shrink-0 items-center justify-center rounded-lg px-1.5 text-xs font-semibold tabular-nums ${rankBadgeClass(position)}`}
+          title={`分榜第 ${position} 位${totalRank ? ` · 全库总榜第 ${totalRank} 名` : ''}`}
         >
-          {isDropped ? item.previousRank ?? '—' : item.currentRank ?? '—'}
+          {position}
         </span>
 
         <BookCover
@@ -142,6 +170,11 @@ function DiffRow({
                   item.deltaReadingCount,
                 )}`}
           </span>
+          {totalRank ? (
+            <span className="rounded-full bg-slate-50 px-1.5 py-0.5 text-[10px] tabular-nums text-ink-400">
+              总榜 #{totalRank.toLocaleString('zh-CN')}
+            </span>
+          ) : null}
         </span>
       </button>
     </li>
@@ -177,9 +210,15 @@ export function SnapshotDiffPanel({
     };
 
     return {
-      new: snapshot?.newEntries.filter(match) ?? [],
-      surging: snapshot?.surging.filter(match) ?? [],
-      dropped: snapshot?.dropped.filter(match) ?? [],
+      new: [...(snapshot?.newEntries.filter(match) ?? [])].sort((a, b) =>
+        compareDiffItems(a, b, novelMap),
+      ),
+      surging: [...(snapshot?.surging.filter(match) ?? [])].sort((a, b) =>
+        compareDiffItems(a, b, novelMap),
+      ),
+      dropped: [...(snapshot?.dropped.filter(match) ?? [])].sort((a, b) =>
+        compareDiffItems(a, b, novelMap),
+      ),
     };
   }, [snapshot, filters, novelMap]);
 
@@ -230,7 +269,7 @@ export function SnapshotDiffPanel({
             <span className="mt-0.5 block text-[11px] text-ink-500 sm:text-xs">
               {unavailable
                 ? '暂无历史对比基线'
-                : `对比基线：${monthDay(snapshot.baselineAt)} 至 ${monthDay(snapshot.currentAt)}`}
+                : `对比基线：${minuteLabel(snapshot.baselineAt)} 至 ${minuteLabel(snapshot.currentAt)}`}
             </span>
           </span>
         </button>
@@ -292,11 +331,12 @@ export function SnapshotDiffPanel({
             </div>
           ) : (
             <ul className="scroll-thin mt-2 divide-y divide-slate-50">
-              {visibleItems.map((item) => (
+              {visibleItems.map((item, index) => (
                 <DiffRow
                   key={`${item.changeType}-${item.id}`}
                   item={item}
                   novel={novelMap.get(item.id)}
+                  position={index + 1}
                   onActivate={activate}
                 />
               ))}
@@ -314,7 +354,7 @@ export function SnapshotDiffPanel({
           ) : null}
 
           <p className="mt-2 border-t border-dashed border-slate-100 pt-2 text-[10px] leading-4 text-ink-300">
-            名次按在读人数降序计算；涨跌幅以上期在读人数为基数；列表严格联动上方筛选条件。
+            位次为当前分榜连续序号；在读相同按全库总榜名次、评分与书名二级排序；列表严格联动上方筛选条件。
           </p>
         </>
       )}

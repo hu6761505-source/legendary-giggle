@@ -434,7 +434,7 @@ def _draft(record: dict[str, Any]) -> RawNovelDraft:
         reading = int(float(value.get("readingCount") or 0))
     except (TypeError, ValueError):
         reading = 5_000
-    value["readingCount"] = min(1_200_000, max(5_000, reading))
+    value["readingCount"] = min(20_000_000, max(5_000, reading))
     return RawNovelDraft.model_validate(value)
 
 

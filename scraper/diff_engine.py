@@ -9,7 +9,7 @@ from typing import Sequence
 
 from .config import SNAPSHOT_TOP_N
 from .models import ChangeType, NovelRecord, SnapshotDiff, SnapshotDiffItem, SnapshotDiffSummary
-from .storage import utc_now_iso
+from .storage import now_iso
 
 
 def _rank_map(records: Sequence[NovelRecord]) -> dict[str, int]:
@@ -48,7 +48,7 @@ def build_snapshot_diff(
     baseline_at: str | None = None,
     top_n: int = SNAPSHOT_TOP_N,
 ) -> SnapshotDiff:
-    now = current_at or utc_now_iso()
+    now = current_at or now_iso()
 
     if not previous:
         return SnapshotDiff(

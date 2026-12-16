@@ -133,18 +133,18 @@ export function deriveSiblingUrl(novelsUrl: string, filename: string): string {
 
 function withCacheBuster(url: string): string {
   const separator = url.includes('?') ? '&' : '?';
-  return `${url}${separator}_t=${Date.now()}`;
+  return `${url}${separator}t=${Date.now()}`;
 }
 
-async function fetchJson(url: string, timeoutMs: number, forceRefresh: boolean): Promise<unknown> {
+async function fetchJson(url: string, timeoutMs: number): Promise<unknown> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(forceRefresh ? withCacheBuster(url) : url, {
+    // 每次都附加防缓存参数并禁用浏览器缓存，杜绝 CDN / WebView 复用旧 JSON。
+    const response = await fetch(withCacheBuster(url), {
       headers: { Accept: 'application/json' },
       signal: controller.signal,
-      // 普通打开也强制向源站校验，避免手机浏览器 / 微信长期复用旧 JSON。
-      cache: forceRefresh ? 'no-store' : 'no-cache',
+      cache: 'no-store',
       mode: 'cors',
     });
     if (!response.ok) {
@@ -305,7 +305,7 @@ function fallbackResult(sourceUrl: string, fallbackReason: string): NovelLoadRes
 }
 
 export interface LoadNovelsOptions {
-  /** 跳过缓存并重新拉取（附带时间戳参数，规避 CDN 缓存） */
+  /** 保留字段：当前所有请求均强制绕过缓存，传入与否行为一致 */
   forceRefresh?: boolean;
   /** 请求超时（毫秒），默认 15000ms；移动网络下载 MB 级 JSON 需要更宽裕的窗口 */
   timeoutMs?: number;
@@ -315,9 +315,8 @@ export interface LoadNovelsOptions {
 async function fetchDataset(
   url: string,
   timeoutMs: number,
-  forceRefresh: boolean,
 ): Promise<NovelLoadResult> {
-  const outcome = validateNovelPayload(await fetchJson(url, timeoutMs, forceRefresh));
+  const outcome = validateNovelPayload(await fetchJson(url, timeoutMs));
   if (outcome.total === 0) {
     throw new Error('novels.json 为空或顶层不是数组');
   }
@@ -335,7 +334,7 @@ async function fetchDataset(
 
   let meta: DatasetMeta | null = null;
   try {
-    meta = metaUrl ? validateMeta(await fetchJson(metaUrl, timeoutMs, forceRefresh)) : null;
+    meta = metaUrl ? validateMeta(await fetchJson(metaUrl, timeoutMs)) : null;
   } catch {
     meta = null;
   }
@@ -343,7 +342,7 @@ async function fetchDataset(
   let snapshotDiff: SnapshotDiff | null = null;
   try {
     snapshotDiff = snapshotUrl
-      ? validateSnapshot(await fetchJson(snapshotUrl, timeoutMs, forceRefresh))
+      ? validateSnapshot(await fetchJson(snapshotUrl, timeoutMs))
       : null;
   } catch {
     snapshotDiff = null;
@@ -369,7 +368,6 @@ async function fetchDataset(
  */
 export async function loadNovels(options: LoadNovelsOptions = {}): Promise<NovelLoadResult> {
   const timeoutMs = clampTimeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
-  const forceRefresh = options.forceRefresh === true;
   const stored = isOfficialShareRequest() ? '' : getStoredRemoteUrl();
 
   const candidates = stored
@@ -389,7 +387,7 @@ export async function loadNovels(options: LoadNovelsOptions = {}): Promise<Novel
       continue;
     }
     try {
-      return await fetchDataset(url, timeoutMs, forceRefresh);
+      return await fetchDataset(url, timeoutMs);
     } catch (error) {
       lastError = errorText(error);
     }

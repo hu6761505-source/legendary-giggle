@@ -112,13 +112,13 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             errors.append(f"{prefix}：wordCount 超出 5-300 万字")
         if not _is_number(row["rating"]) or not 6.5 <= row["rating"] <= 9.8:
             errors.append(f"{prefix}：rating 超出 6.5-9.8")
-        if not _is_number(row["readingCount"]) or not 5000 <= row["readingCount"] <= 1_200_000:
+        if not _is_number(row["readingCount"]) or not 5000 <= row["readingCount"] <= 20_000_000:
             errors.append(f"{prefix}：readingCount 超出 5,000-1,200,000")
         if not isinstance(row["publishMonth"], str) or not _MONTH_PATTERN.match(row["publishMonth"]):
             errors.append(f"{prefix}：publishMonth 需为 YYYY-MM")
-        if not _is_number(row["subscriptions"]) or not 1_000 <= row["subscriptions"] <= 350_000:
+        if not _is_number(row["subscriptions"]) or not 1_000 <= row["subscriptions"] <= 5_000_000:
             errors.append(f"{prefix}：subscriptions 超出 1,000-350,000")
-        if not _is_number(row["monthlyTickets"]) or not 500 <= row["monthlyTickets"] <= 180_000:
+        if not _is_number(row["monthlyTickets"]) or not 500 <= row["monthlyTickets"] <= 2_000_000:
             errors.append(f"{prefix}：monthlyTickets 超出 500-180,000")
         if not isinstance(row["region"], str) or row["region"] not in _PROVINCES:
             errors.append(f"{prefix}：region「{row['region']}」不是省级行政区规范全称")

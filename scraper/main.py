@@ -32,7 +32,7 @@ from .exporter import export_dataset
 from .master_pool import MasterPool
 from .models import DatasetMeta, DatasetSourceCount, RawArtifact
 from .pipeline import PipelineReport, run_pipeline
-from .storage import LayeredStorage, utc_now_iso
+from .storage import LayeredStorage, now_iso, to_beijing_iso
 from .validate_export import validate_export_dir
 
 
@@ -250,19 +250,20 @@ def export_processed_layer(
 ) -> dict[str, Path]:
     pool = MasterPool(store.processed_dir / "master_pool.jsonl")
     pool.load_pool()
-    if pool.enforce_platform_quotas():
+    rebalanced = pool.recompute_truncated_metrics()
+    if pool.enforce_platform_quotas() or rebalanced:
         pool.save_pool()
     records = pool.records or store.load_processed()
     if not records:
         raise RuntimeError("processed 层没有可导出的记录，请先执行 run / process")
 
     quality = store.load_quality_report()
-    captured_at = utc_now_iso()
+    captured_at = now_iso()
     snapshot = build_snapshot_diff(
         records,
         store.load_previous_records(),
         current_at=captured_at,
-        baseline_at=quality.get("generatedAt"),
+        baseline_at=to_beijing_iso(quality.get("generatedAt")),
     )
     sources = quality.get("sources") or []
     source_total = sum(

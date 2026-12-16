@@ -25,7 +25,7 @@ from .diff_engine import build_snapshot_diff
 from .exporter import export_dataset
 from .master_pool import MasterPool
 from .models import DatasetMeta, DatasetSourceCount, NovelRecord, RawArtifact, SnapshotDiff
-from .storage import LayeredStorage, utc_now_iso
+from .storage import LayeredStorage, now_iso
 
 
 @dataclass
@@ -151,7 +151,7 @@ def run_pipeline(
     `artifacts` 用于 `process --raw-dirs`：直接复用已有 raw 快照，跳过网络采集。
     """
     store = storage or LayeredStorage()
-    captured_at = current_at or utc_now_iso()
+    captured_at = current_at or now_iso()
 
     previous: list[NovelRecord] = []
     baseline_at: str | None = None

@@ -15,7 +15,7 @@ import hashlib
 import json
 import os
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -28,8 +28,25 @@ from .config import (
 from .models import NovelRecord, RawArtifact
 
 
-def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+BEIJING_TZ = timezone(timedelta(hours=8))
+
+
+def now_iso() -> str:
+    """统一输出北京时间（UTC+8），避免 UTC 环境产生 8 小时偏差。"""
+    return datetime.now(BEIJING_TZ).replace(microsecond=0).isoformat()
+
+
+def to_beijing_iso(value: str | None) -> str | None:
+    """把历史 UTC 时间戳换算为北京时间，保证全链路时区一致。"""
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return value
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(BEIJING_TZ).replace(microsecond=0).isoformat()
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> Path:
@@ -75,7 +92,7 @@ class LayeredStorage:
 
         仅保存原始文件（HTML 页面 / CSV 原文件），解析逻辑全部留给 `parse_raw`。
         """
-        captured = captured_at or utc_now_iso()
+        captured = captured_at or now_iso()
         stamp = datetime.fromisoformat(captured).strftime("%Y%m%d_%H%M%S")
         target = self.raw_dir / source_id / stamp
         suffix = 1

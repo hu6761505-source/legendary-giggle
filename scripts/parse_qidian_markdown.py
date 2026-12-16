@@ -377,11 +377,17 @@ def derive_rating(title: str, author: str, category: str, ranking_weight: int) -
     return round(base / 10, 1)
 
 
-def derive_reading_count(ranking_pos: int, ranking_weight: int, tickets_val: int | None, is_new: bool) -> int:
-    """用排名 + 榜单权重合成热度。"""
+def derive_reading_count(
+    ranking_pos: int,
+    ranking_weight: int,
+    tickets_val: int | None,
+    is_new: bool,
+    seed: str = "",
+) -> int:
+    """用排名 + 榜单权重合成热度，并叠加确定性微扰动避免同值平顶。"""
     if tickets_val:
         # 有真实月票数 → 直接按比例换算热度
-        return min(1_200_000, max(8000, tickets_val * 30 + 30_000))
+        return min(20_000_000, max(8000, tickets_val * 30 + 30_000))
 
     # 头部榜（前 3）→ 60-100 万，第 10 名 → 25-35 万
     if ranking_pos <= 3:
@@ -394,7 +400,10 @@ def derive_reading_count(ranking_pos: int, ranking_weight: int, tickets_val: int
     if is_new:
         base = int(base * 0.7)
 
-    return min(1_200_000, max(8000, int(base)))
+    if seed:
+        base = int(base * (1 + ((stable_hash(f"reading|{seed}") % 17) - 8) / 100))
+
+    return min(20_000_000, max(8000, int(base)))
 
 
 def derive_subscriptions(reading_count: int, rating: float, seed: str) -> int:
@@ -529,7 +538,9 @@ def build_novel(raw: dict[str, Any]) -> dict[str, Any] | None:
     is_new = ranking_type in ("潜力榜", "签约新书榜", "未签约新书榜", "VIP新作")
     word_count = derive_word_count(title, author, ranking_pos, ranking_weight)
     rating = derive_rating(title, author, category, ranking_weight)
-    reading_count = derive_reading_count(ranking_pos, ranking_weight, tickets_val, is_new)
+    reading_count = derive_reading_count(
+        ranking_pos, ranking_weight, tickets_val, is_new, f"{title}|{author}"
+    )
 
     seed = f"{title}|{author}"
 

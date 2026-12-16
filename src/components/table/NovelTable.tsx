@@ -79,7 +79,14 @@ export function NovelTable({
       const left = sort.key === 'efficiency' ? computeEfficiencyIndex(a) : a[sort.key];
       const right = sort.key === 'efficiency' ? computeEfficiencyIndex(b) : b[sort.key];
       const delta = left - right;
-      return sort.order === 'asc' ? delta : -delta;
+      if (delta !== 0) return sort.order === 'asc' ? delta : -delta;
+      // 主字段相同：依次按评分、月票、订阅降序，最后书名升序，保证稳定可预期。
+      return (
+        b.rating - a.rating ||
+        b.monthlyTickets - a.monthlyTickets ||
+        b.subscriptions - a.subscriptions ||
+        a.title.localeCompare(b.title, 'zh-CN')
+      );
     });
   }, [novels, keyword, sort, onlyDarkHorses, efficiencyMap]);
 
