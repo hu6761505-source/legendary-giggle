@@ -60,9 +60,30 @@ export function getStoredRemoteUrl(): string {
   return '';
 }
 
+/** 仅在当前标签页会话内生效的标记：自定义数据源需要显式应用才会启用。 */
+export const REMOTE_URL_SESSION_KEY = 'web_novel_remote_active';
+
 /** 页面热配置地址优先于构建期环境变量；实际数据候选顺序见 loadNovels。 */
 export function getRemoteUrl(): string {
   return getStoredRemoteUrl() || getEnvRemoteUrl();
+}
+
+/** 自定义数据源是否在本次会话中被显式启用。 */
+export function isRemoteUrlActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.sessionStorage.getItem(REMOTE_URL_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 实际参与加载的自定义地址：
+ * 站内数据始终优先，历史配置只有在本会话点击「应用」后才接管，避免旧地址长期覆盖线上数据。
+ */
+export function getActiveRemoteUrl(): string {
+  return isRemoteUrlActive() ? getStoredRemoteUrl() : '';
 }
 
 /**
@@ -90,8 +111,13 @@ export function saveRemoteUrl(url: string): string {
   const normalized = url.trim();
   if (typeof window !== 'undefined') {
     try {
-      if (normalized) window.localStorage.setItem(REMOTE_URL_STORAGE_KEY, normalized);
-      else window.localStorage.removeItem(REMOTE_URL_STORAGE_KEY);
+      if (normalized) {
+        window.localStorage.setItem(REMOTE_URL_STORAGE_KEY, normalized);
+        window.sessionStorage.setItem(REMOTE_URL_SESSION_KEY, '1');
+      } else {
+        window.localStorage.removeItem(REMOTE_URL_STORAGE_KEY);
+        window.sessionStorage.removeItem(REMOTE_URL_SESSION_KEY);
+      }
     } catch {
       // 隐私模式下写入失败时忽略，仅本次会话生效
     }
@@ -103,6 +129,7 @@ export function clearRemoteUrl(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(REMOTE_URL_STORAGE_KEY);
+    window.sessionStorage.removeItem(REMOTE_URL_SESSION_KEY);
   } catch {
     // 忽略写入异常
   }
@@ -360,15 +387,15 @@ async function fetchDataset(
 
 /**
  * 数据加载优先级（逐级回退，任一成功即返回）：
- * 1) 官方分享链接（source=official）强制使用同域数据，忽略微信内保存的旧地址；
- * 2) 用户在页面上热配置的远程地址（localStorage）；
+ * 1) 官方分享链接（source=official）强制使用同域数据；
+ * 2) 本会话中显式「应用」过的自定义地址（历史配置不再自动接管）；
  * 3) 同域 /data/novels.json —— 默认路径，完整数据不再打进 JS 主包；
  * 4) 构建期 VITE_REMOTE_NOVELS_URL；
  * 5) 全部失败时回退到内置的约 100 条精简样本，并附带中文原因。
  */
 export async function loadNovels(options: LoadNovelsOptions = {}): Promise<NovelLoadResult> {
   const timeoutMs = clampTimeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
-  const stored = isOfficialShareRequest() ? '' : getStoredRemoteUrl();
+  const stored = isOfficialShareRequest() ? '' : getActiveRemoteUrl();
 
   const candidates = stored
     ? [stored]

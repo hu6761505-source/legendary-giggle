@@ -245,6 +245,10 @@ function RemoteSourcePopover({
         <p className="mt-1 text-[10px] text-coral-500">仅支持 http:// 或 https:// 的直链地址</p>
       ) : null}
 
+      <p className="mt-1.5 rounded bg-slate-50 px-2 py-1 text-[10px] leading-4 text-ink-500">
+        站内数据为默认来源；此处地址仅在点击「应用」后于当前标签页生效，刷新页面不会自动接管。
+      </p>
+
       {/* 连通性测试 */}
       {test.status !== 'idle' ? (
         <p
