@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T15:18:09+08:00",
-  "totalRecords": 2044,
+  "generatedAt": "2026-12-16T15:22:38+08:00",
+  "totalRecords": 2041,
   "sources": [
     {
       "sourceId": "master_pool",
@@ -32,7 +32,7 @@
     },
     {
       "sourceId": "master_pool",
-      "count": 34,
+      "count": 31,
       "platform": "纵横中文网",
       "status": "fallback",
       "note": ""

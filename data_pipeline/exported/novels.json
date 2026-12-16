@@ -1790,13 +1790,14 @@
     ],
     "wordCount": 152.5,
     "status": "连载中",
-    "rating": 8.6,
+    "rating": 9.3,
     "readingCount": 795240,
     "publishMonth": "2026-02",
     "subscriptions": 179150,
-    "monthlyTickets": 93820,
+    "monthlyTickets": 96560,
     "region": "新疆维吾尔自治区",
-    "bookUrl": "https://www.qimao.com/shuku/1655407/"
+    "bookUrl": "https://www.qimao.com/shuku/1655407/",
+    "coverUrl": "https://revo.zongheng.com/www/2024/images/1940777.png"
   },
   {
     "id": "nv_o2eke0",
@@ -4893,28 +4894,6 @@
     "coverUrl": "https://bookcover.yuewen.com/qdbimg/349573/1051618297/180"
   },
   {
-    "id": "nv_3cftcm",
-    "title": "鸿蒙霸体诀",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "修仙"
-    ],
-    "wordCount": 185.0,
-    "status": "连载中",
-    "rating": 9.3,
-    "readingCount": 587560,
-    "publishMonth": "2026-01",
-    "subscriptions": 152950,
-    "monthlyTickets": 96560,
-    "region": "江西省",
-    "bookUrl": "https://www.zongheng.com/detail/1268659",
-    "coverUrl": "https://revo.zongheng.com/www/2024/images/1940777.png"
-  },
-  {
     "id": "nv_1dm14ae",
     "title": "吞天神体",
     "author": "化十",
@@ -4933,7 +4912,8 @@
     "subscriptions": 139480,
     "monthlyTickets": 69820,
     "region": "安徽省",
-    "bookUrl": "https://www.qimao.com/shuku/1880008/"
+    "bookUrl": "https://www.qimao.com/shuku/1880008/",
+    "coverUrl": "https://static.zongheng.com/upload/s_image/cover/68/c9/68c9c9737ac1861c8132fde9a82066b51789034476111.jpeg"
   },
   {
     "id": "nv_em41se",
@@ -6395,7 +6375,8 @@
     "subscriptions": 109090,
     "monthlyTickets": 55750,
     "region": "河南省",
-    "bookUrl": "https://www.qimao.com/shuku/1655967/"
+    "bookUrl": "https://www.qimao.com/shuku/1655967/",
+    "coverUrl": "https://static.zongheng.com/upload/s_image/cover/b7/48/b748d40fde92b5f37ec862d2e8d08fbe1786032583270.jpeg"
   },
   {
     "id": "nv_f51hia",
@@ -12869,28 +12850,6 @@
     "region": "安徽省",
     "bookUrl": "https://fanqienovel.com/page/7181755373928320033",
     "coverUrl": "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o40bd1ba323cd5342fbaa89245195793b~tplv-resize:225:0.image?lk3s=5b7047ff&x-expires=1797925098&x-signature=oS%2FrKN1L2jJ%2F32KK8vrXnLfIEps%3D"
-  },
-  {
-    "id": "nv_6u8s8d",
-    "title": "吞天神体",
-    "author": "化十",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "修仙"
-    ],
-    "wordCount": 146.5,
-    "status": "连载中",
-    "rating": 8.8,
-    "readingCount": 205160,
-    "publishMonth": "2026-04",
-    "subscriptions": 49030,
-    "monthlyTickets": 27610,
-    "region": "安徽省",
-    "bookUrl": "https://www.zongheng.com/detail/1360196",
-    "coverUrl": "https://static.zongheng.com/upload/s_image/cover/68/c9/68c9c9737ac1861c8132fde9a82066b51789034476111.jpeg"
   },
   {
     "id": "nv_1xz84ph",
@@ -29167,28 +29126,6 @@
     "region": "福建省",
     "bookUrl": "http://book.sfacg.com/Novel/783542/",
     "coverUrl": "http://rs.sfacg.com/web/novel/images/NovelCover/Big/2026/08/95a991e0-c30e-4400-8810-4f062c0db879.jpg"
-  },
-  {
-    "id": "nv_1nh2hrb",
-    "title": "吞噬九重天",
-    "author": "屠刀成佛",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "修仙"
-    ],
-    "wordCount": 149.5,
-    "status": "连载中",
-    "rating": 9.2,
-    "readingCount": 64400,
-    "publishMonth": "2026-10",
-    "subscriptions": 16400,
-    "monthlyTickets": 9430,
-    "region": "河南省",
-    "bookUrl": "https://www.zongheng.com/detail/1269302",
-    "coverUrl": "https://static.zongheng.com/upload/s_image/cover/b7/48/b748d40fde92b5f37ec862d2e8d08fbe1786032583270.jpeg"
   },
   {
     "id": "nv_coivsj",

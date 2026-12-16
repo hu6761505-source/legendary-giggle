@@ -182,6 +182,14 @@ class LayeredStorage:
     def load_previous_records(self) -> list[NovelRecord]:
         return self.load_processed(PROCESSED_PREV)
 
+    def previous_snapshot_at(self) -> str | None:
+        """上一期基线的落地时间（北京时间），用于准确标注对比窗口。"""
+        path = self.processed_dir / PROCESSED_PREV
+        if not path.exists():
+            return None
+        stamp = path.stat().st_mtime
+        return datetime.fromtimestamp(stamp, BEIJING_TZ).replace(microsecond=0).isoformat()
+
     # ------------------------------------------------------------- quality
     def save_quality_report(self, report: dict[str, Any]) -> Path:
         path = self.processed_dir / QUALITY_REPORT

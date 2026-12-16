@@ -30,6 +30,42 @@ LEGACY_SUB_CAP = 350_000
 LEGACY_TICKET_CAP = 180_000
 
 
+_WHITESPACE = re.compile(r"\s+")
+
+
+def _collapse_cross_platform(records: Iterable[NovelRecord]) -> list[NovelRecord]:
+    """同名同作者的跨平台条目合并为一条（保留热度更高的平台记录）。
+
+    仅在作者可对齐时合并：所有非「佚名」作者一致才视为同一本书，
+    同书名不同作者的记录原样保留，避免误伤同名作品。
+    """
+    groups: dict[str, list[NovelRecord]] = {}
+    for record in records:
+        groups.setdefault(_WHITESPACE.sub("", record.title), []).append(record)
+
+    result: list[NovelRecord] = []
+    for members in groups.values():
+        if len(members) < 2 or len({record.platform for record in members}) < 2:
+            result.extend(members)
+            continue
+        authors = {record.author for record in members if record.author != "佚名"}
+        if len(authors) > 1:
+            result.extend(members)
+            continue
+        members.sort(
+            key=lambda record: (
+                record.author == "佚名",
+                -record.reading_count,
+                record.platform,
+            )
+        )
+        primary = members[0]
+        for other in members[1:]:
+            primary = MasterPool._merge_records(primary, other)
+        result.append(primary)
+    return result
+
+
 def canonicalize_records(records: Iterable[NovelRecord]) -> list[NovelRecord]:
     """把上一期快照映射到与本次一致的身份空间，避免作者清洗导致整批假异动。"""
     merged: dict[tuple[str, str], NovelRecord] = {}
@@ -44,7 +80,7 @@ def canonicalize_records(records: Iterable[NovelRecord]) -> list[NovelRecord]:
         identity = MasterPool._identity(rec)
         current = merged.get(identity)
         merged[identity] = rec if current is None else MasterPool._merge_records(current, rec)
-    return list(merged.values())
+    return _collapse_cross_platform(merged.values())
 
 
 class MasterPool:
@@ -157,6 +193,15 @@ class MasterPool:
         removed = len(self._records) - len(merged)
         self._records = {self.key(record): record for record in merged.values()}
         return max(0, removed)
+
+    def collapse_cross_platform(self) -> int:
+        """合并同一本书在多个平台的重复条目，返回移除条数。"""
+        if not self._loaded:
+            self.load_pool()
+        before = len(self._records)
+        collapsed = _collapse_cross_platform(self._records.values())
+        self._records = {self.key(record): record for record in collapsed}
+        return max(0, before - len(self._records))
 
     @staticmethod
     def _identity(record: NovelRecord) -> tuple[str, str]:

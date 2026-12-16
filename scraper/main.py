@@ -251,8 +251,9 @@ def export_processed_layer(
     pool = MasterPool(store.processed_dir / "master_pool.jsonl")
     pool.load_pool()
     deduped = pool.dedupe_identities()
+    collapsed = pool.collapse_cross_platform()
     rebalanced = pool.recompute_truncated_metrics()
-    if pool.enforce_platform_quotas() or rebalanced or deduped:
+    if pool.enforce_platform_quotas() or rebalanced or deduped or collapsed:
         pool.save_pool()
     records = pool.records or store.load_processed()
     if not records:
@@ -260,11 +261,12 @@ def export_processed_layer(
 
     quality = store.load_quality_report()
     captured_at = now_iso()
+    previous_at = store.previous_snapshot_at() or to_beijing_iso(quality.get("generatedAt"))
     snapshot = build_snapshot_diff(
         records,
         canonicalize_records(store.load_previous_records()),
         current_at=captured_at,
-        baseline_at=to_beijing_iso(quality.get("generatedAt")),
+        baseline_at=previous_at,
     )
     sources = quality.get("sources") or []
     source_total = sum(
