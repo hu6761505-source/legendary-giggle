@@ -7,19 +7,18 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 219.0,
     "status": "连载中",
     "rating": 8.7,
-    "readingCount": 4802400,
+    "readingCount": 4325600,
     "publishMonth": "2026-01",
     "subscriptions": 350000,
     "monthlyTickets": 180000,
     "region": "澳门特别行政区",
-    "bookUrl": "https://www.zongheng.com/detail/1336976"
+    "bookUrl": "https://www.zongheng.com/detail/1336976",
+    "coverUrl": ""
   },
   {
     "id": "nv_8cusmv",
@@ -29,41 +28,18 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 218.0,
     "status": "连载中",
     "rating": 9.2,
-    "readingCount": 1593560,
+    "readingCount": 1536760,
     "publishMonth": "2026-02",
     "subscriptions": 350000,
     "monthlyTickets": 180000,
     "region": "海南省",
-    "bookUrl": "https://www.zongheng.com/detail/916691"
-  },
-  {
-    "id": "nv_63m86b",
-    "title": "星辰大道",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 152.0,
-    "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 1132360,
-    "publishMonth": "2026-02",
-    "subscriptions": 230800,
-    "monthlyTickets": 138850,
-    "region": "北京市",
-    "bookUrl": "https://www.zongheng.com/detail/1385191"
+    "bookUrl": "https://www.zongheng.com/detail/916691",
+    "coverUrl": ""
   },
   {
     "id": "nv_1dymc2a",
@@ -73,63 +49,39 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 209.0,
     "status": "连载中",
     "rating": 9.1,
-    "readingCount": 859960,
+    "readingCount": 1163560,
     "publishMonth": "2026-09",
-    "subscriptions": 214190,
-    "monthlyTickets": 126300,
+    "subscriptions": 289810,
+    "monthlyTickets": 170880,
     "region": "福建省",
-    "bookUrl": "https://www.zongheng.com/detail/1649918"
+    "bookUrl": "https://www.zongheng.com/detail/1649918",
+    "coverUrl": ""
   },
   {
-    "id": "nv_1xoqaz4",
-    "title": "剑来",
+    "id": "nv_63m86b",
+    "title": "星辰大道",
     "author": "佚名",
     "platform": "纵横中文网",
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
-    "wordCount": 237.0,
+    "wordCount": 152.0,
     "status": "连载中",
-    "rating": 8.9,
-    "readingCount": 848880,
-    "publishMonth": "2026-03",
-    "subscriptions": 199930,
-    "monthlyTickets": 113020,
-    "region": "黑龙江省",
-    "bookUrl": "https://www.zongheng.com/detail/672340"
-  },
-  {
-    "id": "nv_1teq2xa",
-    "title": "最强狂兵Ⅱ：黑暗荣耀",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 207.0,
-    "status": "连载中",
-    "rating": 9.1,
-    "readingCount": 831800,
-    "publishMonth": "2026-05",
-    "subscriptions": 207180,
-    "monthlyTickets": 128270,
-    "region": "新疆维吾尔自治区",
-    "bookUrl": "https://www.zongheng.com/detail/1366535"
+    "rating": 8.6,
+    "readingCount": 1048720,
+    "publishMonth": "2026-02",
+    "subscriptions": 213750,
+    "monthlyTickets": 128590,
+    "region": "北京市",
+    "bookUrl": "https://www.zongheng.com/detail/1385191",
+    "coverUrl": ""
   },
   {
     "id": "nv_eakovn",
@@ -139,19 +91,60 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 234.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 713200,
+    "readingCount": 800600,
     "publishMonth": "2026-02",
-    "subscriptions": 143830,
-    "monthlyTickets": 96470,
+    "subscriptions": 161460,
+    "monthlyTickets": 108290,
     "region": "湖北省",
-    "bookUrl": "https://www.zongheng.com/detail/1610880"
+    "bookUrl": "https://www.zongheng.com/detail/1610880",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1teq2xa",
+    "title": "最强狂兵Ⅱ：黑暗荣耀",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 207.0,
+    "status": "连载中",
+    "rating": 9.1,
+    "readingCount": 694320,
+    "publishMonth": "2026-05",
+    "subscriptions": 172940,
+    "monthlyTickets": 107070,
+    "region": "新疆维吾尔自治区",
+    "bookUrl": "https://www.zongheng.com/detail/1366535",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1xoqaz4",
+    "title": "剑来",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 237.0,
+    "status": "连载中",
+    "rating": 8.9,
+    "readingCount": 693480,
+    "publishMonth": "2026-03",
+    "subscriptions": 163330,
+    "monthlyTickets": 92330,
+    "region": "黑龙江省",
+    "bookUrl": "https://www.zongheng.com/detail/672340",
+    "coverUrl": ""
   },
   {
     "id": "nv_3cftcm",
@@ -161,19 +154,18 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 185.0,
     "status": "连载中",
     "rating": 9.3,
-    "readingCount": 587560,
+    "readingCount": 550720,
     "publishMonth": "2026-01",
-    "subscriptions": 152950,
-    "monthlyTickets": 96560,
+    "subscriptions": 143360,
+    "monthlyTickets": 90510,
     "region": "江西省",
-    "bookUrl": "https://www.zongheng.com/detail/1268659"
+    "bookUrl": "https://www.zongheng.com/detail/1268659",
+    "coverUrl": ""
   },
   {
     "id": "nv_b6pfaz",
@@ -183,19 +175,18 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 154.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 568680,
+    "readingCount": 513400,
     "publishMonth": "2026-02",
-    "subscriptions": 117130,
-    "monthlyTickets": 76200,
+    "subscriptions": 105740,
+    "monthlyTickets": 68790,
     "region": "山西省",
-    "bookUrl": "https://www.zongheng.com/detail/1410173"
+    "bookUrl": "https://www.zongheng.com/detail/1410173",
+    "coverUrl": ""
   },
   {
     "id": "nv_tzjgtz",
@@ -205,85 +196,18 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 220.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 544080,
+    "readingCount": 431040,
     "publishMonth": "2026-10",
-    "subscriptions": 109730,
-    "monthlyTickets": 67400,
+    "subscriptions": 86930,
+    "monthlyTickets": 53400,
     "region": "广东省",
-    "bookUrl": "https://www.zongheng.com/detail/1412188"
-  },
-  {
-    "id": "nv_bhswn9",
-    "title": "逆天邪神",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 248.0,
-    "status": "连载中",
-    "rating": 9.2,
-    "readingCount": 355800,
-    "publishMonth": "2026-04",
-    "subscriptions": 87100,
-    "monthlyTickets": 52640,
-    "region": "广东省",
-    "bookUrl": "https://www.zongheng.com/detail/408586"
-  },
-  {
-    "id": "nv_hiiajf",
-    "title": "齐天",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 164.0,
-    "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 295490,
-    "publishMonth": "2026-10",
-    "subscriptions": 61490,
-    "monthlyTickets": 35480,
-    "region": "河北省",
-    "bookUrl": "https://www.zongheng.com/detail/1435440"
-  },
-  {
-    "id": "nv_zyoz05",
-    "title": "吞噬九重天",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 174.0,
-    "status": "连载中",
-    "rating": 8.6,
-    "readingCount": 277761,
-    "publishMonth": "2026-12",
-    "subscriptions": 59000,
-    "monthlyTickets": 33360,
-    "region": "福建省",
-    "bookUrl": "https://www.zongheng.com/detail/1269302"
+    "bookUrl": "https://www.zongheng.com/detail/1412188",
+    "coverUrl": ""
   },
   {
     "id": "nv_qpfzwp",
@@ -293,63 +217,60 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 160.0,
     "status": "连载中",
     "rating": 8.8,
-    "readingCount": 232080,
+    "readingCount": 340400,
     "publishMonth": "2026-12",
-    "subscriptions": 55460,
-    "monthlyTickets": 31550,
+    "subscriptions": 81350,
+    "monthlyTickets": 46270,
     "region": "湖北省",
-    "bookUrl": "https://www.zongheng.com/detail/1656311"
+    "bookUrl": "https://www.zongheng.com/detail/1656311",
+    "coverUrl": ""
   },
   {
-    "id": "nv_1gbpi5d",
-    "title": "逆流1983",
+    "id": "nv_bhswn9",
+    "title": "逆天邪神",
     "author": "佚名",
     "platform": "纵横中文网",
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
-    "wordCount": 88.0,
+    "wordCount": 248.0,
     "status": "连载中",
     "rating": 9.2,
-    "readingCount": 140630,
-    "publishMonth": "2026-12",
-    "subscriptions": 32690,
-    "monthlyTickets": 19960,
-    "region": "陕西省",
-    "bookUrl": "https://www.zongheng.com/detail/1637517"
+    "readingCount": 317600,
+    "publishMonth": "2026-04",
+    "subscriptions": 77750,
+    "monthlyTickets": 46980,
+    "region": "广东省",
+    "bookUrl": "https://www.zongheng.com/detail/408586",
+    "coverUrl": ""
   },
   {
-    "id": "nv_1jmcr6r",
-    "title": "民国第一武圣",
+    "id": "nv_hiiajf",
+    "title": "齐天",
     "author": "佚名",
     "platform": "纵横中文网",
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
-    "wordCount": 178.0,
+    "wordCount": 171.0,
     "status": "连载中",
-    "rating": 9.0,
-    "readingCount": 132192,
-    "publishMonth": "2026-06",
-    "subscriptions": 30000,
-    "monthlyTickets": 18120,
-    "region": "安徽省",
-    "bookUrl": "https://www.zongheng.com/detail/1622055"
+    "rating": 8.6,
+    "readingCount": 277360,
+    "publishMonth": "2026-10",
+    "subscriptions": 57720,
+    "monthlyTickets": 33310,
+    "region": "河北省",
+    "bookUrl": "https://www.zongheng.com/detail/1435440",
+    "coverUrl": ""
   },
   {
     "id": "nv_8dsb9e",
@@ -359,85 +280,18 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 209.0,
     "status": "连载中",
     "rating": 9.3,
-    "readingCount": 87080,
+    "readingCount": 133720,
     "publishMonth": "2026-09",
-    "subscriptions": 22890,
-    "monthlyTickets": 13100,
+    "subscriptions": 35150,
+    "monthlyTickets": 20110,
     "region": "福建省",
-    "bookUrl": "https://www.zongheng.com/detail/1648925"
-  },
-  {
-    "id": "nv_qmzgx9",
-    "title": "盗梦千年",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 240.5,
-    "status": "连载中",
-    "rating": 9.2,
-    "readingCount": 84600,
-    "publishMonth": "2026-04",
-    "subscriptions": 20290,
-    "monthlyTickets": 12900,
-    "region": "四川省",
-    "bookUrl": "https://www.zongheng.com/detail/1552353"
-  },
-  {
-    "id": "nv_ep1fev",
-    "title": "人生读档：2001",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 226.0,
-    "status": "连载中",
-    "rating": 9.2,
-    "readingCount": 76920,
-    "publishMonth": "2026-10",
-    "subscriptions": 20160,
-    "monthlyTickets": 12420,
-    "region": "江苏省",
-    "bookUrl": "https://www.zongheng.com/detail/1589055"
-  },
-  {
-    "id": "nv_fehz0a",
-    "title": "你一个兽医，怎么成了绝世医仙？",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 133.0,
-    "status": "连载中",
-    "rating": 9.3,
-    "readingCount": 76640,
-    "publishMonth": "2026-09",
-    "subscriptions": 20340,
-    "monthlyTickets": 11410,
-    "region": "内蒙古自治区",
-    "bookUrl": "https://www.zongheng.com/detail/1648913"
+    "bookUrl": "https://www.zongheng.com/detail/1648925",
+    "coverUrl": ""
   },
   {
     "id": "nv_3u064c",
@@ -447,19 +301,125 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 135.0,
     "status": "连载中",
     "rating": 9.1,
-    "readingCount": 76080,
+    "readingCount": 122880,
     "publishMonth": "2026-07",
-    "subscriptions": 19320,
-    "monthlyTickets": 11620,
+    "subscriptions": 31200,
+    "monthlyTickets": 18770,
     "region": "浙江省",
-    "bookUrl": "https://www.zongheng.com/detail/1651565"
+    "bookUrl": "https://www.zongheng.com/detail/1651565",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_ep1fev",
+    "title": "人生读档：2001",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 226.0,
+    "status": "连载中",
+    "rating": 9.2,
+    "readingCount": 113400,
+    "publishMonth": "2026-10",
+    "subscriptions": 29720,
+    "monthlyTickets": 18320,
+    "region": "江苏省",
+    "bookUrl": "https://www.zongheng.com/detail/1589055",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_civ272",
+    "title": "年代：开局被入赘，我靠空间系统封神！",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "系统"
+    ],
+    "wordCount": 127.0,
+    "status": "连载中",
+    "rating": 9.1,
+    "readingCount": 109080,
+    "publishMonth": "2026-05",
+    "subscriptions": 24790,
+    "monthlyTickets": 15540,
+    "region": "山西省",
+    "bookUrl": "https://www.zongheng.com/detail/1653091",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_p4nthq",
+    "title": "我在神话复苏时代被穿越者曝光了",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻",
+      "穿越"
+    ],
+    "wordCount": 185.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 107200,
+    "publishMonth": "2026-05",
+    "subscriptions": 27360,
+    "monthlyTickets": 16950,
+    "region": "四川省",
+    "bookUrl": "https://www.zongheng.com/detail/1657978",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_o706hd",
+    "title": "网游：十倍力量增幅，你说他是奶妈？",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 158.0,
+    "status": "连载中",
+    "rating": 9.0,
+    "readingCount": 106400,
+    "publishMonth": "2026-12",
+    "subscriptions": 24650,
+    "monthlyTickets": 14580,
+    "region": "香港特别行政区",
+    "bookUrl": "https://www.zongheng.com/detail/1638661",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1azcfcw",
+    "title": "长生猎户，漂亮邻居求肉腥",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 133.0,
+    "status": "连载中",
+    "rating": 8.9,
+    "readingCount": 106240,
+    "publishMonth": "2026-11",
+    "subscriptions": 25760,
+    "monthlyTickets": 14140,
+    "region": "天津市",
+    "bookUrl": "https://www.zongheng.com/detail/1656645",
+    "coverUrl": ""
   },
   {
     "id": "nv_1y07t5n",
@@ -469,107 +429,81 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 240.0,
     "status": "连载中",
     "rating": 9.0,
-    "readingCount": 75880,
+    "readingCount": 104120,
     "publishMonth": "2026-06",
-    "subscriptions": 17940,
-    "monthlyTickets": 10510,
+    "subscriptions": 24610,
+    "monthlyTickets": 14420,
     "region": "甘肃省",
-    "bookUrl": "https://www.zongheng.com/detail/1653180"
+    "bookUrl": "https://www.zongheng.com/detail/1653180",
+    "coverUrl": ""
   },
   {
-    "id": "nv_rj4l2x",
-    "title": "混沌体：我以阴阳证大道",
+    "id": "nv_1pyoexh",
+    "title": "武圣！我的武道没有瓶颈",
     "author": "佚名",
     "platform": "纵横中文网",
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
-    "wordCount": 122.0,
+    "wordCount": 124.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 71000,
-    "publishMonth": "2026-08",
-    "subscriptions": 16150,
-    "monthlyTickets": 8350,
-    "region": "北京市",
-    "bookUrl": "https://www.zongheng.com/detail/1652975"
+    "readingCount": 96080,
+    "publishMonth": "2026-04",
+    "subscriptions": 20820,
+    "monthlyTickets": 11900,
+    "region": "湖南省",
+    "bookUrl": "https://www.zongheng.com/detail/1654332",
+    "coverUrl": ""
   },
   {
-    "id": "nv_1tfgxoo",
-    "title": "女人缘，从鉴宝金瞳开始",
+    "id": "nv_qmzgx9",
+    "title": "盗梦千年",
     "author": "佚名",
     "platform": "纵横中文网",
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
-    "wordCount": 207.0,
-    "status": "连载中",
-    "rating": 9.1,
-    "readingCount": 66480,
-    "publishMonth": "2026-11",
-    "subscriptions": 16080,
-    "monthlyTickets": 9180,
-    "region": "吉林省",
-    "bookUrl": "https://www.zongheng.com/detail/1647481"
-  },
-  {
-    "id": "nv_1b3bcch",
-    "title": "让你做替死鬼，你咋把皇城给抄了？",
-    "author": "佚名",
-    "platform": "纵横中文网",
-    "channel": "男频",
-    "category": "玄幻",
-    "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
-    ],
-    "wordCount": 138.0,
+    "wordCount": 240.0,
     "status": "连载中",
     "rating": 9.2,
-    "readingCount": 65680,
+    "readingCount": 93880,
     "publishMonth": "2026-04",
-    "subscriptions": 16730,
-    "monthlyTickets": 9220,
-    "region": "上海市",
-    "bookUrl": "https://www.zongheng.com/detail/1648914"
+    "subscriptions": 22520,
+    "monthlyTickets": 14310,
+    "region": "四川省",
+    "bookUrl": "https://www.zongheng.com/detail/1552353",
+    "coverUrl": ""
   },
   {
-    "id": "nv_tlcg6o",
-    "title": "1949：我靠装备栏振兴东北",
+    "id": "nv_zyoz05",
+    "title": "吞噬九重天",
     "author": "佚名",
     "platform": "纵横中文网",
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
-    "wordCount": 161.0,
+    "wordCount": 177.5,
     "status": "连载中",
-    "rating": 8.9,
-    "readingCount": 61920,
-    "publishMonth": "2026-11",
-    "subscriptions": 14580,
-    "monthlyTickets": 9190,
-    "region": "山东省",
-    "bookUrl": "https://www.zongheng.com/detail/1656514"
+    "rating": 8.6,
+    "readingCount": 65560,
+    "publishMonth": "2026-12",
+    "subscriptions": 13920,
+    "monthlyTickets": 7870,
+    "region": "福建省",
+    "bookUrl": "https://www.zongheng.com/detail/1269302",
+    "coverUrl": ""
   },
   {
     "id": "nv_1p4qbcr",
@@ -579,18 +513,101 @@
     "channel": "男频",
     "category": "玄幻",
     "tags": [
-      "玄幻",
-      "热门",
-      "榜单缺少作者"
+      "玄幻"
     ],
     "wordCount": 90.0,
     "status": "连载中",
     "rating": 8.6,
-    "readingCount": 41480,
+    "readingCount": 64960,
     "publishMonth": "2026-10",
-    "subscriptions": 8720,
-    "monthlyTickets": 5140,
+    "subscriptions": 13660,
+    "monthlyTickets": 8050,
     "region": "浙江省",
-    "bookUrl": "https://www.zongheng.com/detail/325639"
+    "bookUrl": "https://www.zongheng.com/detail/325639",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1x54a0i",
+    "title": "从军赋",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 239.0,
+    "status": "连载中",
+    "rating": 9.3,
+    "readingCount": 56690,
+    "publishMonth": "2026-01",
+    "subscriptions": 13900,
+    "monthlyTickets": 8440,
+    "region": "江西省",
+    "bookUrl": "https://www.zongheng.com/detail/1406951",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1w5ey14",
+    "title": "横推武道：从武馆开始成人间武圣",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 135.0,
+    "status": "连载中",
+    "rating": 8.7,
+    "readingCount": 28784,
+    "publishMonth": "2026-03",
+    "subscriptions": 6080,
+    "monthlyTickets": 3790,
+    "region": "湖南省",
+    "bookUrl": "https://www.zongheng.com/detail/1628858",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1gbpi5d",
+    "title": "逆流1983",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 88.0,
+    "status": "连载中",
+    "rating": 9.2,
+    "readingCount": 26512,
+    "publishMonth": "2026-12",
+    "subscriptions": 6160,
+    "monthlyTickets": 3760,
+    "region": "陕西省",
+    "bookUrl": "https://www.zongheng.com/detail/1637517",
+    "coverUrl": ""
+  },
+  {
+    "id": "nv_1jmcr6r",
+    "title": "民国第一武圣",
+    "author": "佚名",
+    "platform": "纵横中文网",
+    "channel": "男频",
+    "category": "玄幻",
+    "tags": [
+      "玄幻"
+    ],
+    "wordCount": 178.0,
+    "status": "连载中",
+    "rating": 9.0,
+    "readingCount": 25189,
+    "publishMonth": "2026-06",
+    "subscriptions": 5720,
+    "monthlyTickets": 3450,
+    "region": "安徽省",
+    "bookUrl": "https://www.zongheng.com/detail/1622055",
+    "coverUrl": ""
   }
 ]
