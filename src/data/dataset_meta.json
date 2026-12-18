@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T02:12:12Z",
-  "totalRecords": 1030,
+  "generatedAt": "2026-12-18T01:22:41Z",
+  "totalRecords": 1032,
   "platformCount": 6,
   "sources": [
     {
@@ -31,7 +31,7 @@
       "sourceId": "qimao_ranking",
       "platform": "七猫免费小说",
       "status": "live",
-      "count": 114,
+      "count": 115,
       "file": "qimao_novels.json",
       "note": ""
     },
@@ -39,7 +39,7 @@
       "sourceId": "zongheng_ranking",
       "platform": "纵横中文网",
       "status": "live",
-      "count": 29,
+      "count": 30,
       "file": "zongheng_novels.json",
       "note": ""
     },
@@ -57,8 +57,8 @@
     "起点中文网": 199,
     "晋江文学城": 150,
     "SF轻小说": 138,
-    "七猫免费小说": 114,
-    "纵横中文网": 29
+    "七猫免费小说": 115,
+    "纵横中文网": 30
   },
   "tags": [
     "SF轻小说",
@@ -69,19 +69,19 @@
     "起点中文网"
   ],
   "categories": {
-    "都市脑洞": 249,
-    "轻小说": 190,
-    "古言": 188,
-    "玄幻": 146,
+    "都市脑洞": 250,
+    "轻小说": 191,
+    "古言": 190,
+    "玄幻": 143,
     "其他": 108,
     "历史架空": 60,
+    "悬疑灵异": 32,
     "无限流": 32,
-    "悬疑灵异": 31,
     "末世科幻": 26
   },
   "channels": {
-    "男频": 711,
-    "女频": 319
+    "男频": 714,
+    "女频": 318
   },
   "notes": [],
   "generator": "scripts/build_novels.py"
