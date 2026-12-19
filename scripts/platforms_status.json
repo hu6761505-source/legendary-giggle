@@ -5,23 +5,23 @@
     "count": 150,
     "file": "jjwxc_novels.json",
     "error": null,
-    "fetchedAt": "2026-12-18T01:21:34Z"
+    "fetchedAt": "2026-12-19T01:10:19Z"
   },
   "zongheng": {
     "platform": "纵横中文网",
     "status": "live",
-    "count": 30,
+    "count": 31,
     "file": "zongheng_novels.json",
     "error": null,
-    "fetchedAt": "2026-12-18T01:22:14Z"
+    "fetchedAt": "2026-12-19T01:11:01Z"
   },
   "sfacg": {
     "platform": "SF轻小说",
     "status": "live",
-    "count": 138,
+    "count": 136,
     "file": "sfacg_novels.json",
     "error": null,
-    "fetchedAt": "2026-12-18T01:22:41Z"
+    "fetchedAt": "2026-12-19T01:11:27Z"
   },
   "qimao": {
     "platform": "七猫免费小说",
@@ -29,6 +29,6 @@
     "count": 115,
     "file": "qimao_novels.json",
     "error": null,
-    "fetchedAt": "2026-12-18T01:21:56Z"
+    "fetchedAt": "2026-12-19T01:10:42Z"
   }
 }

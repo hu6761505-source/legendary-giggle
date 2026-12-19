@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T01:22:41Z",
-  "totalRecords": 1032,
+  "generatedAt": "2026-12-19T01:11:27Z",
+  "totalRecords": 1031,
   "platformCount": 6,
   "sources": [
     {
@@ -39,7 +39,7 @@
       "sourceId": "zongheng_ranking",
       "platform": "纵横中文网",
       "status": "live",
-      "count": 30,
+      "count": 31,
       "file": "zongheng_novels.json",
       "note": ""
     },
@@ -47,7 +47,7 @@
       "sourceId": "sfacg_ranking",
       "platform": "SF轻小说",
       "status": "live",
-      "count": 138,
+      "count": 136,
       "file": "sfacg_novels.json",
       "note": ""
     }
@@ -56,9 +56,9 @@
     "番茄": 400,
     "起点中文网": 199,
     "晋江文学城": 150,
-    "SF轻小说": 138,
+    "SF轻小说": 136,
     "七猫免费小说": 115,
-    "纵横中文网": 30
+    "纵横中文网": 31
   },
   "tags": [
     "SF轻小说",
@@ -69,19 +69,19 @@
     "起点中文网"
   ],
   "categories": {
-    "都市脑洞": 250,
-    "轻小说": 191,
-    "古言": 190,
-    "玄幻": 143,
+    "都市脑洞": 244,
+    "轻小说": 190,
+    "古言": 189,
+    "玄幻": 147,
     "其他": 108,
-    "历史架空": 60,
+    "历史架空": 62,
     "悬疑灵异": 32,
     "无限流": 32,
-    "末世科幻": 26
+    "末世科幻": 27
   },
   "channels": {
-    "男频": 714,
-    "女频": 318
+    "男频": 715,
+    "女频": 316
   },
   "notes": [],
   "generator": "scripts/build_novels.py"
