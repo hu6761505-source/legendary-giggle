@@ -101,6 +101,9 @@ function createPlaceholderMovie(stat: { movieId: string; avgRating: number; rati
     realRatingCount: stat.ratingCount,
     realAvgRating: stat.avgRating,
     realRatingSum: stat.sumRating,
+    mrRatingCount: stat.ratingCount,
+    mrAvgRating: stat.avgRating,
+    mrRatingSum: stat.sumRating,
   };
 }
 
@@ -207,6 +210,24 @@ export function runRatingsLogPipeline(
   const top10Stats = keptStats.slice(0, LOG_TOP_N).map((stat, index) => ({ ...stat, rank: index + 1 }));
   const top10 = top10Stats.map((stat) => enrich(stat));
 
+  const thresholds = [1, 10, 100, 1000, 5000].map((minCount) => {
+    const candidates = aggregatedStats
+      .filter((stat) => stat.ratingCount >= minCount)
+      .sort(
+        (a, b) =>
+          b.avgRating - a.avgRating ||
+          b.ratingCount - a.ratingCount ||
+          a.movieId.localeCompare(b.movieId),
+      );
+    return {
+      minCount,
+      label: minCount === 1 ? '不过滤' : `>= ${minCount}`,
+      filteredMovies: aggregatedStats.length - candidates.length,
+      candidateMovies: candidates.length,
+      top10: candidates.slice(0, LOG_TOP_N).map((stat, index) => enrich({ ...stat, rank: index + 1 })),
+    };
+  });
+
   // ---------------- 回填 Movie 维表（供全屏所有图表即时刷新） ----------------
   const movies: Movie[] = aggregatedStats.map((stat) => {
     const base = findBase(stat.movieId);
@@ -215,6 +236,9 @@ export function runRatingsLogPipeline(
       realRatingCount: stat.ratingCount,
       realAvgRating: stat.avgRating,
       realRatingSum: stat.sumRating,
+      mrRatingCount: stat.ratingCount,
+      mrAvgRating: stat.avgRating,
+      mrRatingSum: stat.sumRating,
     };
     if (base) {
       return {
@@ -232,10 +256,14 @@ export function runRatingsLogPipeline(
     generatedAt: new Date().toISOString(),
     title: '电影评分平均分 TOP 10 · 前端等价 MapReduce 计算结果',
     sourceName,
+    totalLogs: parsed.realLogRows,
+    mapPairs: mapOutputPairs,
+    totalMovies: aggregatedStats.length,
     algorithm: {
       minRatingCount: LOG_MIN_RATING_COUNT,
       topN: LOG_TOP_N,
       ratingScale: '1-10',
+      thresholds: [1, 10, 100, 1000, 5000],
       sortRule: 'avg_rating DESC, rating_count DESC, movie_id ASC',
     },
     input: {
@@ -265,8 +293,22 @@ export function runRatingsLogPipeline(
     aggregatedMovies: aggregatedStats.length,
     keptMovies: keptStats.length,
     filteredMoviesUnder10: filteredStats.length,
-    filteredMovies: filteredStats.map((stat) => enrich(stat)),
+    filteredMoviesSampleNote:
+      filteredStats.length <= 30
+        ? undefined
+        : `共剔除 ${filteredStats.length} 部评分人数 < 10 的电影，此处按平均分降序抽样展示前 30 条`,
+    filteredMovies: filteredStats
+      .slice()
+      .sort(
+        (a, b) =>
+          b.avgRating - a.avgRating ||
+          b.ratingCount - a.ratingCount ||
+          a.movieId.localeCompare(b.movieId),
+      )
+      .slice(0, 30)
+      .map((stat) => enrich(stat)),
     top10,
+    thresholds,
     intermediateSamples: {
       input: inputSamples,
       map: mapSamples,
@@ -317,7 +359,10 @@ export function runRatingsLogPipeline(
       top10Matched: top10.filter((item) => catalogByDim.has(item.movieId) || catalogById.has(item.movieId))
         .length,
       moviesJsonPaths: [],
-      backfillFields: ['dimMovieId', 'realRatingCount', 'realAvgRating', 'realRatingSum'],
+      backfillFields: [
+        'dimMovieId', 'realRatingCount', 'realAvgRating', 'realRatingSum',
+        'mrRatingCount', 'mrAvgRating', 'mrRatingSum',
+      ],
     },
     verification: {
       allTop10RatingCountAtLeast10: top10.every((item) => item.ratingCount >= LOG_MIN_RATING_COUNT),

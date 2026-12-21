@@ -1302,19 +1302,32 @@ interface RatingBasis {
   sum: number;
 }
 
-function ratingBasisOf(movie: Movie, hasRealRatings: boolean): RatingBasis | null {
+function ratingBasisOf(movie: Movie, hasMrRatings: boolean, hasRealRatings: boolean): RatingBasis | null {
+  if (hasMrRatings) {
+    const count = Number.isFinite(movie.mrRatingCount) ? (movie.mrRatingCount as number) : 0;
+    if (count > 0) {
+      const sum =
+        typeof movie.mrRatingSum === 'number' && Number.isFinite(movie.mrRatingSum)
+          ? movie.mrRatingSum
+          : (movie.mrAvgRating ?? 0) * count;
+      if (Number.isFinite(sum) && sum > 0) return { avg: sum / count, count, sum };
+    }
+  }
   if (hasRealRatings) {
     const count = Number.isFinite(movie.realRatingCount) ? (movie.realRatingCount as number) : 0;
-    if (count <= 0) return null;
-    const sum =
-      typeof movie.realRatingSum === 'number' && Number.isFinite(movie.realRatingSum)
-        ? movie.realRatingSum
-        : (movie.realAvgRating ?? 0) * count;
-    if (!Number.isFinite(sum) || sum <= 0) return null;
-    return { avg: sum / count, count, sum };
+    if (count > 0) {
+      const sum =
+        typeof movie.realRatingSum === 'number' && Number.isFinite(movie.realRatingSum)
+          ? movie.realRatingSum
+          : (movie.realAvgRating ?? 0) * count;
+      if (Number.isFinite(sum) && sum > 0) return { avg: sum / count, count, sum };
+    }
   }
-  if (!Number.isFinite(movie.reviewCount) || movie.reviewCount <= 0) return null;
-  return { avg: movie.rating, count: movie.reviewCount, sum: movie.rating * movie.reviewCount };
+  if (!hasMrRatings && !hasRealRatings) {
+    if (!Number.isFinite(movie.reviewCount) || movie.reviewCount <= 0) return null;
+    return { avg: movie.rating, count: movie.reviewCount, sum: movie.rating * movie.reviewCount };
+  }
+  return null;
 }
 
 function round2(value: number): number {
@@ -1342,9 +1355,9 @@ interface BoardMember {
 
 /**
  * 5 维度评分均分 TOP N：
- * - 优先使用 MapReduce 回填的真实评分聚合（realAvgRating / realRatingCount / realRatingSum）；
- *   若数据集完全没有真实评分字段（例如普通 CSV 导入），则退回综合评分 rating / 评价人数 reviewCount；
- * - minCount=10 时只保留评分人数 >= 10 的电影，传 null 时不过滤（含 < 10 人冷门片）；
+ * - 优先使用 GroupLens 全量 MapReduce 回填的 mrAvgRating / mrRatingCount / mrRatingSum；
+ *   其次兼容 real* 字段；若数据集完全没有真实评分字段（例如普通 CSV 导入），则退回综合评分；
+ * - minCount 为最低评分人数阈值（1/10/100/1000/5000），传 null 时不过滤；
  * - 导演维度自动过滤作品数 < 2 部的分组，避免单片虚高；
  * - 所有维度按精确到 2 位小数的平均分降序、同分按评分人数降序排列。
  */
@@ -1354,13 +1367,17 @@ export function computeTopBoard(
   minCount: number | null = MIN_REAL_RATING_COUNT,
   limit = 10,
 ): TopBoardItem[] {
-  const hasRealRatings = movies.some(
-    (movie) => typeof movie.realRatingCount === 'number' && movie.realRatingCount > 0,
+  const hasMrRatings = movies.some(
+    (movie) => typeof movie.mrRatingCount === 'number' && movie.mrRatingCount > 0,
   );
+  const hasRealRatings =
+    hasMrRatings ||
+    movies.some((movie) => typeof movie.realRatingCount === 'number' && movie.realRatingCount > 0);
+  const hasLiveRatings = hasMrRatings || hasRealRatings;
 
   const members: BoardMember[] = [];
   for (const movie of movies) {
-    const basis = ratingBasisOf(movie, hasRealRatings);
+    const basis = ratingBasisOf(movie, hasMrRatings, hasRealRatings);
     if (!basis) continue;
     if (minCount !== null && basis.count < minCount) continue;
     members.push({ movie, basis });
@@ -1379,7 +1396,7 @@ export function computeTopBoard(
         totalRating: round2(basis.sum),
         movieCount: 1,
         representative: movie,
-        isRealData: hasRealRatings,
+        isRealData: hasLiveRatings,
       }))
       .sort(
         (a, b) =>
@@ -1442,7 +1459,7 @@ export function computeTopBoard(
       totalRating: round2(totalSum),
       movieCount: bucket.members.length,
       representative,
-      isRealData: hasRealRatings,
+      isRealData: hasLiveRatings,
     });
   }
 

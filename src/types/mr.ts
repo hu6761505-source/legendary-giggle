@@ -5,6 +5,7 @@ export interface MrMovieStat {
   rank?: number | null;
   movieId: string;
   sourceMovieId?: string;
+  mlMovieId?: number | string;
   title: string;
   director?: string;
   platform?: string;
@@ -12,9 +13,19 @@ export interface MrMovieStat {
   category?: string;
   releaseYear?: number | null;
   country?: string;
+  posterUrl?: string;
   avgRating: number;
   ratingCount: number;
   sumRating: number;
+}
+
+/** 某一最低评分人数阈值下的全库过滤 / 候选 / TOP 10 统计。 */
+export interface MrThresholdStat {
+  minCount: number;
+  label?: string;
+  filteredMovies: number;
+  candidateMovies: number;
+  top10: MrMovieStat[];
 }
 
 export interface MrInputSample {
@@ -43,6 +54,7 @@ export interface MrPipelineMeta {
     topN: number;
     ratingScale: string;
     sortRule: string;
+    thresholds?: number[];
   };
   input?: {
     file?: string;
@@ -55,6 +67,10 @@ export interface MrPipelineMeta {
     dateRange?: { min: string; max: string };
     channels?: Record<string, unknown>;
   };
+  dataset?: string;
+  totalLogs?: number;
+  mapPairs?: number;
+  totalMovies?: number;
   realLogRows: number;
   validRows?: number;
   mapOutputPairs: number;
@@ -62,8 +78,24 @@ export interface MrPipelineMeta {
   aggregatedMovies: number;
   keptMovies?: number;
   filteredMoviesUnder10: number;
+  filteredMoviesSampleNote?: string;
   filteredMovies: MrMovieStat[];
   top10: MrMovieStat[];
+  thresholds?: MrThresholdStat[];
+  samplePipeline?: {
+    file?: string;
+    realLogRows?: number;
+    validRows?: number;
+    invalidRows?: number;
+    distinctUsers?: number;
+    distinctMovies?: number;
+    mapOutputPairs?: number;
+    combinedPairs?: number;
+    aggregatedMovies?: number;
+    keptMovies?: number;
+    filteredMoviesUnder10?: number;
+    top10?: MrMovieStat[];
+  };
   intermediateSamples?: {
     input?: MrInputSample[];
     map?: MrMapSample[];

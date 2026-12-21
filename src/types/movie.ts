@@ -72,6 +72,10 @@ export interface Movie {
   realRatingCount?: number;
   realAvgRating?: number | null;
   realRatingSum?: number;
+  /** GroupLens ml-32m 全量真实评分口径（与全网爬虫 reviewCount / rating 分离） */
+  mrRatingCount?: number;
+  mrAvgRating?: number | null;
+  mrRatingSum?: number;
 }
 
 /** 全局核心度量维度：KPI / 柱状图 / 折线图 / 明细表同步切换。 */
@@ -366,4 +370,7 @@ export const MOVIE_FIELD_LABELS: Record<keyof Movie, string> = {
   realRatingCount: '真实评分人数',
   realAvgRating: '真实平均分',
   realRatingSum: '真实评分总分',
+  mrRatingCount: 'MR 全量评分人数',
+  mrAvgRating: 'MR 全量平均分',
+  mrRatingSum: 'MR 全量评分总分',
 };

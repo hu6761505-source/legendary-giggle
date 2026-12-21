@@ -44,12 +44,29 @@ export interface BriefingInput {
 }
 
 export interface PipelineSummary {
+  dataset?: string;
+  totalLogs: number;
+  mapPairs: number;
+  totalMovies: number;
   realLogRows: number;
   mapOutputPairs: number;
   aggregatedMovies: number;
   keptMovies: number;
   filteredMoviesUnder10: number;
   threshold: number;
+  filteredMoviesSampleNote?: string;
+  filteredSampleCount: number;
+  highRatedSampleCount: number;
+  thresholds: Array<{
+    minCount: number;
+    filteredMovies: number;
+    candidateMovies: number;
+    top1: {
+      title: string;
+      avgRating: number;
+      ratingCount: number;
+    } | null;
+  }>;
   filteredHighRated: Array<{
     title: string;
     avgRating: number;
@@ -64,29 +81,81 @@ export interface PipelineSummary {
   }>;
 }
 
-/** 汇总 MapReduce 流水线中与推荐位质量相关的统计信息。 */
+function formatWan(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  if (value >= 10000000) {
+    const text = (value / 10000).toLocaleString('zh-CN', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
+    return `${text} 万`;
+  }
+  return Math.round(value).toLocaleString('zh-CN');
+}
+
+/** 汇总 MapReduce 流水线中与推荐位质量相关的统计信息（含全库千万级日志与多档阈值）。 */
 export function summarizePipeline(meta?: MrPipelineMeta | null): PipelineSummary | null {
   if (!meta) return null;
   const threshold = meta.algorithm?.minRatingCount ?? 10;
+  const totalLogs = meta.totalLogs ?? meta.realLogRows;
+  const mapPairs = meta.mapPairs ?? meta.mapOutputPairs;
+  const totalMovies = meta.totalMovies ?? meta.aggregatedMovies;
   const filtered = [...(meta.filteredMovies ?? [])].sort(
     (a, b) => b.avgRating - a.avgRating || b.ratingCount - a.ratingCount,
   ) as MrMovieStat[];
-  const filteredHighRated = filtered
-    .filter((item) => item.avgRating >= 8)
-    .slice(0, 5)
-    .map((item) => ({
-      title: item.title,
-      avgRating: Math.round(item.avgRating * 100) / 100,
-      ratingCount: item.ratingCount,
-      category: item.category,
-    }));
+  const highRatedFiltered = filtered.filter((item) => item.avgRating >= 8);
+  const filteredHighRated = highRatedFiltered.slice(0, 5).map((item) => ({
+    title: item.title,
+    avgRating: Math.round(item.avgRating * 100) / 100,
+    ratingCount: item.ratingCount,
+    category: item.category,
+  }));
+  const keptMovies = meta.keptMovies ?? Math.max(0, totalMovies - meta.filteredMoviesUnder10);
+  const thresholds = meta.thresholds?.length
+    ? meta.thresholds.map((item) => {
+        const first = item.top10?.[0];
+        return {
+          minCount: item.minCount,
+          filteredMovies: item.filteredMovies,
+          candidateMovies: item.candidateMovies,
+          top1: first
+            ? {
+                title: first.title,
+                avgRating: Math.round(first.avgRating * 100) / 100,
+                ratingCount: first.ratingCount,
+              }
+            : null,
+        };
+      })
+    : [
+        {
+          minCount: threshold,
+          filteredMovies: meta.filteredMoviesUnder10,
+          candidateMovies: keptMovies,
+          top1: meta.top10?.[0]
+            ? {
+                title: meta.top10[0].title,
+                avgRating: Math.round(meta.top10[0].avgRating * 100) / 100,
+                ratingCount: meta.top10[0].ratingCount,
+              }
+            : null,
+        },
+      ];
   return {
+    dataset: meta.dataset,
+    totalLogs,
+    mapPairs,
+    totalMovies,
     realLogRows: meta.realLogRows,
     mapOutputPairs: meta.mapOutputPairs,
     aggregatedMovies: meta.aggregatedMovies,
-    keptMovies: meta.keptMovies ?? Math.max(0, meta.aggregatedMovies - meta.filteredMoviesUnder10),
+    keptMovies,
     filteredMoviesUnder10: meta.filteredMoviesUnder10,
     threshold,
+    filteredMoviesSampleNote: meta.filteredMoviesSampleNote,
+    filteredSampleCount: filtered.length,
+    highRatedSampleCount: highRatedFiltered.length,
+    thresholds,
     filteredHighRated,
     top10Preview: (meta.top10 ?? []).slice(0, 5).map((item, index) => ({
       rank: item.rank ?? index + 1,
@@ -293,9 +362,9 @@ function buildAdvice(insight: MarketInsight): string {
 
 function pipelineImpactText(pipeline: PipelineSummary): string {
   if (pipeline.filteredHighRated.length > 0) {
-    return `过滤机制对推荐位质量：阈值拦截了 ${pipeline.filteredHighRated.length} 部均分 8 分以上但样本不足 ${pipeline.threshold} 人的冷门高分片，避免小样本偶然高分挤占 TOP 10 推荐位，提升榜单统计可信度；同时这些影片仍保留在事实表中，可放到「不过滤」视图或长尾专题中做冷启动验证，避免优质小众内容被彻底埋没。`;
+    return `过滤机制对推荐位质量：全库共有 ${pipeline.filteredMoviesUnder10.toLocaleString('zh-CN')} 部影片因样本不足 ${pipeline.threshold} 人被剔除（当前抽样展示的 ${pipeline.filteredSampleCount} 部中有 ${pipeline.highRatedSampleCount} 部均分 8 分以上的高分冷门片），阈值有效避免了小样本偶然高分挤占 TOP 10 推荐位；同时这些影片仍保留在事实表与「不过滤」视图中，可做长尾冷启动验证，避免优质小众内容被彻底埋没。`;
   }
-  return `过滤机制对推荐位质量：本次被剔除影片中没有均分 8 分以上的小样本冷门片，过滤主要清理低样本噪音，对头部推荐位排序影响有限，TOP 10 结构保持稳定。`;
+  return `过滤机制对推荐位质量：本次被剔除影片中没有均分 8 分以上小样本冷门片，过滤主要清理低样本噪音，对头部推荐位排序影响有限，TOP 10 结构保持稳定。`;
 }
 
 function buildPipeline(meta?: MrPipelineMeta | null): string {
@@ -319,10 +388,21 @@ function buildPipeline(meta?: MrPipelineMeta | null): string {
           .map((item) => `《${item.title}》${item.avgRating.toFixed(2)} 分 / ${item.ratingCount} 人`)
           .join('、')}。`
       : '';
+  const thresholdRows = pipeline.thresholds
+    .map(
+      (item) =>
+        `${item.minCount === 1 ? '不过滤' : `>= ${item.minCount.toLocaleString('zh-CN')} 人`}：剔除 ${item.filteredMovies.toLocaleString('zh-CN')} 部 / 有效候选 ${item.candidateMovies.toLocaleString('zh-CN')} 部${
+          item.top1
+            ? `，TOP 1《${item.top1.title}》${item.top1.avgRating.toFixed(2)} 分（${item.top1.ratingCount.toLocaleString('zh-CN')} 人评分）`
+            : ''
+        }`,
+    )
+    .join('；');
   return bullet([
-    `真实评分日志规模 **${pipeline.realLogRows}** 行，Map 阶段输出 **${pipeline.mapOutputPairs}** 个 (movie_id → rating, 1) 键值对，Reduce 聚合 **${pipeline.aggregatedMovies}** 部影片。`,
-    `HAVING COUNT(*) >= ${pipeline.threshold} / Filter 算子过滤剔除 **${pipeline.filteredMoviesUnder10}** 部评分人数不足 ${pipeline.threshold} 人的冷门片，保留 **${pipeline.keptMovies}** 部影片参与 TOP 10 排名。`,
-    `被过滤冷门高分片：${cold}。${top}`,
+    `${pipeline.dataset ? `数据源 **${pipeline.dataset}**，` : ''}全量真实评分日志 **${pipeline.totalLogs.toLocaleString('zh-CN')}** 行（约 ${formatWan(pipeline.totalLogs)} 条），Map 阶段输出 **${pipeline.mapPairs.toLocaleString('zh-CN')}** 个 (movie_id → rating, 1) 键值对，Reduce 聚合 **${pipeline.totalMovies.toLocaleString('zh-CN')}** 部影片（未按维表提前截断，内存流式单遍聚合）。`,
+    `HAVING COUNT(*) >= ${pipeline.threshold} / Filter 算子过滤剔除 **${pipeline.filteredMoviesUnder10.toLocaleString('zh-CN')}** 部评分人数不足 ${pipeline.threshold} 人的冷门片，保留 **${pipeline.keptMovies.toLocaleString('zh-CN')}** 部影片参与 TOP 10 排名。`,
+    `多档阈值业务规律：${thresholdRows}。`,
+    `被过滤冷门高分片（${pipeline.filteredMoviesSampleNote ?? `抽样展示前 ${pipeline.filteredSampleCount} 部`}）：${cold}。${top}`,
     pipelineImpactText(pipeline),
   ]);
 }
@@ -399,9 +479,17 @@ export function answerLocalQuestion(question: string, input: BriefingInput): str
             )
             .join('；')
         : '没有被剔除的 8 分以上冷门片';
+    const thresholdBrief = pipeline.thresholds
+      .map(
+        (item) =>
+          `${item.minCount === 1 ? '不过滤' : `>= ${item.minCount}`}：剔除 ${item.filteredMovies.toLocaleString('zh-CN')} 部 / 候选 ${item.candidateMovies.toLocaleString('zh-CN')} 部${
+            item.top1 ? `（TOP 1《${item.top1.title}》${item.top1.avgRating.toFixed(2)} 分 / ${item.top1.ratingCount.toLocaleString('zh-CN')} 人）` : ''
+          }`,
+      )
+      .join('；');
     return [
-      `**日志与聚合规模**：真实评分日志 ${pipeline.realLogRows} 行 → Map 输出 ${pipeline.mapOutputPairs} 个键值对 → Reduce 聚合 ${pipeline.aggregatedMovies} 部影片。`,
-      `**过滤机制**：按「评分人数 ≥ ${pipeline.threshold}」过滤剔除 ${pipeline.filteredMoviesUnder10} 部，保留 ${pipeline.keptMovies} 部进入 TOP 10；被剔除的冷门高分片包括：${cold}。`,
+      `**日志与聚合规模**：${pipeline.dataset ? `${pipeline.dataset} 全量真实评分日志 ` : '真实评分日志 '}${pipeline.totalLogs.toLocaleString('zh-CN')} 行（约 ${formatWan(pipeline.totalLogs)} 条）→ Map 输出 ${pipeline.mapPairs.toLocaleString('zh-CN')} 个键值对 → Reduce 聚合 ${pipeline.totalMovies.toLocaleString('zh-CN')} 部影片。`,
+      `**过滤机制**：按「评分人数 ≥ ${pipeline.threshold}」过滤剔除 ${pipeline.filteredMoviesUnder10.toLocaleString('zh-CN')} 部，保留 ${pipeline.keptMovies.toLocaleString('zh-CN')} 部进入 TOP 10；多档阈值表现：${thresholdBrief}。被剔除的冷门高分片（抽样）包括：${cold}。`,
       `**对推荐位质量的影响**：${pipelineImpactText(pipeline).replace('过滤机制对推荐位质量：', '')}`,
     ].join('\n\n');
   }
@@ -710,7 +798,7 @@ export function buildMessages(input: BriefingInput, question?: string): ChatMess
     role: 'user',
     content: question
       ? `数据摘要（JSON）：\n${context}\n\n请回答：${question}`
-      : `数据摘要（JSON）：\n${context}\n\n请输出一份电影口碑趋势简报，包含五个板块：① 市场格局与集中度 ② 蓝海与高热度密度黑马识别（结合 efficiencyTop3 与 snapshot 异动摘要） ③ 片长与上映规律 ④ 类型选题与高热标签组合建议 ⑤ 大数据过滤机制与推荐位质量（结合 mrPipeline 的日志规模、< 10 过滤剔除数与被过滤冷门高分片，分析过滤机制对推荐位质量的影响）。`,
+      : `数据摘要（JSON）：\n${context}\n\n请输出一份电影口碑趋势简报，包含五个板块：① 市场格局与集中度 ② 蓝海与高热度密度黑马识别（结合 efficiencyTop3 与 snapshot 异动摘要） ③ 片长与上映规律 ④ 类型选题与高热标签组合建议 ⑤ 大数据过滤机制与推荐位质量（结合 mrPipeline 的全库千万级日志总量 totalLogs、聚合影片数 totalMovies、多档阈值 thresholds 与 < 10 过滤剔除数，对比低阈值长尾小众片与高阈值经典神作回归的规律，分析过滤机制对推荐位质量的影响）。`,
   };
   return [system, user];
 }

@@ -61,7 +61,21 @@ const STATUS_FILTERED = '剔除 <10';
 
 function formatNumber(value: number | undefined | null): string {
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
-  return value.toLocaleString('zh-CN');
+  return Math.round(value).toLocaleString('zh-CN');
+}
+
+/** 千万级/万级紧凑展示：32,000,204 → 3,200.0万；84,432 → 84,432。 */
+function formatCompactNumber(value: number | undefined | null): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  if (value >= 10000000) {
+    const wan = value / 10000;
+    const text = wan.toLocaleString('zh-CN', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
+    return `${text}万`;
+  }
+  return Math.round(value).toLocaleString('zh-CN');
 }
 
 function sourceLabel(meta: MrPipelineMeta): string {
@@ -130,17 +144,46 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
   const combinerSamples = meta?.intermediateSamples?.combiner ?? [];
   const reduceSamples = meta?.intermediateSamples?.reduce ?? [];
 
+  const totalLogs = meta?.totalLogs ?? meta?.realLogRows;
+  const mapPairs = meta?.mapPairs ?? meta?.mapOutputPairs;
+  const totalMovies = meta?.totalMovies ?? meta?.aggregatedMovies;
   const metrics = meta
     ? [
-        { label: '真实评分日志总量', value: formatNumber(meta.realLogRows), tone: 'text-ink-900' },
-        { label: 'Map (评分,1) 键值对', value: formatNumber(meta.mapOutputPairs), tone: 'text-ink-900' },
-        { label: 'Reduce 聚合影片数', value: formatNumber(meta.aggregatedMovies), tone: 'text-ink-900' },
+        {
+          label: '真实评分日志总量',
+          value: formatCompactNumber(totalLogs),
+          unit: '条',
+          exactTitle: `${formatNumber(totalLogs)} 条${meta.dataset ? ` · 数据源 ${meta.dataset}` : ''}`,
+          tone: 'text-ink-900',
+        },
+        {
+          label: 'Map (评分,1) 键值对',
+          value: formatCompactNumber(mapPairs),
+          unit: '对',
+          exactTitle: `${formatNumber(mapPairs)} 个键值对`,
+          tone: 'text-ink-900',
+        },
+        {
+          label: 'Reduce 聚合影片数',
+          value: formatCompactNumber(totalMovies),
+          unit: '部',
+          exactTitle: `${formatNumber(totalMovies)} 部影片`,
+          tone: 'text-ink-900',
+        },
         {
           label: '过滤人数 < 10 剔除数',
-          value: formatNumber(meta.filteredMoviesUnder10),
+          value: formatCompactNumber(meta.filteredMoviesUnder10),
+          unit: '部',
+          exactTitle: `${formatNumber(meta.filteredMoviesUnder10)} 部影片因评分人数 < 10 被剔除`,
           tone: 'text-coral-500',
         },
-        { label: '「高分佳作」TOP 10', value: `TOP ${meta.top10?.length ?? 0}`, tone: 'text-coral-500' },
+        {
+          label: '「高分佳作」TOP 10',
+          value: `TOP ${meta.top10?.length ?? 0}`,
+          unit: '',
+          exactTitle: '评分人数 >= 10 的高分佳作 TOP 10',
+          tone: 'text-coral-500',
+        },
       ]
     : [];
 
@@ -186,9 +229,15 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
             metrics.map((metric, index) => (
               <span key={metric.label} className="flex shrink-0 items-center gap-2">
                 {index > 0 ? <ArrowRight size={11} className="text-slate-300" /> : null}
-                <span className="flex items-baseline gap-1.5 whitespace-nowrap rounded-lg bg-slate-50 px-2 py-1">
+                <span
+                  className="flex items-baseline gap-1.5 whitespace-nowrap rounded-lg bg-slate-50 px-2 py-1"
+                  title={metric.exactTitle}
+                >
                   <span className="text-[10px] text-ink-500">{metric.label}</span>
                   <b className={`text-[13px] font-bold tabular-nums ${metric.tone}`}>{metric.value}</b>
+                  {metric.unit ? (
+                    <span className="text-[10px] text-ink-500">{metric.unit}</span>
+                  ) : null}
                 </span>
               </span>
             ))
@@ -345,7 +394,9 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                                   </span>
                                   <span className="flex shrink-0 items-center gap-1.5 font-mono">
                                     <span>{sample.avgRating.toFixed(2)} 分</span>
-                                    <span className="text-ink-500">{sample.ratingCount} 人</span>
+                                    <span className="text-ink-500" title={`${formatNumber(sample.ratingCount)} 人`}>
+                                      {formatNumber(sample.ratingCount)} 人
+                                    </span>
                                     <span
                                       className={`rounded px-1 font-sans text-[9px] font-medium ${
                                         kept
@@ -366,9 +417,15 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                       </div>
                     </div>
                     <p className="text-[10px] leading-4 text-ink-300">
-                      数据生成于 {meta.generatedAt} · 真实日志 {formatNumber(meta.realLogRows)} 行 · Map 输出{' '}
-                      {formatNumber(meta.mapOutputPairs)} 对 · Reduce 聚合 {formatNumber(meta.aggregatedMovies)} 部 ·
-                      过滤后保留 {formatNumber(meta.keptMovies ?? meta.aggregatedMovies - meta.filteredMoviesUnder10)} 部
+                      数据生成于 {meta.generatedAt}
+                      {meta.dataset ? ` · 数据源 ${meta.dataset}` : ''} · 真实日志{' '}
+                      <span title={`${formatNumber(totalLogs)} 条`}>{formatCompactNumber(totalLogs)} 条</span> · Map 输出{' '}
+                      <span title={`${formatNumber(mapPairs)} 对`}>{formatCompactNumber(mapPairs)} 对</span> · Reduce 聚合{' '}
+                      <span title={`${formatNumber(totalMovies)} 部`}>{formatCompactNumber(totalMovies)} 部</span> ·
+                      过滤后保留{' '}
+                      <span title={`${formatNumber(meta.keptMovies ?? meta.aggregatedMovies - meta.filteredMoviesUnder10)} 部`}>
+                        {formatNumber(meta.keptMovies ?? meta.aggregatedMovies - meta.filteredMoviesUnder10)} 部
+                      </span>
                     </p>
                   </div>
                 ) : null}
@@ -376,8 +433,14 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                 {tab === 'filtered' ? (
                   <div className="mt-3">
                     <p className="text-[11px] leading-5 text-ink-500">
-                      共 <b className="text-coral-500">{meta.filteredMoviesUnder10}</b> 部电影因真实评分人数不足{' '}
-                      <b>{threshold}</b> 人被 HAVING / Filter 算子剔除；以下按平均分降序展示，可直观看到若不设门槛会冲击榜单的高分冷门片。
+                      共{' '}
+                      <b className="tabular-nums text-coral-500" title={`${formatNumber(meta.filteredMoviesUnder10)} 部`}>
+                        {formatNumber(meta.filteredMoviesUnder10)}
+                      </b>{' '}
+                      部电影因真实评分人数不足 <b>{threshold}</b> 人被 HAVING / Filter 算子剔除；
+                      {meta.filteredMoviesSampleNote
+                        ? `此处抽样展示高分冷门前 ${filteredSorted.length} 部（${meta.filteredMoviesSampleNote}）。`
+                        : '以下按平均分降序展示，可直观看到若不设门槛会冲击榜单的高分冷门片。'}
                     </p>
                     {filteredSorted.length === 0 ? (
                       <p className="py-5 text-center text-xs text-ink-500">没有被过滤的低样本电影</p>
@@ -405,7 +468,12 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                               <p className="text-[13px] font-bold tabular-nums text-ink-900">
                                 {item.avgRating.toFixed(2)}
                               </p>
-                              <p className="text-[10px] text-coral-500">{item.ratingCount} 人评分</p>
+                              <p
+                                className="text-[10px] text-coral-500"
+                                title={`${formatNumber(item.ratingCount)} 人评分`}
+                              >
+                                {formatNumber(item.ratingCount)} 人评分
+                              </p>
                             </div>
                           </div>
                         ))}

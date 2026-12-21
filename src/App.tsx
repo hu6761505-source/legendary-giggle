@@ -34,7 +34,6 @@ import {
   filterMovies,
   formatBeijingFull,
   formatBeijingShort,
-  MIN_REAL_RATING_COUNT,
   TOP_BOARD_DIMENSIONS,
 } from './utils/analytics';
 import type { ShareDimension, TopBoardDimension, TopBoardItem } from './utils/analytics';
@@ -47,6 +46,7 @@ import { Header } from './components/layout/Header';
 import { FilterBar } from './components/layout/FilterBar';
 import { KpiCards } from './components/dashboard/KpiCards';
 import { TopRatingBoard } from './components/dashboard/TopRatingBoard';
+import type { TopPool } from './components/dashboard/TopRatingBoard';
 import { MrPipelinePanel } from './components/dashboard/MrPipelinePanel';
 import { SnapshotDiffPanel } from './components/dashboard/SnapshotDiffPanel';
 import { MovieDetailModal } from './components/dashboard/NovelDetailModal';
@@ -75,7 +75,8 @@ export default function App() {
   const [compareOpen, setCompareOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [topDimension, setTopDimension] = useState<TopBoardDimension>('movie');
-  const [topMinCountFilter, setTopMinCountFilter] = useState(true);
+  const [topThreshold, setTopThreshold] = useState(10);
+  const [topPool, setTopPool] = useState<TopPool>('classic');
   const [mrOverrideMeta, setMrOverrideMeta] = useState<MrPipelineMeta | null>(null);
   const [publicMrMeta, setPublicMrMeta] = useState<MrPipelineMeta | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -113,7 +114,8 @@ export default function App() {
       setCompareOpen(false);
       setMrOverrideMeta(null);
       setTopDimension('movie');
-      setTopMinCountFilter(true);
+      setTopThreshold(10);
+      setTopPool('classic');
 
       if (loaded.sourceMode === 'local-fallback') {
         pushToast(
@@ -175,20 +177,97 @@ export default function App() {
     [movies, filters, inMonthRange],
   );
 
+  const pipelineMeta = mrOverrideMeta ?? publicMrMeta;
   const kpis = useMemo(() => computeKpis(filtered, movies), [filtered, movies]);
-  const topBoardItems = useMemo(
-    () =>
-      computeTopBoard(
-        filtered,
-        topDimension,
-        topMinCountFilter ? MIN_REAL_RATING_COUNT : null,
-        10,
-      ),
-    [filtered, topDimension, topMinCountFilter],
+  const classicBoardItems = useMemo(
+    () => computeTopBoard(filtered, topDimension, topThreshold, 10),
+    [filtered, topDimension, topThreshold],
   );
+  const thresholdInfo = useMemo(
+    () => pipelineMeta?.thresholds?.find((item) => item.minCount === topThreshold) ?? null,
+    [pipelineMeta, topThreshold],
+  );
+  const fullPoolTotal = pipelineMeta?.totalMovies ?? pipelineMeta?.aggregatedMovies ?? 0;
+  const fullPoolAvailable = Boolean(pipelineMeta?.thresholds?.length && fullPoolTotal > 0);
+  const fullPoolItems = useMemo<TopBoardItem[]>(() => {
+    if (topPool !== 'full') return [];
+    const stats = thresholdInfo?.top10 ?? [];
+    return stats.map((stat, index) => {
+      const base =
+        movies.find((movie) => movie.dimMovieId === stat.movieId) ??
+        (stat.sourceMovieId ? movies.find((movie) => movie.id === stat.sourceMovieId) : undefined);
+      const avgRounded = Math.round(stat.avgRating * 100) / 100;
+      const representative: Movie = base
+        ? {
+            ...base,
+            posterUrl: base.posterUrl ?? stat.posterUrl,
+            mrRatingCount: stat.ratingCount,
+            mrAvgRating: stat.avgRating,
+            mrRatingSum: stat.sumRating,
+          }
+        : {
+            id: `full_${stat.movieId}`,
+            title: stat.title,
+            director: stat.director || '—',
+            platform: 'TMDb' as Movie['platform'],
+            regionGroup: '其他地区' as Movie['regionGroup'],
+            category: '其他' as Movie['category'],
+            tags: ['全库日志池'],
+            duration: 100,
+            status: '经典佳作' as Movie['status'],
+            rating: Math.round(avgRounded * 10) / 10,
+            reviewCount: stat.ratingCount,
+            releaseMonth: stat.releaseYear ? `${stat.releaseYear}-01` : '2020-01',
+            releaseYear: stat.releaseYear || 2020,
+            wishCount: 0,
+            boxOffice: 0,
+            country: stat.country || '其他',
+            movieUrl: '',
+            posterUrl: stat.posterUrl || undefined,
+            dimMovieId: stat.movieId,
+            mrRatingCount: stat.ratingCount,
+            mrAvgRating: stat.avgRating,
+            mrRatingSum: stat.sumRating,
+          };
+      const year = stat.releaseYear ?? representative.releaseYear;
+      const metaParts = [stat.director, year ? String(year) : '', stat.category]
+        .filter((part) => Boolean(part))
+        .slice(0, 3);
+      return {
+        rank: index + 1,
+        dimension: 'movie',
+        key: representative.id,
+        label: stat.title,
+        sublabel: `${metaParts.length > 0 ? `${metaParts.join(' · ')} · ` : ''}全库日志池`,
+        avgRating: avgRounded,
+        ratingCount: stat.ratingCount,
+        totalRating: Math.round(stat.sumRating * 100) / 100,
+        movieCount: 1,
+        representative,
+        isRealData: true,
+      };
+    });
+  }, [topPool, thresholdInfo, movies]);
+  const topBoardItems = topPool === 'full' ? fullPoolItems : classicBoardItems;
+  const classicPoolStats = useMemo(() => {
+    let matched = 0;
+    let excluded = 0;
+    for (const movie of movies) {
+      const count = movie.mrRatingCount ?? movie.realRatingCount ?? 0;
+      if (count > 0) {
+        matched += 1;
+        if (count < topThreshold) excluded += 1;
+      }
+    }
+    return { matched, excluded };
+  }, [movies, topThreshold]);
   const isTopRealData = useMemo(
-    () => filtered.some((movie) => (movie.realRatingCount ?? 0) > 0),
-    [filtered],
+    () =>
+      topPool === 'full' ||
+      filtered.some(
+        (movie) => (movie.mrRatingCount ?? movie.realRatingCount ?? 0) > 0,
+      ),
+    [filtered, topPool],
   );
   const categoryStats = useMemo(() => computeCategoryStats(filtered), [filtered]);
   const scatterData = useMemo(() => computeScatterData(filtered), [filtered]);
@@ -343,11 +422,18 @@ export default function App() {
     setPublicMrMeta(meta);
   }, []);
 
+  const handleTopPoolChange = useCallback((next: TopPool) => {
+    setTopPool(next);
+    if (next === 'full') setTopDimension('movie');
+  }, []);
+
   /** 导出当前筛选范围的轻量 Markdown 分析报告（顶栏「导出报告」）。 */
   const handleExportReport = useCallback(() => {
     const meta = mrOverrideMeta ?? publicMrMeta;
     const dimensionLabel =
-      TOP_BOARD_DIMENSIONS.find((item) => item.key === topDimension)?.label ?? '单片 TOP 10';
+      topPool === 'full'
+        ? `全库真实日志池 · 单片 TOP 10（最低评分人数 ${topThreshold === 1 ? '不过滤' : `>= ${topThreshold}`}）`
+        : `${TOP_BOARD_DIMENSIONS.find((item) => item.key === topDimension)?.label ?? '单片 TOP 10'}（最低评分人数 ${topThreshold === 1 ? '不过滤' : `>= ${topThreshold}`}）`;
     const nowIso = new Date().toISOString();
     const dateStamp = formatBeijingFull(nowIso).slice(0, 10);
     const activeFilters = (Object.keys(filters) as Array<keyof FilterState>)
@@ -377,11 +463,23 @@ export default function App() {
         '',
         '## MapReduce / Hive 计算流水线摘要',
         '',
-        `- 真实评分日志：${meta.realLogRows} 行 · Map 输出键值对：${meta.mapOutputPairs} 对`,
-        `- Reduce 聚合影片：${meta.aggregatedMovies} 部 · 过滤人数 < 10 剔除：${meta.filteredMoviesUnder10} 部`,
+        `- 数据源：${meta.dataset ?? 'GroupLens 真实评分日志'} · 全库真实评分日志：${(meta.totalLogs ?? meta.realLogRows).toLocaleString('zh-CN')} 行 · Map 输出键值对：${(meta.mapPairs ?? meta.mapOutputPairs).toLocaleString('zh-CN')} 对`,
+        `- Reduce 聚合影片：${(meta.totalMovies ?? meta.aggregatedMovies).toLocaleString('zh-CN')} 部 · 过滤人数 < 10 剔除：${meta.filteredMoviesUnder10.toLocaleString('zh-CN')} 部`,
+      );
+      if (meta.thresholds && meta.thresholds.length > 0) {
+        lines.push(
+          `- 多档阈值：${meta.thresholds
+            .map(
+              (item) =>
+                `${item.minCount === 1 ? '不过滤' : `>= ${item.minCount}`} 剔除 ${item.filteredMovies.toLocaleString('zh-CN')} 部 / 候选 ${item.candidateMovies.toLocaleString('zh-CN')} 部`,
+            )
+            .join('；')}`,
+        );
+      }
+      lines.push(
         `- 「高分佳作」TOP 10：${meta.top10
           .slice(0, 10)
-          .map((item) => `${item.title} ${item.avgRating.toFixed(2)} 分/${item.ratingCount} 人`)
+          .map((item) => `${item.title} ${item.avgRating.toFixed(2)} 分/${item.ratingCount.toLocaleString('zh-CN')} 人`)
           .join('；')}`,
       );
     }
@@ -400,6 +498,8 @@ export default function App() {
     pushToast,
     topBoardItems,
     topDimension,
+    topPool,
+    topThreshold,
   ]);
 
   const handleRefresh = useCallback(async () => {
@@ -486,7 +586,8 @@ export default function App() {
           setCompareMovies([]);
           setCompareOpen(false);
           setTopDimension('movie');
-          setTopMinCountFilter(true);
+          setTopThreshold(10);
+          setTopPool('classic');
           const topTitle = pipeline.meta.top10[0]?.title ?? '—';
           pushToast(
             'success',
@@ -515,7 +616,8 @@ export default function App() {
         setCompareMovies([]);
         setCompareOpen(false);
         setTopDimension('movie');
-        setTopMinCountFilter(true);
+        setTopThreshold(10);
+        setTopPool('classic');
         pushToast(
           'success',
           `已导入 ${result.imported} 部影片`,
@@ -629,8 +731,16 @@ export default function App() {
             total={filtered.length}
             dimension={topDimension}
             onDimensionChange={setTopDimension}
-            minCountFilter={topMinCountFilter}
-            onMinCountFilterChange={setTopMinCountFilter}
+            threshold={topThreshold}
+            onThresholdChange={setTopThreshold}
+            pool={topPool}
+            onPoolChange={handleTopPoolChange}
+            fullPoolAvailable={fullPoolAvailable}
+            fullPoolTotal={fullPoolTotal}
+            thresholdFilteredCount={thresholdInfo?.filteredMovies ?? classicPoolStats.excluded}
+            thresholdCandidateCount={thresholdInfo?.candidateMovies ?? null}
+            classicExcludedCount={classicPoolStats.excluded}
+            classicMatchedCount={classicPoolStats.matched}
             activeKey={activeTopKey}
             onSelectItem={handleTopBoardSelect}
             isRealData={isTopRealData}

@@ -391,6 +391,9 @@ function coerceMovie(raw: Record<string, unknown>): CoerceOutcome {
       realRatingCount: toNumber(raw.realRatingCount) ?? undefined,
       realAvgRating: toNumber(raw.realAvgRating) ?? undefined,
       realRatingSum: toNumber(raw.realRatingSum) ?? undefined,
+      mrRatingCount: toNumber(raw.mrRatingCount) ?? undefined,
+      mrAvgRating: toNumber(raw.mrAvgRating) ?? undefined,
+      mrRatingSum: toNumber(raw.mrRatingSum) ?? undefined,
     },
   };
 }

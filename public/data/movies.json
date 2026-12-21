@@ -22,9 +22,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjMzZjcwNzItNTYwZC00NzAxLWE3MmMtYmU3ZjdkMWMxNDMwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M001",
-  "realRatingCount": 104,
-  "realAvgRating": 9.3365,
-  "realRatingSum": 971
+  "realRatingCount": 3887,
+  "realAvgRating": 7.8089,
+  "realRatingSum": 30353,
+  "mrRatingCount": 3887,
+  "mrAvgRating": 7.8089,
+  "mrRatingSum": 30353
  },
  {
   "id": "mv_18qs876",
@@ -49,9 +52,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjZlNzNmMTktNzQzZC00YWI2LTkyMmYtMGYwZjhjNzA0MDU0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M002",
-  "realRatingCount": 3,
-  "realAvgRating": 8.0,
-  "realRatingSum": 24
+  "realRatingCount": 1497,
+  "realAvgRating": 8.169,
+  "realRatingSum": 12229,
+  "mrRatingCount": 1497,
+  "mrAvgRating": 8.169,
+  "mrRatingSum": 12229
  },
  {
   "id": "mv_14rg2jd",
@@ -76,9 +82,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWMzYzE5YjktYjBlYS00NGExLThkZDItMmNjOTg5YTM1NzFhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M003",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 16,
+  "realAvgRating": 7.25,
+  "realRatingSum": 116,
+  "mrRatingCount": 16,
+  "mrAvgRating": 7.25,
+  "mrRatingSum": 116
  },
  {
   "id": "mv_e7nn18",
@@ -103,9 +112,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWZjNDdiOWUtZDI0Ni00YmY1LTk4MmYtM2Y0YTY3ZTc3OWFiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M004",
-  "realRatingCount": 9,
-  "realAvgRating": 8.6667,
-  "realRatingSum": 78
+  "realRatingCount": 3041,
+  "realAvgRating": 7.9138,
+  "realRatingSum": 24066,
+  "mrRatingCount": 3041,
+  "mrAvgRating": 7.9138,
+  "mrRatingSum": 24066
  },
  {
   "id": "mv_wkabrc",
@@ -130,9 +142,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjI2NDQ5Mzg0NF5BMl5BanBnXkFtZTgwMDM3NjI2MDE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M005",
-  "realRatingCount": 1,
-  "realAvgRating": 6.0,
-  "realRatingSum": 6
+  "realRatingCount": 85,
+  "realAvgRating": 6.9647,
+  "realRatingSum": 592,
+  "mrRatingCount": 85,
+  "mrAvgRating": 6.9647,
+  "mrRatingSum": 592
  },
  {
   "id": "mv_vwfk4n",
@@ -157,9 +172,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGE4MWRhNmEtMDAyYS00MjcyLTkyMDQtY2VlYzY1ZDcwY2VmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M006",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 20,
+  "realAvgRating": 7.8,
+  "realRatingSum": 156,
+  "mrRatingCount": 20,
+  "mrAvgRating": 7.8,
+  "mrRatingSum": 156
  },
  {
   "id": "mv_imn4sw",
@@ -184,9 +202,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmFkYTJhOTgtNjRiNC00MmZlLWE2MDAtZjc5ZGU5YjBmYmQxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M007",
-  "realRatingCount": 1,
-  "realAvgRating": 8.0,
-  "realRatingSum": 8
+  "realRatingCount": 96,
+  "realAvgRating": 6.2188,
+  "realRatingSum": 597,
+  "mrRatingCount": 96,
+  "mrAvgRating": 6.2188,
+  "mrRatingSum": 597
  },
  {
   "id": "mv_lg9ir6",
@@ -211,9 +232,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BM2RkYTg4YWQtNmE3Ny00MmE3LWJkNzQtZTFhNWNjOGM3OTZlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M008",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 278,
+  "realAvgRating": 5.8309,
+  "realRatingSum": 1621,
+  "mrRatingCount": 278,
+  "mrAvgRating": 5.8309,
+  "mrRatingSum": 1621
  },
  {
   "id": "mv_1w1oyzb",
@@ -238,9 +262,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzg5MTNkZGUtNGViNS00NzFlLTg1NDYtN2Y2NzY3NWNmNzg2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M009",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 18,
+  "realAvgRating": 5.7222,
+  "realRatingSum": 103,
+  "mrRatingCount": 18,
+  "mrAvgRating": 5.7222,
+  "mrRatingSum": 103
  },
  {
   "id": "mv_wc2pzt",
@@ -267,7 +294,10 @@
   "dimMovieId": "M010",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1hxnbcr",
@@ -292,9 +322,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTNmNWFjZmItMDNkNy00MmFiLTk4ZjktMjUzY2RiZTgxMzJkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M011",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 36,
+  "realAvgRating": 6.7222,
+  "realRatingSum": 242,
+  "mrRatingCount": 36,
+  "mrAvgRating": 6.7222,
+  "mrRatingSum": 242
  },
  {
   "id": "mv_rqcmnr",
@@ -319,9 +352,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTY0NjU4NjE4Nl5BMl5BanBnXkFtZTgwNjk0ODY5MjI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M012",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 23,
+  "realAvgRating": 5.4348,
+  "realRatingSum": 125,
+  "mrRatingCount": 23,
+  "mrAvgRating": 5.4348,
+  "mrRatingSum": 125
  },
  {
   "id": "mv_p1psuc",
@@ -346,9 +382,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZThjMDUyMDItZTVjZi00MmExLWIwYWUtNDcxNDE3NjFhN2QwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M013",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 6,
+  "realAvgRating": 6.1667,
+  "realRatingSum": 37,
+  "mrRatingCount": 6,
+  "mrAvgRating": 6.1667,
+  "mrRatingSum": 37
  },
  {
   "id": "mv_1qtarwe",
@@ -373,9 +412,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTcxYmM2OTktOGE2MS00Y2M5LWE5OWMtMmM2M2Y4ODViMTM0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M014",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1,
+  "realAvgRating": 6.0,
+  "realRatingSum": 6,
+  "mrRatingCount": 1,
+  "mrAvgRating": 6.0,
+  "mrRatingSum": 6
  },
  {
   "id": "mv_olfyd9",
@@ -400,9 +442,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmRiZGM4MDctOTczOS00YmRiLWFiN2QtM2ZlYTIzYzNhMGQ1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M015",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 4,
+  "realAvgRating": 6.0,
+  "realRatingSum": 24,
+  "mrRatingCount": 4,
+  "mrAvgRating": 6.0,
+  "mrRatingSum": 24
  },
  {
   "id": "mv_19ez2jw",
@@ -427,9 +472,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGZmYzNiNjktZjdmNS00Y2VmLWJlMGEtOTIxNjE1ZTNhYTI4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M016",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 14,
+  "realAvgRating": 6.7857,
+  "realRatingSum": 95,
+  "mrRatingCount": 14,
+  "mrAvgRating": 6.7857,
+  "mrRatingSum": 95
  },
  {
   "id": "mv_hpqy97",
@@ -454,9 +502,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDY0YjMxMWYtOWViYS00OGU4LTkyNmEtOThmNTJkNTRiMTk5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M017",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 6,
+  "realAvgRating": 4.3333,
+  "realRatingSum": 26,
+  "mrRatingCount": 6,
+  "mrAvgRating": 4.3333,
+  "mrRatingSum": 26
  },
  {
   "id": "mv_ohmpg9",
@@ -483,7 +534,10 @@
   "dimMovieId": "M018",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_zxqyxl",
@@ -508,9 +562,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTQ4YWZiOWUtYWI4Ny00ODljLWE3N2MtMDUxOGJkNTg4ZjkwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M019",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 23,
+  "realAvgRating": 7.8696,
+  "realRatingSum": 181,
+  "mrRatingCount": 23,
+  "mrAvgRating": 7.8696,
+  "mrRatingSum": 181
  },
  {
   "id": "mv_17lkrg3",
@@ -535,9 +592,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDAwNDEyODMtNGQ0NC00Y2M5LWE0OTctZjIwMWU3ZDlmMzMyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M020",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 64,
+  "realAvgRating": 7.8594,
+  "realRatingSum": 503,
+  "mrRatingCount": 64,
+  "mrAvgRating": 7.8594,
+  "mrRatingSum": 503
  },
  {
   "id": "mv_yd9l62",
@@ -562,9 +622,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzE4ODgzNjYzMl5BMl5BanBnXkFtZTgwOTg4MDMzMDI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M021",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 12,
+  "realAvgRating": 6.9167,
+  "realRatingSum": 83,
+  "mrRatingCount": 12,
+  "mrAvgRating": 6.9167,
+  "mrRatingSum": 83
  },
  {
   "id": "mv_opivm2",
@@ -589,9 +652,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNmM1NDhkYzctNzU1Yi00NTZiLWIyNzYtYTdkNGNkNzI5OTkwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M022",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 19,
+  "realAvgRating": 6.4737,
+  "realRatingSum": 123,
+  "mrRatingCount": 19,
+  "mrAvgRating": 6.4737,
+  "mrRatingSum": 123
  },
  {
   "id": "mv_92px2d",
@@ -618,7 +684,10 @@
   "dimMovieId": "M023",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_pb8irf",
@@ -643,9 +712,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTlmOGVlMjAtZDg2OS00MTM4LWEzODItZThjODU2Zjg5MmJlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M024",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 34,
+  "realAvgRating": 6.2059,
+  "realRatingSum": 211,
+  "mrRatingCount": 34,
+  "mrAvgRating": 6.2059,
+  "mrRatingSum": 211
  },
  {
   "id": "mv_12vi22l",
@@ -670,9 +742,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjc3YjIxMGUtOWUyMy00NzJiLThjYzAtNGFjNGUwNGUxMjc1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M025",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 47,
+  "realAvgRating": 7.234,
+  "realRatingSum": 340,
+  "mrRatingCount": 47,
+  "mrAvgRating": 7.234,
+  "mrRatingSum": 340
  },
  {
   "id": "mv_1b3fm7u",
@@ -699,7 +774,10 @@
   "dimMovieId": "M026",
   "realRatingCount": 1,
   "realAvgRating": 9.0,
-  "realRatingSum": 9
+  "realRatingSum": 9,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_19n8yep",
@@ -724,9 +802,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTdjYTNkYmUtYjMxYS00ODIxLThmOWUtNTZiOWE0NTczYWEwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M027",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 46,
+  "realAvgRating": 7.3696,
+  "realRatingSum": 339,
+  "mrRatingCount": 46,
+  "mrAvgRating": 7.3696,
+  "mrRatingSum": 339
  },
  {
   "id": "mv_1qlz4",
@@ -751,9 +832,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjc2OTA3Mjc1Nl5BMl5BanBnXkFtZTcwMjQyNzU3OA@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M028",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 17,
+  "realAvgRating": 7.2941,
+  "realRatingSum": 124,
+  "mrRatingCount": 17,
+  "mrAvgRating": 7.2941,
+  "mrRatingSum": 124
  },
  {
   "id": "mv_b3cct8",
@@ -778,9 +862,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOGQ1NmM4NWEtZmE0ZC00YjcyLTk3MTMtOWYxODU3NTg3YzdmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M029",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 21,
+  "realAvgRating": 6.381,
+  "realRatingSum": 134,
+  "mrRatingCount": 21,
+  "mrAvgRating": 6.381,
+  "mrRatingSum": 134
  },
  {
   "id": "mv_13nlxnk",
@@ -805,9 +892,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzI2ZmZjMzgtOTNlNS00ODk0LWJiMDEtYzhjZWVlZjgzNGRkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M030",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 13,
+  "realAvgRating": 6.4615,
+  "realRatingSum": 84,
+  "mrRatingCount": 13,
+  "mrAvgRating": 6.4615,
+  "mrRatingSum": 84
  },
  {
   "id": "mv_1hx81ik",
@@ -832,9 +922,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDZiMjQ1ZDAtMjBlMS00OTk0LTk3MjAtZDQ2OTIyYjA2NTM3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M031",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 4,
+  "realAvgRating": 8.0,
+  "realRatingSum": 32,
+  "mrRatingCount": 4,
+  "mrAvgRating": 8.0,
+  "mrRatingSum": 32
  },
  {
   "id": "mv_qf96t8",
@@ -859,9 +952,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjA2ZTFkMmItZGU4MS00M2E4LWFkY2EtZWJkMTFiZjBjYjU3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M032",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 3,
+  "realAvgRating": 4.6667,
+  "realRatingSum": 14,
+  "mrRatingCount": 3,
+  "mrAvgRating": 4.6667,
+  "mrRatingSum": 14
  },
  {
   "id": "mv_1tjubz8",
@@ -888,7 +984,10 @@
   "dimMovieId": "M033",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1cxn6rq",
@@ -915,7 +1014,10 @@
   "dimMovieId": "M034",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_tmfubn",
@@ -942,7 +1044,10 @@
   "dimMovieId": "M035",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_7v1t4n",
@@ -969,7 +1074,10 @@
   "dimMovieId": "M036",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_mvl64a",
@@ -996,7 +1104,10 @@
   "dimMovieId": "M037",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_6rfi5f",
@@ -1023,7 +1134,10 @@
   "dimMovieId": "M038",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_gjfifr",
@@ -1050,7 +1164,10 @@
   "dimMovieId": "M039",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1h89fk4",
@@ -1077,7 +1194,10 @@
   "dimMovieId": "M040",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_vldtx2",
@@ -1104,7 +1224,10 @@
   "dimMovieId": "M041",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_142im5u",
@@ -1131,7 +1254,10 @@
   "dimMovieId": "M042",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_16kjz9k",
@@ -1158,7 +1284,10 @@
   "dimMovieId": "M043",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_3of3wq",
@@ -1185,7 +1314,10 @@
   "dimMovieId": "M044",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_8ieoem",
@@ -1212,7 +1344,10 @@
   "dimMovieId": "M045",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_11xy6ha",
@@ -1239,7 +1374,10 @@
   "dimMovieId": "M046",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_g6goh4",
@@ -1266,7 +1404,10 @@
   "dimMovieId": "M047",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_bs9prw",
@@ -1293,7 +1434,10 @@
   "dimMovieId": "M048",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_15r7zce",
@@ -1320,7 +1464,10 @@
   "dimMovieId": "M049",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_162spb2",
@@ -1345,9 +1492,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjZlMThlZTktOGYxNS00NjY0LWFkMzAtMjNiOTYxYjYxZWFmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M050",
-  "realRatingCount": 9,
-  "realAvgRating": 8.6667,
-  "realRatingSum": 78
+  "realRatingCount": 3664,
+  "realAvgRating": 8.2301,
+  "realRatingSum": 30155,
+  "mrRatingCount": 3664,
+  "mrAvgRating": 8.2301,
+  "mrRatingSum": 30155
  },
  {
   "id": "mv_zucz3o",
@@ -1372,9 +1522,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjU4M2FlNDItNjhkNC00ODRlLTk3Y2EtYzU2MGY4Nzk2YTlmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M051",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 171,
+  "realAvgRating": 7.4269,
+  "realRatingSum": 1270,
+  "mrRatingCount": 171,
+  "mrAvgRating": 7.4269,
+  "mrRatingSum": 1270
  },
  {
   "id": "mv_tcksih",
@@ -1399,9 +1552,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzAyNjg3N2ItODFlYy00NGVkLWE2M2YtYjdhMDU4ZjEzNDBlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M052",
-  "realRatingCount": 1,
-  "realAvgRating": 9.0,
-  "realRatingSum": 9
+  "realRatingCount": 425,
+  "realAvgRating": 7.5694,
+  "realRatingSum": 3217,
+  "mrRatingCount": 425,
+  "mrAvgRating": 7.5694,
+  "mrRatingSum": 3217
  },
  {
   "id": "mv_mc8blq",
@@ -1426,9 +1582,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDMxYjNkM2QtYjhiNi00Zjk1LTlkYzQtMTY0MTFmMWE5ZGEyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M053",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 421,
+  "realAvgRating": 7.7933,
+  "realRatingSum": 3281,
+  "mrRatingCount": 421,
+  "mrAvgRating": 7.7933,
+  "mrRatingSum": 3281
  },
  {
   "id": "mv_xy1u02",
@@ -1455,7 +1614,10 @@
   "dimMovieId": "M054",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_mnr6kc",
@@ -1480,9 +1642,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzRmZGZlYzctNzdkOS00MjNhLWI5ODktNTkzMDU4OGU1NjdkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M055",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 10,
+  "realAvgRating": 6.9,
+  "realRatingSum": 69,
+  "mrRatingCount": 10,
+  "mrAvgRating": 6.9,
+  "mrRatingSum": 69
  },
  {
   "id": "mv_1y5f8u9",
@@ -1507,9 +1672,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjIzNDY5ZWItNWMxNy00NzEwLWJmMzAtMTQ5MTRiZGI1NTVlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M056",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 15,
+  "realAvgRating": 5.6667,
+  "realRatingSum": 85,
+  "mrRatingCount": 15,
+  "mrAvgRating": 5.6667,
+  "mrRatingSum": 85
  },
  {
   "id": "mv_990tql",
@@ -1534,9 +1702,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMGFjYTgxNzAtZjA1Ny00MmZkLWJhNTctNmY1MTJmODZjZWVjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M057",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1,
+  "realAvgRating": 4.0,
+  "realRatingSum": 4,
+  "mrRatingCount": 1,
+  "mrAvgRating": 4.0,
+  "mrRatingSum": 4
  },
  {
   "id": "mv_1izaoex",
@@ -1561,9 +1732,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2JmMzc0MDAtOGI0Ny00ODcyLWJiZjYtMzViZDI2OTc4OTMxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M058",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 23,
+  "realAvgRating": 6.087,
+  "realRatingSum": 140,
+  "mrRatingCount": 23,
+  "mrAvgRating": 6.087,
+  "mrRatingSum": 140
  },
  {
   "id": "mv_494wht",
@@ -1588,9 +1762,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMWI1MTFiY2QtNmUyYS00MmMzLWFhOGMtMjFhOTZlMDFkZDMxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M059",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 22,
+  "realAvgRating": 6.7273,
+  "realRatingSum": 148,
+  "mrRatingCount": 22,
+  "mrAvgRating": 6.7273,
+  "mrRatingSum": 148
  },
  {
   "id": "mv_z5nn2t",
@@ -1615,9 +1792,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjc3ZWE3YzUtZmU3My00MmY2LWJiZGMtOWIyNWExOTUwYThiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M060",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 2,
+  "realAvgRating": 9.0,
+  "realRatingSum": 18,
+  "mrRatingCount": 2,
+  "mrAvgRating": 9.0,
+  "mrRatingSum": 18
  },
  {
   "id": "mv_16azyyd",
@@ -1642,9 +1822,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDE5OGViNzctNWU5Mi00YjMwLTk4ZWEtMGI4ZmZiN2IzM2QxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M061",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 26,
+  "realAvgRating": 7.3846,
+  "realRatingSum": 192,
+  "mrRatingCount": 26,
+  "mrAvgRating": 7.3846,
+  "mrRatingSum": 192
  },
  {
   "id": "mv_7ygrvb",
@@ -1669,9 +1852,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjdlNDI2ODAtZGUyNy00MDBlLThmNDAtNDlhZDFlNmQyYjQzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M062",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 11,
+  "realAvgRating": 7.7273,
+  "realRatingSum": 85,
+  "mrRatingCount": 11,
+  "mrAvgRating": 7.7273,
+  "mrRatingSum": 85
  },
  {
   "id": "mv_1vxgoab",
@@ -1696,9 +1882,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTZiZWM0OTAtNTE5OS00YTM0LWEzMTctMGRjOWRiZDc2Yjk4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M063",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 5,
+  "realAvgRating": 6.4,
+  "realRatingSum": 32,
+  "mrRatingCount": 5,
+  "mrAvgRating": 6.4,
+  "mrRatingSum": 32
  },
  {
   "id": "mv_tzbsq7",
@@ -1725,7 +1914,10 @@
   "dimMovieId": "M064",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_13d7eb9",
@@ -1750,9 +1942,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjI4OTkzMTUxMV5BMl5BanBnXkFtZTgwNzU1NzIwMTE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M065",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 12,
+  "realAvgRating": 6.1667,
+  "realRatingSum": 74,
+  "mrRatingCount": 12,
+  "mrAvgRating": 6.1667,
+  "mrRatingSum": 74
  },
  {
   "id": "mv_s69r5s",
@@ -1779,7 +1974,10 @@
   "dimMovieId": "M066",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_ev6o2y",
@@ -1806,7 +2004,10 @@
   "dimMovieId": "M067",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_k040cu",
@@ -1831,9 +2032,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjM5OTI4ZTItYjQxYS00MTUzLWJjYzItMGIzZmZhYTQyMDQ1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M068",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 3,
+  "realAvgRating": 7.0,
+  "realRatingSum": 21,
+  "mrRatingCount": 3,
+  "mrAvgRating": 7.0,
+  "mrRatingSum": 21
  },
  {
   "id": "mv_1iuec29",
@@ -1860,7 +2064,10 @@
   "dimMovieId": "M069",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_18kcbf1",
@@ -1887,7 +2094,10 @@
   "dimMovieId": "M070",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1xcxoot",
@@ -1912,9 +2122,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjFkZjYxMWMtMjNiYS00NmRiLTlmODMtZWY2YzI4YjU1NzdjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M071",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 2,
+  "realAvgRating": 4.0,
+  "realRatingSum": 8,
+  "mrRatingCount": 2,
+  "mrAvgRating": 4.0,
+  "mrRatingSum": 8
  },
  {
   "id": "mv_14yfeqe",
@@ -1941,7 +2154,10 @@
   "dimMovieId": "M072",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_110r9ug",
@@ -1966,9 +2182,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTZiZWFjY2UtMDYzOS00N2JhLTk5YmYtMGQ1Yjk5ZWYzZjI4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M073",
-  "realRatingCount": 18,
-  "realAvgRating": 7.4444,
-  "realRatingSum": 134
+  "realRatingCount": 5543,
+  "realAvgRating": 7.6552,
+  "realRatingSum": 42433,
+  "mrRatingCount": 5543,
+  "mrAvgRating": 7.6552,
+  "mrRatingSum": 42433
  },
  {
   "id": "mv_2m8kbs",
@@ -1993,9 +2212,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTQ3Njk1MzAxOF5BMl5BanBnXkFtZTgwNzg2MTI4ODE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M074",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 22,
+  "realAvgRating": 6.3636,
+  "realRatingSum": 140,
+  "mrRatingCount": 22,
+  "mrAvgRating": 6.3636,
+  "mrRatingSum": 140
  },
  {
   "id": "mv_1s1ax1w",
@@ -2020,9 +2242,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjcxZmYyMWYtMTk3Zi00ZTVjLWE1YTUtY2U2N2ViMzViYWY2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M075",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 21,
+  "realAvgRating": 6.0,
+  "realRatingSum": 126,
+  "mrRatingCount": 21,
+  "mrAvgRating": 6.0,
+  "mrRatingSum": 126
  },
  {
   "id": "mv_qixo9q",
@@ -2047,9 +2272,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmU4NjEyNWItMGYxNi00YzAxLWI1ZGEtMjZmZGE5MDc2YzBjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M076",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 7,
+  "realAvgRating": 7.5714,
+  "realRatingSum": 53,
+  "mrRatingCount": 7,
+  "mrAvgRating": 7.5714,
+  "mrRatingSum": 53
  },
  {
   "id": "mv_vbzvod",
@@ -2074,9 +2302,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODU4MzAwOTItYzllMS00Y2ExLWIwZTctYjg1MjhhNTU1ZjhhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M077",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 15,
+  "realAvgRating": 6.6667,
+  "realRatingSum": 100,
+  "mrRatingCount": 15,
+  "mrAvgRating": 6.6667,
+  "mrRatingSum": 100
  },
  {
   "id": "mv_ghofeu",
@@ -2103,7 +2334,10 @@
   "dimMovieId": "M078",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1slo56o",
@@ -2128,9 +2362,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZWQwNTJlMDgtM2Q3Mi00ZjcxLWEyNjYtZjQ5ZGY0MDZjYzM4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M079",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 48,
+  "realAvgRating": 6.8333,
+  "realRatingSum": 328,
+  "mrRatingCount": 48,
+  "mrAvgRating": 6.8333,
+  "mrRatingSum": 328
  },
  {
   "id": "mv_kb3q88",
@@ -2157,7 +2394,10 @@
   "dimMovieId": "M080",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_6lcg5i",
@@ -2184,7 +2424,10 @@
   "dimMovieId": "M081",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1eiwer5",
@@ -2211,7 +2454,10 @@
   "dimMovieId": "M082",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_12egm28",
@@ -2236,9 +2482,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWExYTk0YmMtZGMxZS00NzI5LTlhM2EtZmJlYjQ4NzQ1NzE2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M083",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 6,
+  "realAvgRating": 7.5,
+  "realRatingSum": 45,
+  "mrRatingCount": 6,
+  "mrAvgRating": 7.5,
+  "mrRatingSum": 45
  },
  {
   "id": "mv_1xq12a5",
@@ -2263,9 +2512,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWUxMjZjNDYtYjUxYS00NmM5LWE2ZDItODljNTI0ZjJjMWQzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M084",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 31,
+  "realAvgRating": 8.0323,
+  "realRatingSum": 249,
+  "mrRatingCount": 31,
+  "mrAvgRating": 8.0323,
+  "mrRatingSum": 249
  },
  {
   "id": "mv_184oo53",
@@ -2292,7 +2544,10 @@
   "dimMovieId": "M085",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_14re5xd",
@@ -2319,7 +2574,10 @@
   "dimMovieId": "M086",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_r32mjs",
@@ -2346,7 +2604,10 @@
   "dimMovieId": "M087",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1mg1bf9",
@@ -2371,9 +2632,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTQzNjY4NTUxOF5BMl5BanBnXkFtZTcwNTc1NTY2OQ@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M088",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 9,
+  "realAvgRating": 6.6667,
+  "realRatingSum": 60,
+  "mrRatingCount": 9,
+  "mrAvgRating": 6.6667,
+  "mrRatingSum": 60
  },
  {
   "id": "mv_1ep2i",
@@ -2398,9 +2662,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDk4NjJkNjMtYjkyYi00YzQ0LWI5MmItOTNmMmMxODg4MjI1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M089",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 9,
+  "realAvgRating": 7.5556,
+  "realRatingSum": 68,
+  "mrRatingCount": 9,
+  "mrAvgRating": 7.5556,
+  "mrRatingSum": 68
  },
  {
   "id": "mv_1s341rt",
@@ -2425,9 +2692,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNmQ3NmFlZTYtZWRlMy00ZjQ2LWI2M2EtYWY1MmZjNTQyOGJhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M090",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 14,
+  "realAvgRating": 6.2143,
+  "realRatingSum": 87,
+  "mrRatingCount": 14,
+  "mrAvgRating": 6.2143,
+  "mrRatingSum": 87
  },
  {
   "id": "mv_yo80le",
@@ -2452,9 +2722,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjgzNzAzOGEtOTZmYi00ZDJhLWFhYzEtNzY1YjBmMzhmYWExXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M091",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 8,
+  "realAvgRating": 7.875,
+  "realRatingSum": 63,
+  "mrRatingCount": 8,
+  "mrAvgRating": 7.875,
+  "mrRatingSum": 63
  },
  {
   "id": "mv_1tgk0yh",
@@ -2480,7 +2753,10 @@
   "dimMovieId": "M092",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_cjzhg2",
@@ -2505,9 +2781,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjY5Nzg2ZDQtY2RiMC00ODdmLWFmOGItZGRjZDA0NGYyODJlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M093",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 5,
+  "realAvgRating": 7.2,
+  "realRatingSum": 36,
+  "mrRatingCount": 5,
+  "mrAvgRating": 7.2,
+  "mrRatingSum": 36
  },
  {
   "id": "mv_72z0ag",
@@ -2532,9 +2811,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmM4MDE1N2UtNGY3NC00NjQ4LTlkMDAtODE3ZmQ4ODE1M2ZiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M094",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 3,
+  "realAvgRating": 5.3333,
+  "realRatingSum": 16,
+  "mrRatingCount": 3,
+  "mrAvgRating": 5.3333,
+  "mrRatingSum": 16
  },
  {
   "id": "mv_1fj76jw",
@@ -2559,9 +2841,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODFmYjQ1ZDEtYzgzYi00NmM0LTlkMDktZTM3NTE5N2FmN2EwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M095",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 6,
+  "realAvgRating": 6.6667,
+  "realRatingSum": 40,
+  "mrRatingCount": 6,
+  "mrAvgRating": 6.6667,
+  "mrRatingSum": 40
  },
  {
   "id": "mv_1qsc8bq",
@@ -2586,9 +2871,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmI1Zjk5YmEtOTIwOC00NGMyLWIyN2YtMjg5YzU1Mjc3OTk4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M096",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 7,
+  "realAvgRating": 6.8571,
+  "realRatingSum": 48,
+  "mrRatingCount": 7,
+  "mrAvgRating": 6.8571,
+  "mrRatingSum": 48
  },
  {
   "id": "mv_kwl07g",
@@ -2615,7 +2903,10 @@
   "dimMovieId": "M097",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1qi70pz",
@@ -2640,9 +2931,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTQ3YWQzMjItZDY0Zi00Y2EyLThlZTEtMDhlYjBmMzIwMjE1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M098",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 3,
+  "realAvgRating": 6.3333,
+  "realRatingSum": 19,
+  "mrRatingCount": 3,
+  "mrAvgRating": 6.3333,
+  "mrRatingSum": 19
  },
  {
   "id": "mv_1kxz6al",
@@ -2667,9 +2961,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZmFmMjNiMTktMDhlMy00NjRjLTlmNzktMWFlNmY0YmFjNmIxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M099",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 8,
+  "realAvgRating": 6.0,
+  "realRatingSum": 48,
+  "mrRatingCount": 8,
+  "mrAvgRating": 6.0,
+  "mrRatingSum": 48
  },
  {
   "id": "mv_v9o6g6",
@@ -2694,9 +2991,12 @@
   "country": "中国大陆",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2EzMzdhYzAtYzM2Ny00MzJmLTkxY2MtZDMwNzA4ZmJlNTQxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M100",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1,
+  "realAvgRating": 6.0,
+  "realRatingSum": 6,
+  "mrRatingCount": 1,
+  "mrAvgRating": 6.0,
+  "mrRatingSum": 6
  },
  {
   "id": "mv_1smkgyc",
@@ -2723,7 +3023,10 @@
   "dimMovieId": "M101",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1ydqby5",
@@ -2748,9 +3051,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGQ4MmNlMzctNTBkYS00Nzg5LWIxZjMtZDRjZWIwYjI2MjczXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M102",
-  "realRatingCount": 1,
-  "realAvgRating": 8.0,
-  "realRatingSum": 8
+  "realRatingCount": 50,
+  "realAvgRating": 7.4,
+  "realRatingSum": 370,
+  "mrRatingCount": 50,
+  "mrAvgRating": 7.4,
+  "mrRatingSum": 370
  },
  {
   "id": "mv_1tqd7wn",
@@ -2775,9 +3081,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGU2OWVlM2ItZGZlOC00Yzk2LWE1NzEtMDYwMzE4YTE5MzQ2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M103",
-  "realRatingCount": 19,
-  "realAvgRating": 7.1579,
-  "realRatingSum": 136
+  "realRatingCount": 6335,
+  "realAvgRating": 7.5468,
+  "realRatingSum": 47809,
+  "mrRatingCount": 6335,
+  "mrAvgRating": 7.5468,
+  "mrRatingSum": 47809
  },
  {
   "id": "mv_vvpp5v",
@@ -2802,9 +3111,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjJjNzA3YWEtNWExNi00NGNhLWJlOGMtMTJmMjA5ODcwMDYzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M104",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 53,
+  "realAvgRating": 7.1132,
+  "realRatingSum": 377,
+  "mrRatingCount": 53,
+  "mrAvgRating": 7.1132,
+  "mrRatingSum": 377
  },
  {
   "id": "mv_3rwwzk",
@@ -2829,9 +3141,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2Q4NjllMDgtOTk2Zi00YzM1LWJmOTMtNmRiZDgyZGJmMjQzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M105",
-  "realRatingCount": 14,
-  "realAvgRating": 8.4286,
-  "realRatingSum": 118
+  "realRatingCount": 4146,
+  "realAvgRating": 8.1061,
+  "realRatingSum": 33608,
+  "mrRatingCount": 4146,
+  "mrAvgRating": 8.1061,
+  "mrRatingSum": 33608
  },
  {
   "id": "mv_121s375",
@@ -2856,9 +3171,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNDQ4ZmYxODctZDVlZC00OTcxLWJjOGItZjRlMzk4MDA1Yjg1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M106",
-  "realRatingCount": 4,
-  "realAvgRating": 8.75,
-  "realRatingSum": 35
+  "realRatingCount": 3534,
+  "realAvgRating": 8.0079,
+  "realRatingSum": 28300,
+  "mrRatingCount": 3534,
+  "mrAvgRating": 8.0079,
+  "mrRatingSum": 28300
  },
  {
   "id": "mv_to8o6o",
@@ -2883,9 +3201,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTc0NzMxMjI0MV5BMl5BanBnXkFtZTcwNzIwNzM5MQ@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M107",
-  "realRatingCount": 1,
-  "realAvgRating": 8.0,
-  "realRatingSum": 8
+  "realRatingCount": 317,
+  "realAvgRating": 7.1199,
+  "realRatingSum": 2257,
+  "mrRatingCount": 317,
+  "mrAvgRating": 7.1199,
+  "mrRatingSum": 2257
  },
  {
   "id": "mv_1klszza",
@@ -2910,9 +3231,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOGQ1NzZiZmItOGU4Ny00MjQ1LTg4NDEtZTI1OTE4NzEzODRiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M108",
-  "realRatingCount": 3,
-  "realAvgRating": 7.6667,
-  "realRatingSum": 23
+  "realRatingCount": 444,
+  "realAvgRating": 7.3919,
+  "realRatingSum": 3282,
+  "mrRatingCount": 444,
+  "mrAvgRating": 7.3919,
+  "mrRatingSum": 3282
  },
  {
   "id": "mv_16olk9a",
@@ -2936,9 +3260,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjJjMzVmN2MtMmQ0YS00ZGQ2LTk2MzItYTVjZDI2NGIwZDhiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M109",
-  "realRatingCount": 2,
-  "realAvgRating": 8.5,
-  "realRatingSum": 17
+  "realRatingCount": 342,
+  "realAvgRating": 7.348,
+  "realRatingSum": 2513,
+  "mrRatingCount": 342,
+  "mrAvgRating": 7.348,
+  "mrRatingSum": 2513
  },
  {
   "id": "mv_r2il7f",
@@ -2963,9 +3290,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmZhNzNjNjktZTVkYy00ODM0LWI1YWMtZmU0MDI2NDg1MGEwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M110",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 26,
+  "realAvgRating": 7.0,
+  "realRatingSum": 182,
+  "mrRatingCount": 26,
+  "mrAvgRating": 7.0,
+  "mrRatingSum": 182
  },
  {
   "id": "mv_1ucj7mf",
@@ -2990,9 +3320,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYThhMmI1ZDYtNWQzNi00ODA4LWEyZTMtODdjNzQ4ZTBjMWQ0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M111",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 11,
+  "realAvgRating": 7.3636,
+  "realRatingSum": 81,
+  "mrRatingCount": 11,
+  "mrAvgRating": 7.3636,
+  "mrRatingSum": 81
  },
  {
   "id": "mv_1p41xxf",
@@ -3017,9 +3350,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTkwMTExNjkxM15BMl5BanBnXkFtZTgwODQzNDkyMjE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M112",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 41,
+  "realAvgRating": 7.8537,
+  "realRatingSum": 322,
+  "mrRatingCount": 41,
+  "mrAvgRating": 7.8537,
+  "mrRatingSum": 322
  },
  {
   "id": "mv_1fsfyfw",
@@ -3044,9 +3380,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTIwMTRkMjMtYjViYi00NzU0LTgxZWUtNWUyNDQ5ZWE5ZjY1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M113",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 30,
+  "realAvgRating": 6.4,
+  "realRatingSum": 192,
+  "mrRatingCount": 30,
+  "mrAvgRating": 6.4,
+  "mrRatingSum": 192
  },
  {
   "id": "mv_1msdfwb",
@@ -3071,9 +3410,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDRjZWRhYzAtZjZmMi00ODNkLTgxNWEtNWJlYTNkZGNjYjE1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M114",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 12,
+  "realAvgRating": 6.9167,
+  "realRatingSum": 83,
+  "mrRatingCount": 12,
+  "mrAvgRating": 6.9167,
+  "mrRatingSum": 83
  },
  {
   "id": "mv_s7y51v",
@@ -3098,9 +3440,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BM2RiYzBhMzAtZDhhMy00Y2NjLWFkMTAtY2M2OTA4OTMyNzg2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M115",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 18,
+  "realAvgRating": 5.2222,
+  "realRatingSum": 94,
+  "mrRatingCount": 18,
+  "mrAvgRating": 5.2222,
+  "mrRatingSum": 94
  },
  {
   "id": "mv_1m4zywx",
@@ -3125,9 +3470,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmY5NzE1OGQtZmFlOC00MWQyLTk3YmItNTA1MzFmMjJkNWE1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M116",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1,
+  "realAvgRating": 4.0,
+  "realRatingSum": 4,
+  "mrRatingCount": 1,
+  "mrAvgRating": 4.0,
+  "mrRatingSum": 4
  },
  {
   "id": "mv_3jy6bz",
@@ -3152,9 +3500,12 @@
   "country": "中国香港",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjg0MDIzMjYtMTMzNy00MmY2LWJjMzYtMmE4ODM2MTUzOWJkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M117",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 2,
+  "realAvgRating": 4.5,
+  "realRatingSum": 9,
+  "mrRatingCount": 2,
+  "mrAvgRating": 4.5,
+  "mrRatingSum": 9
  },
  {
   "id": "mv_1vh7det",
@@ -3181,7 +3532,10 @@
   "dimMovieId": "M118",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1sq1yfz",
@@ -3208,7 +3562,10 @@
   "dimMovieId": "M119",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1w4sphb",
@@ -3233,9 +3590,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWM2MGZmODUtOGJmNi00NTVhLTg2MDktNDdlMWM3YmNjNGZlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M120",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 62,
+  "realAvgRating": 7.5968,
+  "realRatingSum": 471,
+  "mrRatingCount": 62,
+  "mrAvgRating": 7.5968,
+  "mrRatingSum": 471
  },
  {
   "id": "mv_vc1lfk",
@@ -3260,9 +3620,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmZjMDNiOTgtYjBjMi00OWU0LThkYTAtNjgyOTliNTgzN2M3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M121",
-  "realRatingCount": 14,
-  "realAvgRating": 7.7857,
-  "realRatingSum": 109
+  "realRatingCount": 6295,
+  "realAvgRating": 8.058,
+  "realRatingSum": 50725,
+  "mrRatingCount": 6295,
+  "mrAvgRating": 8.058,
+  "mrRatingSum": 50725
  },
  {
   "id": "mv_1y2jpp3",
@@ -3287,9 +3650,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzRmMTU2OWEtZjI0Ni00MGRhLThjOTItZTJiNmM4MDk0ZWU2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M122",
-  "realRatingCount": 110,
-  "realAvgRating": 7.6727,
-  "realRatingSum": 844
+  "realRatingCount": 33343,
+  "realAvgRating": 7.6789,
+  "realRatingSum": 256039,
+  "mrRatingCount": 33343,
+  "mrAvgRating": 7.6789,
+  "mrRatingSum": 256039
  },
  {
   "id": "mv_2dj8bw",
@@ -3314,9 +3680,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzc4Mzc4NTQtMzkwZS00ZWUzLTk1YWUtNDVlY2U1YTMzMTg2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M123",
-  "realRatingCount": 4,
-  "realAvgRating": 7.5,
-  "realRatingSum": 30
+  "realRatingCount": 864,
+  "realAvgRating": 7.4931,
+  "realRatingSum": 6474,
+  "mrRatingCount": 864,
+  "mrAvgRating": 7.4931,
+  "mrRatingSum": 6474
  },
  {
   "id": "mv_115uql1",
@@ -3341,9 +3710,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZWVmZGQ2YTYtNmY2MS00Yzk1LWE4MzgtMTg0YTkwYWJhOTdmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M124",
-  "realRatingCount": 1,
-  "realAvgRating": 8.0,
-  "realRatingSum": 8
+  "realRatingCount": 36,
+  "realAvgRating": 7.4722,
+  "realRatingSum": 269,
+  "mrRatingCount": 36,
+  "mrAvgRating": 7.4722,
+  "mrRatingSum": 269
  },
  {
   "id": "mv_1xrbqmk",
@@ -3368,9 +3740,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDQyNjAwNjUtOWY4YS00YWMxLWFjMWEtZmNmOTk1NTA1NzA5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M125",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 32,
+  "realAvgRating": 7.25,
+  "realRatingSum": 232,
+  "mrRatingCount": 32,
+  "mrAvgRating": 7.25,
+  "mrRatingSum": 232
  },
  {
   "id": "mv_1k6q90w",
@@ -3395,9 +3770,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjgzZDRiNDgtY2Q4MC00YWViLTk3NmYtNGE3NTQzZGQ5OTBkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M126",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 27,
+  "realAvgRating": 7.5926,
+  "realRatingSum": 205,
+  "mrRatingCount": 27,
+  "mrAvgRating": 7.5926,
+  "mrRatingSum": 205
  },
  {
   "id": "mv_1i07cgc",
@@ -3422,9 +3800,12 @@
   "country": "中国台湾",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDY3OGQ4ZWMtMTU0OC00NjIzLTg3NTktYTI5NTllZWM0NDhkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M127",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 5,
+  "realAvgRating": 7.4,
+  "realRatingSum": 37,
+  "mrRatingCount": 5,
+  "mrAvgRating": 7.4,
+  "mrRatingSum": 37
  },
  {
   "id": "mv_6eq6yg",
@@ -3449,9 +3830,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M128",
-  "realRatingCount": 417,
-  "realAvgRating": 8.8873,
-  "realRatingSum": 3706
+  "realRatingCount": 102929,
+  "realAvgRating": 8.8092,
+  "realRatingSum": 906725,
+  "mrRatingCount": 102929,
+  "mrAvgRating": 8.8092,
+  "mrRatingSum": 906725
  },
  {
   "id": "mv_15s6vi8",
@@ -3476,9 +3860,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNDYwNzVjMTItZmU5YS00YjQ5LTljYjgtMjY2NDVmYWMyNWFmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M129",
-  "realRatingCount": 425,
-  "realAvgRating": 8.3482,
-  "realRatingSum": 3548
+  "realRatingCount": 100296,
+  "realAvgRating": 8.1055,
+  "realRatingSum": 812948,
+  "mrRatingCount": 100296,
+  "mrAvgRating": 8.1055,
+  "mrRatingSum": 812948
  },
  {
   "id": "mv_1gqxj2l",
@@ -3503,9 +3890,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzYyN2FiZmUtYWYzMy00MzViLWJkZTMtOGY1ZjgzNWMwN2YxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M130",
-  "realRatingCount": 240,
-  "realAvgRating": 7.7917,
-  "realRatingSum": 1870
+  "realRatingCount": 45767,
+  "realAvgRating": 6.8039,
+  "realRatingSum": 311392,
+  "mrRatingCount": 45767,
+  "mrAvgRating": 6.8039,
+  "mrRatingSum": 311392
  },
  {
   "id": "mv_eyftp7",
@@ -3529,9 +3919,12 @@
   "country": "法国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGRkYTNhOWQtYmI0Ni00MjZhLWJmMzAtMTA2Mjg4NGNiNDU0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M131",
-  "realRatingCount": 231,
-  "realAvgRating": 7.9351,
-  "realRatingSum": 1833
+  "realRatingCount": 41846,
+  "realAvgRating": 8.1875,
+  "realRatingSum": 342615,
+  "mrRatingCount": 41846,
+  "mrAvgRating": 8.1875,
+  "mrRatingSum": 342615
  },
  {
   "id": "mv_4t2byy",
@@ -3556,9 +3949,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M132",
-  "realRatingCount": 143,
-  "realAvgRating": 8.1329,
-  "realRatingSum": 1163
+  "realRatingCount": 57931,
+  "realAvgRating": 8.3143,
+  "realRatingSum": 481658,
+  "mrRatingCount": 57931,
+  "mrAvgRating": 8.3143,
+  "mrRatingSum": 481658
  },
  {
   "id": "mv_1yhxaoi",
@@ -3583,9 +3979,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M133",
-  "realRatingCount": 167,
-  "realAvgRating": 8.2096,
-  "realRatingSum": 1371
+  "realRatingCount": 37157,
+  "realAvgRating": 8.2669,
+  "realRatingSum": 307173,
+  "mrRatingCount": 37157,
+  "mrAvgRating": 8.2669,
+  "mrRatingSum": 307173
  },
  {
   "id": "mv_1k8rcc6",
@@ -3610,9 +4009,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzA3ZjZlNzYtMTdjMy00NjMzLTk5ZGYtMTkyYzNiOGM1YmM3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M134",
-  "realRatingCount": 125,
-  "realAvgRating": 7.624,
-  "realRatingSum": 953
+  "realRatingCount": 44140,
+  "realAvgRating": 7.7837,
+  "realRatingSum": 343571,
+  "mrRatingCount": 44140,
+  "mrAvgRating": 7.7837,
+  "mrRatingSum": 343571
  },
  {
   "id": "mv_1igk4dq",
@@ -3637,9 +4039,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjM1ZDQxYWUtMzQyZS00MTE1LWJmZGYtNGUyNTdlYjM3ZmVmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M135",
-  "realRatingCount": 319,
-  "realAvgRating": 8.0658,
-  "realRatingSum": 2573
+  "realRatingCount": 73849,
+  "realAvgRating": 8.474,
+  "realRatingSum": 625795,
+  "mrRatingCount": 73849,
+  "mrAvgRating": 8.474,
+  "mrRatingSum": 625795
  },
  {
   "id": "mv_1of05k0",
@@ -3664,9 +4069,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTU5NjYyYTgtZGQ3My00MzRhLThjNGYtZmVjN2JjYjhkMjhhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M136",
-  "realRatingCount": 2,
-  "realAvgRating": 7.0,
-  "realRatingSum": 14
+  "realRatingCount": 1780,
+  "realAvgRating": 7.5742,
+  "realRatingSum": 13482,
+  "mrRatingCount": 1780,
+  "mrAvgRating": 7.5742,
+  "mrRatingSum": 13482
  },
  {
   "id": "mv_181u6ny",
@@ -3691,9 +4099,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjRhNTQzMzQtMWViMi00ODQ1LTg0MTEtYWE4ZWZlYjM4YjJhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M137",
-  "realRatingCount": 107,
-  "realAvgRating": 9.2617,
-  "realRatingSum": 991
+  "realRatingCount": 2641,
+  "realAvgRating": 8.1564,
+  "realRatingSum": 21541,
+  "mrRatingCount": 2641,
+  "mrAvgRating": 8.1564,
+  "mrRatingSum": 21541
  },
  {
   "id": "mv_1ujpo1r",
@@ -3718,9 +4129,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjE4NzdmOTYtYjc5Yi00YzBiLWEzNDEtNTgxZGQ2MWVkN2NiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M138",
-  "realRatingCount": 57,
-  "realAvgRating": 8.2982,
-  "realRatingSum": 473
+  "realRatingCount": 21863,
+  "realAvgRating": 8.5306,
+  "realRatingSum": 186505,
+  "mrRatingCount": 21863,
+  "mrAvgRating": 8.5306,
+  "mrRatingSum": 186505
  },
  {
   "id": "mv_ef8c2m",
@@ -3745,9 +4159,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M139",
-  "realRatingCount": 192,
-  "realAvgRating": 8.5781,
-  "realRatingSum": 1647
+  "realRatingCount": 66440,
+  "realAvgRating": 8.6341,
+  "realRatingSum": 573647,
+  "mrRatingCount": 66440,
+  "mrAvgRating": 8.6341,
+  "mrRatingSum": 573647
  },
  {
   "id": "mv_1nhaxhe",
@@ -3772,9 +4189,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDIxMzBlZDktZjMxNy00ZGI4LTgxNDEtYWRlNzRjMjJmOGQ1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M140",
-  "realRatingCount": 129,
-  "realAvgRating": 8.5194,
-  "realRatingSum": 1099
+  "realRatingCount": 43111,
+  "realAvgRating": 8.5289,
+  "realRatingSum": 367691,
+  "mrRatingCount": 43111,
+  "mrAvgRating": 8.5289,
+  "mrRatingSum": 367691
  },
  {
   "id": "mv_1o6jnmt",
@@ -3799,9 +4219,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M141",
-  "realRatingCount": 218,
-  "realAvgRating": 8.5459,
-  "realRatingSum": 1863
+  "realRatingCount": 77332,
+  "realAvgRating": 8.4576,
+  "realRatingSum": 654040,
+  "mrRatingCount": 77332,
+  "mrAvgRating": 8.4576,
+  "mrRatingSum": 654040
  },
  {
   "id": "mv_19uzoqi",
@@ -3826,9 +4249,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTQ5NjQ0NDI3NF5BMl5BanBnXkFtZTcwNDI0MjEzMw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M142",
-  "realRatingCount": 46,
-  "realAvgRating": 7.587,
-  "realRatingSum": 349
+  "realRatingCount": 14319,
+  "realAvgRating": 7.6828,
+  "realRatingSum": 110010,
+  "mrRatingCount": 14319,
+  "mrAvgRating": 7.6828,
+  "mrRatingSum": 110010
  },
  {
   "id": "mv_36yq5a",
@@ -3853,9 +4279,12 @@
   "country": "新西兰",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTZkMjBjNWMtZGI5OC00MGU0LTk4ZTItODg2NWM3NTVmNWQ4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M143",
-  "realRatingCount": 185,
-  "realAvgRating": 8.2378,
-  "realRatingSum": 1524
+  "realRatingCount": 67449,
+  "realAvgRating": 8.1887,
+  "realRatingSum": 552321,
+  "mrRatingCount": 67449,
+  "mrAvgRating": 8.1887,
+  "mrRatingSum": 552321
  },
  {
   "id": "mv_18dw961",
@@ -3880,9 +4309,12 @@
   "country": "新西兰",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzIxMDQ2YTctNDY4MC00ZTRhLTk4ODQtMTVlOWY4NTdiYmMwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M144",
-  "realRatingCount": 198,
-  "realAvgRating": 8.2121,
-  "realRatingSum": 1626
+  "realRatingCount": 73122,
+  "realAvgRating": 8.1843,
+  "realRatingSum": 598450,
+  "mrRatingCount": 73122,
+  "mrAvgRating": 8.1843,
+  "mrRatingSum": 598450
  },
  {
   "id": "mv_1cqk7ka",
@@ -3907,9 +4339,12 @@
   "country": "新西兰",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMGQxMDdiOWUtYjc1Ni00YzM1LWE2NjMtZTg3Y2JkMjEzMTJjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M145",
-  "realRatingCount": 188,
-  "realAvgRating": 8.0426,
-  "realRatingSum": 1512
+  "realRatingCount": 67463,
+  "realAvgRating": 8.1444,
+  "realRatingSum": 549444,
+  "mrRatingCount": 67463,
+  "mrAvgRating": 8.1444,
+  "mrRatingSum": 549444
  },
  {
   "id": "mv_k5wdvo",
@@ -3934,9 +4369,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M146",
-  "realRatingCount": 278,
-  "realAvgRating": 8.3849,
-  "realRatingSum": 2331
+  "realRatingCount": 93808,
+  "realAvgRating": 8.3129,
+  "realRatingSum": 779814,
+  "mrRatingCount": 93808,
+  "mrAvgRating": 8.3129,
+  "mrRatingSum": 779814
  },
  {
   "id": "mv_c136pe",
@@ -3961,9 +4399,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M147",
-  "realRatingCount": 149,
-  "realAvgRating": 8.4765,
-  "realRatingSum": 1263
+  "realRatingCount": 59334,
+  "realAvgRating": 8.3467,
+  "realRatingSum": 495243,
+  "mrRatingCount": 59334,
+  "mrAvgRating": 8.3467,
+  "mrRatingSum": 495243
  },
  {
   "id": "mv_1f4o1tg",
@@ -3988,9 +4429,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTg2OTY2ODg5OF5BMl5BanBnXkFtZTcwODM5MTYxOA@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M148",
-  "realRatingCount": 31,
-  "realAvgRating": 7.2581,
-  "realRatingSum": 225
+  "realRatingCount": 11982,
+  "realAvgRating": 7.3368,
+  "realRatingSum": 87910,
+  "mrRatingCount": 11982,
+  "mrAvgRating": 7.3368,
+  "mrRatingSum": 87910
  },
  {
   "id": "mv_rw0kbb",
@@ -4015,9 +4459,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDEzMmQwZjctZWU2My00MWNlLWE0NjItMDJlYTRlNGJiZjcyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M149",
-  "realRatingCount": 97,
-  "realAvgRating": 7.2062,
-  "realRatingSum": 699
+  "realRatingCount": 35043,
+  "realAvgRating": 7.1886,
+  "realRatingSum": 251911,
+  "mrRatingCount": 35043,
+  "mrAvgRating": 7.1886,
+  "mrRatingSum": 251911
  },
  {
   "id": "mv_npnzgh",
@@ -4042,9 +4489,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWI0Y2NkOWEtMmM2OC00MjQ3LWI1YzItZGQxYzQ3NzI4NWZmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M150",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1059,
+  "realAvgRating": 6.8952,
+  "realRatingSum": 7302,
+  "mrRatingCount": 1059,
+  "mrAvgRating": 6.8952,
+  "mrRatingSum": 7302
  },
  {
   "id": "mv_13u64n2",
@@ -4069,9 +4519,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M151",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 11811,
+  "realAvgRating": 7.7411,
+  "realRatingSum": 91430,
+  "mrRatingCount": 11811,
+  "mrAvgRating": 7.7411,
+  "mrRatingSum": 91430
  },
  {
   "id": "mv_1rgonng",
@@ -4096,9 +4549,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjMxNjY2MDU1OV5BMl5BanBnXkFtZTgwNzY1MTUwNTM@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M152",
-  "realRatingCount": 13,
-  "realAvgRating": 8.0,
-  "realRatingSum": 104
+  "realRatingCount": 14645,
+  "realAvgRating": 7.7934,
+  "realRatingSum": 114135,
+  "mrRatingCount": 14645,
+  "mrAvgRating": 7.7934,
+  "mrRatingSum": 114135
  },
  {
   "id": "mv_1mr78mb",
@@ -4123,9 +4579,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGE0YTVjNzUtNzJjOS00NGNlLTgxMzctZTY4YTE1Y2Y1ZTU4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M153",
-  "realRatingCount": 69,
-  "realAvgRating": 7.7391,
-  "realRatingSum": 534
+  "realRatingCount": 26315,
+  "realAvgRating": 7.4671,
+  "realRatingSum": 196498,
+  "mrRatingCount": 26315,
+  "mrAvgRating": 7.4671,
+  "mrRatingSum": 196498
  },
  {
   "id": "mv_um9nb0",
@@ -4150,9 +4609,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTczNTI2ODUwOF5BMl5BanBnXkFtZTcwMTU0NTIzMw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M154",
-  "realRatingCount": 94,
-  "realAvgRating": 7.6489,
-  "realRatingSum": 719
+  "realRatingCount": 36468,
+  "realAvgRating": 7.6303,
+  "realRatingSum": 278261,
+  "mrRatingCount": 36468,
+  "mrAvgRating": 7.6303,
+  "mrRatingSum": 278261
  },
  {
   "id": "mv_1aod7im",
@@ -4177,9 +4639,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjMwNDkxMTgzOF5BMl5BanBnXkFtZTgwNTkwNTQ3NjM@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M155",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 10434,
+  "realAvgRating": 8.3705,
+  "realRatingSum": 87338,
+  "mrRatingCount": 10434,
+  "mrAvgRating": 8.3705,
+  "mrRatingSum": 87338
  },
  {
   "id": "mv_13xrjes",
@@ -4204,9 +4669,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmFiZGZjMmEtMTA0Ni00MzA2LTljMTYtZGI2MGJmZWYzZTQ2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M156",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 3971,
+  "realAvgRating": 7.5583,
+  "realRatingSum": 30014,
+  "mrRatingCount": 3971,
+  "mrAvgRating": 7.5583,
+  "mrRatingSum": 30014
  },
  {
   "id": "mv_1223ed",
@@ -4231,9 +4699,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTMyMjEyNzIzMV5BMl5BanBnXkFtZTgwNzIyNjU0NzE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M157",
-  "realRatingCount": 32,
-  "realAvgRating": 7.7812,
-  "realRatingSum": 249
+  "realRatingCount": 14431,
+  "realAvgRating": 7.7009,
+  "realRatingSum": 111132,
+  "mrRatingCount": 14431,
+  "mrAvgRating": 7.7009,
+  "mrRatingSum": 111132
  },
  {
   "id": "mv_1lmv1ze",
@@ -4258,9 +4729,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDIyM2E2NTAtMzlhNy00ZGUxLWI1NjgtZDY5MzhiMDc5NGU3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M158",
-  "realRatingCount": 13,
-  "realAvgRating": 7.0769,
-  "realRatingSum": 92
+  "realRatingCount": 9638,
+  "realAvgRating": 8.0372,
+  "realRatingSum": 77463,
+  "mrRatingCount": 9638,
+  "mrAvgRating": 8.0372,
+  "mrRatingSum": 77463
  },
  {
   "id": "mv_pxlwo0",
@@ -4285,9 +4759,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNmI1ZTc5MWMtMDYyOS00ZDc2LTkzOTAtNjQ4NWIxNjYyNDgzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M159",
-  "realRatingCount": 105,
-  "realAvgRating": 8.0095,
-  "realRatingSum": 841
+  "realRatingCount": 36382,
+  "realAvgRating": 7.9009,
+  "realRatingSum": 287450,
+  "mrRatingCount": 36382,
+  "mrAvgRating": 7.9009,
+  "mrRatingSum": 287450
  },
  {
   "id": "mv_b8a35d",
@@ -4312,9 +4789,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTgxOTY4Mjc0MF5BMl5BanBnXkFtZTcwNTA4MDQyMw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M160",
-  "realRatingCount": 55,
-  "realAvgRating": 8.2182,
-  "realRatingSum": 452
+  "realRatingCount": 20327,
+  "realAvgRating": 7.6553,
+  "realRatingSum": 155609,
+  "mrRatingCount": 20327,
+  "mrAvgRating": 7.6553,
+  "mrRatingSum": 155609
  },
  {
   "id": "mv_14ahei6",
@@ -4339,9 +4819,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTYzMDM4NzkxOV5BMl5BanBnXkFtZTgwNzM1Mzg2NzM@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M161",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 2802,
+  "realAvgRating": 7.1781,
+  "realRatingSum": 20113,
+  "mrRatingCount": 2802,
+  "mrAvgRating": 7.1781,
+  "mrRatingSum": 20113
  },
  {
   "id": "mv_1tu6qdp",
@@ -4366,9 +4849,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTgxMDQwMDk0OF5BMl5BanBnXkFtZTgwNjU5OTg2NDE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M162",
-  "realRatingCount": 43,
-  "realAvgRating": 7.6279,
-  "realRatingSum": 328
+  "realRatingCount": 21483,
+  "realAvgRating": 7.82,
+  "realRatingSum": 167996,
+  "mrRatingCount": 21483,
+  "mrAvgRating": 7.82,
+  "mrRatingSum": 167996
  },
  {
   "id": "mv_vwkjyb",
@@ -4393,9 +4879,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTZkYjA5MDEtMjY1ZC00ODk5LThjOTUtZDYxODEzYWNjMTU2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M163",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 4486,
+  "realAvgRating": 7.8239,
+  "realRatingSum": 35098,
+  "mrRatingCount": 4486,
+  "mrAvgRating": 7.8239,
+  "mrRatingSum": 35098
  },
  {
   "id": "mv_15gisru",
@@ -4420,9 +4909,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODU3NzI5ODc1NV5BMl5BanBnXkFtZTcwODQ2NDU1OA@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M164",
-  "realRatingCount": 9,
-  "realAvgRating": 7.5556,
-  "realRatingSum": 68
+  "realRatingCount": 2809,
+  "realAvgRating": 6.7067,
+  "realRatingSum": 18839,
+  "mrRatingCount": 2809,
+  "mrAvgRating": 6.7067,
+  "mrRatingSum": 18839
  },
  {
   "id": "mv_364q6l",
@@ -4447,9 +4939,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDBlYzU2OGMtOGJjNi00ZGZjLWIwNjMtYzdiZjkwYWNjZDljXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M165",
-  "realRatingCount": 85,
-  "realAvgRating": 7.3765,
-  "realRatingSum": 627
+  "realRatingCount": 24005,
+  "realAvgRating": 7.0489,
+  "realRatingSum": 169209,
+  "mrRatingCount": 24005,
+  "mrAvgRating": 7.0489,
+  "mrRatingSum": 169209
  },
  {
   "id": "mv_19afgy2",
@@ -4474,9 +4969,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDU5MDNiMGItYjVmZi00NDUxLTg2OTktNGE0NzNlNzM4NzgyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M166",
-  "realRatingCount": 54,
-  "realAvgRating": 6.8889,
-  "realRatingSum": 372
+  "realRatingCount": 16390,
+  "realAvgRating": 7.2388,
+  "realRatingSum": 118644,
+  "mrRatingCount": 16390,
+  "mrAvgRating": 7.2388,
+  "mrRatingSum": 118644
  },
  {
   "id": "mv_warw8",
@@ -4501,9 +4999,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M167",
-  "realRatingCount": 172,
-  "realAvgRating": 7.8837,
-  "realRatingSum": 1356
+  "realRatingCount": 51518,
+  "realAvgRating": 7.6663,
+  "realRatingSum": 394953,
+  "mrRatingCount": 51518,
+  "mrAvgRating": 7.6663,
+  "mrRatingSum": 394953
  },
  {
   "id": "mv_g78xy0",
@@ -4528,9 +5029,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTEyNmEwOWUtYzkyOC00ZTQ4LTllZmUtMjk0Y2YwOGUzYjRiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M168",
-  "realRatingCount": 87,
-  "realAvgRating": 8.3103,
-  "realRatingSum": 723
+  "realRatingCount": 33333,
+  "realAvgRating": 8.4262,
+  "realRatingSum": 280871,
+  "mrRatingCount": 33333,
+  "mrAvgRating": 8.4262,
+  "mrRatingSum": 280871
  },
  {
   "id": "mv_htftcp",
@@ -4555,9 +5059,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWM3MDE3YjEtMzIzZC00ODE5LTgxNTItNmUyMTBkM2M2NmNiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M169",
-  "realRatingCount": 37,
-  "realAvgRating": 7.9189,
-  "realRatingSum": 293
+  "realRatingCount": 13556,
+  "realAvgRating": 8.3235,
+  "realRatingSum": 112834,
+  "mrRatingCount": 13556,
+  "mrAvgRating": 8.3235,
+  "mrRatingSum": 112834
  },
  {
   "id": "mv_cxrm0c",
@@ -4582,9 +5089,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTY1OTg0MjE3MV5BMl5BanBnXkFtZTcwNTUxMTkyMQ@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M170",
-  "realRatingCount": 40,
-  "realAvgRating": 8.15,
-  "realRatingSum": 326
+  "realRatingCount": 16009,
+  "realAvgRating": 8.2244,
+  "realRatingSum": 131665,
+  "mrRatingCount": 16009,
+  "mrAvgRating": 8.2244,
+  "mrRatingSum": 131665
  },
  {
   "id": "mv_4ss0sa",
@@ -4609,9 +5119,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjcyMjg2MzktNjg4YS00MjQzLTg0YWQtMjUyZDk2Y2Y0YzZjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M171",
-  "realRatingCount": 24,
-  "realAvgRating": 8.125,
-  "realRatingSum": 195
+  "realRatingCount": 7539,
+  "realAvgRating": 8.1604,
+  "realRatingSum": 61521,
+  "mrRatingCount": 7539,
+  "mrAvgRating": 8.1604,
+  "mrRatingSum": 61521
  },
  {
   "id": "mv_8vv4ft",
@@ -4636,9 +5149,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTcyN2Y0MDYtMGI1NC00MWQ1LWFhZGMtN2U4NTcxZGYyNjljXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M172",
-  "realRatingCount": 48,
-  "realAvgRating": 7.9167,
-  "realRatingSum": 380
+  "realRatingCount": 17730,
+  "realAvgRating": 8.3283,
+  "realRatingSum": 147661,
+  "mrRatingCount": 17730,
+  "mrAvgRating": 8.3283,
+  "mrRatingSum": 147661
  },
  {
   "id": "mv_cegw04",
@@ -4663,9 +5179,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODBhMTI3YzMtNTRjYS00OTFkLWJmODUtNjJiNzcwYTVkNDhiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M173",
-  "realRatingCount": 23,
-  "realAvgRating": 8.0,
-  "realRatingSum": 184
+  "realRatingCount": 7392,
+  "realAvgRating": 8.2178,
+  "realRatingSum": 60746,
+  "mrRatingCount": 7392,
+  "mrAvgRating": 8.2178,
+  "mrRatingSum": 60746
  },
  {
   "id": "mv_ykc6um",
@@ -4690,9 +5209,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTFhYWI1NGUtZWFhZS00MTdkLWIzZTItMDBhNWNiZDNlMjYyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M174",
-  "realRatingCount": 17,
-  "realAvgRating": 8.1176,
-  "realRatingSum": 138
+  "realRatingCount": 6855,
+  "realAvgRating": 8.0748,
+  "realRatingSum": 55353,
+  "mrRatingCount": 6855,
+  "mrAvgRating": 8.0748,
+  "mrRatingSum": 55353
  },
  {
   "id": "mv_12uzfz4",
@@ -4717,9 +5239,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOGNjMDM1NWEtMzI4OC00YzdlLWJmMjktNmJiYTlkNTNlODM0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M175",
-  "realRatingCount": 14,
-  "realAvgRating": 7.7857,
-  "realRatingSum": 109
+  "realRatingCount": 4077,
+  "realAvgRating": 7.8698,
+  "realRatingSum": 32085,
+  "mrRatingCount": 4077,
+  "mrAvgRating": 7.8698,
+  "mrRatingSum": 32085
  },
  {
   "id": "mv_1pym0x7",
@@ -4744,9 +5269,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDkzMzQ5ZmQtOTA3MC00MjhiLTk5M2UtNzk0MjEzZmVjN2UxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M176",
-  "realRatingCount": 11,
-  "realAvgRating": 8.0,
-  "realRatingSum": 88
+  "realRatingCount": 5236,
+  "realAvgRating": 7.6954,
+  "realRatingSum": 40293,
+  "mrRatingCount": 5236,
+  "mrAvgRating": 7.6954,
+  "mrRatingSum": 40293
  },
  {
   "id": "mv_lsxb6j",
@@ -4771,9 +5299,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTU4NDg0MzkzNV5BMl5BanBnXkFtZTgwODA3Mzc1MDE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M177",
-  "realRatingCount": 3,
-  "realAvgRating": 8.0,
-  "realRatingSum": 24
+  "realRatingCount": 2177,
+  "realAvgRating": 7.8663,
+  "realRatingSum": 17125,
+  "mrRatingCount": 2177,
+  "mrAvgRating": 7.8663,
+  "mrRatingSum": 17125
  },
  {
   "id": "mv_fejz6t",
@@ -4798,9 +5329,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjI1ODZkYTgtYTY3Yy00ZTJkLWFkOTgtZDUyYWM4MzQwNjk0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M178",
-  "realRatingCount": 3,
-  "realAvgRating": 8.0,
-  "realRatingSum": 24
+  "realRatingCount": 3764,
+  "realAvgRating": 8.2872,
+  "realRatingSum": 31193,
+  "mrRatingCount": 3764,
+  "mrAvgRating": 8.2872,
+  "mrRatingSum": 31193
  },
  {
   "id": "mv_yjaq3c",
@@ -4825,9 +5359,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmJiYWI4ZjktMzgyZS00MjBiLThmOTYtZWJmOTUzOTFkMTFiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M179",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 553,
+  "realAvgRating": 7.5335,
+  "realRatingSum": 4166,
+  "mrRatingCount": 553,
+  "mrAvgRating": 7.5335,
+  "mrRatingSum": 4166
  },
  {
   "id": "mv_fdnyt1",
@@ -4852,9 +5389,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODhkNDhmNzktODFmMC00NDZiLWEzN2UtY2YwYzgzYTVlMWZmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M180",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 113,
+  "realAvgRating": 7.5221,
+  "realRatingSum": 850,
+  "mrRatingCount": 113,
+  "mrAvgRating": 7.5221,
+  "mrRatingSum": 850
  },
  {
   "id": "mv_17fq7hp",
@@ -4879,9 +5419,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODVmZjhhYTYtYzRiOC00YzFiLThlZjMtZTQxNWY0MTI1MzlmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M181",
-  "realRatingCount": 3,
-  "realAvgRating": 7.0,
-  "realRatingSum": 21
+  "realRatingCount": 1410,
+  "realAvgRating": 7.5738,
+  "realRatingSum": 10679,
+  "mrRatingCount": 1410,
+  "mrAvgRating": 7.5738,
+  "mrRatingSum": 10679
  },
  {
   "id": "mv_fmcftl",
@@ -4906,9 +5449,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjdiMDdlMDItOGM4Ny00YmE4LTk0MTEtMGRhM2Y4OWZkZDZkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M182",
-  "realRatingCount": 1,
-  "realAvgRating": 10.0,
-  "realRatingSum": 10
+  "realRatingCount": 820,
+  "realAvgRating": 7.5732,
+  "realRatingSum": 6210,
+  "mrRatingCount": 820,
+  "mrAvgRating": 7.5732,
+  "mrRatingSum": 6210
  },
  {
   "id": "mv_agla7z",
@@ -4933,9 +5479,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzljMjA3MTQtMjM1OS00OGJjLWJiYzctZDRiMTk1NWI5YzQ5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M183",
-  "realRatingCount": 27,
-  "realAvgRating": 8.2963,
-  "realRatingSum": 224
+  "realRatingCount": 10719,
+  "realAvgRating": 7.9736,
+  "realRatingSum": 85469,
+  "mrRatingCount": 10719,
+  "mrAvgRating": 7.9736,
+  "mrRatingSum": 85469
  },
  {
   "id": "mv_1k5zeg3",
@@ -4960,9 +5509,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzlhZGRmZGEtM2ZjNC00MWRmLTk0MDctYzU1NzAzODIxYzEyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M184",
-  "realRatingCount": 39,
-  "realAvgRating": 7.4872,
-  "realRatingSum": 292
+  "realRatingCount": 11622,
+  "realAvgRating": 7.8654,
+  "realRatingSum": 91412,
+  "mrRatingCount": 11622,
+  "mrAvgRating": 7.8654,
+  "mrRatingSum": 91412
  },
  {
   "id": "mv_182omow",
@@ -4987,9 +5539,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODdkNzcxZjItMDU2Yy00Y2JlLWFkYTQtNzIwM2Q4MWU5MTU2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M185",
-  "realRatingCount": 4,
-  "realAvgRating": 5.25,
-  "realRatingSum": 21
+  "realRatingCount": 1439,
+  "realAvgRating": 8.1202,
+  "realRatingSum": 11685,
+  "mrRatingCount": 1439,
+  "mrAvgRating": 8.1202,
+  "mrRatingSum": 11685
  },
  {
   "id": "mv_sxs72g",
@@ -5014,9 +5569,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjliMWExOTMtZDQ3ZS00NWU3LWIyN2EtMjllNzk3ZTNlYzg4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M186",
-  "realRatingCount": 48,
-  "realAvgRating": 8.375,
-  "realRatingSum": 402
+  "realRatingCount": 16531,
+  "realAvgRating": 8.4992,
+  "realRatingSum": 140501,
+  "mrRatingCount": 16531,
+  "mrAvgRating": 8.4992,
+  "mrRatingSum": 140501
  },
  {
   "id": "mv_xa9ogh",
@@ -5041,9 +5599,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTk1MDU5MjQ5NF5BMl5BanBnXkFtZTgwMDM2OTE4MzE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M187",
-  "realRatingCount": 18,
-  "realAvgRating": 7.8889,
-  "realRatingSum": 142
+  "realRatingCount": 6039,
+  "realAvgRating": 8.2118,
+  "realRatingSum": 49591,
+  "mrRatingCount": 6039,
+  "mrAvgRating": 8.2118,
+  "mrRatingSum": 49591
  },
  {
   "id": "mv_1xbd0d",
@@ -5068,9 +5629,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWY3M2NmNDAtYTllMy00ZmFhLTkxMWUtNzU1MDJiYWQ1ZjNlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M188",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 57,
+  "realAvgRating": 7.8421,
+  "realRatingSum": 447,
+  "mrRatingCount": 57,
+  "mrAvgRating": 7.8421,
+  "mrRatingSum": 447
  },
  {
   "id": "mv_b2m7ny",
@@ -5097,7 +5661,10 @@
   "dimMovieId": "M189",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1q9j77h",
@@ -5122,9 +5689,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjY2NGZlZDUtMDUwMi00YTUxLTljNzEtZTE3YjAyNTQyNzU5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M190",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1346,
+  "realAvgRating": 8.0483,
+  "realRatingSum": 10833,
+  "mrRatingCount": 1346,
+  "mrAvgRating": 8.0483,
+  "mrRatingSum": 10833
  },
  {
   "id": "mv_1g10kyt",
@@ -5149,9 +5719,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTFkZjE4ZGMtODc3MC00ZDllLTkxMTAtZTk0NTkzYTYyMTYwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M191",
-  "realRatingCount": 1,
-  "realAvgRating": 2.0,
-  "realRatingSum": 2
+  "realRatingCount": 287,
+  "realAvgRating": 7.7387,
+  "realRatingSum": 2221,
+  "mrRatingCount": 287,
+  "mrAvgRating": 7.7387,
+  "mrRatingSum": 2221
  },
  {
   "id": "mv_khjyzn",
@@ -5176,9 +5749,12 @@
   "country": "日本",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGVkYzIwZmQtNDkxNi00ODY4LWE4MmUtZTQyNzhkNDNiNzExXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M192",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 176,
+  "realAvgRating": 7.6023,
+  "realRatingSum": 1338,
+  "mrRatingCount": 176,
+  "mrAvgRating": 7.6023,
+  "mrRatingSum": 1338
  },
  {
   "id": "mv_xkgodt",
@@ -5203,9 +5779,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M193",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 11670,
+  "realAvgRating": 8.6245,
+  "realRatingSum": 100648,
+  "mrRatingCount": 11670,
+  "mrAvgRating": 8.6245,
+  "mrRatingSum": 100648
  },
  {
   "id": "mv_trdqhm",
@@ -5230,9 +5809,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTUyNTc3NTg3M15BMl5BanBnXkFtZTgwMzc1MTAzMjE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M194",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 98,
+  "realAvgRating": 7.6939,
+  "realRatingSum": 754,
+  "mrRatingCount": 98,
+  "mrAvgRating": 7.6939,
+  "mrRatingSum": 754
  },
  {
   "id": "mv_zokt6e",
@@ -5257,9 +5839,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzBiMDNhOWMtMTI0ZC00MjUxLTk0NzYtYzQxZGRjMjFmNDA3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M195",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 37,
+  "realAvgRating": 7.7568,
+  "realRatingSum": 287,
+  "mrRatingCount": 37,
+  "mrAvgRating": 7.7568,
+  "mrRatingSum": 287
  },
  {
   "id": "mv_16xdi7x",
@@ -5284,9 +5869,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjI2ODg5NDcxN15BMl5BanBnXkFtZTgwMDEzNzIwMTE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M196",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 54,
+  "realAvgRating": 7.7222,
+  "realRatingSum": 417,
+  "mrRatingCount": 54,
+  "mrAvgRating": 7.7222,
+  "mrRatingSum": 417
  },
  {
   "id": "mv_r4euyj",
@@ -5311,9 +5899,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmRjOWE5NmMtYTdkYS00ODFlLWJiMTMtYzE2NDZlZjlkZDQ0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M197",
-  "realRatingCount": 5,
-  "realAvgRating": 9.4,
-  "realRatingSum": 47
+  "realRatingCount": 2860,
+  "realAvgRating": 8.0969,
+  "realRatingSum": 23157,
+  "mrRatingCount": 2860,
+  "mrAvgRating": 8.0969,
+  "mrRatingSum": 23157
  },
  {
   "id": "mv_19ffbtf",
@@ -5338,9 +5929,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODA3OTM4NWQtMjU1OS00NzA2LTlhZDAtYjU2YjM5MWUxNTdiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M198",
-  "realRatingCount": 1,
-  "realAvgRating": 7.0,
-  "realRatingSum": 7
+  "realRatingCount": 3201,
+  "realAvgRating": 7.6723,
+  "realRatingSum": 24559,
+  "mrRatingCount": 3201,
+  "mrAvgRating": 7.6723,
+  "mrRatingSum": 24559
  },
  {
   "id": "mv_2irpyr",
@@ -5365,9 +5959,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNmQzODQyM2UtZjQyYy00ZTQ2LWExZDItYWU2ZGEwM2NjMmIzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M199",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 161,
+  "realAvgRating": 5.8509,
+  "realRatingSum": 942,
+  "mrRatingCount": 161,
+  "mrAvgRating": 5.8509,
+  "mrRatingSum": 942
  },
  {
   "id": "mv_14i4ezi",
@@ -5392,9 +5989,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTAwNzNjYWItZmI0Ni00ZTcyLWIwNWMtZjlmNGMxZTEyYTJmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M200",
-  "realRatingCount": 39,
-  "realAvgRating": 8.1795,
-  "realRatingSum": 319
+  "realRatingCount": 17331,
+  "realAvgRating": 8.1789,
+  "realRatingSum": 141749,
+  "mrRatingCount": 17331,
+  "mrAvgRating": 8.1789,
+  "mrRatingSum": 141749
  },
  {
   "id": "mv_2np5c6",
@@ -5419,9 +6019,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTllZDI1OGItOGUxNS00OGZhLWIzMjAtYzllZTY1YTA0ZmYwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M201",
-  "realRatingCount": 3,
-  "realAvgRating": 5.3333,
-  "realRatingSum": 16
+  "realRatingCount": 2710,
+  "realAvgRating": 8.2004,
+  "realRatingSum": 22223,
+  "mrRatingCount": 2710,
+  "mrAvgRating": 8.2004,
+  "mrRatingSum": 22223
  },
  {
   "id": "mv_7lbwol",
@@ -5446,9 +6049,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2NhZjcxYjItNDhlOC00Y2U2LWE4NDktMDJhNTQ1NzNjMmNmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M202",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 335,
+  "realAvgRating": 7.2866,
+  "realRatingSum": 2441,
+  "mrRatingCount": 335,
+  "mrAvgRating": 7.2866,
+  "mrRatingSum": 2441
  },
  {
   "id": "mv_1n0rp1u",
@@ -5473,9 +6079,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTczN2QxM2MtMjBkYi00ZDk4LWI3MGYtMzcyYTAxM2JmMzJiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M203",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 232,
+  "realAvgRating": 7.5948,
+  "realRatingSum": 1762,
+  "mrRatingCount": 232,
+  "mrAvgRating": 7.5948,
+  "mrRatingSum": 1762
  },
  {
   "id": "mv_p60nk5",
@@ -5502,7 +6111,10 @@
   "dimMovieId": "M204",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_1q64nt6",
@@ -5527,9 +6139,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjkwYmRiY2EtYTAwZi00ZTA1LTk4OTgtNzlhYTVlM2RmOWExXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M205",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 75,
+  "realAvgRating": 7.4267,
+  "realRatingSum": 557,
+  "mrRatingCount": 75,
+  "mrAvgRating": 7.4267,
+  "mrRatingSum": 557
  },
  {
   "id": "mv_19ow1c5",
@@ -5554,9 +6169,12 @@
   "country": "韩国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjJlYWJlYmMtNjMyMS00ZDgxLTlmNjAtOTJhMzBiZWM5N2VmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M206",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1586,
+  "realAvgRating": 8.1122,
+  "realRatingSum": 12866,
+  "mrRatingCount": 1586,
+  "mrAvgRating": 8.1122,
+  "mrRatingSum": 12866
  },
  {
   "id": "mv_1qqfygq",
@@ -5581,9 +6199,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOWM3NTI3YWEtYjJmMy00M2U5LWI1NzEtZWM3ZDY2ZWNjOGRiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M207",
-  "realRatingCount": 34,
-  "realAvgRating": 7.1176,
-  "realRatingSum": 242
+  "realRatingCount": 12386,
+  "realAvgRating": 7.0363,
+  "realRatingSum": 87152,
+  "mrRatingCount": 12386,
+  "mrAvgRating": 7.0363,
+  "mrRatingSum": 87152
  },
  {
   "id": "mv_1l0l1y1",
@@ -5608,9 +6229,12 @@
   "country": "法国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjE1ZWFmMjItNDE5Yy00OTEyLWIxMjQtMmU0MDYzMjU4NjMzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M208",
-  "realRatingCount": 11,
-  "realAvgRating": 7.8182,
-  "realRatingSum": 86
+  "realRatingCount": 1949,
+  "realAvgRating": 7.8805,
+  "realRatingSum": 15359,
+  "mrRatingCount": 1949,
+  "mrAvgRating": 7.8805,
+  "mrRatingSum": 15359
  },
  {
   "id": "mv_okf9ap",
@@ -5635,9 +6259,12 @@
   "country": "法国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTNmYzY0MWQtZGZmNy00Y2Y4LWFmMDQtMTZjYTdiYzEwZGQ2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M209",
-  "realRatingCount": 120,
-  "realAvgRating": 8.3667,
-  "realRatingSum": 1004
+  "realRatingCount": 43459,
+  "realAvgRating": 8.1643,
+  "realRatingSum": 354814,
+  "mrRatingCount": 43459,
+  "mrAvgRating": 8.1643,
+  "mrRatingSum": 354814
  },
  {
   "id": "mv_19cgs53",
@@ -5662,9 +6289,12 @@
   "country": "法国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTYxNDA3MDQwNl5BMl5BanBnXkFtZTcwNTU4Mzc1Nw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M210",
-  "realRatingCount": 37,
-  "realAvgRating": 8.2162,
-  "realRatingSum": 304
+  "realRatingCount": 18416,
+  "realAvgRating": 8.2376,
+  "realRatingSum": 151704,
+  "mrRatingCount": 18416,
+  "mrAvgRating": 8.2376,
+  "mrRatingSum": 151704
  },
  {
   "id": "mv_f17wlj",
@@ -5689,9 +6319,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BY2Q1YjIxZTAtZTU0YS00ZmE5LWEwODEtY2IyYWM2ZTJlOWE1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M211",
-  "realRatingCount": 7,
-  "realAvgRating": 7.0,
-  "realRatingSum": 49
+  "realRatingCount": 3455,
+  "realAvgRating": 7.0344,
+  "realRatingSum": 24304,
+  "mrRatingCount": 3455,
+  "mrAvgRating": 7.0344,
+  "mrRatingSum": 24304
  },
  {
   "id": "mv_1vry6ie",
@@ -5716,9 +6349,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTE0Mjg4MTMwMDZeQTJeQWpwZ15BbWU4MDAwMDQ1ODAy._V1_QL75_UX342_.jpg",
   "dimMovieId": "M212",
-  "realRatingCount": 13,
-  "realAvgRating": 6.8462,
-  "realRatingSum": 89
+  "realRatingCount": 8681,
+  "realAvgRating": 7.5784,
+  "realRatingSum": 65788,
+  "mrRatingCount": 8681,
+  "mrAvgRating": 7.5784,
+  "mrRatingSum": 65788
  },
  {
   "id": "mv_337ml1",
@@ -5743,9 +6379,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzkxZjg2NDQtMGVjMy00NWZkLTk0ZDEtZWE3NDYwYjAyMTg1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M213",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 6884,
+  "realAvgRating": 8.0763,
+  "realRatingSum": 55597,
+  "mrRatingCount": 6884,
+  "mrAvgRating": 8.0763,
+  "mrRatingSum": 55597
  },
  {
   "id": "mv_1mdmfdw",
@@ -5770,9 +6409,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTE5ZTRkYWEtZmU5MC00NDJjLTk3NmUtZGJlYTM2MmQ3NTJkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M214",
-  "realRatingCount": 71,
-  "realAvgRating": 7.6197,
-  "realRatingSum": 541
+  "realRatingCount": 25745,
+  "realAvgRating": 7.6443,
+  "realRatingSum": 196802,
+  "mrRatingCount": 25745,
+  "mrAvgRating": 7.6443,
+  "mrRatingSum": 196802
  },
  {
   "id": "mv_8k7lpk",
@@ -5797,9 +6439,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmVkNGJkMzQtYWQwOS00OTZmLThjODQtZjNjNzllYzRiNTE0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M215",
-  "realRatingCount": 102,
-  "realAvgRating": 8.0784,
-  "realRatingSum": 824
+  "realRatingCount": 35303,
+  "realAvgRating": 8.0178,
+  "realRatingSum": 283051,
+  "mrRatingCount": 35303,
+  "mrAvgRating": 8.0178,
+  "mrRatingSum": 283051
  },
  {
   "id": "mv_1mwdblc",
@@ -5824,9 +6469,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmY1M2M5ZmMtYzllZC00YzAxLTk4MjktZDJkNjA1MTUwMGQ4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M216",
-  "realRatingCount": 67,
-  "realAvgRating": 8.1045,
-  "realRatingSum": 543
+  "realRatingCount": 24152,
+  "realAvgRating": 8.0562,
+  "realRatingSum": 194573,
+  "mrRatingCount": 24152,
+  "mrAvgRating": 8.0562,
+  "mrRatingSum": 194573
  },
  {
   "id": "mv_ntjrkm",
@@ -5851,9 +6499,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjI3NjY1Mjg3MV5BMl5BanBnXkFtZTgwMzk5MDQ3MjE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M217",
-  "realRatingCount": 50,
-  "realAvgRating": 8.04,
-  "realRatingSum": 402
+  "realRatingCount": 24460,
+  "realAvgRating": 7.985,
+  "realRatingSum": 195312,
+  "mrRatingCount": 24460,
+  "mrAvgRating": 7.985,
+  "mrRatingSum": 195312
  },
  {
   "id": "mv_1bo05rh",
@@ -5878,9 +6529,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjIyNDkyMTgzMV5BMl5BanBnXkFtZTgwNTQwNjg2MzI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M218",
-  "realRatingCount": 3,
-  "realAvgRating": 7.6667,
-  "realRatingSum": 23
+  "realRatingCount": 2121,
+  "realAvgRating": 7.5695,
+  "realRatingSum": 16055,
+  "mrRatingCount": 2121,
+  "mrAvgRating": 7.5695,
+  "mrRatingSum": 16055
  },
  {
   "id": "mv_1n0tst1",
@@ -5905,9 +6559,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWRlZjcwYTgtYWJkOS00MGYwLTk3Y2ItNmU4NTg5Nzg2YTQ2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M219",
-  "realRatingCount": 59,
-  "realAvgRating": 7.5763,
-  "realRatingSum": 447
+  "realRatingCount": 18272,
+  "realAvgRating": 7.3956,
+  "realRatingSum": 135132,
+  "mrRatingCount": 18272,
+  "mrAvgRating": 7.3956,
+  "mrRatingSum": 135132
  },
  {
   "id": "mv_hxw8rg",
@@ -5932,9 +6589,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMmZiNTU4N2UtNjAwOS00MmMwLTkwOTUtMWZhZTliZDg1ZjM2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M220",
-  "realRatingCount": 27,
-  "realAvgRating": 7.1111,
-  "realRatingSum": 192
+  "realRatingCount": 8196,
+  "realAvgRating": 7.6853,
+  "realRatingSum": 62989,
+  "mrRatingCount": 8196,
+  "mrAvgRating": 7.6853,
+  "mrRatingSum": 62989
  },
  {
   "id": "mv_1d965st",
@@ -5959,9 +6619,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTU1MzgyMDMtMzBlZS00YzczLThmYWEtMjU3YmFlOWEyMjE1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M221",
-  "realRatingCount": 107,
-  "realAvgRating": 7.5234,
-  "realRatingSum": 805
+  "realRatingCount": 34825,
+  "realAvgRating": 7.377,
+  "realRatingSum": 256903,
+  "mrRatingCount": 34825,
+  "mrAvgRating": 7.377,
+  "mrRatingSum": 256903
  },
  {
   "id": "mv_1t1flxv",
@@ -5986,9 +6649,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTY4NTIwODg0N15BMl5BanBnXkFtZTcwOTc0MjEzMw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M222",
-  "realRatingCount": 93,
-  "realAvgRating": 7.828,
-  "realRatingSum": 728
+  "realRatingCount": 31427,
+  "realAvgRating": 7.635,
+  "realRatingSum": 239945,
+  "mrRatingCount": 31427,
+  "mrAvgRating": 7.635,
+  "mrRatingSum": 239945
  },
  {
   "id": "mv_1hl6n87",
@@ -6013,9 +6679,12 @@
   "country": "英国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTA1Mzc2N2ItZWRiNS00MjQzLTlmZDQtMjU0NmY1YWRkMGQ4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M223",
-  "realRatingCount": 50,
-  "realAvgRating": 7.82,
-  "realRatingSum": 391
+  "realRatingCount": 20227,
+  "realAvgRating": 7.7831,
+  "realRatingSum": 157428,
+  "mrRatingCount": 20227,
+  "mrAvgRating": 7.7831,
+  "mrRatingSum": 157428
  },
  {
   "id": "mv_lcs0zf",
@@ -6040,9 +6709,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWIyNmU5MGYtZDZmNi00ZjAwLWJlYjgtZTc0ZGIxMDE4ZGYwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M224",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 5332,
+  "realAvgRating": 7.9194,
+  "realRatingSum": 42226,
+  "mrRatingCount": 5332,
+  "mrAvgRating": 7.9194,
+  "mrRatingSum": 42226
  },
  {
   "id": "mv_12318s6",
@@ -6069,7 +6741,10 @@
   "dimMovieId": "M225",
   "realRatingCount": 0,
   "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingSum": 0,
+  "mrRatingCount": 0,
+  "mrAvgRating": null,
+  "mrRatingSum": 0
  },
  {
   "id": "mv_2csxk5",
@@ -6094,9 +6769,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M226",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1152,
+  "realAvgRating": 8.1658,
+  "realRatingSum": 9407,
+  "mrRatingCount": 1152,
+  "mrAvgRating": 8.1658,
+  "mrRatingSum": 9407
  },
  {
   "id": "mv_14tz04a",
@@ -6121,9 +6799,12 @@
   "country": "法国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYTk3MjFkZmQtMThiYi00N2JhLTk2YzItZTE5ZGUxZTIyZDVkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M227",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 8,
+  "realAvgRating": 7.0,
+  "realRatingSum": 56,
+  "mrRatingCount": 8,
+  "mrAvgRating": 7.0,
+  "mrRatingSum": 56
  },
  {
   "id": "mv_w8f1xb",
@@ -6148,9 +6829,12 @@
   "country": "意大利",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTBhOGYzZjQtYzE0Mi00MGIwLWE0MWYtNzMxNTM2OTFkM2NjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M228",
-  "realRatingCount": 188,
-  "realAvgRating": 8.5745,
-  "realRatingSum": 1612
+  "realRatingCount": 29819,
+  "realAvgRating": 8.3007,
+  "realRatingSum": 247520,
+  "mrRatingCount": 29819,
+  "mrAvgRating": 8.3007,
+  "mrRatingSum": 247520
  },
  {
   "id": "mv_8q80kv",
@@ -6175,9 +6859,12 @@
   "country": "意大利",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNDg0ZTU4YTItZTI3My00ODNjLTllMTYtMzI3ZWNjYjU1NGM1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M229",
-  "realRatingCount": 3,
-  "realAvgRating": 7.3333,
-  "realRatingSum": 22
+  "realRatingCount": 1033,
+  "realAvgRating": 7.4869,
+  "realRatingSum": 7734,
+  "mrRatingCount": 1033,
+  "mrAvgRating": 7.4869,
+  "mrRatingSum": 7734
  },
  {
   "id": "mv_e0yqo4",
@@ -6202,9 +6889,12 @@
   "country": "意大利",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjA4MTEyY2YtYjgxYi00ZDkzLTkyZGQtZmRkOGI4M2ZhM2EzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M230",
-  "realRatingCount": 5,
-  "realAvgRating": 7.4,
-  "realRatingSum": 37
+  "realRatingCount": 1397,
+  "realAvgRating": 7.3085,
+  "realRatingSum": 10210,
+  "mrRatingCount": 1397,
+  "mrAvgRating": 7.3085,
+  "mrRatingSum": 10210
  },
  {
   "id": "mv_1jnrcgg",
@@ -6228,9 +6918,12 @@
   "country": "意大利",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTljNzc4YWEtYTZlMS00ODMyLWIwMTAtNWQxY2VkMDEwYTk5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M231",
-  "realRatingCount": 34,
-  "realAvgRating": 8.3235,
-  "realRatingSum": 283
+  "realRatingCount": 10982,
+  "realAvgRating": 8.26,
+  "realRatingSum": 90711,
+  "mrRatingCount": 10982,
+  "mrAvgRating": 8.26,
+  "mrRatingSum": 90711
  },
  {
   "id": "mv_14nu4un",
@@ -6255,9 +6948,12 @@
   "country": "意大利",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjIxYWFiMDgtZTgyMy00MjFiLWIyMmEtNGIyZjc1NTRlMzQ3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M232",
-  "realRatingCount": 26,
-  "realAvgRating": 7.3846,
-  "realRatingSum": 192
+  "realRatingCount": 7721,
+  "realAvgRating": 7.6894,
+  "realRatingSum": 59370,
+  "mrRatingCount": 7721,
+  "mrAvgRating": 7.6894,
+  "mrRatingSum": 59370
  },
  {
   "id": "mv_1vtxf6f",
@@ -6282,9 +6978,12 @@
   "country": "德国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjM1N2Q0YWEtN2E5MC00NDM3LTk2NTEtMTc1NTk5OTA5ZGIzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M233",
-  "realRatingCount": 34,
-  "realAvgRating": 8.2353,
-  "realRatingSum": 280
+  "realRatingCount": 12273,
+  "realAvgRating": 8.3975,
+  "realRatingSum": 103063,
+  "mrRatingCount": 12273,
+  "mrAvgRating": 8.3975,
+  "mrRatingSum": 103063
  },
  {
   "id": "mv_nahhtu",
@@ -6309,9 +7008,12 @@
   "country": "德国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjEwMmQwM2EtMzdjMS00Y2Q5LTkwYWQtMjdlNGUyYjBhNGNhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M234",
-  "realRatingCount": 7,
-  "realAvgRating": 7.1429,
-  "realRatingSum": 50
+  "realRatingCount": 1492,
+  "realAvgRating": 7.6387,
+  "realRatingSum": 11397,
+  "mrRatingCount": 1492,
+  "mrAvgRating": 7.6387,
+  "mrRatingSum": 11397
  },
  {
   "id": "mv_11fhgoc",
@@ -6336,9 +7038,12 @@
   "country": "德国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzA0NDdiNDgtNjI4Ny00OTc0LTg3NGMtZDBlNmI1ZGUxYTg2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M235",
-  "realRatingCount": 75,
-  "realAvgRating": 8.0,
-  "realRatingSum": 600
+  "realRatingCount": 22239,
+  "realAvgRating": 7.9199,
+  "realRatingSum": 176130,
+  "mrRatingCount": 22239,
+  "mrAvgRating": 7.9199,
+  "mrRatingSum": 176130
  },
  {
   "id": "mv_1qrhkch",
@@ -6363,9 +7068,12 @@
   "country": "德国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTU0NTU5NTAyMl5BMl5BanBnXkFtZTYwNzYwMDg2._V1_QL75_UX342_.jpg",
   "dimMovieId": "M236",
-  "realRatingCount": 20,
-  "realAvgRating": 7.75,
-  "realRatingSum": 155
+  "realRatingCount": 7328,
+  "realAvgRating": 7.9995,
+  "realRatingSum": 58620,
+  "mrRatingCount": 7328,
+  "mrAvgRating": 7.9995,
+  "mrRatingSum": 58620
  },
  {
   "id": "mv_hwdjwg",
@@ -6390,9 +7098,12 @@
   "country": "西班牙",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTc1NTAxMWItMWFlNy00MmU2LTkwMTMtNzMwOTg5OTQ5YTFiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M237",
-  "realRatingCount": 81,
-  "realAvgRating": 7.6296,
-  "realRatingSum": 618
+  "realRatingCount": 26258,
+  "realAvgRating": 7.9381,
+  "realRatingSum": 208438,
+  "mrRatingCount": 26258,
+  "mrAvgRating": 7.9381,
+  "mrRatingSum": 208438
  },
  {
   "id": "mv_jwpbt2",
@@ -6417,9 +7128,12 @@
   "country": "西班牙",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzZmOTc5ZjctMzAyZC00YmM1LThmNWUtM2UxNzFjMDcyYjAzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M238",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 1343,
+  "realAvgRating": 8.0566,
+  "realRatingSum": 10820,
+  "mrRatingCount": 1343,
+  "mrAvgRating": 8.0566,
+  "mrRatingSum": 10820
  },
  {
   "id": "mv_1265its",
@@ -6444,9 +7158,12 @@
   "country": "印度",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M239",
-  "realRatingCount": 2,
-  "realAvgRating": 9.5,
-  "realRatingSum": 19
+  "realRatingCount": 2147,
+  "realAvgRating": 7.9432,
+  "realRatingSum": 17054,
+  "mrRatingCount": 2147,
+  "mrAvgRating": 7.9432,
+  "mrRatingSum": 17054
  },
  {
   "id": "mv_1ulzbur",
@@ -6471,9 +7188,12 @@
   "country": "印度",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTQ4MzQzMzM2Nl5BMl5BanBnXkFtZTgwMTQ1NzU3MDI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M240",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 548,
+  "realAvgRating": 7.8321,
+  "realRatingSum": 4292,
+  "mrRatingCount": 548,
+  "mrAvgRating": 7.8321,
+  "mrRatingSum": 4292
  },
  {
   "id": "mv_199hz6y",
@@ -6498,9 +7218,12 @@
   "country": "印度",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGY5OGY1NDgtN2IyMC00NmMzLWI5NzEtN2JlODE2N2Y1NWRlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M241",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 56,
+  "realAvgRating": 7.1786,
+  "realRatingSum": 402,
+  "mrRatingCount": 56,
+  "mrAvgRating": 7.1786,
+  "mrRatingSum": 402
  },
  {
   "id": "mv_gnyrqz",
@@ -6525,9 +7248,12 @@
   "country": "印度",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjc5OWIzOTgtMmM2ZS00ZjZhLTkyZWItMTFjYTc0NWQ4NzhkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M242",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 243,
+  "realAvgRating": 7.6872,
+  "realRatingSum": 1868,
+  "mrRatingCount": 243,
+  "mrAvgRating": 7.6872,
+  "mrRatingSum": 1868
  },
  {
   "id": "mv_yx2gtw",
@@ -6552,9 +7278,12 @@
   "country": "印度",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzVjMjZiNGUtZjZiNy00Yzg4LWEzYzYtMmI1NDg5NWNiNjUwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M243",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 138,
+  "realAvgRating": 7.1449,
+  "realRatingSum": 986,
+  "mrRatingCount": 138,
+  "mrAvgRating": 7.1449,
+  "mrRatingSum": 986
  },
  {
   "id": "mv_1x8deq7",
@@ -6579,9 +7308,12 @@
   "country": "黎巴嫩",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzEyMzQ1OTktZTljZi00OWQzLWE2ZmUtZjQyNzBjYjE1NTc0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M244",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 460,
+  "realAvgRating": 7.887,
+  "realRatingSum": 3628,
+  "mrRatingCount": 460,
+  "mrAvgRating": 7.887,
+  "mrRatingSum": 3628
  },
  {
   "id": "mv_ca1jq6",
@@ -6606,9 +7338,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTQxOTA2NDUzOV5BMl5BanBnXkFtZTgwNzY2MTMxMzE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M245",
-  "realRatingCount": 6,
-  "realAvgRating": 5.5,
-  "realRatingSum": 33
+  "realRatingCount": 3520,
+  "realAvgRating": 6.6395,
+  "realRatingSum": 23371,
+  "mrRatingCount": 3520,
+  "mrAvgRating": 6.6395,
+  "mrRatingSum": 23371
  },
  {
   "id": "mv_1mugmbs",
@@ -6633,9 +7368,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGRiMDE1NTMtMThmZS00YjE4LWI1ODQtNjRkZGZlOTg2MGE1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M246",
-  "realRatingCount": 45,
-  "realAvgRating": 6.1333,
-  "realRatingSum": 276
+  "realRatingCount": 12641,
+  "realAvgRating": 5.9257,
+  "realRatingSum": 74907,
+  "mrRatingCount": 12641,
+  "mrAvgRating": 5.9257,
+  "mrRatingSum": 74907
  },
  {
   "id": "mv_ogaeyh",
@@ -6660,9 +7398,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZjM3ZDA2YmItMzhiMi00ZGI3LTg3ZGQtOTk3Nzk0MDY0ZDZhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M247",
-  "realRatingCount": 39,
-  "realAvgRating": 6.6923,
-  "realRatingSum": 261
+  "realRatingCount": 13390,
+  "realAvgRating": 6.0937,
+  "realRatingSum": 81594,
+  "mrRatingCount": 13390,
+  "mrAvgRating": 6.0937,
+  "mrRatingSum": 81594
  },
  {
   "id": "mv_pacpz6",
@@ -6687,9 +7428,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTkwOTY0MTc1NV5BMl5BanBnXkFtZTcwMDQwNjA2NQ@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M248",
-  "realRatingCount": 11,
-  "realAvgRating": 4.7273,
-  "realRatingSum": 52
+  "realRatingCount": 3976,
+  "realAvgRating": 5.3436,
+  "realRatingSum": 21246,
+  "mrRatingCount": 3976,
+  "mrAvgRating": 5.3436,
+  "mrRatingSum": 21246
  },
  {
   "id": "mv_1j0ixpa",
@@ -6714,9 +7458,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzBhNzlkM2UtZTQyOC00NjUyLTkzMmMtNDQ1YTM5N2NmMGE5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M249",
-  "realRatingCount": 23,
-  "realAvgRating": 6.5217,
-  "realRatingSum": 150
+  "realRatingCount": 8820,
+  "realAvgRating": 6.5355,
+  "realRatingSum": 57643,
+  "mrRatingCount": 8820,
+  "mrAvgRating": 6.5355,
+  "mrRatingSum": 57643
  },
  {
   "id": "mv_pc2wz6",
@@ -6740,9 +7487,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjM2MDgxMDg0Nl5BMl5BanBnXkFtZTgwNTM2OTM5NDE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M250",
-  "realRatingCount": 238,
-  "realAvgRating": 7.5,
-  "realRatingSum": 1785
+  "realRatingCount": 75233,
+  "realAvgRating": 7.3972,
+  "realRatingSum": 556517,
+  "mrRatingCount": 75233,
+  "mrAvgRating": 7.3972,
+  "mrRatingSum": 556517
  },
  {
   "id": "mv_m61t1b",
@@ -6767,9 +7517,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNDhlMzEyNzItMTA5Mi00YWRhLThlNTktYTQyMTA0MDIyNDEyXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M251",
-  "realRatingCount": 149,
-  "realAvgRating": 7.557,
-  "realRatingSum": 1126
+  "realRatingCount": 48722,
+  "realAvgRating": 7.5611,
+  "realRatingSum": 368390,
+  "mrRatingCount": 48722,
+  "mrAvgRating": 7.5611,
+  "mrRatingSum": 368390
  },
  {
   "id": "mv_dabw9e",
@@ -6794,9 +7547,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTAzODEzNDAzMl5BMl5BanBnXkFtZTgwMDU1MTgzNzE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M252",
-  "realRatingCount": 41,
-  "realAvgRating": 7.7073,
-  "realRatingSum": 316
+  "realRatingCount": 18727,
+  "realAvgRating": 7.2352,
+  "realRatingSum": 135494,
+  "mrRatingCount": 18727,
+  "mrAvgRating": 7.2352,
+  "mrRatingSum": 135494
  },
  {
   "id": "mv_4zzkrs",
@@ -6821,9 +7577,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTc2MTQ3MDA1Nl5BMl5BanBnXkFtZTgwODA3OTI4NjE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M253",
-  "realRatingCount": 48,
-  "realAvgRating": 8.0,
-  "realRatingSum": 384
+  "realRatingCount": 28104,
+  "realAvgRating": 8.0496,
+  "realRatingSum": 226225,
+  "mrRatingCount": 28104,
+  "mrAvgRating": 8.0496,
+  "mrRatingSum": 226225
  },
  {
   "id": "mv_1xp4xgg",
@@ -6848,9 +7607,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M254",
-  "realRatingCount": 18,
-  "realAvgRating": 7.6111,
-  "realRatingSum": 137
+  "realRatingCount": 11094,
+  "realAvgRating": 7.9145,
+  "realRatingSum": 87804,
+  "mrRatingCount": 11094,
+  "mrAvgRating": 7.9145,
+  "mrRatingSum": 87804
  },
  {
   "id": "mv_1wna3co",
@@ -6875,9 +7637,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTExMzU0ODcxNDheQTJeQWpwZ15BbWU4MDE1OTI4MzAy._V1_QL75_UX342_.jpg",
   "dimMovieId": "M255",
-  "realRatingCount": 26,
-  "realAvgRating": 7.9615,
-  "realRatingSum": 207
+  "realRatingCount": 19742,
+  "realAvgRating": 8.0904,
+  "realRatingSum": 159720,
+  "mrRatingCount": 19742,
+  "mrAvgRating": 8.0904,
+  "mrRatingSum": 159720
  },
  {
   "id": "mv_6u30xc",
@@ -6902,9 +7667,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDFjOWFkYzktYzhhMC00NmYyLTkwY2EtYjViMDhmNzg0OGFkXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M256",
-  "realRatingCount": 38,
-  "realAvgRating": 8.0789,
-  "realRatingSum": 307
+  "realRatingCount": 19477,
+  "realAvgRating": 8.3095,
+  "realRatingSum": 161844,
+  "mrRatingCount": 19477,
+  "mrAvgRating": 8.3095,
+  "mrRatingSum": 161844
  },
  {
   "id": "mv_1cp2q9a",
@@ -6929,9 +7697,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDllYjliOTUtMDJjZC00ODIzLWJmNGMtOWI2NzQxMjA2NzdlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M257",
-  "realRatingCount": 9,
-  "realAvgRating": 6.7778,
-  "realRatingSum": 61
+  "realRatingCount": 7231,
+  "realAvgRating": 7.459,
+  "realRatingSum": 53936,
+  "mrRatingCount": 7231,
+  "mrAvgRating": 7.459,
+  "mrRatingSum": 53936
  },
  {
   "id": "mv_1rqtcnk",
@@ -6956,9 +7727,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNDU5YTNmMmItN2QxNy00OGQ0LTg5MTctNzFmYjEzZjcwN2UwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M258",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 5577,
+  "realAvgRating": 7.9367,
+  "realRatingSum": 44263,
+  "mrRatingCount": 5577,
+  "mrAvgRating": 7.9367,
+  "mrRatingSum": 44263
  },
  {
   "id": "mv_9nj7na",
@@ -6983,9 +7757,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjI0ODcxNzM1N15BMl5BanBnXkFtZTgwMzIwMTEwNDI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M259",
-  "realRatingCount": 8,
-  "realAvgRating": 9.5,
-  "realRatingSum": 76
+  "realRatingCount": 7586,
+  "realAvgRating": 7.996,
+  "realRatingSum": 60658,
+  "mrRatingCount": 7586,
+  "mrAvgRating": 7.996,
+  "mrRatingSum": 60658
  },
  {
   "id": "mv_d17qvj",
@@ -7010,9 +7787,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzY3OWQ5NDktNWQ2OC00ZjdlLThkMmItMDhhNDk3NTFiZGU4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M260",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 11635,
+  "realAvgRating": 7.804,
+  "realRatingSum": 90800,
+  "mrRatingCount": 11635,
+  "mrAvgRating": 7.804,
+  "mrRatingSum": 90800
  },
  {
   "id": "mv_1cnm26f",
@@ -7037,9 +7817,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjUxMDQwNjcyNl5BMl5BanBnXkFtZTgwNzcwMzc0MTI@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M261",
-  "realRatingCount": 15,
-  "realAvgRating": 7.2667,
-  "realRatingSum": 109
+  "realRatingCount": 11679,
+  "realAvgRating": 7.9823,
+  "realRatingSum": 93225,
+  "mrRatingCount": 11679,
+  "mrAvgRating": 7.9823,
+  "mrRatingSum": 93225
  },
  {
   "id": "mv_1ukkcga",
@@ -7064,9 +7847,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M262",
-  "realRatingCount": 67,
-  "realAvgRating": 8.0448,
-  "realRatingSum": 539
+  "realRatingCount": 29096,
+  "realAvgRating": 7.9863,
+  "realRatingSum": 232368,
+  "mrRatingCount": 29096,
+  "mrAvgRating": 7.9863,
+  "mrRatingSum": 232368
  },
  {
   "id": "mv_3kjkxh",
@@ -7091,9 +7877,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjIxMjgxNTk0MF5BMl5BanBnXkFtZTgwNjIyOTg2MDE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M263",
-  "realRatingCount": 54,
-  "realAvgRating": 7.8333,
-  "realRatingSum": 423
+  "realRatingCount": 26861,
+  "realAvgRating": 7.8685,
+  "realRatingSum": 211357,
+  "mrRatingCount": 26861,
+  "mrAvgRating": 7.8685,
+  "mrRatingSum": 211357
  },
  {
   "id": "mv_ggy56s",
@@ -7117,9 +7906,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2E5NzI2ZGMtY2VjNi00YTRjLWI1MDUtZGY5OWU1MWJjZjRjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M264",
-  "realRatingCount": 126,
-  "realAvgRating": 8.5,
-  "realRatingSum": 1071
+  "realRatingCount": 42003,
+  "realAvgRating": 8.3769,
+  "realRatingSum": 351853,
+  "mrRatingCount": 42003,
+  "mrAvgRating": 8.3769,
+  "mrRatingSum": 351853
  },
  {
   "id": "mv_2mvs44",
@@ -7144,9 +7936,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNDdjZGQ5YzEtNTc2My00Mjc0LWFlMTctYzkwMzZlNzdiZWYzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M265",
-  "realRatingCount": 141,
-  "realAvgRating": 8.156,
-  "realRatingSum": 1150
+  "realRatingCount": 50824,
+  "realAvgRating": 8.1822,
+  "realRatingSum": 415853,
+  "mrRatingCount": 50824,
+  "mrAvgRating": 8.1822,
+  "mrRatingSum": 415853
  },
  {
   "id": "mv_kcouzx",
@@ -7171,9 +7966,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDYwNGVlY2ItMWYxMS00YjZiLWE5MTAtYWM5NWQ2ZWJjY2Q3XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M266",
-  "realRatingCount": 86,
-  "realAvgRating": 7.9186,
-  "realRatingSum": 681
+  "realRatingCount": 31035,
+  "realAvgRating": 7.8768,
+  "realRatingSum": 244458,
+  "mrRatingCount": 31035,
+  "mrAvgRating": 7.8768,
+  "mrRatingSum": 244458
  },
  {
   "id": "mv_3moa3c",
@@ -7198,9 +7996,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODJhODczYjUtYzdkMy00Yjc4LTllNWMtZTQ3MDZlYWZjYWEzXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M267",
-  "realRatingCount": 80,
-  "realAvgRating": 7.4,
-  "realRatingSum": 592
+  "realRatingCount": 28689,
+  "realAvgRating": 7.4518,
+  "realRatingSum": 213784,
+  "mrRatingCount": 28689,
+  "mrAvgRating": 7.4518,
+  "mrRatingSum": 213784
  },
  {
   "id": "mv_17gj6o5",
@@ -7225,9 +8026,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTVlNjc4ZmItMDZjYy00YWZjLTg1OWEtOTNlZjJlN2FlMjEwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M268",
-  "realRatingCount": 69,
-  "realAvgRating": 7.6667,
-  "realRatingSum": 529
+  "realRatingCount": 22072,
+  "realAvgRating": 7.596,
+  "realRatingSum": 167659,
+  "mrRatingCount": 22072,
+  "mrAvgRating": 7.596,
+  "mrRatingSum": 167659
  },
  {
   "id": "mv_1xy8xev",
@@ -7251,9 +8055,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODZhOWI1ODgtMzdiOS00YjNkLTgwOGUtYmIyZDg5ZmQwMzQ1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M269",
-  "realRatingCount": 84,
-  "realAvgRating": 8.5238,
-  "realRatingSum": 716
+  "realRatingCount": 24883,
+  "realAvgRating": 8.4534,
+  "realRatingSum": 210346,
+  "mrRatingCount": 24883,
+  "mrAvgRating": 8.4534,
+  "mrRatingSum": 210346
  },
  {
   "id": "mv_1g7s3r",
@@ -7277,9 +8084,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjZhMzFiZjItODA3ZC00MmRhLWIzMGYtMmVjOWUwYTA3MTRjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M270",
-  "realRatingCount": 83,
-  "realAvgRating": 8.0723,
-  "realRatingSum": 670
+  "realRatingCount": 27027,
+  "realAvgRating": 8.125,
+  "realRatingSum": 219595,
+  "mrRatingCount": 27027,
+  "mrAvgRating": 8.125,
+  "mrRatingSum": 219595
  },
  {
   "id": "mv_1vm3zuz",
@@ -7303,9 +8113,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMGE5MTA2NDUtYTQ3Yi00YzM4LWJlODItNDE1ZTRjYjY0M2E5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M271",
-  "realRatingCount": 26,
-  "realAvgRating": 8.1154,
-  "realRatingSum": 211
+  "realRatingCount": 7573,
+  "realAvgRating": 8.0928,
+  "realRatingSum": 61287,
+  "mrRatingCount": 7573,
+  "mrAvgRating": 8.0928,
+  "mrRatingSum": 61287
  },
  {
   "id": "mv_1dcu0kl",
@@ -7330,9 +8143,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmYxZTE3YzMtYmE2Yy00NmFlLTkzYTAtYTAzN2IzNDFkN2E0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M272",
-  "realRatingCount": 45,
-  "realAvgRating": 7.2889,
-  "realRatingSum": 328
+  "realRatingCount": 16824,
+  "realAvgRating": 7.6075,
+  "realRatingSum": 127989,
+  "mrRatingCount": 16824,
+  "mrAvgRating": 7.6075,
+  "mrRatingSum": 127989
  },
  {
   "id": "mv_1tbhdp1",
@@ -7356,9 +8172,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWJhYmU4MjQtZDJhYi00ZGVjLTlkNTEtNzkzNGVjOWQ3MjcwXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M273",
-  "realRatingCount": 64,
-  "realAvgRating": 7.875,
-  "realRatingSum": 504
+  "realRatingCount": 18122,
+  "realAvgRating": 7.6141,
+  "realRatingSum": 137982,
+  "mrRatingCount": 18122,
+  "mrAvgRating": 7.6141,
+  "mrRatingSum": 137982
  },
  {
   "id": "mv_14qayqy",
@@ -7383,9 +8202,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODVkZGFhNGQtYjdiYi00Njc4LWFmYTItNTlmNzJjMTg1ZDc5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M274",
-  "realRatingCount": 25,
-  "realAvgRating": 7.44,
-  "realRatingSum": 186
+  "realRatingCount": 6051,
+  "realAvgRating": 8.1585,
+  "realRatingSum": 49367,
+  "mrRatingCount": 6051,
+  "mrAvgRating": 8.1585,
+  "mrRatingSum": 49367
  },
  {
   "id": "mv_1qukb14",
@@ -7410,9 +8232,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BM2U4NjgzODUtODkyOC00YTE2LTlhNTItYzFlYmM1NTEzZDA2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M275",
-  "realRatingCount": 13,
-  "realAvgRating": 7.6923,
-  "realRatingSum": 100
+  "realRatingCount": 3995,
+  "realAvgRating": 8.1955,
+  "realRatingSum": 32741,
+  "mrRatingCount": 3995,
+  "mrAvgRating": 8.1955,
+  "mrRatingSum": 32741
  },
  {
   "id": "mv_18lfka2",
@@ -7436,9 +8261,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjU0NDFkMTQtZWY5OS00MmZhLTg3Y2QtZmJhMzMzMWYyYjc2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M276",
-  "realRatingCount": 109,
-  "realAvgRating": 7.789,
-  "realRatingSum": 849
+  "realRatingCount": 35934,
+  "realAvgRating": 7.9903,
+  "realRatingSum": 287125,
+  "mrRatingCount": 35934,
+  "mrAvgRating": 7.9903,
+  "mrRatingSum": 287125
  },
  {
   "id": "mv_1nj95qg",
@@ -7462,9 +8290,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTY3MjM1Mzc4N15BMl5BanBnXkFtZTgwODM0NzAxMDE@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M277",
-  "realRatingCount": 120,
-  "realAvgRating": 7.9917,
-  "realRatingSum": 959
+  "realRatingCount": 36818,
+  "realAvgRating": 7.9709,
+  "realRatingSum": 293472,
+  "mrRatingCount": 36818,
+  "mrAvgRating": 7.9709,
+  "mrRatingSum": 293472
  },
  {
   "id": "mv_o0oqt0",
@@ -7488,9 +8319,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNmM5ZThhY2ItOGRjOS00NzZiLWEwYTItNDgyMjFkOTgxMmRiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M278",
-  "realRatingCount": 109,
-  "realAvgRating": 8.1651,
-  "realRatingSum": 890
+  "realRatingCount": 38640,
+  "realAvgRating": 8.0729,
+  "realRatingSum": 311936,
+  "mrRatingCount": 38640,
+  "mrAvgRating": 8.0729,
+  "mrRatingSum": 311936
  },
  {
   "id": "mv_1fko15w",
@@ -7514,9 +8348,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWUzNzZkNzUtNDdiYy00Nzk5LTgxMmItNTk0MjRjNjdjNDA0XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M279",
-  "realRatingCount": 102,
-  "realAvgRating": 8.1961,
-  "realRatingSum": 836
+  "realRatingCount": 32501,
+  "realAvgRating": 8.0981,
+  "realRatingSum": 263195,
+  "mrRatingCount": 32501,
+  "mrAvgRating": 8.0981,
+  "mrRatingSum": 263195
  },
  {
   "id": "mv_19ocewg",
@@ -7541,9 +8378,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGZhZGQ1ZWUtZTZjYS00MDJhLWFkYjctN2ZlYjE5NWYwZDM2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M280",
-  "realRatingCount": 188,
-  "realAvgRating": 8.2926,
-  "realRatingSum": 1559
+  "realRatingCount": 58368,
+  "realAvgRating": 8.0975,
+  "realRatingSum": 472634,
+  "mrRatingCount": 58368,
+  "mrAvgRating": 8.0975,
+  "mrRatingSum": 472634
  },
  {
   "id": "mv_5h7ie1",
@@ -7568,9 +8408,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTY5MzYzNjc5NV5BMl5BanBnXkFtZTYwNTUyNTc2._V1_QL75_UX342_.jpg",
   "dimMovieId": "M281",
-  "realRatingCount": 115,
-  "realAvgRating": 7.8435,
-  "realRatingSum": 902
+  "realRatingCount": 38652,
+  "realAvgRating": 7.9136,
+  "realRatingSum": 305875,
+  "mrRatingCount": 38652,
+  "mrAvgRating": 7.9136,
+  "mrRatingSum": 305875
  },
  {
   "id": "mv_1bal06",
@@ -7595,9 +8438,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTM1MTIwNTMxOF5BMl5BanBnXkFtZTcwNjIxMjQyMw@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M282",
-  "realRatingCount": 47,
-  "realAvgRating": 6.6383,
-  "realRatingSum": 312
+  "realRatingCount": 13939,
+  "realAvgRating": 7.2454,
+  "realRatingSum": 100994,
+  "mrRatingCount": 13939,
+  "mrAvgRating": 7.2454,
+  "mrRatingSum": 100994
  },
  {
   "id": "mv_yn41xc",
@@ -7622,9 +8468,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzVkMTgzODQtMWIwZC00NzE4LTgzZjYtMzAwM2I5OGZhNjE4XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M283",
-  "realRatingCount": 4,
-  "realAvgRating": 7.0,
-  "realRatingSum": 28
+  "realRatingCount": 5971,
+  "realAvgRating": 7.067,
+  "realRatingSum": 42197,
+  "mrRatingCount": 5971,
+  "mrAvgRating": 7.067,
+  "mrRatingSum": 42197
  },
  {
   "id": "mv_p4x93w",
@@ -7649,9 +8498,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BODA1YjhhZDctM2Y1ZS00ODkyLWFmMTAtZGY5YWEzNzRjYzA1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M284",
-  "realRatingCount": 56,
-  "realAvgRating": 6.6786,
-  "realRatingSum": 374
+  "realRatingCount": 17225,
+  "realAvgRating": 6.5821,
+  "realRatingSum": 113377,
+  "mrRatingCount": 17225,
+  "mrAvgRating": 6.5821,
+  "mrRatingSum": 113377
  },
  {
   "id": "mv_r4itbn",
@@ -7676,9 +8528,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZmUwZTg2YmMtMmZjOS00ZDYwLWI2ZDgtZDcyY2ZmMWMwZDdlXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M285",
-  "realRatingCount": 2,
-  "realAvgRating": 7.5,
-  "realRatingSum": 15
+  "realRatingCount": 4002,
+  "realAvgRating": 7.5887,
+  "realRatingSum": 30370,
+  "mrRatingCount": 4002,
+  "mrAvgRating": 7.5887,
+  "mrRatingSum": 30370
  },
  {
   "id": "mv_zc5fkn",
@@ -7703,9 +8558,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2U4OTdmM2QtZTkxYy00ZmQyLTg2N2UtMDdmMGJmNDhlZDU1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M286",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 424,
+  "realAvgRating": 7.5377,
+  "realRatingSum": 3196,
+  "mrRatingCount": 424,
+  "mrAvgRating": 7.5377,
+  "mrRatingSum": 3196
  },
  {
   "id": "mv_1v8f4o",
@@ -7730,9 +8588,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BY2Q2ZmI5ZjUtNWVhMC00YzJkLTlmYjMtY2RmZDhkNzEzYjZhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M287",
-  "realRatingCount": 0,
-  "realAvgRating": null,
-  "realRatingSum": 0
+  "realRatingCount": 861,
+  "realAvgRating": 7.4332,
+  "realRatingSum": 6400,
+  "mrRatingCount": 861,
+  "mrAvgRating": 7.4332,
+  "mrRatingSum": 6400
  },
  {
   "id": "mv_1ic4foj",
@@ -7757,9 +8618,12 @@
   "country": "澳大利亚",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M288",
-  "realRatingCount": 47,
-  "realAvgRating": 7.6383,
-  "realRatingSum": 359
+  "realRatingCount": 21315,
+  "realAvgRating": 7.7374,
+  "realRatingSum": 164923,
+  "mrRatingCount": 21315,
+  "mrAvgRating": 7.7374,
+  "mrRatingSum": 164923
  },
  {
   "id": "mv_pp3y95",
@@ -7784,9 +8648,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWQ4YmNjYjEtOWE1Zi00Y2U4LWI4NTAtMTU0MjkxNWQ1ZmJiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M289",
-  "realRatingCount": 170,
-  "realAvgRating": 7.8765,
-  "realRatingSum": 1339
+  "realRatingCount": 57449,
+  "realAvgRating": 7.9224,
+  "realRatingSum": 455132,
+  "mrRatingCount": 57449,
+  "mrAvgRating": 7.9224,
+  "mrRatingSum": 455132
  },
  {
   "id": "mv_7w6bo7",
@@ -7811,9 +8678,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjIxNDgzMDE2MF5BMl5BanBnXkFtZTcwNzY5NTk1NA@@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M290",
-  "realRatingCount": 41,
-  "realAvgRating": 6.9268,
-  "realRatingSum": 284
+  "realRatingCount": 13685,
+  "realAvgRating": 7.1951,
+  "realRatingSum": 98465,
+  "mrRatingCount": 13685,
+  "mrAvgRating": 7.1951,
+  "mrRatingSum": 98465
  },
  {
   "id": "mv_53ppni",
@@ -7837,9 +8707,12 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2NhMDk2MmEtZDQzOC00MmY5LThhYzAtMDdjZGFjOGZjMjdjXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M291",
-  "realRatingCount": 146,
-  "realAvgRating": 7.9384,
-  "realRatingSum": 1159
+  "realRatingCount": 45211,
+  "realAvgRating": 8.1368,
+  "realRatingSum": 367873,
+  "mrRatingCount": 45211,
+  "mrAvgRating": 8.1368,
+  "mrRatingSum": 367873
  },
  {
   "id": "mv_nlqkt6",
@@ -7863,8 +8736,11 @@
   "country": "美国",
   "posterUrl": "https://m.media-amazon.com/images/M/MV5BOWQ4YTBmNTQtMDYxMC00NGFjLTkwOGQtNzdhNmY1Nzc1MzUxXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
   "dimMovieId": "M292",
-  "realRatingCount": 124,
-  "realAvgRating": 8.2016,
-  "realRatingSum": 1017
+  "realRatingCount": 46289,
+  "realAvgRating": 8.22,
+  "realRatingSum": 380496,
+  "mrRatingCount": 46289,
+  "mrAvgRating": 8.22,
+  "mrRatingSum": 380496
  }
 ]
