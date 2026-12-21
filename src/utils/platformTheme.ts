@@ -16,6 +16,7 @@ const PLATFORM_THEMES: Record<string, PlatformTheme> = {
   淘票票: { color: '#f97316', short: '淘票票' },
   IMDb: { color: '#d97706', short: 'IMDb' },
   TMDb: { color: '#334155', short: 'TMDb' },
+  MovieLens: { color: '#2563eb', short: 'ML' },
 };
 
 const FALLBACK_COLORS = ['#64748b', '#0ea5e9', '#a855f7', '#14b8a6', '#f43f5e', '#eab308'];

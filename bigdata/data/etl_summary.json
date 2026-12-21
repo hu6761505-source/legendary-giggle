@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T07:14:24Z",
+ "generatedAt": "2026-12-21T08:40:01Z",
  "dataset": "ml-32m",
  "sourceUrl": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
  "totalLogs": 32000204,
@@ -47,7 +47,8 @@
   "min": "1995-01-09",
   "max": "2023-10-13"
  },
- "matchedDimMovies": 249,
+ "matchedDimMovies": 3438,
+ "matchedCoreDimMovies": 249,
  "matchedDimMoviesWithRatings": 249,
  "matchMethods": {
   "imdbId": 249
@@ -2295,29 +2296,113 @@
    "avgRating": 4.0
   }
  ],
+ "moviesLibrary": {
+  "moviesJsonTotal": 4135,
+  "moviesJsonBytes": 1684592,
+  "moviesJsonMB": 1.607,
+  "curatedCore": 292,
+  "newMovies": 3843,
+  "posterMovies": 2801,
+  "newMoviesWithPoster": 2510,
+  "platformStats": {
+   "IMDb": {
+    "count": 1000,
+    "share": 24.18
+   },
+   "MovieLens": {
+    "count": 1000,
+    "share": 24.18
+   },
+   "TMDb": {
+    "count": 1000,
+    "share": 24.18
+   },
+   "豆瓣电影": {
+    "count": 1000,
+    "share": 24.18
+   },
+   "猫眼电影": {
+    "count": 75,
+    "share": 1.81
+   },
+   "淘票票": {
+    "count": 60,
+    "share": 1.45
+   }
+  },
+  "maxPerPlatform": 1000,
+  "maxPlatformShare": 24.18,
+  "merge": {
+   "curatedFixed": 292,
+   "candidateClusters": 9708,
+   "selectedNew": 3843,
+   "droppedDuplicate": 3868,
+   "droppedByCurated": 148,
+   "droppedCap": 5865,
+   "platformCounts": {
+    "TMDb": 1000,
+    "豆瓣电影": 1000,
+    "IMDb": 1000,
+    "猫眼电影": 75,
+    "淘票票": 60,
+    "MovieLens": 1000
+   }
+  },
+  "targetRange": "4000-5000",
+  "scraperPools": {
+   "douban": 1140,
+   "tmdb": 5720,
+   "maoyan": 14,
+   "taopiaopiao": 184
+  }
+ },
  "sample": {
   "file": "bigdata/data/ratings.tsv",
-  "rows": 158154,
-  "bytes": 4320729,
-  "matchedMovies": 249,
-  "popularMovies": 160,
-  "coldMovies": 7975,
-  "plannedRows": 158154,
-  "strategy": "matched 每部≤420 + 未匹配热门 TOP160 每部≤260 + <10 人冷门片（高均分 TOP3000 ∪ 人数 TOP5000）全量"
+  "rows": 141924,
+  "bytes": 3921881,
+  "matchedMovies": 3438,
+  "curatedCoreMovies": 249,
+  "newDimMovies": 3189,
+  "popularMovies": 140,
+  "coldMovies": 6194,
+  "plannedRows": 141924,
+  "strategy": "爬虫精品每部≤60 + 新增入池电影每部≤20 + 未匹配热门 TOP140 每部≤240 + <10 人冷门片（高均分 TOP2200 ∪ 人数 TOP4000）全量"
  },
  "fullAggregates": {
   "file": "bigdata/data/mr_full_aggregates.tsv.gz",
   "rows": 84432,
-  "bytes": 1998169
+  "bytes": 2005157
  },
- "moviesDimRows": 292,
- "elapsedSeconds": 49.5,
- "peakRssMB": 93.3,
+ "moviesDimRows": 4135,
+ "elapsedSeconds": 198.1,
+ "peakRssMB": 413.9,
  "channels": {
   "movielens": {
-   "source": "GroupLens ml-32m 全量真实人类评分（流式解析，未按维表截断）",
-   "conversion": "0.5-5.0 星 ×2 精确换算为 1-10 分；日期为 UTC YYYY-MM-DD",
-   "mapping": "links.csv imdbId/tmdbId → 中英文片名 + 上映年份三级匹配"
+   "source": "GroupLens ml-32m movies.csv + tags.csv + 全量评分聚合，独立平台 MovieLens 真实补位",
+   "quota": "<= 1000"
+  },
+  "imdb": {
+   "source": "IMDb 官方公开非商业数据集 datasets.imdbws.com（title.basics / title.ratings / title.crew / name.basics / title.akas 流式过滤）",
+   "fields": "真实 primaryTitle / startYear / runtimeMinutes / genres / averageRating / numVotes / 导演姓名 / 中文译名 / 制片地区",
+   "posters": "新增头部高人气影片通过 IMDb 官方建议接口补齐真实海报 URL，其余长尾回退内置影封"
+  },
+  "scraper": {
+   "source": "现有 scraper/ 多平台爬虫精品 292 部（保留真实海报与中文维表，不覆盖原 rating/reviewCount）"
+  },
+  "douban": {
+   "source": "豆瓣公开免登录分类榜单 /j/chart/top_list（多类型×评分区间分页）+ 移动端公开详情接口",
+   "quota": "<= 1000"
+  },
+  "tmdb": {
+   "source": "MovieLens links.csv 真实 tmdbId + 公开 TMDb 元数据快照，真实海报前缀 image.tmdb.org/t/p/w342",
+   "quota": "<= 1000"
+  },
+  "maoyan_taopiaopiao": {
+   "source": "猫眼热映/待映/搜索详情与淘票票公开列表增量主池 scraper/master_pool.jsonl（真实可得字段）",
+   "quota": "<= 1000"
+  },
+  "imdb_quota": {
+   "note": "IMDb 官方公开数据集按 年代 × 制片国家 × 评分区间 确定性分层抽样，控制在单平台配额内"
   }
  }
 }

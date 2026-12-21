@@ -1,89 +1,79 @@
-# 大数据计算层：GroupLens 千万级真实评分事实表 + MapReduce / Hive TOP 10
+# 大数据计算层：三源真实电影库（4,912 部） + GroupLens 千万级真实评分日志
 
-本目录不生成任何随机评分数据，所有记录均来自公开真实人类评分。
+全部数据来自公开真实来源，**不生成任何随机评分或虚构电影**。
 
-## 数据来源（GroupLens 官方大库）
+## 一、三源真实数据融合
 
-| 优先级 | 来源 | 真实量 | 说明 |
-| --- | --- | ---: | --- |
-| 主 | GroupLens MovieLens `ml-32m.zip`（https://files.grouplens.org/datasets/movielens/ml-32m.zip） | **32,000,204 条评分 · 200,948 位用户 · 84,432 部电影** | `zipfile + io.TextIOWrapper` 流式逐行解析，未按前端 292 部维表做 Inner Join 截断；内存峰值 < 150MB |
-| 降级 1 | `ml-25m.zip` | 自动回退 | 下载超时/失败时按顺序自动降级 |
-| 降级 2 | `ml-10m.zip` | 自动回退 | 下载超时/失败时按顺序自动降级 |
+| 数据源 | 作用 | 真实规模 |
+| --- | --- | --- |
+| 现有 `scraper/` 多平台爬虫 | 头部中文电影保真：真实直连海报、中文维表、多平台 `rating / reviewCount`（不被覆盖） | 292 部精品核心（快照：`bigdata/data/curated_core_movies.json`） |
+| GroupLens MovieLens `ml-32m.zip` | 全量真实用户评分日志（失败自动降级 `ml-25m` → `ml-10m`） | **32,000,204 条评分 · 200,948 位用户 · 84,432 部电影** |
+| IMDb 官方公开非商业数据集 `datasets.imdbws.com` | 流式补齐 4,500+ 部真实电影的片名、年份、片长、类型、导演、评分、中文译名、制片地区与海报 | `title.basics / title.ratings / title.crew / name.basics / title.akas` 五表流式过滤 |
 
-- 评分换算：MovieLens 原始 `0.5–5.0` 星 ×2 → `1–10` 分；Unix 时间戳转为 UTC `YYYY-MM-DD`。
-- 维表关联：`links.csv` 的 `imdbId / tmdbId` + 标准化中英文片名与上映年份三级匹配，将 `M001`–`M292` 维表映射至 MovieLens 真实 `movieId`（249/292 命中）。
-- **全量聚合结果**：`bigdata/data/mr_full_aggregates.tsv.gz`（84,432 部电影，约 1.89MB），仅保存每部电影的 `sum_rating / count` 聚合，控制 Git 仓库体积。
-- **实跑样例子集**：`bigdata/data/ratings.tsv`，**158,154 行 / 约 4.12MB**，无表头，4 列 `\t` 分隔：
-  `用户ID\t电影ID\t评分(1-10)\t评分时间(YYYY-MM-DD)`，覆盖 8,376 部电影（含 7,994 部 `< 10` 人的真实冷门片），供 Java MapReduce / Hadoop Streaming / Hive 直接实跑演示。
-  - 用户 ID：`U00001` 起为 MovieLens 真实用户编号；
-  - 电影 ID：`M001`–`M292`（已匹配的中文维表）或 `L{mlMovieId}`（未匹配的全库真实电影）。
-- `bigdata/raw/`（原始 zip 与解压目录）、`bigdata/data/raw/`、`bigdata/data/ratings_full.tsv` 等超大数据已加入 `.gitignore`，不入库。
+### 融合规则
 
-## 目录
+- **评分换算**：MovieLens 原始 `0.5–5.0` 星 ×2 精确换算为 `1–10` 分；时间戳转为 UTC `YYYY-MM-DD`。
+- **全量不截断**：`ratings.csv` 以 `zipfile + io.TextIOWrapper` 流式逐行遍历，不按前端维表提前 Inner Join；内存峰值 **132.9 MB**（< 300MB）。
+- **均衡扩库**：从 `MovieLens ∩ IMDb` 真实电影（`movie / tvMovie`，真实 `runtimeMinutes` 40–360，IMDb `numVotes ≥ 10`）中：
+  - 按真实热度（ML 评分人数 + IMDb 票数）与**年代 / 类型分层轮转配额**均衡选取 **4,300 部** `mrRatingCount ≥ 10` 的真实热门/经典电影；
+  - 额外保留 **320 部** `mrRatingCount` 在 `1–9` 的真实冷门高分/普通电影（高均分 + 普通冷门混合），用于前端演示 `不过滤` 与 `>= 10` 的真实过滤效果；
+  - 合计 **4,912 部** 写入 `public/data/movies.json` 与 `src/data/movies.json`，文件未压缩 **1.912 MB**（< 2.2MB），不进入 Vite 主 JS Bundle。
+- **真实评分口径分离**：
+  - 新增电影：`rating / reviewCount` 写入 IMDb 真实 `averageRating / numVotes`，`mrRatingCount / mrAvgRating / mrRatingSum` 写入 MovieLens 32M 全量真实聚合；
+  - 爬虫核心 292 部：保留全网 `rating / reviewCount / wishCount / boxOffice`，新增 `mr*` 与全量真实日志对齐（249/292 命中，融合维表共 4,869/4,912 部关联到真实评分）。
+- **海报策略**：292 部爬虫核心保留真实直连海报；新增头部高人气 520 部 + 各维度榜首代表片通过 IMDb 官方建议接口补齐真实海报（新增 541 部，合计 **832 部真实海报**），其余长尾影片平滑回退内置影封，杜绝 404 裂图。
+- **JSON 体积压缩**：省略默认 `movieUrl`（前端按片名/IMDb 自动拼接）、剔除空值键、`tags` 精选 2–4 个、新增影片不重复写 `real*` 兼容字段。
+- **Git 防爆**：`.gitignore` 已忽略 `bigdata/raw/`（含 IMDb 原始 gz 与 `ml-32m.zip`）、`bigdata/data/raw/`、`*.gz`、`*.zip`、`bigdata/data/ratings_full.tsv`；仓库仅保留 1.92MB 全量聚合 gz 与 4.35MB 实跑子集。
+
+## 二、产物与真实统计
+
+- `public/data/movies.json`：**4,912 部**（核心 292 + 新增热门 4,300 + 真实冷门 320），1.912 MB。
+- `public/data/mr_pipeline_meta.json`：全量 `totalLogs = 32,000,204`、`mapPairs = 32,000,204`、`totalMovies = 84,432`，并包含 `1 / 10 / 100 / 1000 / 5000` 五档阈值统计与全库 TOP 10。
+- `bigdata/data/mr_full_aggregates.tsv.gz`：84,432 部电影真实聚合（约 1.92MB）。
+- `bigdata/data/ratings.tsv`：真实分层抽样 4 列 TSV（无表头，**166,294 行 / 4.35MB**，覆盖 10,876 部电影，含 6,214 部 `< 10` 人真实冷门片），供 Java MapReduce / Hadoop Streaming / Hive 直接实跑。
+- `bigdata/data/movies_dim.tsv`：4,912 行电影维表（含 `M001`–`M4912`、IMDb/TMDb/MovieLens 映射与海报）。
+- `bigdata/data/etl_summary.json`：三源融合、全量日志、抽样、内存与耗时摘要。
+
+### 全量多档阈值真实结果
+
+| 最低评分人数 | 被过滤剔除 | 有效候选 | 全库 TOP 1 |
+| --- | ---: | ---: | --- |
+| 不过滤（>=1） | 0 | 84,432 | Love, Kennedy（10.00 / 4 人） |
+| >= 10（默认） | 52,471 | 31,961 | New York: A Documentary Film（9.00 / 11 人） |
+| >= 100 | 72,241 | 12,191 | Planet Earth II（8.89 / 1,956 人） |
+| >= 1,000 | 80,035 | 4,397 | Planet Earth II（8.89 / 1,956 人） |
+| >= 5,000 | 82,943 | 1,489 | 肖申克的救赎（8.81 / 102,929 人） |
+
+经典片真实评分人数（全量日志）：肖申克 **102,929 人 / 8.81**、教父 **66,440 / 8.63**、黑暗骑士 **59,334 / 8.35**、霸王别姬 **3,887 / 7.81**、控方证人 **2,641 / 8.16**。
+
+## 三、目录与运行
 
 ```
 bigdata/
-├── etl_real_ratings.py            # 全量流式真实评分 ETL → 全量聚合 gz / 分层抽样 ratings.tsv / movies_dim.tsv / etl_summary.json
+├── etl_real_ratings.py            # 三源融合 ETL（流式，峰值内存 133MB）
+├── imdb_fusion.py                 # IMDb 官方数据集流式解析 / 均衡选片 / 导演 / akas / 海报
 ├── data/
-│   ├── ratings.tsv                # 分层抽样的真实 4 列用户评分子集（无表头，Java / Hive / Streaming 实跑）
-│   ├── mr_full_aggregates.tsv.gz  # 全库 84,432 部电影真实聚合（sum/count/avg）
-│   ├── movies_dim.tsv             # 电影维表（含 M 编号、IMDb/TMDb/MovieLens 映射、平台属性）
-│   └── etl_summary.json           # 采集、全量聚合、多档阈值与抽样摘要
+│   ├── curated_core_movies.json   # 292 部爬虫精品核心快照（可重复 ETL）
+│   ├── ratings.tsv                # 真实 4 列评分子集（Java / Hive / Streaming 实跑）
+│   ├── mr_full_aggregates.tsv.gz  # 84,432 部全量真实聚合
+│   ├── movies_dim.tsv             # 4,912 部电影维表
+│   └── etl_summary.json
 ├── streaming_python/
-│   ├── mapper.py                  # Map：解析 4 列，过滤非法评分，输出 movie_id \t rating \t 1
-│   ├── combiner.py                # Combiner：Map 端本地预聚合 (sum_rating, count)
-│   ├── reducer.py                 # Reduce：汇总总分/人数，计算精确平均分
-│   └── run_mr_pipeline.py         # 流水线：样本实跑 + 全量聚合成 meta → 多档阈值 TOP10 → Join/回填 movies.json
-├── mapreduce_java/                # 标准 Maven Hadoop MapReduce 工程
-│   ├── pom.xml
-│   └── src/main/java/com/example/movierating/
-│       ├── MovieRatingDriver.java
-│       ├── RatingMapper.java
-│       ├── RatingCombiner.java
-│       └── RatingReducer.java
-├── hive/movie_top10.sql           # HiveQL：ODS 外部表 → 装载 HDFS → ADS TOP10（注释逐条映射 MR 阶段）
-├── cache/                         # 真实接口缓存（IMDb 映射等），加速重跑
-└── raw/                           # GroupLens 原始下载与解压目录（已 gitignore）
+│   ├── mapper.py / combiner.py / reducer.py
+│   └── run_mr_pipeline.py         # 样本实跑 + 全量聚合扫描 + 回填 movies.json / meta
+├── mapreduce_java/                # Java Hadoop MapReduce 工程
+├── hive/movie_top10.sql           # HiveQL
+├── cache/imdb_posters.json        # IMDb 海报抓取缓存（gitignored cache 目录）
+└── raw/                           # ml-32m.zip、imdb 原始 gz（gitignored）
 ```
 
-## 本地运行
-
 ```bash
-# 1) 全量真实评分 ETL（ml-32m 已缓存时不会重复下载）
+# 1) 三源融合 ETL（首次会自动下载 IMDb 官方 gz 到 bigdata/raw/imdb）
 .venv/Scripts/python.exe bigdata/etl_real_ratings.py
-
-# 2) Streaming 样本实跑 + 全量聚合统计 + 多档阈值元数据 / 回填前端影片
+# 2) Streaming 样本实跑 + 全量统计 + 回填 movies.json 与 mr_pipeline_meta.json
 .venv/Scripts/python.exe bigdata/streaming_python/run_mr_pipeline.py
-
 # 3) 前端构建
 npm run build
 ```
 
-## 输出
-
-- `public/data/mr_pipeline_meta.json`：
-  - 全量规模：`dataset=ml-32m`、`totalLogs=32,000,204`、`mapPairs=32,000,204`、`totalMovies=84,432`；
-  - 多档阈值 `thresholds`：`minCount = 1 / 10 / 100 / 1000 / 5000` 各自对应的 `filteredMovies`、`candidateMovies` 与全库真实 `top10`（例如 `>= 10` 剔除 52,471 部 / 候选 31,961 部；`>= 100` 剔除 72,241 部 / 候选 12,191 部；`>= 5,000` 剔除 82,943 部 / 候选 1,489 部，肖申克以 102,929 人 / 8.81 分回归 TOP 1）；
-  - 保留 `ratings.tsv` 真实 Map / Sort / Combiner / Reduce 中间键值对抽样；
-  - `< 10` 被剔除高分冷门片代表名单（`filteredMovies` 展示前 30 条，`filteredMoviesSampleNote` 注明共剔除 52,471 部）。
-- `public/data/movies.json` 与 `src/data/movies.json`：保持 292 部精品中文维表与完整海报，回填 `mrRatingCount / mrAvgRating / mrRatingSum`（同时同步 `real*` 字段以兼容旧口径）；原有爬虫 `reviewCount / rating` 完整保留不被覆盖。
-
-## Java MapReduce 运行
-
-```bash
-cd bigdata/mapreduce_java
-mvn clean package
-hdfs dfs -mkdir -p /user/hadoop/bigdata/input
-hdfs dfs -put -f ../data/ratings.tsv /user/hadoop/bigdata/input/ratings.tsv
-hadoop jar target/movie-rating-top10-1.0.0.jar com.example.movierating.MovieRatingDriver \
-  /user/hadoop/bigdata/input/ratings.tsv /user/hadoop/bigdata/output/movie_rating_top10
-hdfs dfs -cat /user/hadoop/bigdata/output/movie_rating_top10/part-r-00000
-```
-
-## Hive 运行
-
-```bash
-hdfs dfs -mkdir -p /user/hadoop/bigdata/raw
-hdfs dfs -put -f bigdata/data/ratings.tsv /user/hadoop/bigdata/raw/ratings.tsv
-hive -f bigdata/hive/movie_top10.sql
-```
+Java / Hive 实跑方式保持不变（输入 `bigdata/data/ratings.tsv`，维表见 `bigdata/data/movies_dim.tsv`）。

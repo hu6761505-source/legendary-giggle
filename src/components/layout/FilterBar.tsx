@@ -1,7 +1,7 @@
 import { ChevronDown, Filter, RotateCcw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { FilterState, MetricKey, MonthRange } from '../../types/movie';
-import { METRIC_OPTIONS, REGION_GROUPS, STATUSES } from '../../types/movie';
+import { METRIC_OPTIONS, REGION_GROUPS } from '../../types/movie';
 import { MONTH_PRESETS, listMonths, presetMonthRange } from '../../utils/analytics';
 
 interface FilterBarProps {
@@ -32,9 +32,8 @@ const FILTER_LABELS: Record<keyof FilterState, string> = {
 const SECTION_ANCHORS: Array<{ id: string; label: string }> = [
   { id: 'top10', label: 'TOP10' },
   { id: 'pipeline', label: '大数据引擎' },
-  { id: 'diff', label: '异动' },
   { id: 'trend', label: '趋势' },
-  { id: 'rating', label: '口碑' },
+  { id: 'region', label: '国家与占比' },
   { id: 'detail', label: '明细' },
 ];
 
@@ -206,13 +205,6 @@ export function FilterBar({
               '全部类型',
               categories,
             )}
-            {renderInlineSelect(
-              '状态',
-              filters.status,
-              (value) => onChange({ status: value as FilterState['status'] }),
-              '全部状态',
-              [...STATUSES],
-            )}
           </div>
 
           <span className="shrink-0 whitespace-nowrap text-[11px] text-ink-500">
@@ -368,7 +360,7 @@ export function FilterBar({
 
         <div
           id="filter-panel"
-          className={`mt-2 grid grid-cols-2 gap-2 sm:gap-3 ${
+          className={`mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 ${
             expanded ? 'grid' : 'hidden'
           }`}
         >
@@ -415,22 +407,6 @@ export function FilterBar({
               {categories.map((category) => (
                 <option key={category} value={category}>
                   {category}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-ink-500">上映状态</span>
-            <select
-              className={fieldClass}
-              value={filters.status}
-              onChange={(event) => onChange({ status: event.target.value as FilterState['status'] })}
-            >
-              <option value="all">全部状态</option>
-              {STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {status}
                 </option>
               ))}
             </select>

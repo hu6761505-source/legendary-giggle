@@ -18,27 +18,22 @@ import {
 } from './services/novelService';
 import {
   ALL_FILTERS,
-  computeCategoryStats,
   computeKpis,
   computeMonthlyTrend,
   computePlatformStructure,
   computeCountryStats,
-  computeScatterData,
   computeShareStats,
-  computeTagFrequency,
-  computeDurationRatingCorrelation,
   computeTopBoard,
   datasetMonthBounds,
   decadeRangeFor,
   distinctValues,
   filterMovies,
-  formatBeijingFull,
   formatBeijingShort,
-  TOP_BOARD_DIMENSIONS,
 } from './utils/analytics';
 import type { ShareDimension, TopBoardDimension, TopBoardItem } from './utils/analytics';
 import type { MrPipelineMeta } from './types/mr';
-import { downloadTextFile, importMovieFile } from './utils/fileImport';
+import { exportMovieWorkbook } from './utils/exportData';
+import { importMovieFile } from './utils/fileImport';
 import type { EChartHandle } from './components/common/EChart';
 import { DashboardSkeleton } from './components/common/DashboardSkeleton';
 import { ToastStack, type ToastItem, type ToastType } from './components/common/Toast';
@@ -48,16 +43,12 @@ import { KpiCards } from './components/dashboard/KpiCards';
 import { TopRatingBoard } from './components/dashboard/TopRatingBoard';
 import type { TopPool } from './components/dashboard/TopRatingBoard';
 import { MrPipelinePanel } from './components/dashboard/MrPipelinePanel';
-import { SnapshotDiffPanel } from './components/dashboard/SnapshotDiffPanel';
 import { MovieDetailModal } from './components/dashboard/NovelDetailModal';
 import { MovieCompareModal } from './components/dashboard/BookCompareModal';
 import { AiBriefingDrawer } from './components/dashboard/AiBriefingDrawer';
-import { CategoryBarChart, type CategoryRankMode } from './components/charts/CategoryBarChart';
 import { CountryRankChart } from './components/charts/CountryRankChart';
 import { SharePieChart } from './components/charts/SharePieChart';
-import { WordRatingScatterChart } from './components/charts/WordRatingScatterChart';
 import { MonthlyTrendChart } from './components/charts/MonthlyTrendChart';
-import { TagTreemapChart } from './components/charts/TagTreemapChart';
 import { PlatformStructureChart } from './components/charts/PlatformStructureChart';
 import { MovieTable } from './components/table/NovelTable';
 
@@ -66,7 +57,6 @@ export default function App() {
   const [dataset, setDataset] = useState<MovieLoadResult | null>(null);
   const [filters, setFilters] = useState<FilterState>(ALL_FILTERS);
   const [sort, setSort] = useState<SortConfig>({ key: 'rating', order: 'desc' });
-  const [rankMode, setRankMode] = useState<CategoryRankMode>('count');
   const [metric, setMetric] = useState<MetricKey>('reviewCount');
   const [shareDimension, setShareDimension] = useState<ShareDimension>('category');
   const [monthRange, setMonthRange] = useState<MonthRange>(() => datasetMonthBounds([]));
@@ -86,10 +76,7 @@ export default function App() {
     isOfficialShareRequest() ? '' : getRemoteUrl(),
   );
 
-  const categoryChartRef = useRef<EChartHandle>(null);
-  const scatterChartRef = useRef<EChartHandle>(null);
   const monthlyChartRef = useRef<EChartHandle>(null);
-  const tagChartRef = useRef<EChartHandle>(null);
   const platformChartRef = useRef<EChartHandle>(null);
   const mapChartRef = useRef<EChartHandle>(null);
   const pieChartRef = useRef<EChartHandle>(null);
@@ -269,14 +256,7 @@ export default function App() {
       ),
     [filtered, topPool],
   );
-  const categoryStats = useMemo(() => computeCategoryStats(filtered), [filtered]);
-  const scatterData = useMemo(() => computeScatterData(filtered), [filtered]);
-  const durationRatingCorrelation = useMemo(
-    () => computeDurationRatingCorrelation(filtered),
-    [filtered],
-  );
   const monthlyTrend = useMemo(() => computeMonthlyTrend(filtered, monthRange), [filtered, monthRange]);
-  const tagStats = useMemo(() => computeTagFrequency(filtered, 15), [filtered]);
   const platformStats = useMemo(() => computePlatformStructure(filtered), [filtered]);
   const countryStats = useMemo(() => computeCountryStats(regionScope), [regionScope]);
   const shareStats = useMemo(
@@ -285,11 +265,7 @@ export default function App() {
   );
 
   const activeShareName =
-    shareDimension === 'category'
-      ? String(filters.category)
-      : shareDimension === 'regionGroup'
-        ? String(filters.regionGroup)
-        : String(filters.status);
+    shareDimension === 'category' ? String(filters.category) : String(filters.regionGroup);
 
   const platformOptions = useMemo(() => {
     const present = distinctValues(movies.map((movie) => movie.platform as string));
@@ -338,28 +314,18 @@ export default function App() {
     setFilters((prev) => ({ ...prev, country: prev.country === country ? 'all' : country }));
   }, []);
 
-  /** 饼图扇区点击：按当前维度（类型 / 制片大区 / 状态）联动全局筛选。 */
+  /** 饼图扇区点击：按当前维度（类型 / 制片大区）联动全局筛选。 */
   const handleShareClick = useCallback(
     (name: string) => {
       setFilters((prev) => {
         if (shareDimension === 'category') {
           return { ...prev, category: prev.category === name ? 'all' : (name as FilterState['category']) };
         }
-        if (shareDimension === 'regionGroup') {
-          return { ...prev, regionGroup: prev.regionGroup === name ? 'all' : (name as FilterState['regionGroup']) };
-        }
-        return { ...prev, status: prev.status === name ? 'all' : (name as FilterState['status']) };
+        return { ...prev, regionGroup: prev.regionGroup === name ? 'all' : (name as FilterState['regionGroup']) };
       });
     },
     [shareDimension],
   );
-
-  const handleCategoryDrilldown = useCallback((category: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      category: prev.category === category ? 'all' : (category as FilterState['category']),
-    }));
-  }, []);
 
   /** TOP 10 五个维度点击联动：单片打开详情，其余维度切换全局筛选 / 时间段。 */
   const handleTopBoardSelect = useCallback(
@@ -427,79 +393,39 @@ export default function App() {
     if (next === 'full') setTopDimension('movie');
   }, []);
 
-  /** 导出当前筛选范围的轻量 Markdown 分析报告（顶栏「导出报告」）。 */
-  const handleExportReport = useCallback(() => {
+  /** 导出当前 TOP 10、筛选明细与计算摘要为原生 Excel 工作簿。 */
+  const handleExportExcel = useCallback(() => {
     const meta = mrOverrideMeta ?? publicMrMeta;
-    const dimensionLabel =
-      topPool === 'full'
-        ? `全库真实日志池 · 单片 TOP 10（最低评分人数 ${topThreshold === 1 ? '不过滤' : `>= ${topThreshold}`}）`
-        : `${TOP_BOARD_DIMENSIONS.find((item) => item.key === topDimension)?.label ?? '单片 TOP 10'}（最低评分人数 ${topThreshold === 1 ? '不过滤' : `>= ${topThreshold}`}）`;
-    const nowIso = new Date().toISOString();
-    const dateStamp = formatBeijingFull(nowIso).slice(0, 10);
-    const activeFilters = (Object.keys(filters) as Array<keyof FilterState>)
-      .filter((key) => filters[key] !== 'all')
-      .map((key) => `${key}=${String(filters[key])}`)
-      .join('，');
-    const lines: string[] = [
-      '# 电影评分平均分 TOP 10 · 数据洞察报告',
-      '',
-      `- 生成时间（北京时间）：${formatBeijingFull(nowIso)}`,
-      `- 数据源：${dataset?.sourceMode ?? '—'} · ${movies.length} 部影片`,
-      `- 当前筛选：${activeFilters || '无'} · 时间段 ${monthRange.from} 至 ${monthRange.to}`,
-      `- 命中影片：${filtered.length} / ${movies.length} 部`,
-      `- 平均评分：${kpis.avgRating.toFixed(2)} 分 · 平均片长：${kpis.avgDuration.toFixed(1)} 分钟 · 经典佳作占比：${kpis.finishRate.toFixed(1)}%`,
-      '',
-      `## ${dimensionLabel}`,
-      '',
-      '| 排名 | 名称 | 平均分 | 评分人数 | 说明 |',
-      '| ---: | --- | ---: | ---: | --- |',
-      ...topBoardItems.map(
-        (item) =>
-          `| ${item.rank} | ${item.label} | ${item.avgRating.toFixed(2)} | ${item.ratingCount} | ${item.sublabel} |`,
-      ),
-    ];
-    if (meta) {
-      lines.push(
-        '',
-        '## MapReduce / Hive 计算流水线摘要',
-        '',
-        `- 数据源：${meta.dataset ?? 'GroupLens 真实评分日志'} · 全库真实评分日志：${(meta.totalLogs ?? meta.realLogRows).toLocaleString('zh-CN')} 行 · Map 输出键值对：${(meta.mapPairs ?? meta.mapOutputPairs).toLocaleString('zh-CN')} 对`,
-        `- Reduce 聚合影片：${(meta.totalMovies ?? meta.aggregatedMovies).toLocaleString('zh-CN')} 部 · 过滤人数 < 10 剔除：${meta.filteredMoviesUnder10.toLocaleString('zh-CN')} 部`,
+    try {
+      const result = exportMovieWorkbook({
+        topItems: topBoardItems,
+        topDimension,
+        filteredMovies: filtered,
+        averageRating: kpis.avgRating,
+        monthRange,
+        meta,
+      });
+      pushToast(
+        'success',
+        '已导出 Excel 工作簿',
+        `${result.filename} 已开始下载（含 ${filtered.length.toLocaleString('zh-CN')} 部筛选明细）`,
       );
-      if (meta.thresholds && meta.thresholds.length > 0) {
-        lines.push(
-          `- 多档阈值：${meta.thresholds
-            .map(
-              (item) =>
-                `${item.minCount === 1 ? '不过滤' : `>= ${item.minCount}`} 剔除 ${item.filteredMovies.toLocaleString('zh-CN')} 部 / 候选 ${item.candidateMovies.toLocaleString('zh-CN')} 部`,
-            )
-            .join('；')}`,
-        );
-      }
-      lines.push(
-        `- 「高分佳作」TOP 10：${meta.top10
-          .slice(0, 10)
-          .map((item) => `${item.title} ${item.avgRating.toFixed(2)} 分/${item.ratingCount.toLocaleString('zh-CN')} 人`)
-          .join('；')}`,
+    } catch (error) {
+      pushToast(
+        'error',
+        '导出 Excel 失败',
+        error instanceof Error ? error.message : '生成工作簿时发生异常',
       );
     }
-    const filename = `电影评分TOP10报告_${dateStamp}.md`;
-    downloadTextFile(filename, lines.join('\n'), 'text/markdown;charset=utf-8');
-    pushToast('success', '已导出分析报告', `${filename} 已开始下载`);
   }, [
-    dataset?.sourceMode,
-    filtered.length,
-    filters,
-    kpis,
+    filtered,
+    kpis.avgRating,
     monthRange,
-    movies.length,
     mrOverrideMeta,
     publicMrMeta,
     pushToast,
     topBoardItems,
     topDimension,
-    topPool,
-    topThreshold,
   ]);
 
   const handleRefresh = useCallback(async () => {
@@ -645,15 +571,6 @@ export default function App() {
     setSelectedMovie(movie);
   }, []);
 
-  /** 散点气泡点击：按 id 从当前筛选结果定位影片并打开五维雷达详情。 */
-  const handleSelectMovieById = useCallback(
-    (movieId: string) => {
-      const target = filtered.find((movie) => movie.id === movieId);
-      if (target) setSelectedMovie(target);
-    },
-    [filtered],
-  );
-
   const closeDetail = useCallback(() => setSelectedMovie(null), []);
 
   const handleCompareMovie = useCallback(
@@ -704,7 +621,7 @@ export default function App() {
         onRestoreDefault={handleRestoreDefault}
         onImportFile={handleImportFile}
         onOpenAi={openAi}
-        onExportReport={handleExportReport}
+        onExportExcel={handleExportExcel}
       />
 
       <main className="mx-auto w-full max-w-[1480px] space-y-4 px-4 py-4 lg:px-6">
@@ -723,12 +640,13 @@ export default function App() {
           onMonthRangeChange={setMonthRange}
         />
 
-        <KpiCards kpis={kpis} metric={metric} />
+        <KpiCards kpis={kpis} />
 
         <div id="top10" className="scroll-mt-24">
           <TopRatingBoard
             items={topBoardItems}
             total={filtered.length}
+            libraryTotal={movies.length}
             dimension={topDimension}
             onDimensionChange={setTopDimension}
             threshold={topThreshold}
@@ -751,17 +669,13 @@ export default function App() {
           <MrPipelinePanel overrideMeta={mrOverrideMeta} onMetaLoaded={handleMrMetaLoaded} />
         </div>
 
-        {/* 第 3 层：7:5 等高双栏 —— 榜单异动追踪 / 各平台结构对比 */}
+        {/* 第 3 层：7:5 等高双栏 —— 上映趋势 / 各平台评分分层结构对比 */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div id="diff" className="h-full scroll-mt-24 lg:col-span-7">
-            <SnapshotDiffPanel
-              snapshot={dataset.snapshotDiff}
-              allMovies={movies}
-              sourceMode={dataset.sourceMode}
-              filters={filters}
-              isMobile={isMobile}
-              onSelectMovie={handleSelectMovie}
-              onToast={pushToast}
+          <div id="trend" className="h-full scroll-mt-24 lg:col-span-7">
+            <MonthlyTrendChart
+              data={monthlyTrend}
+              range={monthRange}
+              chartRef={monthlyChartRef}
             />
           </div>
           <div className="h-full lg:col-span-5">
@@ -769,17 +683,9 @@ export default function App() {
           </div>
         </div>
 
-        {/* 第 4 层：7:5 双栏 —— 上映趋势 / 国家排行 */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div id="trend" className="h-full scroll-mt-24 lg:col-span-7">
-            <MonthlyTrendChart
-              data={monthlyTrend}
-              metric={metric}
-              range={monthRange}
-              chartRef={monthlyChartRef}
-            />
-          </div>
-          <div className="h-full lg:col-span-5">
+        {/* 第 4 层：6:6 等高双栏 —— 国家排行 / 结构占比分布 */}
+        <div id="region" className="grid scroll-mt-24 grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="h-full lg:col-span-6">
             <CountryRankChart
               countries={countryStats}
               activeCountry={String(filters.country)}
@@ -787,33 +693,6 @@ export default function App() {
               chartRef={mapChartRef}
             />
           </div>
-        </div>
-
-        {/* 第 5 层：5:7 错落双栏 —— 类型排行 / 片长与评分相关性 */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="h-full lg:col-span-5">
-            <CategoryBarChart
-              stats={categoryStats}
-              mode={rankMode}
-              onModeChange={setRankMode}
-              metric={metric}
-              activeCategory={filters.category === 'all' ? 'all' : String(filters.category)}
-              onCategoryClick={handleCategoryDrilldown}
-              chartRef={categoryChartRef}
-            />
-          </div>
-          <div id="rating" className="h-full scroll-mt-24 lg:col-span-7">
-            <WordRatingScatterChart
-              data={scatterData}
-              correlation={durationRatingCorrelation}
-              chartRef={scatterChartRef}
-              onSelectMovie={handleSelectMovieById}
-            />
-          </div>
-        </div>
-
-        {/* 第 6 层：6:6 对称双栏 —— 结构占比分布 / 高频标签分布 */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="h-full lg:col-span-6">
             <SharePieChart
               slices={shareStats}
@@ -825,12 +704,9 @@ export default function App() {
               chartRef={pieChartRef}
             />
           </div>
-          <div className="h-full lg:col-span-6">
-            <TagTreemapChart tags={tagStats} chartRef={tagChartRef} />
-          </div>
         </div>
 
-        {/* 第 7 层：全宽明细数据表 */}
+        {/* 第 5 层：全宽明细数据表 */}
         <div id="detail" className="scroll-mt-24">
           <MovieTable
             movies={filtered}

@@ -32,7 +32,7 @@ interface HeaderProps {
   onRestoreDefault: () => void;
   onImportFile: (file: File) => void;
   onOpenAi: () => void;
-  onExportReport: () => void;
+  onExportExcel: () => void;
 }
 
 function formatMoment(iso?: string | null): string {
@@ -385,7 +385,7 @@ export function Header({
   onRestoreDefault,
   onImportFile,
   onOpenAi,
-  onExportReport,
+  onExportExcel,
   fetchedAt,
 }: HeaderProps) {
   const [configOpen, setConfigOpen] = useState(false);
@@ -541,13 +541,13 @@ export function Header({
 
           <button
             type="button"
-            onClick={onExportReport}
+            onClick={onExportExcel}
             className="btn h-8 px-3 py-1.5 text-xs"
-            title="导出当前筛选下的分析报告（Markdown）"
-            aria-label="导出报告"
+            title="导出当前 TOP 10、筛选明细与计算摘要（Excel 工作簿）"
+            aria-label="导出 Excel"
           >
             <Download size={13} />
-            导出报告
+            导出 Excel
           </button>
 
           <button

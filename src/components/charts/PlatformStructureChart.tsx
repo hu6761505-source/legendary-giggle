@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { EChartsOption } from 'echarts';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
@@ -14,41 +14,22 @@ interface PlatformStructureChartProps {
   chartRef: RefObject<EChartHandle>;
 }
 
-type StructureMode = 'rating' | 'status';
-
-interface Tier {
-  name: string;
-  color: string;
-  emphasis: string;
-  value: (stat: PlatformStat) => number;
-}
-
-const TIERS: Record<StructureMode, Tier[]> = {
-  rating: [
-    { name: '9.0+ 高分', color: '#ef4444', emphasis: '#f97316', value: (stat) => stat.high },
-    { name: '8.0-8.9 佳作', color: '#475569', emphasis: '#334155', value: (stat) => stat.mid },
-    { name: '<8.0 普通', color: '#94a3b8', emphasis: '#64748b', value: (stat) => stat.low },
-  ],
-  status: [
-    { name: '院线热映', color: '#94a3b8', emphasis: '#64748b', value: (stat) => stat.ongoing },
-    { name: '经典佳作', color: '#ef4444', emphasis: '#f97316', value: (stat) => stat.finished },
-  ],
-};
-
-const STRUCTURE_MODES: Array<{ key: StructureMode; label: string }> = [
-  { key: 'rating', label: '评分分层结构' },
-  { key: 'status', label: '上映状态结构' },
+const RATING_TIERS = [
+  { name: '9.0+ 高分', color: '#ef4444', emphasis: '#f97316', value: (stat: PlatformStat) => stat.high },
+  { name: '8.0-8.9 佳作', color: '#475569', emphasis: '#334155', value: (stat: PlatformStat) => stat.mid },
+  { name: '<8.0 普通', color: '#94a3b8', emphasis: '#64748b', value: (stat: PlatformStat) => stat.low },
 ];
 
 export function PlatformStructureChart({ stats, chartRef }: PlatformStructureChartProps) {
   const isMobile = useIsMobile();
-  const [mode, setMode] = useState<StructureMode>('rating');
 
   const option = useMemo<EChartsOption>(() => {
     const totals = new Map(stats.map((item) => [item.platform, item.total]));
-    const tiers = TIERS[mode];
+    const tiers = RATING_TIERS;
 
-    // 5 平台时用「平台色简称 + 数量」两行富文本，移动端一律用简称避免重叠
+    // 自动适配均衡后的 6 平台列表（豆瓣 / TMDb / IMDb / 猫眼 / 淘票票 / MovieLens）：
+    // 用「平台色名称 + 数量」两行富文本，平台较多或移动端时自动收紧字号与柱宽
+    const manyPlatforms = stats.length >= 6;
     const rich: Record<
       string,
       { color: string; fontSize: number; fontWeight: number; lineHeight: number; align: 'center' }
@@ -56,9 +37,9 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
     stats.forEach((item, index) => {
       rich[`p${index}`] = {
         color: platformColor(item.platform),
-        fontSize: isMobile ? 9 : 10,
+        fontSize: isMobile ? 9 : manyPlatforms ? 9 : 10,
         fontWeight: 600,
-        lineHeight: isMobile ? 12 : 14,
+        lineHeight: isMobile ? 12 : 13,
         align: 'center',
       };
     });
@@ -112,17 +93,11 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
           const name = list?.[0]?.name ?? '';
           const stat = stats.find((item) => item.platform === name);
           if (!stat) return name;
-          const detail =
-            mode === 'rating'
-              ? `<div>9.0+：<b>${stat.high}</b> 部 · 8.0-8.9：<b>${stat.mid}</b> 部 · &lt;8.0：<b>${stat.low}</b> 部</div>`
-              : `<div>院线热映：<b>${stat.ongoing}</b> 部 · 经典佳作：<b>${stat.finished}</b> 部</div>`;
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${stat.platform}</div>`,
             `<div>影片总量：<b>${stat.total}</b> 部（占全量 ${formatPercent(stat.share)}）</div>`,
-            detail,
-            `<div>经典占比：<b>${formatPercent(stat.finishedRate)}</b> · 平均评分 <b>${stat.avgRating.toFixed(
-              1,
-            )}</b></div>`,
+            `<div>9.0+ 高分：<b>${stat.high}</b> 部 · 8.0-8.9 佳作：<b>${stat.mid}</b> 部 · &lt;8.0 普通：<b>${stat.low}</b> 部</div>`,
+            `<div>平均评分：<b>${stat.avgRating.toFixed(1)}</b></div>`,
           ].join('');
         },
       },
@@ -154,7 +129,7 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
         name: tier.name,
         type: 'bar' as const,
         stack: 'structure',
-        barMaxWidth: 64,
+        barMaxWidth: manyPlatforms ? 52 : 64,
         data: stats.map((item) =>
           item.total === 0 ? 0 : Math.round((tier.value(item) / item.total) * 1000) / 10,
         ),
@@ -171,39 +146,14 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
         },
       })),
     };
-  }, [stats, isMobile, mode]);
-
-  const modeSwitch = (
-    <div className="flex rounded-md bg-slate-100 p-0.5 text-[10px] sm:text-[11px]">
-      {STRUCTURE_MODES.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          onClick={() => setMode(item.key)}
-          aria-pressed={mode === item.key}
-          className={`rounded px-1.5 py-0.5 transition-colors sm:px-2 ${
-            mode === item.key
-              ? 'bg-white font-medium text-ink-900 shadow-sm'
-              : 'text-ink-500 hover:text-ink-700'
-          }`}
-        >
-          {item.label}
-        </button>
-      ))}
-    </div>
-  );
+  }, [stats, isMobile]);
 
   return (
     <ChartCard
-      title="各平台结构对比"
-      subtitle={
-        mode === 'rating'
-          ? '评分分层结构：9.0+ / 8.0-8.9 / <8.0 百分比堆叠'
-          : '上映状态结构：院线热映 / 经典佳作 百分比堆叠'
-      }
-      actions={modeSwitch}
+      title="各平台评分分层结构对比"
+      subtitle={'评分分层结构：9.0+ 高分 / 8.0-8.9 佳作 / <8.0 普通 百分比堆叠'}
       chartRef={chartRef}
-      className="h-full lg:h-[420px]"
+      className="h-full lg:h-[430px]"
       bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
     >
       {stats.length === 0 ? (
@@ -214,11 +164,7 @@ export function PlatformStructureChart({ stats, chartRef }: PlatformStructureCha
         <EChart
           ref={chartRef}
           option={option}
-          ariaLabel={
-            mode === 'rating'
-              ? '各平台评分分层结构百分比堆叠柱状图'
-              : '各平台经典佳作与院线热映百分比堆叠柱状图'
-          }
+          ariaLabel="各平台评分分层结构百分比堆叠柱状图"
         />
       )}
     </ChartCard>

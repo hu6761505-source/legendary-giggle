@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T07:14:25Z",
+ "generatedAt": "2026-12-21T08:50:46Z",
  "title": "电影评分平均分 TOP 10 · MapReduce 全量真实评分计算结果",
  "dataset": "ml-32m",
  "totalLogs": 32000204,
@@ -19,7 +19,7 @@
   "sortRule": "avg_rating DESC, rating_count DESC, movie_id ASC"
  },
  "input": {
-  "file": "GroupLens ml-32m/ratings.csv（全量）+ bigdata/data/ratings.tsv（实跑子集）",
+  "file": "GroupLens ml-32m/ratings.csv（全量）+ IMDb 官方公开数据集融合维表 + bigdata/data/ratings.tsv（实跑子集）",
   "format": "user_id\\tmovie_id\\trating\\tdate（全量流式聚合；子集为无表头 4 列 TSV）",
   "realLogRows": 32000204,
   "validRows": 32000204,
@@ -32,13 +32,35 @@
   },
   "channels": {
    "movielens": {
-    "source": "GroupLens ml-32m 全量真实人类评分（流式解析，未按维表截断）",
-    "conversion": "0.5-5.0 星 ×2 精确换算为 1-10 分；日期为 UTC YYYY-MM-DD",
-    "mapping": "links.csv imdbId/tmdbId → 中英文片名 + 上映年份三级匹配"
+    "source": "GroupLens ml-32m movies.csv + tags.csv + 全量评分聚合，独立平台 MovieLens 真实补位",
+    "quota": "<= 1000"
+   },
+   "imdb": {
+    "source": "IMDb 官方公开非商业数据集 datasets.imdbws.com（title.basics / title.ratings / title.crew / name.basics / title.akas 流式过滤）",
+    "fields": "真实 primaryTitle / startYear / runtimeMinutes / genres / averageRating / numVotes / 导演姓名 / 中文译名 / 制片地区",
+    "posters": "新增头部高人气影片通过 IMDb 官方建议接口补齐真实海报 URL，其余长尾回退内置影封"
+   },
+   "scraper": {
+    "source": "现有 scraper/ 多平台爬虫精品 292 部（保留真实海报与中文维表，不覆盖原 rating/reviewCount）"
+   },
+   "douban": {
+    "source": "豆瓣公开免登录分类榜单 /j/chart/top_list（多类型×评分区间分页）+ 移动端公开详情接口",
+    "quota": "<= 1000"
+   },
+   "tmdb": {
+    "source": "MovieLens links.csv 真实 tmdbId + 公开 TMDb 元数据快照，真实海报前缀 image.tmdb.org/t/p/w342",
+    "quota": "<= 1000"
+   },
+   "maoyan_taopiaopiao": {
+    "source": "猫眼热映/待映/搜索详情与淘票票公开列表增量主池 scraper/master_pool.jsonl（真实可得字段）",
+    "quota": "<= 1000"
+   },
+   "imdb_quota": {
+    "note": "IMDb 官方公开数据集按 年代 × 制片国家 × 评分区间 确定性分层抽样，控制在单平台配额内"
    }
   },
   "sampleFile": "bigdata/data/ratings.tsv",
-  "sampleRows": 158154,
+  "sampleRows": 141924,
   "fullAggregatesFile": "bigdata/data/mr_full_aggregates.tsv.gz"
  },
  "realLogRows": 32000204,
@@ -48,7 +70,7 @@
  "aggregatedMovies": 84432,
  "keptMovies": 31961,
  "filteredMoviesUnder10": 52471,
- "filteredMoviesSampleNote": "共剔除 52,471 部评分人数 < 10 的电影，此处按平均分降序抽样展示高分冷门前 30 条",
+ "filteredMoviesSampleNote": "按平均分降序抽样展示高分冷门前 30 部代表",
  "filteredMovies": [
   {
    "rank": null,
@@ -205,23 +227,6 @@
   },
   {
    "rank": null,
-   "movieId": "L140369",
-   "sourceMovieId": "",
-   "mlMovieId": 140369,
-   "title": "War Arrow",
-   "director": "",
-   "platform": "MovieLens",
-   "regionGroup": "",
-   "category": "Adventure / Drama / Romance / War / Western",
-   "releaseYear": 1954,
-   "country": "",
-   "posterUrl": "",
-   "avgRating": 10.0,
-   "ratingCount": 2,
-   "sumRating": 20
-  },
-  {
-   "rank": null,
    "movieId": "L140377",
    "sourceMovieId": "",
    "mlMovieId": 140377,
@@ -273,23 +278,6 @@
   },
   {
    "rank": null,
-   "movieId": "L152559",
-   "sourceMovieId": "",
-   "mlMovieId": 152559,
-   "title": "Tammy and the Doctor",
-   "director": "",
-   "platform": "MovieLens",
-   "regionGroup": "",
-   "category": "Comedy / Romance",
-   "releaseYear": 1963,
-   "country": "",
-   "posterUrl": "",
-   "avgRating": 10.0,
-   "ratingCount": 2,
-   "sumRating": 20
-  },
-  {
-   "rank": null,
    "movieId": "L159797",
    "sourceMovieId": "",
    "mlMovieId": 159797,
@@ -299,23 +287,6 @@
    "regionGroup": "",
    "category": "Documentary",
    "releaseYear": 2013,
-   "country": "",
-   "posterUrl": "",
-   "avgRating": 10.0,
-   "ratingCount": 2,
-   "sumRating": 20
-  },
-  {
-   "rank": null,
-   "movieId": "L162022",
-   "sourceMovieId": "",
-   "mlMovieId": 162022,
-   "title": "The Mill on the Floss",
-   "director": "",
-   "platform": "MovieLens",
-   "regionGroup": "",
-   "category": "Drama",
-   "releaseYear": 1937,
    "country": "",
    "posterUrl": "",
    "avgRating": 10.0,
@@ -554,6 +525,57 @@
    "regionGroup": "",
    "category": "(no genres listed)",
    "releaseYear": 1992,
+   "country": "",
+   "posterUrl": "",
+   "avgRating": 10.0,
+   "ratingCount": 2,
+   "sumRating": 20
+  },
+  {
+   "rank": null,
+   "movieId": "L194444",
+   "sourceMovieId": "",
+   "mlMovieId": 194444,
+   "title": "Chops",
+   "director": "",
+   "platform": "MovieLens",
+   "regionGroup": "",
+   "category": "Documentary",
+   "releaseYear": 2009,
+   "country": "",
+   "posterUrl": "",
+   "avgRating": 10.0,
+   "ratingCount": 2,
+   "sumRating": 20
+  },
+  {
+   "rank": null,
+   "movieId": "L194941",
+   "sourceMovieId": "",
+   "mlMovieId": 194941,
+   "title": "Solitary",
+   "director": "",
+   "platform": "MovieLens",
+   "regionGroup": "",
+   "category": "Documentary",
+   "releaseYear": 2016,
+   "country": "",
+   "posterUrl": "",
+   "avgRating": 10.0,
+   "ratingCount": 2,
+   "sumRating": 20
+  },
+  {
+   "rank": null,
+   "movieId": "L195003",
+   "sourceMovieId": "",
+   "mlMovieId": 195003,
+   "title": "Shattered",
+   "director": "",
+   "platform": "MovieLens",
+   "regionGroup": "",
+   "category": "Drama",
+   "releaseYear": 2017,
    "country": "",
    "posterUrl": "",
    "avgRating": 10.0,
@@ -895,15 +917,15 @@
     },
     {
      "rank": 10,
-     "movieId": "L140369",
+     "movieId": "L140377",
      "sourceMovieId": "",
-     "mlMovieId": 140369,
-     "title": "War Arrow",
+     "mlMovieId": 140377,
+     "title": "About Sarah",
      "director": "",
      "platform": "MovieLens",
      "regionGroup": "",
-     "category": "Adventure / Drama / Romance / War / Western",
-     "releaseYear": 1954,
+     "category": "Drama",
+     "releaseYear": null,
      "country": "",
      "posterUrl": "",
      "avgRating": 10.0,
@@ -1429,17 +1451,17 @@
     },
     {
      "rank": 10,
-     "movieId": "L50",
-     "sourceMovieId": "",
+     "movieId": "M2178",
+     "sourceMovieId": "imdb_tt0114814",
      "mlMovieId": 50,
-     "title": "The Usual Suspects",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Crime / Mystery / Thriller",
+     "title": "非常嫌疑犯",
+     "director": "Bryan Singer",
+     "platform": "IMDb",
+     "regionGroup": "欧美",
+     "category": "悬疑",
      "releaseYear": 1995,
-     "country": "",
-     "posterUrl": "",
+     "country": "美国",
+     "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTE5MDUxZDUtZWZmZC00NDVmLWFhOGQtNWI2YTc4NzY3MGQ0XkEyXkFqcGc@._V1_.jpg",
      "avgRating": 8.5301,
      "ratingCount": 67750,
      "sumRating": 577917
@@ -1522,17 +1544,17 @@
     },
     {
      "rank": 5,
-     "movieId": "L50",
-     "sourceMovieId": "",
+     "movieId": "M2178",
+     "sourceMovieId": "imdb_tt0114814",
      "mlMovieId": 50,
-     "title": "The Usual Suspects",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Crime / Mystery / Thriller",
+     "title": "非常嫌疑犯",
+     "director": "Bryan Singer",
+     "platform": "IMDb",
+     "regionGroup": "欧美",
+     "category": "悬疑",
      "releaseYear": 1995,
-     "country": "",
-     "posterUrl": "",
+     "country": "美国",
+     "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTE5MDUxZDUtZWZmZC00NDVmLWFhOGQtNWI2YTc4NzY3MGQ0XkEyXkFqcGc@._V1_.jpg",
      "avgRating": 8.5301,
      "ratingCount": 67750,
      "sumRating": 577917
@@ -1630,105 +1652,105 @@
   "input": [
    {
     "userId": "U00001",
-    "movieId": "L32",
+    "movieId": "M3143",
+    "rating": 8,
+    "date": "1999-12-03"
+   },
+   {
+    "userId": "U00001",
+    "movieId": "M2616",
+    "rating": 2,
+    "date": "1999-12-03"
+   },
+   {
+    "userId": "U00001",
+    "movieId": "M2727",
+    "rating": 4,
+    "date": "1999-11-22"
+   },
+   {
+    "userId": "U00001",
+    "movieId": "M2244",
     "rating": 10,
     "date": "1999-11-22"
    },
    {
     "userId": "U00001",
-    "movieId": "L34",
+    "movieId": "M3140",
     "rating": 4,
     "date": "1999-11-21"
    },
    {
     "userId": "U00001",
-    "movieId": "L110",
-    "rating": 6,
-    "date": "1999-11-22"
-   },
-   {
-    "userId": "U00001",
-    "movieId": "L111",
-    "rating": 10,
+    "movieId": "M2674",
+    "rating": 2,
     "date": "1999-12-03"
    },
    {
     "userId": "U00001",
-    "movieId": "L161",
-    "rating": 2,
+    "movieId": "M340",
+    "rating": 6,
     "date": "1999-11-22"
    },
    {
     "userId": "U00001",
-    "movieId": "L223",
-    "rating": 6,
-    "date": "1999-12-01"
-   },
-   {
-    "userId": "U00001",
-    "movieId": "M121",
+    "movieId": "M2187",
     "rating": 10,
-    "date": "1999-11-21"
-   },
-   {
-    "userId": "U00001",
-    "movieId": "L260",
-    "rating": 10,
-    "date": "1999-11-21"
+    "date": "1999-12-03"
    }
   ],
   "map": [
    {
-    "key": "L32",
+    "key": "M3143",
     "value": {
-     "rating": 10,
+     "rating": 8,
      "count": 1
     }
    },
    {
-    "key": "L34",
-    "value": {
-     "rating": 4,
-     "count": 1
-    }
-   },
-   {
-    "key": "L110",
-    "value": {
-     "rating": 6,
-     "count": 1
-    }
-   },
-   {
-    "key": "L111",
-    "value": {
-     "rating": 10,
-     "count": 1
-    }
-   },
-   {
-    "key": "L161",
+    "key": "M2616",
     "value": {
      "rating": 2,
      "count": 1
     }
    },
    {
-    "key": "L223",
+    "key": "M2727",
     "value": {
-     "rating": 6,
+     "rating": 4,
      "count": 1
     }
    },
    {
-    "key": "M121",
+    "key": "M2244",
     "value": {
      "rating": 10,
      "count": 1
     }
    },
    {
-    "key": "L260",
+    "key": "M3140",
+    "value": {
+     "rating": 4,
+     "count": 1
+    }
+   },
+   {
+    "key": "M2674",
+    "value": {
+     "rating": 2,
+     "count": 1
+    }
+   },
+   {
+    "key": "M340",
+    "value": {
+     "rating": 6,
+     "count": 1
+    }
+   },
+   {
+    "key": "M2187",
     "value": {
      "rating": 10,
      "count": 1
@@ -1736,27 +1758,6 @@
    }
   ],
   "combiner": [
-   {
-    "key": "L1",
-    "value": {
-     "sumRating": 2005,
-     "ratingCount": 260
-    }
-   },
-   {
-    "key": "L10",
-    "value": {
-     "sumRating": 1785,
-     "ratingCount": 260
-    }
-   },
-   {
-    "key": "L100054",
-    "value": {
-     "sumRating": 46,
-     "ratingCount": 7
-    }
-   },
    {
     "key": "L100079",
     "value": {
@@ -1791,154 +1792,287 @@
      "sumRating": 29,
      "ratingCount": 8
     }
+   },
+   {
+    "key": "L100200",
+    "value": {
+     "sumRating": 32,
+     "ratingCount": 8
+    }
+   },
+   {
+    "key": "L100253",
+    "value": {
+     "sumRating": 43,
+     "ratingCount": 8
+    }
+   },
+   {
+    "key": "L100423",
+    "value": {
+     "sumRating": 45,
+     "ratingCount": 9
+    }
    }
   ],
   "reduce": [
    {
     "rank": null,
-    "movieId": "L1",
-    "sourceMovieId": "",
-    "title": "Toy Story",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Adventure / Animation / Children / Comedy / Fantasy",
-    "releaseYear": 1995,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 7.7115,
-    "ratingCount": 260,
-    "sumRating": 2005
+    "movieId": "M2743",
+    "sourceMovieId": "imdb_tt0087553",
+    "title": "殺戮戰場",
+    "director": "Roland Joffé",
+    "platform": "IMDb",
+    "regionGroup": "欧美",
+    "category": "剧情",
+    "releaseYear": 1984,
+    "country": "英国",
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWFiNThiZjUtMzMxZS00MmY5LWE3NzYtYjU5NjAwOTEwZGMyXkEyXkFqcGc@._V1_.jpg",
+    "avgRating": 9.15,
+    "ratingCount": 20,
+    "sumRating": 183
    },
    {
     "rank": null,
-    "movieId": "L10",
-    "sourceMovieId": "",
-    "title": "GoldenEye",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Action / Adventure / Thriller",
-    "releaseYear": 1995,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 6.8654,
-    "ratingCount": 260,
-    "sumRating": 1785
+    "movieId": "M1005",
+    "sourceMovieId": "db_1294138",
+    "title": "敲开天堂的门",
+    "director": "托马斯·雅恩",
+    "platform": "豆瓣电影",
+    "regionGroup": "欧美",
+    "category": "动作",
+    "releaseYear": 1997,
+    "country": "德国",
+    "posterUrl": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1609249943.jpg",
+    "avgRating": 8.95,
+    "ratingCount": 20,
+    "sumRating": 179
    },
    {
     "rank": null,
-    "movieId": "L100054",
+    "movieId": "M1591",
+    "sourceMovieId": "tmdb_499",
+    "title": "五至七时的克莱奥",
+    "director": "Agnès Varda",
+    "platform": "TMDb",
+    "regionGroup": "欧美",
+    "category": "剧情",
+    "releaseYear": 1962,
+    "country": "法国",
+    "posterUrl": "https://image.tmdb.org/t/p/w342/oelBStY4xpguaplRv15P3Za7Xsr.jpg",
+    "avgRating": 8.9,
+    "ratingCount": 20,
+    "sumRating": 178
+   },
+   {
+    "rank": null,
+    "movieId": "L234089",
     "sourceMovieId": "",
-    "title": "Stella Maris",
+    "title": "Love, Kennedy",
+    "director": "",
+    "platform": "MovieLens",
+    "regionGroup": "",
+    "category": "Children / Drama",
+    "releaseYear": 2017,
+    "country": "",
+    "posterUrl": "",
+    "avgRating": 10.0,
+    "ratingCount": 4,
+    "sumRating": 40
+   },
+   {
+    "rank": null,
+    "movieId": "L165787",
+    "sourceMovieId": "",
+    "title": "Lonesome Dove Church",
+    "director": "",
+    "platform": "MovieLens",
+    "regionGroup": "",
+    "category": "Western",
+    "releaseYear": 2014,
+    "country": "",
+    "posterUrl": "",
+    "avgRating": 10.0,
+    "ratingCount": 3,
+    "sumRating": 30
+   },
+   {
+    "rank": null,
+    "movieId": "L179731",
+    "sourceMovieId": "",
+    "title": "Sound of Christmas",
     "director": "",
     "platform": "MovieLens",
     "regionGroup": "",
     "category": "Drama",
-    "releaseYear": 1918,
+    "releaseYear": 2016,
     "country": "",
     "posterUrl": "",
-    "avgRating": 6.5714,
-    "ratingCount": 7,
-    "sumRating": 46
-   },
-   {
-    "rank": null,
-    "movieId": "L100079",
-    "sourceMovieId": "",
-    "title": "Creature from Black Lake",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Drama / Horror / Mystery",
-    "releaseYear": 1976,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 4.25,
-    "ratingCount": 8,
-    "sumRating": 34
-   },
-   {
-    "rank": null,
-    "movieId": "L100091",
-    "sourceMovieId": "",
-    "title": "Hitler's Madman",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Drama / War",
-    "releaseYear": 1943,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 6.2222,
-    "ratingCount": 9,
-    "sumRating": 56
-   },
-   {
-    "rank": null,
-    "movieId": "L100099",
-    "sourceMovieId": "",
-    "title": "Pictures of the Old World (Obrazy starého sveta)",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Documentary",
-    "releaseYear": 1972,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 8.25,
-    "ratingCount": 8,
-    "sumRating": 66
-   },
-   {
-    "rank": null,
-    "movieId": "L100167",
-    "sourceMovieId": "",
-    "title": "Murder by Proxy: How America Went Postal",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Documentary",
-    "releaseYear": 2010,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 6.5,
-    "ratingCount": 8,
-    "sumRating": 52
-   },
-   {
-    "rank": null,
-    "movieId": "L100180",
-    "sourceMovieId": "",
-    "title": "The Last Godfather",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Comedy",
-    "releaseYear": 2010,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 3.625,
-    "ratingCount": 8,
-    "sumRating": 29
+    "avgRating": 10.0,
+    "ratingCount": 3,
+    "sumRating": 30
    }
   ]
  },
  "samplePipeline": {
   "file": "bigdata/data/ratings.tsv",
-  "realLogRows": 158154,
-  "validRows": 158154,
+  "realLogRows": 141924,
+  "validRows": 141924,
   "invalidRows": 0,
-  "distinctUsers": 21132,
-  "distinctMovies": 8376,
-  "mapOutputPairs": 158154,
-  "combinedPairs": 8376,
-  "aggregatedMovies": 8376,
-  "keptMovies": 382,
-  "filteredMoviesUnder10": 7994,
+  "distinctUsers": 14391,
+  "distinctMovies": 9670,
+  "mapOutputPairs": 141924,
+  "combinedPairs": 9670,
+  "aggregatedMovies": 9670,
+  "keptMovies": 3397,
+  "filteredMoviesUnder10": 6273,
   "top10": [
    {
     "rank": 1,
+    "movieId": "M2743",
+    "sourceMovieId": "imdb_tt0087553",
+    "title": "殺戮戰場",
+    "director": "Roland Joffé",
+    "platform": "IMDb",
+    "regionGroup": "欧美",
+    "category": "剧情",
+    "releaseYear": 1984,
+    "country": "英国",
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWFiNThiZjUtMzMxZS00MmY5LWE3NzYtYjU5NjAwOTEwZGMyXkEyXkFqcGc@._V1_.jpg",
+    "avgRating": 9.15,
+    "ratingCount": 20,
+    "sumRating": 183
+   },
+   {
+    "rank": 2,
+    "movieId": "M1005",
+    "sourceMovieId": "db_1294138",
+    "title": "敲开天堂的门",
+    "director": "托马斯·雅恩",
+    "platform": "豆瓣电影",
+    "regionGroup": "欧美",
+    "category": "动作",
+    "releaseYear": 1997,
+    "country": "德国",
+    "posterUrl": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1609249943.jpg",
+    "avgRating": 8.95,
+    "ratingCount": 20,
+    "sumRating": 179
+   },
+   {
+    "rank": 3,
+    "movieId": "M1591",
+    "sourceMovieId": "tmdb_499",
+    "title": "五至七时的克莱奥",
+    "director": "Agnès Varda",
+    "platform": "TMDb",
+    "regionGroup": "欧美",
+    "category": "剧情",
+    "releaseYear": 1962,
+    "country": "法国",
+    "posterUrl": "https://image.tmdb.org/t/p/w342/oelBStY4xpguaplRv15P3Za7Xsr.jpg",
+    "avgRating": 8.9,
+    "ratingCount": 20,
+    "sumRating": 178
+   },
+   {
+    "rank": 4,
+    "movieId": "M2214",
+    "sourceMovieId": "imdb_tt0116282",
+    "title": "冰血暴",
+    "director": "Joel Coen、Ethan Coen",
+    "platform": "IMDb",
+    "regionGroup": "欧美",
+    "category": "悬疑",
+    "releaseYear": 1996,
+    "country": "英国",
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjg4MWE0MjEtODFhNy00MjA5LTg5ODktMzgwNWFmZTAwNjBlXkEyXkFqcGc@._V1_.jpg",
+    "avgRating": 8.9,
+    "ratingCount": 20,
+    "sumRating": 178
+   },
+   {
+    "rank": 5,
+    "movieId": "M3978",
+    "sourceMovieId": "ml_927",
+    "title": "The Women",
+    "director": "未署名导演",
+    "platform": "MovieLens",
+    "regionGroup": "欧美",
+    "category": "喜剧",
+    "releaseYear": 1939,
+    "country": "美国",
+    "posterUrl": "",
+    "avgRating": 8.85,
+    "ratingCount": 20,
+    "sumRating": 177
+   },
+   {
+    "rank": 6,
+    "movieId": "M1213",
+    "sourceMovieId": "db_1303557",
+    "title": "维莉蒂安娜",
+    "director": "路易斯·布努埃尔",
+    "platform": "豆瓣电影",
+    "regionGroup": "欧美",
+    "category": "剧情",
+    "releaseYear": 1961,
+    "country": "西班牙",
+    "posterUrl": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1531025433.jpg",
+    "avgRating": 8.8,
+    "ratingCount": 20,
+    "sumRating": 176
+   },
+   {
+    "rank": 7,
+    "movieId": "M1544",
+    "sourceMovieId": "tmdb_12493",
+    "title": "天国与地狱",
+    "director": "Akira Kurosawa",
+    "platform": "TMDb",
+    "regionGroup": "日韩",
+    "category": "犯罪",
+    "releaseYear": 1963,
+    "country": "日本",
+    "posterUrl": "https://image.tmdb.org/t/p/w342/tgNjemQPG96uIezpiUiXFcer5ga.jpg",
+    "avgRating": 8.8,
+    "ratingCount": 20,
+    "sumRating": 176
+   },
+   {
+    "rank": 8,
+    "movieId": "M2856",
+    "sourceMovieId": "imdb_tt0077838",
+    "title": "最后华尔兹",
+    "director": "Martin Scorsese",
+    "platform": "IMDb",
+    "regionGroup": "欧美",
+    "category": "剧情",
+    "releaseYear": 1978,
+    "country": "美国",
+    "posterUrl": "",
+    "avgRating": 8.8,
+    "ratingCount": 20,
+    "sumRating": 176
+   },
+   {
+    "rank": 9,
+    "movieId": "M4123",
+    "sourceMovieId": "ml_5498",
+    "title": "Red Beard (Akahige)",
+    "director": "未署名导演",
+    "platform": "MovieLens",
+    "regionGroup": "日韩",
+    "category": "剧情",
+    "releaseYear": 1965,
+    "country": "日本",
+    "posterUrl": "",
+    "avgRating": 8.8,
+    "ratingCount": 20,
+    "sumRating": 176
+   },
+   {
+    "rank": 10,
     "movieId": "M128",
     "sourceMovieId": "mv_6eq6yg",
     "title": "肖申克的救赎",
@@ -1949,153 +2083,9 @@
     "releaseYear": 1994,
     "country": "美国",
     "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.8048,
-    "ratingCount": 420,
-    "sumRating": 3698
-   },
-   {
-    "rank": 2,
-    "movieId": "M193",
-    "sourceMovieId": "mv_xkgodt",
-    "title": "寄生虫",
-    "director": "奉俊昊",
-    "platform": "猫眼电影",
-    "regionGroup": "日韩",
-    "category": "剧情",
-    "releaseYear": 2019,
-    "country": "韩国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.7071,
-    "ratingCount": 420,
-    "sumRating": 3657
-   },
-   {
-    "rank": 3,
-    "movieId": "M138",
-    "sourceMovieId": "mv_1ujpo1r",
-    "title": "十二怒汉",
-    "director": "西德尼·吕美特",
-    "platform": "TMDb",
-    "regionGroup": "欧美",
-    "category": "剧情",
-    "releaseYear": 1957,
-    "country": "美国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjE4NzdmOTYtYjc5Yi00YzBiLWEzNDEtNTgxZGQ2MWVkN2NiXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.5595,
-    "ratingCount": 420,
-    "sumRating": 3595
-   },
-   {
-    "rank": 4,
-    "movieId": "M141",
-    "sourceMovieId": "mv_1o6jnmt",
-    "title": "搏击俱乐部",
-    "director": "大卫·芬奇",
-    "platform": "IMDb",
-    "regionGroup": "欧美",
-    "category": "悬疑",
-    "releaseYear": 1999,
-    "country": "美国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.5595,
-    "ratingCount": 420,
-    "sumRating": 3595
-   },
-   {
-    "rank": 5,
-    "movieId": "M139",
-    "sourceMovieId": "mv_ef8c2m",
-    "title": "教父",
-    "director": "弗朗西斯·福特·科波拉",
-    "platform": "豆瓣电影",
-    "regionGroup": "欧美",
-    "category": "犯罪",
-    "releaseYear": 1972,
-    "country": "美国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.5524,
-    "ratingCount": 420,
-    "sumRating": 3592
-   },
-   {
-    "rank": 6,
-    "movieId": "M155",
-    "sourceMovieId": "mv_1aod7im",
-    "title": "蜘蛛侠：平行宇宙",
-    "director": "鲍勃·佩尔西凯蒂、彼得·拉姆齐",
-    "platform": "豆瓣电影",
-    "regionGroup": "欧美",
-    "category": "动画",
-    "releaseYear": 2018,
-    "country": "美国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjMwNDkxMTgzOF5BMl5BanBnXkFtZTgwNTkwNTQ3NjM@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.519,
-    "ratingCount": 420,
-    "sumRating": 3578
-   },
-   {
-    "rank": 7,
-    "movieId": "M135",
-    "sourceMovieId": "mv_1igk4dq",
-    "title": "辛德勒的名单",
-    "director": "史蒂文·斯皮尔伯格",
-    "platform": "IMDb",
-    "regionGroup": "欧美",
-    "category": "战争",
-    "releaseYear": 1993,
-    "country": "美国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjM1ZDQxYWUtMzQyZS00MTE1LWJmZGYtNGUyNTdlYjM3ZmVmXkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.5095,
-    "ratingCount": 420,
-    "sumRating": 3574
-   },
-   {
-    "rank": 8,
-    "movieId": "M269",
-    "sourceMovieId": "mv_1xy8xev",
-    "title": "后窗",
-    "director": "阿尔弗雷德·希区柯克",
-    "platform": "TMDb",
-    "regionGroup": "欧美",
-    "category": "悬疑",
-    "releaseYear": 1954,
-    "country": "美国",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BODZhOWI1ODgtMzdiOS00YjNkLTgwOGUtYmIyZDg5ZmQwMzQ1XkEyXkFqcGc@._V1_QL75_UX342_.jpg",
-    "avgRating": 8.5,
-    "ratingCount": 420,
-    "sumRating": 3570
-   },
-   {
-    "rank": 9,
-    "movieId": "L750",
-    "sourceMovieId": "",
-    "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Comedy / War",
-    "releaseYear": 1964,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 8.4615,
-    "ratingCount": 260,
-    "sumRating": 2200
-   },
-   {
-    "rank": 10,
-    "movieId": "L50",
-    "sourceMovieId": "",
-    "title": "The Usual Suspects",
-    "director": "",
-    "platform": "MovieLens",
-    "regionGroup": "",
-    "category": "Crime / Mystery / Thriller",
-    "releaseYear": 1995,
-    "country": "",
-    "posterUrl": "",
-    "avgRating": 8.4577,
-    "ratingCount": 260,
-    "sumRating": 2199
+    "avgRating": 8.7833,
+    "ratingCount": 60,
+    "sumRating": 527
    }
   ]
  },
@@ -2107,56 +2097,56 @@
    "outputKeyValuePairs": 32000204,
    "samples": [
     {
-     "key": "L32",
+     "key": "M3143",
      "value": {
-      "rating": 10,
+      "rating": 8,
       "count": 1
      }
     },
     {
-     "key": "L34",
-     "value": {
-      "rating": 4,
-      "count": 1
-     }
-    },
-    {
-     "key": "L110",
-     "value": {
-      "rating": 6,
-      "count": 1
-     }
-    },
-    {
-     "key": "L111",
-     "value": {
-      "rating": 10,
-      "count": 1
-     }
-    },
-    {
-     "key": "L161",
+     "key": "M2616",
      "value": {
       "rating": 2,
       "count": 1
      }
     },
     {
-     "key": "L223",
+     "key": "M2727",
      "value": {
-      "rating": 6,
+      "rating": 4,
       "count": 1
      }
     },
     {
-     "key": "M121",
+     "key": "M2244",
      "value": {
       "rating": 10,
       "count": 1
      }
     },
     {
-     "key": "L260",
+     "key": "M3140",
+     "value": {
+      "rating": 4,
+      "count": 1
+     }
+    },
+    {
+     "key": "M2674",
+     "value": {
+      "rating": 2,
+      "count": 1
+     }
+    },
+    {
+     "key": "M340",
+     "value": {
+      "rating": 6,
+      "count": 1
+     }
+    },
+    {
+     "key": "M2187",
      "value": {
       "rating": 10,
       "count": 1
@@ -2175,27 +2165,6 @@
    "outputKeyValuePairs": 84432,
    "compressionRatio": 0.002638,
    "samples": [
-    {
-     "key": "L1",
-     "value": {
-      "sumRating": 2005,
-      "ratingCount": 260
-     }
-    },
-    {
-     "key": "L10",
-     "value": {
-      "sumRating": 1785,
-      "ratingCount": 260
-     }
-    },
-    {
-     "key": "L100054",
-     "value": {
-      "sumRating": 46,
-      "ratingCount": 7
-     }
-    },
     {
      "key": "L100079",
      "value": {
@@ -2230,6 +2199,27 @@
       "sumRating": 29,
       "ratingCount": 8
      }
+    },
+    {
+     "key": "L100200",
+     "value": {
+      "sumRating": 32,
+      "ratingCount": 8
+     }
+    },
+    {
+     "key": "L100253",
+     "value": {
+      "sumRating": 43,
+      "ratingCount": 8
+     }
+    },
+    {
+     "key": "L100423",
+     "value": {
+      "sumRating": 45,
+      "ratingCount": 9
+     }
     }
    ],
    "samplesFrom": "bigdata/data/ratings.tsv 实跑子集"
@@ -2240,131 +2230,99 @@
    "samples": [
     {
      "rank": null,
-     "movieId": "L1",
-     "sourceMovieId": "",
-     "title": "Toy Story",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Adventure / Animation / Children / Comedy / Fantasy",
-     "releaseYear": 1995,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 7.7115,
-     "ratingCount": 260,
-     "sumRating": 2005
+     "movieId": "M2743",
+     "sourceMovieId": "imdb_tt0087553",
+     "title": "殺戮戰場",
+     "director": "Roland Joffé",
+     "platform": "IMDb",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 1984,
+     "country": "英国",
+     "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWFiNThiZjUtMzMxZS00MmY5LWE3NzYtYjU5NjAwOTEwZGMyXkEyXkFqcGc@._V1_.jpg",
+     "avgRating": 9.15,
+     "ratingCount": 20,
+     "sumRating": 183
     },
     {
      "rank": null,
-     "movieId": "L10",
-     "sourceMovieId": "",
-     "title": "GoldenEye",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Action / Adventure / Thriller",
-     "releaseYear": 1995,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 6.8654,
-     "ratingCount": 260,
-     "sumRating": 1785
+     "movieId": "M1005",
+     "sourceMovieId": "db_1294138",
+     "title": "敲开天堂的门",
+     "director": "托马斯·雅恩",
+     "platform": "豆瓣电影",
+     "regionGroup": "欧美",
+     "category": "动作",
+     "releaseYear": 1997,
+     "country": "德国",
+     "posterUrl": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1609249943.jpg",
+     "avgRating": 8.95,
+     "ratingCount": 20,
+     "sumRating": 179
     },
     {
      "rank": null,
-     "movieId": "L100054",
+     "movieId": "M1591",
+     "sourceMovieId": "tmdb_499",
+     "title": "五至七时的克莱奥",
+     "director": "Agnès Varda",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 1962,
+     "country": "法国",
+     "posterUrl": "https://image.tmdb.org/t/p/w342/oelBStY4xpguaplRv15P3Za7Xsr.jpg",
+     "avgRating": 8.9,
+     "ratingCount": 20,
+     "sumRating": 178
+    },
+    {
+     "rank": null,
+     "movieId": "L234089",
      "sourceMovieId": "",
-     "title": "Stella Maris",
+     "title": "Love, Kennedy",
+     "director": "",
+     "platform": "MovieLens",
+     "regionGroup": "",
+     "category": "Children / Drama",
+     "releaseYear": 2017,
+     "country": "",
+     "posterUrl": "",
+     "avgRating": 10.0,
+     "ratingCount": 4,
+     "sumRating": 40
+    },
+    {
+     "rank": null,
+     "movieId": "L165787",
+     "sourceMovieId": "",
+     "title": "Lonesome Dove Church",
+     "director": "",
+     "platform": "MovieLens",
+     "regionGroup": "",
+     "category": "Western",
+     "releaseYear": 2014,
+     "country": "",
+     "posterUrl": "",
+     "avgRating": 10.0,
+     "ratingCount": 3,
+     "sumRating": 30
+    },
+    {
+     "rank": null,
+     "movieId": "L179731",
+     "sourceMovieId": "",
+     "title": "Sound of Christmas",
      "director": "",
      "platform": "MovieLens",
      "regionGroup": "",
      "category": "Drama",
-     "releaseYear": 1918,
+     "releaseYear": 2016,
      "country": "",
      "posterUrl": "",
-     "avgRating": 6.5714,
-     "ratingCount": 7,
-     "sumRating": 46
-    },
-    {
-     "rank": null,
-     "movieId": "L100079",
-     "sourceMovieId": "",
-     "title": "Creature from Black Lake",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Drama / Horror / Mystery",
-     "releaseYear": 1976,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 4.25,
-     "ratingCount": 8,
-     "sumRating": 34
-    },
-    {
-     "rank": null,
-     "movieId": "L100091",
-     "sourceMovieId": "",
-     "title": "Hitler's Madman",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Drama / War",
-     "releaseYear": 1943,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 6.2222,
-     "ratingCount": 9,
-     "sumRating": 56
-    },
-    {
-     "rank": null,
-     "movieId": "L100099",
-     "sourceMovieId": "",
-     "title": "Pictures of the Old World (Obrazy starého sveta)",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Documentary",
-     "releaseYear": 1972,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 8.25,
-     "ratingCount": 8,
-     "sumRating": 66
-    },
-    {
-     "rank": null,
-     "movieId": "L100167",
-     "sourceMovieId": "",
-     "title": "Murder by Proxy: How America Went Postal",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Documentary",
-     "releaseYear": 2010,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 6.5,
-     "ratingCount": 8,
-     "sumRating": 52
-    },
-    {
-     "rank": null,
-     "movieId": "L100180",
-     "sourceMovieId": "",
-     "title": "The Last Godfather",
-     "director": "",
-     "platform": "MovieLens",
-     "regionGroup": "",
-     "category": "Comedy",
-     "releaseYear": 2010,
-     "country": "",
-     "posterUrl": "",
-     "avgRating": 3.625,
-     "ratingCount": 8,
-     "sumRating": 29
+     "avgRating": 10.0,
+     "ratingCount": 3,
+     "sumRating": 30
     }
    ],
    "samplesFrom": "bigdata/data/ratings.tsv 实跑子集"
@@ -2698,9 +2656,12 @@
   }
  },
  "dimJoin": {
-  "dimMovies": 292,
-  "factMovies": 249,
-  "backfilledMovies": 249,
+  "dimMovies": 4135,
+  "factMovies": 3438,
+  "backfilledMovies": 3438,
+  "moviesJsonTotal": 4135,
+  "moviesJsonBytes": 1901130,
+  "moviesJsonMB": 1.813,
   "top10Matched": 1,
   "moviesJsonPaths": [
    "public/data/movies.json",
@@ -2710,12 +2671,69 @@
    "dimMovieId",
    "mrRatingCount",
    "mrAvgRating",
-   "mrRatingSum",
-   "realRatingCount",
-   "realAvgRating",
-   "realRatingSum"
+   "mrRatingSum"
   ],
-  "mapping": "links.csv imdbId/tmdbId → 中英文片名 + 上映年份"
+  "mapping": "MovieLens links.csv imdbId → IMDb 官方数据集 title.basics/ratings/crew/akas 融合；保留爬虫精品维表",
+  "moviesLibrary": {
+   "moviesJsonTotal": 4135,
+   "moviesJsonBytes": 1684592,
+   "moviesJsonMB": 1.607,
+   "curatedCore": 292,
+   "newMovies": 3843,
+   "posterMovies": 2801,
+   "newMoviesWithPoster": 2510,
+   "platformStats": {
+    "IMDb": {
+     "count": 1000,
+     "share": 24.18
+    },
+    "MovieLens": {
+     "count": 1000,
+     "share": 24.18
+    },
+    "TMDb": {
+     "count": 1000,
+     "share": 24.18
+    },
+    "豆瓣电影": {
+     "count": 1000,
+     "share": 24.18
+    },
+    "猫眼电影": {
+     "count": 75,
+     "share": 1.81
+    },
+    "淘票票": {
+     "count": 60,
+     "share": 1.45
+    }
+   },
+   "maxPerPlatform": 1000,
+   "maxPlatformShare": 24.18,
+   "merge": {
+    "curatedFixed": 292,
+    "candidateClusters": 9708,
+    "selectedNew": 3843,
+    "droppedDuplicate": 3868,
+    "droppedByCurated": 148,
+    "droppedCap": 5865,
+    "platformCounts": {
+     "TMDb": 1000,
+     "豆瓣电影": 1000,
+     "IMDb": 1000,
+     "猫眼电影": 75,
+     "淘票票": 60,
+     "MovieLens": 1000
+    }
+   },
+   "targetRange": "4000-5000",
+   "scraperPools": {
+    "douban": 1140,
+    "tmdb": 5720,
+    "maoyan": 14,
+    "taopiaopiao": 184
+   }
+  }
  },
  "verification": {
   "allTop10RatingCountAtLeast10": true,
@@ -2734,6 +2752,6 @@
    "9": 2974000,
    "10": 4596577
   },
-  "sampleStreamingRows": 158154
+  "sampleStreamingRows": 141924
  }
 }

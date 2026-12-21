@@ -5,7 +5,6 @@ import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
 import type { MetricKey } from '../../types/movie';
-import { METRIC_OPTIONS } from '../../types/movie';
 import type { ShareDimension, ShareSlice } from '../../utils/analytics';
 import { CATEGORY_COLORS, SHARE_DIMENSIONS, formatPercent, formatReviewCount } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
@@ -31,14 +30,23 @@ export function SharePieChart({
   chartRef,
 }: SharePieChartProps) {
   const isMobile = useIsMobile();
-  const metricOption = METRIC_OPTIONS.find((item) => item.key === metric) ?? METRIC_OPTIONS[0];
   const dimensionLabel =
     SHARE_DIMENSIONS.find((item) => item.key === dimension)?.label ?? '类型占比';
+
+  // 平均评分不可求和：当顶栏选择「平均评分」时自动回退按影片数统计占比，
+  // 仅当顶栏选择「评价人数」时按真实评价人数占比。
+  const useReviewCount = metric === 'reviewCount' && slices.some((slice) => slice.totalReviewCount > 0);
+  const weightOf = (slice: ShareSlice): number =>
+    useReviewCount ? slice.totalReviewCount : slice.count;
+  const totalWeight = slices.reduce((sum, slice) => sum + weightOf(slice), 0);
+  const shareOf = (slice: ShareSlice): number =>
+    totalWeight > 0 ? (weightOf(slice) / totalWeight) * 100 : 0;
+  const shareMetricLabel = useReviewCount ? '按评价人数占比' : '按影片数占比';
 
   const option = useMemo<EChartsOption>(() => {
     const data = slices.map((slice, index) => ({
       name: slice.name,
-      value: slice.count,
+      value: weightOf(slice),
       selected: activeName === slice.name,
       itemStyle: { color: CATEGORY_COLORS[index % CATEGORY_COLORS.length] },
     }));
@@ -59,12 +67,22 @@ export function SharePieChart({
           const name = String((params as { name?: string }).name ?? '');
           const slice = slices.find((item) => item.name === name);
           if (!slice) return name;
+          const share = formatPercent(shareOf(slice));
+          const metricLine = useReviewCount
+            ? `<div>评价人数：<b>${formatReviewCount(slice.totalReviewCount)}</b>（${share}）</div>`
+            : `<div>影片数：<b>${slice.count}</b> 部（${share}）</div>`;
+          const secondaryLine = useReviewCount
+            ? `<div>影片数：<b>${slice.count}</b> 部</div>`
+            : `<div>累计评价：<b>${formatReviewCount(slice.totalReviewCount)}</b></div>`;
+          const fallbackNote =
+            metric === 'avgRating'
+              ? '<div style="margin-top:3px;color:#94a3b8">平均评分不求和，已按影片数统计占比</div>'
+              : '';
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${slice.name}</div>`,
-            `<div>影片数：<b>${slice.count}</b> 部（${formatPercent(slice.share)}）</div>`,
-            `<div>总评价：<b>${formatReviewCount(slice.totalReviewCount)}</b></div>`,
-            `<div>总想看：<b>${formatReviewCount(slice.totalWishCount)}</b> 人</div>`,
-            `<div>总票房：<b>${formatReviewCount(slice.totalBoxOffice)}</b> 票</div>`,
+            metricLine,
+            secondaryLine,
+            fallbackNote,
             `<div style="margin-top:4px;color:#94a3b8">点击扇区联动全局筛选</div>`,
           ].join('');
         },
@@ -107,14 +125,14 @@ export function SharePieChart({
         },
       ],
     };
-  }, [slices, dimensionLabel, activeName, isMobile]);
+  }, [slices, dimensionLabel, activeName, isMobile, useReviewCount, totalWeight, metric]);
 
   return (
     <ChartCard
       title="结构占比分布"
-      subtitle={`按${dimensionLabel.replace('占比', '')}拆分 · 当前口径 ${metricOption.label}`}
+      subtitle={`按${dimensionLabel.replace('占比', '')}拆分 · ${shareMetricLabel}`}
       chartRef={chartRef}
-      className="h-full lg:h-[400px]"
+      className="h-full lg:h-[430px]"
       bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
       actions={
         <div className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
@@ -143,7 +161,7 @@ export function SharePieChart({
         <EChart
           ref={chartRef}
           option={option}
-          ariaLabel="类型、制片大区与上映状态占比环形饼图"
+          ariaLabel="类型与制片大区占比环形饼图"
           onChartClick={(params) => {
             const name = String((params as { name?: string }).name ?? '');
             if (name) onSliceClick(name);

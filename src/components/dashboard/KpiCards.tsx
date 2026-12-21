@@ -1,80 +1,46 @@
-import { Flame, Library, Star, TrendingUp } from 'lucide-react';
-import type { MetricKey } from '../../types/movie';
-import { METRIC_OPTIONS } from '../../types/movie';
+import { Flame, Library, Star, Users } from 'lucide-react';
 import type { KpiSummary } from '../../utils/analytics';
-import { formatMetric, formatPercent, formatReviewCount, metricUnit } from '../../utils/analytics';
+import { formatPercent, formatReviewCount } from '../../utils/analytics';
 
 interface KpiCardsProps {
   kpis: KpiSummary;
-  metric: MetricKey;
 }
 
-export function KpiCards({ kpis, metric }: KpiCardsProps) {
-  const metricOption = METRIC_OPTIONS.find((item) => item.key === metric) ?? METRIC_OPTIONS[0];
-  const isAvgRating = metric === 'avgRating';
-  const metricTotal = isAvgRating
-    ? kpis.avgRating
-    : metric === 'wishCount'
-      ? kpis.totalWishCount
-      : metric === 'boxOffice'
-        ? kpis.totalBoxOffice
-        : kpis.totalReviewCount;
-  const metricAvg = isAvgRating
-    ? kpis.avgRating
-    : kpis.total === 0
-      ? 0
-      : metricTotal / kpis.total;
-  const unit = metricUnit(metric);
-  const topAvg = isAvgRating
-    ? kpis.topCategory?.avgRating
-    : metric === 'wishCount'
-      ? kpis.topCategory?.avgWishCount
-      : metric === 'boxOffice'
-        ? kpis.topCategory?.avgBoxOffice
-        : kpis.topCategory?.avgReviewCount;
+export function KpiCards({ kpis }: KpiCardsProps) {
+  const avgReviewsPerMovie = kpis.total === 0 ? 0 : kpis.totalReviewCount / kpis.total;
+  const topCategory = kpis.topCategory;
 
   const cards = [
     {
       label: '收录影片总数',
       value: kpis.total.toLocaleString('zh-CN'),
       unit: '部',
-      sub: `覆盖全量 ${formatPercent(kpis.share)}（共 ${kpis.totalAll} 部）`,
+      sub: `覆盖全量 ${formatPercent(kpis.share)}（共 ${kpis.totalAll.toLocaleString('zh-CN')} 部）`,
       icon: Library,
       accent: 'bg-ink-900/5 text-ink-900',
     },
     {
-      label: isAvgRating ? '平均评分' : `${metricOption.label}总量`,
-      value: formatMetric(isAvgRating ? metricAvg : metricTotal, metric),
-      unit,
-      sub: isAvgRating
-        ? `平均片长 ${kpis.avgDuration.toFixed(1)} 分钟 · 总评价 ${formatReviewCount(kpis.totalReviewCount)}`
-        : `平均 ${formatMetric(metricAvg, metric)} ${unit}/部 · 经典占比 ${formatPercent(kpis.finishRate)}`,
-      icon: TrendingUp,
+      label: '平均评分',
+      value: kpis.avgRating.toFixed(1),
+      unit: '分',
+      sub: `>= 8.5 高分佳作占比 ${formatPercent(kpis.highRatingRate)}`,
+      icon: Star,
+      accent: 'bg-amber-50 text-amber-600',
+    },
+    {
+      label: '累计评价人数',
+      value: formatReviewCount(kpis.totalReviewCount),
+      unit: '人',
+      sub: `篇均评价人数 ${formatReviewCount(avgReviewsPerMovie)} 人`,
+      icon: Users,
       accent: 'bg-red-50 text-coral-500',
     },
-    isAvgRating
-      ? {
-          label: '平均片长',
-          value: kpis.avgDuration.toFixed(1),
-          unit: '分钟',
-          sub: `经典佳作占比 ${formatPercent(kpis.finishRate)} · 总评价 ${formatReviewCount(kpis.totalReviewCount)}`,
-          icon: Star,
-          accent: 'bg-amber-50 text-amber-600',
-        }
-      : {
-          label: '平均评分',
-          value: kpis.avgRating.toFixed(1),
-          unit: '分',
-          sub: `平均片长 ${kpis.avgDuration.toFixed(1)} 分钟 · 总评价 ${formatReviewCount(kpis.totalReviewCount)}`,
-          icon: Star,
-          accent: 'bg-amber-50 text-amber-600',
-        },
     {
       label: '当前最热类型',
-      value: kpis.topCategory?.name ?? '—',
+      value: topCategory?.name ?? '—',
       unit: '',
-      sub: kpis.topCategory
-        ? `${kpis.topCategory.count} 部 · 均${metricOption.short} ${formatReviewCount(topAvg ?? 0)}`
+      sub: topCategory
+        ? `${topCategory.count} 部 · 均分 ${topCategory.avgRating.toFixed(1)}`
         : '暂无匹配数据',
       icon: Flame,
       accent: 'bg-red-50 text-coral-500',

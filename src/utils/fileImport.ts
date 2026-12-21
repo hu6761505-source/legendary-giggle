@@ -305,7 +305,7 @@ function coerceMovie(raw: Record<string, unknown>): CoerceOutcome {
   const title = cleanTitle(textOf(raw.title));
   if (!title) return { error: '缺少片名 title' };
 
-  const director = textOf(raw.director).replace(/\s+/g, '');
+  const director = textOf(raw.director).replace(/\s+/g, ' ').trim();
   if (!director) return { error: `《${title}》缺少导演 director` };
 
   const platform = textOf(raw.platform);

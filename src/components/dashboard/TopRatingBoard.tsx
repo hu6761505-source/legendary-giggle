@@ -1,6 +1,6 @@
 import { Database, Filter, Layers, Trophy } from 'lucide-react';
 import type { TopBoardDimension, TopBoardItem } from '../../utils/analytics';
-import { TOP_BOARD_DIMENSIONS } from '../../utils/analytics';
+import { TOP_BOARD_DIMENSIONS, formatReviewCount } from '../../utils/analytics';
 import { PosterCover } from '../common/BookCover';
 
 export type TopPool = 'classic' | 'full';
@@ -8,6 +8,8 @@ export type TopPool = 'classic' | 'full';
 interface TopRatingBoardProps {
   items: TopBoardItem[];
   total: number;
+  /** 当前已加载的完整主库影片数（不随全局筛选变化，用于数据池标签） */
+  libraryTotal: number;
   dimension: TopBoardDimension;
   onDimensionChange: (dimension: TopBoardDimension) => void;
   /** 最低评分人数阈值：1（不过滤）/ 10（课设标准）/ 100 / 1000 / 5000 */
@@ -54,11 +56,10 @@ function formatInteger(value: number | null | undefined): string {
   return Math.round(value).toLocaleString('zh-CN');
 }
 
-/** 万级评分人数规范格式：10.3万人评分 / 6.6万人评分；万以下使用千分位。 */
+/** 统一万/亿人数格式：10.3万人评分 / 8.10亿人评分；万以下使用千分位。 */
 export function formatRatingPeople(count: number): string {
   if (!Number.isFinite(count)) return '—';
-  if (count >= 10000) return `${(count / 10000).toFixed(1)}万人评分`;
-  return `${Math.round(count).toLocaleString('zh-CN')}人评分`;
+  return `${formatReviewCount(count)}人评分`;
 }
 
 function fullPoolLabel(totalMovies: number): string {
@@ -70,6 +71,7 @@ function fullPoolLabel(totalMovies: number): string {
 export function TopRatingBoard({
   items,
   total,
+  libraryTotal,
   dimension,
   onDimensionChange,
   threshold,
@@ -128,7 +130,7 @@ export function TopRatingBoard({
           className={`scroll-thin -mx-0.5 flex items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-0.5 ${
             isFullPool ? 'opacity-70' : ''
           }`}
-          title={isFullPool ? '全库日志池仅提供单片 TOP 10（其余 4 维需完整中文维表，请切换回经典中文维表池）' : undefined}
+          title={isFullPool ? '全库日志池仅提供单片 TOP 10（其余 4 维需完整维表，请切换回中文维表主库）' : undefined}
         >
           {TOP_BOARD_DIMENSIONS.map((item) => {
             const disabled = isFullPool && item.key !== 'movie';
@@ -141,7 +143,7 @@ export function TopRatingBoard({
                 aria-pressed={!isFullPool && dimension === item.key}
                 title={
                   disabled
-                    ? '全库日志池仅支持单片 TOP 10，切换回经典中文维表池可使用 5 维聚合'
+                    ? '全库日志池仅支持单片 TOP 10，切换回中文维表主库可使用 5 维聚合'
                     : item.label
                 }
                 className={`shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-[10px] font-medium transition-colors sm:text-[11px] ${
@@ -175,7 +177,7 @@ export function TopRatingBoard({
                     : 'text-ink-500 hover:text-ink-700'
                 }`}
               >
-                经典中文维表池（带完整海报）
+                中文维表主库（{formatInteger(libraryTotal)} 部）
               </button>
               <button
                 type="button"
@@ -202,7 +204,7 @@ export function TopRatingBoard({
           <Filter size={11} />
           最低评分人数
         </span>
-        <div className="scroll-thin flex max-w-full items-center gap-0.5 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+        <div className="flex max-w-full flex-wrap items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
           {TOP_RATING_THRESHOLDS.map((value) => (
             <button
               key={value}
@@ -248,7 +250,7 @@ export function TopRatingBoard({
         ) : null}
         {!isFullPool && classicMatchedCount > 0 ? (
           <span className="text-ink-500">
-            经典维表池 {formatInteger(classicMatchedCount)} 部有真实评分
+中文维表主库 {formatInteger(classicMatchedCount)} 部有真实评分
             {classicExcludedCount > 0 ? ` · 本池剔除 ${formatInteger(classicExcludedCount)} 部` : ''}
           </span>
         ) : null}

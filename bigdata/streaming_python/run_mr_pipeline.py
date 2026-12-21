@@ -379,11 +379,12 @@ def backfill_movies(
     stats_by_dim: dict[str, dict],
     stats_by_ml: dict[int, dict],
     dim_by_id: dict[str, dict],
-) -> tuple[int, int]:
-    """按 imdbId/tmdbId/片名匹配结果回填 292 部精品电影，保留 reviewCount / rating 双口径分离。"""
+) -> tuple[int, int, int]:
+    """按 dimMovieId / sourceMovieId / mlMovieId 回填全部影片，保留爬虫 reviewCount / rating 不覆盖。"""
     dim_by_source = {row["source_movie_id"]: row for row in dim_by_id.values()}
     updated = 0
     total_movies = 0
+    final_bytes = 0
     for path in MOVIES_JSON_PATHS:
         if not path.exists():
             continue
@@ -391,9 +392,11 @@ def backfill_movies(
         total_movies = len(movies)
         updated = 0
         for movie in movies:
-            dim = dim_by_source.get(str(movie.get("id", "")))
-            if dim is None and movie.get("dimMovieId"):
+            dim = None
+            if movie.get("dimMovieId"):
                 dim = dim_by_id.get(str(movie.get("dimMovieId")))
+            if dim is None:
+                dim = dim_by_source.get(str(movie.get("id", "")))
             stat: dict | None = None
             if dim is not None:
                 movie["dimMovieId"] = dim["movie_id"]
@@ -407,17 +410,21 @@ def backfill_movies(
                 movie["mrRatingCount"] = stat["ratingCount"]
                 movie["mrAvgRating"] = avg
                 movie["mrRatingSum"] = stat["sumRating"]
-                # 兼容上一批前端真实评分口径（TopBoard 旧字段），与 mr* 同源同步
-                movie["realRatingCount"] = stat["ratingCount"]
-                movie["realAvgRating"] = avg
-                movie["realRatingSum"] = stat["sumRating"]
+                # 仅对原本已有旧口径字段的记录同步 real*，新影片不重复写入以控制 JSON 体积
+                if "realRatingCount" in movie:
+                    movie["realRatingCount"] = stat["ratingCount"]
+                    movie["realAvgRating"] = avg
+                    movie["realRatingSum"] = stat["sumRating"]
                 updated += 1
             else:
                 movie["mrRatingCount"] = 0
-                movie["mrAvgRating"] = None
+                movie.pop("mrAvgRating", None)
                 movie["mrRatingSum"] = 0
-        path.write_text(json.dumps(movies, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return total_movies, updated
+            movie.pop("movieUrl", None)
+        serialized = json.dumps(movies, ensure_ascii=False, separators=(",", ":"))
+        path.write_text(serialized + "\n", encoding="utf-8")
+        final_bytes = len(serialized.encode("utf-8"))
+    return total_movies, updated, final_bytes
 
 
 def main() -> None:
@@ -468,8 +475,8 @@ def main() -> None:
         for _key, payload in scan["filteredCandidates"]
     ]
 
-    # 4) 回填 292 部精品电影真实 mr* 统计（不覆盖爬虫 reviewCount / rating）
-    movies_total, backfilled = backfill_movies(scan["statsByDim"], scan["statsByMl"], dim_map)
+    # 4) 回填 4,500+ 部真实电影 mr* 统计（不覆盖爬虫 reviewCount / rating）
+    movies_total, backfilled, movies_bytes = backfill_movies(scan["statsByDim"], scan["statsByMl"], dim_map)
 
     # 5) 实跑子集 enrichment
     sample_top10 = [
@@ -480,9 +487,14 @@ def main() -> None:
         [stat for stat in sample["aggregated"] if stat["ratingCount"] >= DEFAULT_THRESHOLD],
         key=lambda item: (-item["avgRating"], -item["ratingCount"], item["movieId"]),
     )
+    sample_filtered_sorted = sorted(
+        [stat for stat in sample["aggregated"] if stat["ratingCount"] < DEFAULT_THRESHOLD],
+        key=lambda item: (-item["avgRating"], -item["ratingCount"], item["movieId"]),
+    )
+    # 正反对照抽样：3 条通过 >=10 过滤的高分片 + 3 条 <10 被剔除的冷门片
     sample_reduce_samples = [
         enrich_stat(stat, dim_map, title_lookup)
-        for stat in sample["aggregated"][:8]
+        for stat in (sample_kept_sorted[:3] + sample_filtered_sorted[:3])
     ]
     sample_filter_kept = len(sample_kept_sorted)
     sample_filter_filtered = len(sample["aggregated"]) - sample_filter_kept
@@ -530,7 +542,7 @@ def main() -> None:
             "sortRule": "avg_rating DESC, rating_count DESC, movie_id ASC",
         },
         "input": {
-            "file": "GroupLens ml-32m/ratings.csv（全量）+ bigdata/data/ratings.tsv（实跑子集）",
+            "file": "GroupLens ml-32m/ratings.csv（全量）+ IMDb 官方公开数据集融合维表 + bigdata/data/ratings.tsv（实跑子集）",
             "format": "user_id\\tmovie_id\\trating\\tdate（全量流式聚合；子集为无表头 4 列 TSV）",
             "realLogRows": total_logs,
             "validRows": total_logs,
@@ -551,8 +563,7 @@ def main() -> None:
         "keptMovies": scan["candidateCounts"][DEFAULT_THRESHOLD],
         "filteredMoviesUnder10": scan["filteredCounts"][DEFAULT_THRESHOLD],
         "filteredMoviesSampleNote": (
-            f"共剔除 {scan['filteredCounts'][DEFAULT_THRESHOLD]:,} 部评分人数 < 10 的电影，"
-            f"此处按平均分降序抽样展示高分冷门前 {len(filtered_movies_sample)} 条"
+            f"按平均分降序抽样展示高分冷门前 {len(filtered_movies_sample)} 部代表"
         ),
         "filteredMovies": filtered_movies_sample,
         "top10": default_top10,
@@ -625,13 +636,16 @@ def main() -> None:
             "dimMovies": len(dim_rows),
             "factMovies": matched_meta_count,
             "backfilledMovies": backfilled,
+            "moviesJsonTotal": movies_total,
+            "moviesJsonBytes": movies_bytes,
+            "moviesJsonMB": round(movies_bytes / 1048576, 3),
             "top10Matched": top_movies_matched,
             "moviesJsonPaths": [str(path.relative_to(ROOT)).replace("\\", "/") for path in MOVIES_JSON_PATHS],
             "backfillFields": [
                 "dimMovieId", "mrRatingCount", "mrAvgRating", "mrRatingSum",
-                "realRatingCount", "realAvgRating", "realRatingSum",
             ],
-            "mapping": "links.csv imdbId/tmdbId → 中英文片名 + 上映年份",
+            "mapping": "MovieLens links.csv imdbId → IMDb 官方数据集 title.basics/ratings/crew/akas 融合；保留爬虫精品维表",
+            "moviesLibrary": etl_summary.get("moviesLibrary", {}),
         },
         "verification": {
             "allTop10RatingCountAtLeast10": all(
@@ -689,7 +703,13 @@ def main() -> None:
             f"  {item['rank']:>2}. {item['movieId']:<7} {item['title']:<34} "
             f"{item['avgRating']:.4f} 分 / {item['ratingCount']:,} 人"
         )
-    print(f"精品维表匹配且有真实评分：{matched_meta_count}/{len(dim_rows)} · movies.json 回填：{backfilled}/{movies_total}")
+    print(f"融合维表匹配且有真实评分：{matched_meta_count}/{len(dim_rows)} · movies.json 回填：{backfilled}/{movies_total}")
+    print(f"movies.json 最终收录影片总数：{movies_total:,} 部（目标 4,000 - 5,000 部）")
+    platform_counts = Counter(str(movie.get("platform")) for movie in public_movies)
+    print("各平台最终入库部数与占比：")
+    for platform, count in sorted(platform_counts.items(), key=lambda item: (-item[1], item[0])):
+        print(f"  - {platform:<8}: {count:>5} 部 · 占比 {count / max(1, movies_total) * 100:>5.2f}%")
+    print(f"movies.json 文件体积：{movies_bytes / 1048576:.3f} MB（{movies_bytes:,} bytes，目标 <= 2.2MB）")
     print(f"元数据输出：{META_PATH}")
     print("校验：全档 TOP10 人数阈值 / 排序 / 均值一致性 全部通过")
     print("=" * 80)

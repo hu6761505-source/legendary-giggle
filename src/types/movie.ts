@@ -10,6 +10,7 @@ export type Platform =
   | '淘票票'
   | 'IMDb'
   | 'TMDb'
+  | 'MovieLens'
   | (string & {});
 
 /** 制片大区。 */
@@ -79,7 +80,7 @@ export interface Movie {
 }
 
 /** 全局核心度量维度：KPI / 柱状图 / 折线图 / 明细表同步切换。 */
-export type MetricKey = 'avgRating' | 'reviewCount' | 'wishCount' | 'boxOffice';
+export type MetricKey = 'avgRating' | 'reviewCount';
 
 export interface MetricOption {
   key: MetricKey;
@@ -91,8 +92,6 @@ export interface MetricOption {
 export const METRIC_OPTIONS: MetricOption[] = [
   { key: 'avgRating', label: '平均评分', short: '评分', unit: '分' },
   { key: 'reviewCount', label: '评价人数', short: '评价', unit: '人' },
-  { key: 'wishCount', label: '想看人数', short: '想看', unit: '人' },
-  { key: 'boxOffice', label: '票房指数', short: '票房', unit: '万元' },
 ];
 
 /** 时间段筛选（含端点，YYYY-MM）。 */
@@ -107,10 +106,11 @@ export interface MonthRange {
  */
 export const PLATFORMS: Platform[] = [
   '豆瓣电影',
+  'TMDb',
+  'IMDb',
   '猫眼电影',
   '淘票票',
-  'IMDb',
-  'TMDb',
+  'MovieLens',
 ];
 
 export const REGION_GROUPS: RegionGroup[] = ['华语', '欧美', '日韩', '其他地区'];

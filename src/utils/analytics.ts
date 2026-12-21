@@ -92,7 +92,14 @@ export function sanitizeMovieTags(tags: readonly string[]): string[] {
   return cleaned;
 }
 
+/** 统一人数格式化：>= 1 亿自动转「亿」（如 8.10亿 / 6.68亿，整数刻度 1亿 / 2亿），>= 1 万转「万」。 */
 export function formatReviewCount(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  if (value >= 100_000_000) {
+    const yi = value / 100_000_000;
+    if (Number.isInteger(yi)) return `${yi}亿`;
+    return `${yi.toFixed(2)}亿`;
+  }
   if (value >= 10000) return `${round1(value / 10000)}万`;
   return String(Math.round(value));
 }
@@ -107,21 +114,20 @@ export function formatBoxOffice(wan: number): string {
   return `${Math.round(wan).toLocaleString('zh-CN')}万`;
 }
 
-/** 核心度量取数（平均评分 / 评价人数 / 想看人数 / 票房指数）。 */
+/** 核心度量取数（平均评分 / 评价人数）。 */
 export function metricOf(movie: Movie, metric: MetricKey): number {
   if (metric === 'avgRating') return movie.rating;
-  return movie[metric];
+  return movie.reviewCount;
 }
 
-/** 度量数值展示：人数 / 票房使用「万」缩写，平均评分保留 1 位小数。 */
+/** 度量数值展示：评价人数使用「万」缩写，平均评分保留 1 位小数。 */
 export function formatMetric(value: number, metric: MetricKey = 'reviewCount'): string {
   if (metric === 'avgRating') return value.toFixed(1);
   return formatReviewCount(value);
 }
 
 export function metricUnit(metric: MetricKey): string {
-  if (metric === 'avgRating') return '分';
-  return metric === 'boxOffice' ? '万元' : '人';
+  return metric === 'avgRating' ? '分' : '人';
 }
 
 export function formatPercent(value: number, digits = 1): string {
@@ -194,6 +200,8 @@ export interface KpiSummary {
   totalWishCount: number;
   totalBoxOffice: number;
   finishRate: number;
+  /** >= 8.5 高分佳作在当前作用域中的占比（%） */
+  highRatingRate: number;
   topCategory: TopCategoryInfo | null;
 }
 
@@ -216,6 +224,10 @@ export function computeKpis(filtered: Movie[], all: Movie[]): KpiSummary {
       filtered.length === 0
         ? 0
         : round1((filtered.filter((n) => n.status === '经典佳作').length / filtered.length) * 100),
+    highRatingRate:
+      filtered.length === 0
+        ? 0
+        : round1((filtered.filter((n) => n.rating >= 8.5).length / filtered.length) * 100),
     topCategory: top
       ? {
           name: top.category,
@@ -278,8 +290,6 @@ export function computeCategoryStats(movies: Movie[]): CategoryStat[] {
 /** 类型维度按当前度量聚合（柱状图使用）。 */
 export function categoryMetricValue(stat: CategoryStat, metric: MetricKey): number {
   if (metric === 'avgRating') return stat.avgRating;
-  if (metric === 'wishCount') return stat.totalWishCount;
-  if (metric === 'boxOffice') return stat.totalBoxOffice;
   return stat.totalReviewCount;
 }
 
@@ -322,6 +332,61 @@ export function computeScatterData(movies: Movie[]): ScatterSeries {
   return {
     ongoing: movies.filter((n) => n.status === '院线热映').map(toPoint),
     finished: movies.filter((n) => n.status === '经典佳作').map(toPoint),
+  };
+}
+
+/**
+ * 移动端大数据散点分层抽样：按片长（30 分钟）与评分（0.5 分）分层，
+ * 每层优先保留评价人数更高的代表点，再在层间轮转抽取至 maxPoints。
+ * 仅用于散点图层展示，皮尔逊 r / 回归线 / 四象限均值仍使用全量筛选集。
+ */
+export function sampleScatterSeries(series: ScatterSeries, maxPoints = 1200): ScatterSeries {
+  const all = [...series.ongoing, ...series.finished];
+  if (all.length <= maxPoints) return series;
+
+  const buckets = new Map<string, ScatterPoint[]>();
+  for (const point of all) {
+    const ratingBin = Math.round(clamp(point.rating, 0, 10) * 2);
+    const durationBin = Math.floor(clamp(point.duration, 0, 360) / 30);
+    const key = `${point.status}|${durationBin}|${ratingBin}`;
+    const bucket = buckets.get(key);
+    if (bucket) bucket.push(point);
+    else buckets.set(key, [point]);
+  }
+
+  const queues = Array.from(buckets.values()).map((bucket) =>
+    bucket.sort(
+      (a, b) =>
+        b.reviewCount - a.reviewCount ||
+        b.rating - a.rating ||
+        a.id.localeCompare(b.id),
+    ),
+  );
+  queues.sort((a, b) => b.length - a.length);
+
+  const picked: ScatterPoint[] = [];
+  let cursor = 0;
+  while (picked.length < maxPoints && queues.length > 0) {
+    let progressed = false;
+    for (let i = 0; i < queues.length && picked.length < maxPoints; i += 1) {
+      const queue = queues[(i + cursor) % queues.length];
+      if (queue.length > 0) {
+        picked.push(queue.shift() as ScatterPoint);
+        progressed = true;
+      }
+    }
+    cursor = (cursor + 1) % queues.length;
+    const active = queues.filter((queue) => queue.length > 0);
+    if (active.length !== queues.length) {
+      queues.splice(0, queues.length, ...active);
+      if (queues.length === 0) break;
+    }
+    if (!progressed) break;
+  }
+
+  return {
+    ongoing: picked.filter((point) => point.status === '院线热映'),
+    finished: picked.filter((point) => point.status === '经典佳作'),
   };
 }
 
@@ -406,21 +471,21 @@ export function computeDurationRatingCorrelation(movies: Movie[]): DurationRatin
     if (point.y > rawYMax) rawYMax = point.y;
   }
 
-  // 片长轴按 10 分钟取整，固定 30-260 边界，关闭 dataMin/dataMax 防止刻度重叠
+  // 片长轴按 10 分钟取整，兼容 IMDb 真实片长（40-360 分钟）；评分轴覆盖真实低分长尾
   let xMin = 30;
   let xMax = 260;
   let yMin = 6;
   let yMax = 10;
 
   if (sampleSize > 0) {
-    xMin = Math.max(30, Math.floor(rawXMin / 10) * 10);
-    xMax = Math.min(260, Math.ceil(rawXMax / 10) * 10);
+    xMin = Math.max(20, Math.floor(rawXMin / 10) * 10);
+    xMax = Math.min(380, Math.ceil(rawXMax / 10) * 10);
     if (xMax - xMin < 60) {
       xMin = 30;
       xMax = 260;
     }
 
-    yMin = 6;
+    yMin = Math.max(0, Math.min(6, Math.floor(rawYMin * 10) / 10));
     yMax = Math.min(10, Math.max(9, Math.ceil((rawYMax + 0.1) * 10) / 10));
   }
 
@@ -616,23 +681,26 @@ export function listMonths(from: string, to: string): string[] {
 }
 
 /**
- * 时间段预设：全部 / 近 1 / 3 / 5 年。
- * 锚点取数据集最新上映月份，保证演示时始终有数据。
+ * 时间段预设：全部 / 2010年后 / 2000年后 / 经典老片（2000 年前）。
  */
-export type MonthPresetKey = 'all' | '1y' | '3y' | '5y';
+export type MonthPresetKey = 'all' | 'post2010' | 'post2000' | 'classic';
 
 export const MONTH_PRESETS: Array<{ key: MonthPresetKey; label: string }> = [
   { key: 'all', label: '全部' },
-  { key: '1y', label: '近 1 年' },
-  { key: '3y', label: '近 3 年' },
-  { key: '5y', label: '近 5 年' },
+  { key: 'post2010', label: '2010年后' },
+  { key: 'post2000', label: '2000年后' },
+  { key: 'classic', label: '经典老片' },
 ];
 
 export function presetMonthRange(preset: MonthPresetKey, bounds: MonthRange): MonthRange {
   if (preset === 'all') return { ...bounds };
-  const span = preset === '1y' ? 12 : preset === '3y' ? 36 : 60;
-  const from = shiftMonth(bounds.to, -(span - 1));
-  return { from: from < bounds.from ? bounds.from : from, to: bounds.to };
+  if (preset === 'classic') {
+    const to = bounds.to < '1999-12' ? bounds.to : '1999-12';
+    return { from: bounds.from, to: to < bounds.from ? bounds.from : to };
+  }
+  const start = preset === 'post2010' ? '2010-01' : '2000-01';
+  const from = bounds.from > start ? bounds.from : start;
+  return { from: from > bounds.to ? bounds.to : from, to: bounds.to };
 }
 
 function trailingMonths(anchor: string, count: number): string[] {
@@ -691,21 +759,18 @@ export function countryMetricValue(
 ): number {
   if (metric === 'count') return stat.count;
   if (metric === 'avgRating') return stat.avgRating;
-  if (metric === 'wishCount') return stat.totalWishCount;
-  if (metric === 'boxOffice') return stat.totalBoxOffice;
   return stat.totalReviewCount;
 }
 
 /* ------------------------------------------------------------------ */
-/* 环形饼图：类型 / 制片大区 / 上映状态占比                                  */
+/* 环形饼图：类型 / 制片大区占比                                            */
 /* ------------------------------------------------------------------ */
 
-export type ShareDimension = 'category' | 'regionGroup' | 'status';
+export type ShareDimension = 'category' | 'regionGroup';
 
 export const SHARE_DIMENSIONS: Array<{ key: ShareDimension; label: string }> = [
   { key: 'category', label: '类型占比' },
   { key: 'regionGroup', label: '制片大区占比' },
-  { key: 'status', label: '上映状态占比' },
 ];
 
 export interface ShareSlice {
@@ -713,15 +778,12 @@ export interface ShareSlice {
   count: number;
   share: number;
   totalReviewCount: number;
-  totalWishCount: number;
-  totalBoxOffice: number;
 }
 
 export function computeShareStats(movies: Movie[], dimension: ShareDimension): ShareSlice[] {
   const buckets = new Map<string, Movie[]>();
   for (const movie of movies) {
-    const key =
-      dimension === 'category' ? movie.category : dimension === 'regionGroup' ? movie.regionGroup : movie.status;
+    const key = dimension === 'category' ? movie.category : movie.regionGroup;
     const list = buckets.get(key);
     if (list) list.push(movie);
     else buckets.set(key, [movie]);
@@ -735,8 +797,6 @@ export function computeShareStats(movies: Movie[], dimension: ShareDimension): S
       count: list.length,
       share: round1((list.length / total) * 100),
       totalReviewCount: list.reduce((sum, n) => sum + n.reviewCount, 0),
-      totalWishCount: list.reduce((sum, n) => sum + n.wishCount, 0),
-      totalBoxOffice: list.reduce((sum, n) => sum + n.boxOffice, 0),
     }))
     .sort((a, b) => b.count - a.count);
 }

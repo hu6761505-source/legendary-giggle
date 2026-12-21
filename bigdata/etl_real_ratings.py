@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import csv
 import ctypes
+import gc
 import gzip
 import io
 import json
@@ -47,6 +48,11 @@ RAW_DIR = BIGDATA / "raw"
 CACHE_DIR = BIGDATA / "cache"
 DATA_DIR = BIGDATA / "data"
 MOVIES_JSON = ROOT / "public" / "data" / "movies.json"
+CURATED_CORE_JSON = DATA_DIR / "curated_core_movies.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from platform_fusion import fuse_balanced_library  # noqa: E402
 
 DATASETS = [
     ("ml-32m", "https://files.grouplens.org/datasets/movielens/ml-32m.zip"),
@@ -62,19 +68,23 @@ HEADER_LINES = {
 
 THRESHOLDS = [1, 10, 100, 1000, 5000]
 
+# 单平台配额上限（可按需在脚本头部微调，最终任意平台 <= 该值且占比 <= 30%）
+MAX_PER_PLATFORM = 1000
+
 # 打分字符串 → 1-10 分整数（0.5-5.0 星精确 ×2）
 RATING_MAP = {
     "0.5": 1, "1.0": 2, "1.5": 3, "2.0": 4, "2.5": 5,
     "3.0": 6, "3.5": 7, "4.0": 8, "4.5": 9, "5.0": 10,
 }
 
-# 分层抽样配额（真实日志子集，约 16-19 万行 / 4-5MB）
-MATCHED_QUOTA = 420       # 292 部精品维表匹配电影：每部最多抽 420 条
-POPULAR_MOVIES = 160      # 全库热门非匹配电影数量
-POPULAR_QUOTA = 260       # 每部热门电影最多抽 260 条
-COLD_HIGH_AVG = 3000       # <10 人冷门片中按均分最高选 3000 部
-COLD_HIGH_COUNT = 5000     # <10 人冷门片中按人数最多选 5000 部
-SAMPLE_TARGET_MAX = 200_000
+# 分层抽样配额（真实日志子集，约 15 万行 / 5MB）
+CURATED_QUOTA = 60        # 292 部爬虫精品：每部最多抽 60 条
+NEW_DIM_QUOTA = 20        # 新增 IMDb/MovieLens 入池电影：每部最多抽 20 条
+POPULAR_MOVIES = 140      # 未入维表热门电影数量
+POPULAR_QUOTA = 240       # 每部热门电影最多抽 240 条
+COLD_HIGH_AVG = 2200      # <10 人冷门片中按均分最高选 2200 部
+COLD_HIGH_COUNT = 4000    # <10 人冷门片中按人数最多选 4000 部
+SAMPLE_TARGET_MAX = 190_000
 
 UA_DESKTOP = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -551,24 +561,30 @@ def build_sample_quotas(
     aggregates: dict[int, list[int]],
     ml_to_dim: dict[int, str],
     dim_to_ml: dict[str, int],
+    core_dim_count: int = 292,
 ) -> tuple[dict[int, int], dict[str, int]]:
-    """按电影分层：匹配经典片 + 未匹配热门片 + <10 人高均分/高人数冷门片。"""
+    """按电影分层：头部爬虫精品 + 新增维表影片 + 未匹配热门片 + <10 人冷门片。"""
     quotas: dict[int, int] = {}
     matched_ml = set(dim_to_ml.values())
     matched_rows_quota = 0
-    for ml in matched_ml:
+    for dim_id, ml in dim_to_ml.items():
         entry = aggregates.get(ml)
-        if entry and entry[1] > 0:
-            q = min(entry[1], MATCHED_QUOTA)
-            quotas[ml] = q
-            matched_rows_quota += q
+        if not entry or entry[1] <= 0:
+            continue
+        try:
+            dim_number = int(dim_id[1:])
+        except ValueError:
+            dim_number = core_dim_count + 1
+        quota_limit = CURATED_QUOTA if dim_number <= core_dim_count else NEW_DIM_QUOTA
+        q = min(entry[1], quota_limit)
+        quotas[ml] = q
+        matched_rows_quota += q
 
     # 未匹配热门片
     popular = sorted(
         (ml for ml, entry in aggregates.items() if ml not in matched_ml and entry[1] >= 10),
         key=lambda ml: (-aggregates[ml][1], ml),
     )[:POPULAR_MOVIES]
-    # 若 matched 配额过大，先按总目标压缩热门与冷门
     for ml in popular:
         quotas[ml] = min(aggregates[ml][1], POPULAR_QUOTA)
 
@@ -588,19 +604,37 @@ def build_sample_quotas(
 
     planned = sum(quotas.values())
     if planned > SAMPLE_TARGET_MAX:
-        # 仅当极端数据导致超目标时，优先压缩 matched 配额，保留冷门覆盖
         overflow = planned - SAMPLE_TARGET_MAX
-        for ml in sorted(matched_ml):
+        for dim_id, ml in sorted(dim_to_ml.items(), key=lambda item: item[0]):
             if overflow <= 0:
                 break
             current = quotas.get(ml, 0)
-            if current <= 60:
+            try:
+                dim_number = int(dim_id[1:])
+            except ValueError:
+                dim_number = core_dim_count + 1
+            floor = 20 if dim_number <= core_dim_count else 6
+            if current <= floor:
                 continue
-            cut = min(current - 60, overflow)
+            cut = min(current - floor, overflow)
             quotas[ml] = current - cut
             overflow -= cut
     breakdown = {
         "matchedMovies": len([ml for ml in quotas if ml in matched_ml]),
+        "curatedCoreMovies": len(
+            [
+                dim_id
+                for dim_id, ml in dim_to_ml.items()
+                if ml in quotas and dim_id[1:].isdigit() and int(dim_id[1:]) <= core_dim_count
+            ]
+        ),
+        "newDimMovies": len(
+            [
+                dim_id
+                for dim_id, ml in dim_to_ml.items()
+                if ml in quotas and (not dim_id[1:].isdigit() or int(dim_id[1:]) > core_dim_count)
+            ]
+        ),
         "popularMovies": len([ml for ml in popular if ml in quotas]),
         "coldMovies": len([ml for ml in cold_selected if ml in quotas]),
         "plannedRows": sum(quotas.values()),
@@ -677,7 +711,7 @@ def extract_sample_rows(
     return rows
 
 
-def main() -> None:
+def legacy_main() -> None:
     ensure_dirs()
     movies = json.loads(MOVIES_JSON.read_text(encoding="utf-8"))
     print(f"[etl] movies_dim={len(movies)}", flush=True)
@@ -873,6 +907,257 @@ def main() -> None:
                 f"{item['ratingCount']:,} 人评分 · 均分 {item['avgRating']:.4f}"
             )
     print("=" * 76)
+
+
+def main() -> None:
+    """三源融合 ETL：292 部爬虫精品 + MovieLens 32M 全量评分 + IMDb 官方公开数据 → 4,500-5,500 部真实电影。"""
+    ensure_dirs()
+    core_path = CURATED_CORE_JSON if CURATED_CORE_JSON.exists() else MOVIES_JSON
+    curated = json.loads(core_path.read_text(encoding="utf-8"))
+    if not isinstance(curated, list) or len(curated) > 600:
+        raise RuntimeError(f"{core_path} 不是爬虫精品核心集（期望 ≤600 部，实际 {len(curated) if isinstance(curated, list) else '?'} 部）")
+    print(f"[etl] curated core from {core_path.name}: {len(curated)} movies", flush=True)
+    imdb_map = fetch_imdb_ids(curated)
+    print(f"[etl] core imdb cache resolved={len(imdb_map)}/{len(curated)}", flush=True)
+
+    dataset_name, zip_path, source_url = ensure_ml_archive()
+    started = time.time()
+    with zipfile.ZipFile(zip_path) as archive:
+        names = archive.namelist()
+        ratings_member = find_zip_member(archive, "ratings.csv") if any(
+            n.endswith("ratings.csv") for n in names
+        ) else find_zip_member(archive, "ratings.dat")
+        is_dat = ratings_member.lower().endswith(".dat")
+        has_movies_csv = any(n.lower().endswith("movies.csv") for n in names)
+        ml_meta = load_movies_meta(archive) if has_movies_csv else load_movies_meta_dat(archive)
+        imdb_to_ml, tmdb_to_ml = load_links(archive)
+        dim_to_ml, ml_to_dim, match_methods = match_dims_to_ml(curated, imdb_map, imdb_to_ml, tmdb_to_ml, ml_meta)
+        print(
+            f"[ml] dataset={dataset_name} movies_meta={len(ml_meta):,} links_imdb={len(imdb_to_ml):,} "
+            f"links_tmdb={len(tmdb_to_ml):,} core_dim_matched={len(dim_to_ml)}/{len(curated)}",
+            flush=True,
+        )
+
+        aggregates, stream_stats, distribution, total_rows, invalid_rows, distinct_users, _ = stream_full_aggregates(
+            archive, ratings_member, is_dat
+        )
+        total_movies = len(aggregates)
+        print(
+            f"[etl] full MovieLens stream done: totalLogs={total_rows:,} movies={total_movies:,} "
+            f"users={distinct_users:,} invalid={invalid_rows:,} elapsed={time.time() - started:.0f}s",
+            flush=True,
+        )
+
+        core_dim_to_imdb = {
+            f"M{index:03d}": imdb_map.get(str(movie.get("id", "")), "")
+            for index, movie in enumerate(curated, start=1)
+            if imdb_map.get(str(movie.get("id", "")))
+        }
+        gc.collect()
+        fusion = fuse_balanced_library(
+            curated,
+            aggregates,
+            imdb_to_ml,
+            tmdb_to_ml,
+            ml_meta,
+            dim_to_ml,
+            core_dim_to_imdb,
+            MAX_PER_PLATFORM,
+        )
+        gc.collect()
+        movies = fusion["movies"]
+        combined_dim_to_ml = dict(dim_to_ml)
+        combined_dim_to_ml.update(fusion["new_dim_to_ml"])
+        combined_ml_to_dim = dict(ml_to_dim)
+        combined_ml_to_dim.update(fusion["new_ml_to_dim"])
+        print(
+            f"[etl] fused library total={len(movies):,} dims_with_ml={len(combined_dim_to_ml):,} "
+            f"json={fusion['library_stats']['moviesJsonMB']} MB",
+            flush=True,
+        )
+
+        matched_stats: list[dict] = []
+        core_title_by_id = {
+            f"M{i:03d}": movie.get("title", f"M{i:03d}") for i, movie in enumerate(curated, start=1)
+        }
+        for dim_id, ml_id in dim_to_ml.items():
+            entry = aggregates.get(ml_id)
+            if not entry or entry[1] <= 0:
+                continue
+            total, cnt = entry
+            matched_stats.append(
+                {
+                    "movieId": dim_id,
+                    "title": core_title_by_id.get(dim_id, dim_id),
+                    "mlMovieId": ml_id,
+                    "matchBy": match_methods.get(dim_id, ""),
+                    "ratingCount": cnt,
+                    "sumRating": total,
+                    "avgRating": round(total / cnt, 4),
+                }
+            )
+        matched_stats.sort(key=lambda item: (-item["ratingCount"], item["movieId"]))
+
+        full_aggregate_rows = write_full_aggregates(aggregates, ml_meta, combined_ml_to_dim)
+
+        quota, sample_breakdown = build_sample_quotas(
+            aggregates, combined_ml_to_dim, combined_dim_to_ml, len(curated)
+        )
+        print(f"[etl] sample quotas: {sample_breakdown}", flush=True)
+        threshold_stats = {
+            str(th): {
+                "filteredMovies": sum(1 for _ml, e in aggregates.items() if e[1] < th),
+                "candidateMovies": sum(1 for _ml, e in aggregates.items() if e[1] >= th),
+            }
+            for th in THRESHOLDS
+        }
+        del aggregates, ml_meta, imdb_to_ml
+
+        sample_lines = extract_sample_rows(archive, ratings_member, is_dat, quota, combined_ml_to_dim)
+        sample_path = DATA_DIR / "ratings.tsv"
+        sample_path.write_text("\n".join(sample_lines) + "\n", encoding="utf-8")
+        sample_bytes = sample_path.stat().st_size
+        print(
+            f"[etl] ratings.tsv -> {len(sample_lines):,} rows / {sample_bytes / 1048576:.2f} MB",
+            flush=True,
+        )
+
+    dim_header = [
+        "movie_id", "source_movie_id", "title", "director", "platform", "region_group",
+        "category", "release_year", "release_month", "country", "curated_rating",
+        "curated_review_count", "imdb_id", "tmdb_id", "ml_movie_id", "poster_url",
+    ]
+    dim_lines = ["\t".join(dim_header)]
+    for index, movie in enumerate(movies, start=1):
+        dim_id = f"M{index:03d}"
+        imdb_id = fusion["new_dim_to_imdb"].get(dim_id) or imdb_map.get(str(movie.get("id", "")), "")
+        row = [
+            dim_id, movie["id"], movie["title"], movie.get("director", ""), movie.get("platform", ""),
+            movie.get("regionGroup", ""), movie.get("category", ""), movie.get("releaseYear", ""),
+            movie.get("releaseMonth", ""), movie.get("country", ""), movie.get("rating", ""),
+            movie.get("reviewCount", 0), imdb_id, str(movie.get("tmdbId") or movie.get("tmdb_id") or ""),
+            combined_dim_to_ml.get(dim_id, ""), movie.get("posterUrl", ""),
+        ]
+        dim_lines.append("\t".join(str(cell) for cell in row))
+    (DATA_DIR / "movies_dim.tsv").write_text("\n".join(dim_lines) + "\n", encoding="utf-8")
+
+    min_date = datetime.fromtimestamp(stream_stats["minTs"], tz=timezone.utc).strftime("%Y-%m-%d") if stream_stats["minTs"] else ""
+    max_date = datetime.fromtimestamp(stream_stats["maxTs"], tz=timezone.utc).strftime("%Y-%m-%d") if stream_stats["maxTs"] else ""
+    summary = {
+        "generatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "dataset": dataset_name,
+        "sourceUrl": source_url,
+        "totalLogs": total_rows,
+        "rawRatingsRows": total_rows,
+        "validRatingsRows": total_rows - invalid_rows,
+        "invalidRows": invalid_rows,
+        "distinctUsers": distinct_users,
+        "totalMovies": total_movies,
+        "thresholds": threshold_stats,
+        "ratingScale": "0.5-5.0 星 ×2 精确换算为 1-10 分",
+        "ratingDistribution": {str(i): distribution[i] for i in range(1, 11) if distribution[i]},
+        "dateRange": {"min": min_date, "max": max_date},
+        "matchedDimMovies": len(combined_dim_to_ml),
+        "matchedCoreDimMovies": len(dim_to_ml),
+        "matchedDimMoviesWithRatings": len(matched_stats),
+        "matchMethods": {
+            method: sum(1 for value in match_methods.values() if value == method)
+            for method in sorted(set(match_methods.values()))
+        },
+        "matchedStats": matched_stats,
+        "moviesLibrary": fusion["library_stats"],
+        "sample": {
+            "file": "bigdata/data/ratings.tsv",
+            "rows": len(sample_lines),
+            "bytes": sample_bytes,
+            "matchedMovies": sample_breakdown["matchedMovies"],
+            "curatedCoreMovies": sample_breakdown["curatedCoreMovies"],
+            "newDimMovies": sample_breakdown["newDimMovies"],
+            "popularMovies": sample_breakdown["popularMovies"],
+            "coldMovies": sample_breakdown["coldMovies"],
+            "plannedRows": sample_breakdown["plannedRows"],
+            "strategy": (
+                f"爬虫精品每部≤{CURATED_QUOTA} + 新增入池电影每部≤{NEW_DIM_QUOTA} + 未匹配热门 TOP{POPULAR_MOVIES} 每部≤{POPULAR_QUOTA} "
+                f"+ <10 人冷门片（高均分 TOP{COLD_HIGH_AVG} ∪ 人数 TOP{COLD_HIGH_COUNT}）全量"
+            ),
+        },
+        "fullAggregates": {
+            "file": "bigdata/data/mr_full_aggregates.tsv.gz",
+            "rows": full_aggregate_rows,
+            "bytes": (DATA_DIR / "mr_full_aggregates.tsv.gz").stat().st_size,
+        },
+        "moviesDimRows": len(movies),
+        "elapsedSeconds": round(time.time() - started, 1),
+        "peakRssMB": peak_rss_mb(),
+        "channels": {
+            "movielens": {
+                "source": f"GroupLens {dataset_name} 全量真实人类评分（流式解析，未按维表截断）",
+                "conversion": "0.5-5.0 星 ×2 精确换算为 1-10 分；日期为 UTC YYYY-MM-DD",
+                "mapping": "links.csv imdbId/tmdbId → 中英文片名 + 上映年份三级匹配",
+            },
+            "imdb": {
+                "source": "IMDb 官方公开非商业数据集 datasets.imdbws.com（title.basics / title.ratings / title.crew / name.basics / title.akas 流式过滤）",
+                "fields": "真实 primaryTitle / startYear / runtimeMinutes / genres / averageRating / numVotes / 导演姓名 / 中文译名 / 制片地区",
+                "posters": "新增头部高人气影片通过 IMDb 官方建议接口补齐真实海报 URL，其余长尾回退内置影封",
+            },
+            "scraper": {
+                "source": "现有 scraper/ 多平台爬虫精品 292 部（保留真实海报与中文维表，不覆盖原 rating/reviewCount）",
+            },
+            "douban": {
+                "source": "豆瓣公开免登录分类榜单 /j/chart/top_list（多类型×评分区间分页）+ 移动端公开详情接口",
+                "quota": f"<= {MAX_PER_PLATFORM}",
+            },
+            "tmdb": {
+                "source": "MovieLens links.csv 真实 tmdbId + 公开 TMDb 元数据快照，真实海报前缀 image.tmdb.org/t/p/w342",
+                "quota": f"<= {MAX_PER_PLATFORM}",
+            },
+            "maoyan_taopiaopiao": {
+                "source": "猫眼热映/待映/搜索详情与淘票票公开列表增量主池 scraper/master_pool.jsonl（真实可得字段）",
+                "quota": f"<= {MAX_PER_PLATFORM}",
+            },
+            "movielens": {
+                "source": "GroupLens ml-32m movies.csv + tags.csv + 全量评分聚合，独立平台 MovieLens 真实补位",
+                "quota": f"<= {MAX_PER_PLATFORM}",
+            },
+            "imdb_quota": {
+                "note": "IMDb 官方公开数据集按 年代 × 制片国家 × 评分区间 确定性分层抽样，控制在单平台配额内",
+            },
+        },
+    }
+    save_json(DATA_DIR / "etl_summary.json", summary)
+
+    lib = fusion["library_stats"]
+    print("=" * 78)
+    print("多平台真实电影库均衡融合 + GroupLens 全量真实评分 ETL 完成")
+    print("=" * 78)
+    print(f"movies.json 收录影片总数        : {len(movies):,} 部（爬虫精品核心 {lib['curatedCore']} + 新增真实影片 {lib['newMovies']:,}）")
+    print(f"movies.json 文件体积            : {lib['moviesJsonMB']} MB（{lib['moviesJsonBytes']:,} bytes，未压缩）")
+    print(f"真实海报数量                    : {lib['posterMovies']:,} 部（新增 {lib['newMoviesWithPoster']:,} 部）")
+    print(f"单平台配额上限 MAX_PER_PLATFORM : {lib['maxPerPlatform']} 部 · 最大单平台占比 {lib['maxPlatformShare']}%")
+    print("各平台最终入库部数与占比：")
+    for platform, stat in lib["platformStats"].items():
+        print(f"  - {platform:<8}: {stat['count']:>5} 部 · 占比 {stat['share']:>5.2f}%")
+    print(f"抓取候选池（真实）：{lib['scraperPools']} · 去重合并：{lib['merge']}")
+    print(f"全量真实日志条数 totalLogs      : {total_rows:,}")
+    print(f"全量聚合电影数 totalMovies      : {total_movies:,}")
+    print(f"全量独立用户数 distinctUsers    : {distinct_users:,}")
+    print(f"过滤 <10 人剔除电影数           : {threshold_stats['10']['filteredMovies']:,}")
+    print(f"有效候选 (>=10) 电影数          : {threshold_stats['10']['candidateMovies']:,}")
+    print(f"核心维表匹配电影数              : {len(dim_to_ml)}/{len(curated)} · 融合维表有评分 {len(combined_dim_to_ml)}/{len(movies)}")
+    print(f"实跑子集 ratings.tsv            : {len(sample_lines):,} 行 / {sample_bytes / 1048576:.2f} MB")
+    print(f"全量聚合中间文件                : {full_aggregate_rows:,} 行 / {(DATA_DIR / 'mr_full_aggregates.tsv.gz').stat().st_size / 1048576:.2f} MB (gz)")
+    print(f"峰值内存 peakRSS                : {summary['peakRssMB']} MB")
+    print(f"耗时 elapsed                    : {summary['elapsedSeconds']} s")
+    print("-" * 78)
+    wanted = {"肖申克的救赎", "教父", "蝙蝠侠：黑暗骑士", "控方证人", "霸王别姬"}
+    print("经典影片全量真实评分人数：")
+    for item in matched_stats:
+        if item["title"] in wanted:
+            print(
+                f"  {item['title']} ({item['movieId']} / ml {item['mlMovieId']}) : "
+                f"{item['ratingCount']:,} 人评分 · 均分 {item['avgRating']:.4f}"
+            )
+    print("=" * 78)
 
 
 if __name__ == "__main__":

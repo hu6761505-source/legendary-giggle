@@ -30,9 +30,13 @@ data_pipeline/cache/
 # bigdata/data/ 下的 ratings.tsv / movies_dim.tsv / etl_summary.json 作为真实结果显式追踪
 bigdata/raw/
 bigdata/cache/
-# 全量解压目录与超大原始日志不入库（GitHub 单文件 100MB 限制）；仓库保留分层实跑子集 ratings.tsv 与 gz 聚合结果
+# 全量解压目录、原始压缩包与超大日志不入库（GitHub 单文件 100MB 限制）；
+# 仓库仅保留分层实跑子集 ratings.tsv 与轻量聚合结果
 bigdata/data/raw/
 bigdata/data/ratings_full.tsv
 bigdata/data/*.part
+bigdata/raw/
+*.gz
+*.zip
 *.class
 target/

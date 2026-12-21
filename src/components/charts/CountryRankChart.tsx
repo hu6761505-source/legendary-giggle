@@ -39,8 +39,8 @@ export function CountryRankChart({
   chartRef,
 }: CountryRankChartProps) {
   const isMobile = useIsMobile();
-  const [mode, setMode] = useState<CountryMetricMode>('reviewCount');
-  const modeLabel = COUNTRY_METRICS.find((item) => item.key === mode)?.label ?? '评价人数';
+  const [mode, setMode] = useState<CountryMetricMode>('avgRating');
+  const modeLabel = COUNTRY_METRICS.find((item) => item.key === mode)?.label ?? '平均评分';
 
   const ranked = useMemo(
     () =>
@@ -85,7 +85,6 @@ export function CountryRankChart({
             `<div>影片数：<b>${stat.count}</b> 部</div>`,
             `<div>平均评分：<b>${stat.avgRating.toFixed(2)}</b> 分</div>`,
             `<div>评价总数：<b>${formatReviewCount(stat.totalReviewCount)}</b> 人</div>`,
-            `<div>累计票房：<b>${formatReviewCount(stat.totalBoxOffice)}</b> 万元</div>`,
             top
               ? `<div style="margin-top:4px">代表作 TOP 1：<b>《${top.title}》</b> ${top.director}</div>`
               : '',

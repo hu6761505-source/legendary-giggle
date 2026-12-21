@@ -1,6 +1,7 @@
 import { AlertCircle, ArrowRight, ChevronDown, Cpu, Filter, Layers, Loader2, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { MrPipelineMeta, MrMovieStat } from '../../types/mr';
+import { formatBeijingFull } from '../../utils/analytics';
 
 interface MrPipelinePanelProps {
   /** 上传 4 列日志后由前端等价 MapReduce 生成的结果，优先级高于远端元数据 */
@@ -56,8 +57,56 @@ const HIVE_MAPPING_ROWS = [
   },
 ];
 
-const STATUS_KEPT = '保留';
-const STATUS_FILTERED = '剔除 <10';
+const DEFAULT_SUBTITLE = '真实日志 · MovieLens 32M 全量 + IMDb 维表 · 算子映射与过程抽样';
+
+const GENRE_ZH: Record<string, string> = {
+  drama: '剧情',
+  comedy: '喜剧',
+  children: '儿童',
+  western: '西部',
+  documentary: '纪录片',
+  adventure: '冒险',
+  romance: '爱情',
+  war: '战争',
+  mystery: '悬疑',
+  action: '动作',
+  thriller: '惊悚',
+  horror: '恐怖',
+  crime: '犯罪',
+  fantasy: '奇幻',
+  animation: '动画',
+  'sci-fi': '科幻',
+  'science fiction': '科幻',
+  'film-noir': '黑色电影',
+  musical: '歌舞',
+  music: '音乐',
+  history: '历史',
+  biography: '传记',
+  family: '家庭',
+  sport: '运动',
+  short: '短片',
+  news: '新闻',
+  'reality-tv': '真人秀',
+  'talk-show': '脱口秀',
+  'game-show': '游戏节目',
+  'tv movie': '电视电影',
+  adult: '成人',
+};
+
+/** 将 MovieLens 英文类型统一转为中文，并处理 (no genres listed) → 未分类。 */
+function localizeGenres(category?: string | null): string {
+  const raw = String(category ?? '').trim();
+  if (!raw) return '—';
+  const cleaned = raw.replace(/^\((.*)\)$/, '$1').trim();
+  if (/^(no genres listed|unknown|n\/a)$/i.test(cleaned)) return '未分类';
+  const parts = cleaned
+    .split(/\s*[/|;,]\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return '未分类';
+  const localized = parts.map((part) => GENRE_ZH[part.toLowerCase()] ?? part);
+  return Array.from(new Set(localized)).join(' / ');
+}
 
 function formatNumber(value: number | undefined | null): string {
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
@@ -76,12 +125,6 @@ function formatCompactNumber(value: number | undefined | null): string {
     return `${text}万`;
   }
   return Math.round(value).toLocaleString('zh-CN');
-}
-
-function sourceLabel(meta: MrPipelineMeta): string {
-  if (meta.sourceName) return `上传日志 · ${meta.sourceName}`;
-  if (meta.input?.file) return `真实日志 · ${meta.input.file}`;
-  return '真实评分日志';
 }
 
 /** 真实 MapReduce / Hive 计算流水线面板：默认折叠为 5 步指标条，展开为 3 个 Tab。 */
@@ -147,38 +190,45 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
   const totalLogs = meta?.totalLogs ?? meta?.realLogRows;
   const mapPairs = meta?.mapPairs ?? meta?.mapOutputPairs;
   const totalMovies = meta?.totalMovies ?? meta?.aggregatedMovies;
+  const subtitle = meta
+    ? meta.sourceName
+      ? `上传日志 · ${meta.sourceName} · 算子映射与过程抽样`
+      : DEFAULT_SUBTITLE
+    : loading
+      ? '正在读取真实流水线元数据…'
+      : 'MapReduce / Hive 算子映射';
   const metrics = meta
     ? [
         {
-          label: '真实评分日志总量',
+          label: '真实日志',
           value: formatCompactNumber(totalLogs),
-          unit: '条',
+          unit: '',
           exactTitle: `${formatNumber(totalLogs)} 条${meta.dataset ? ` · 数据源 ${meta.dataset}` : ''}`,
           tone: 'text-ink-900',
         },
         {
-          label: 'Map (评分,1) 键值对',
+          label: 'Map 键值对',
           value: formatCompactNumber(mapPairs),
-          unit: '对',
+          unit: '',
           exactTitle: `${formatNumber(mapPairs)} 个键值对`,
           tone: 'text-ink-900',
         },
         {
-          label: 'Reduce 聚合影片数',
+          label: 'Reduce 聚合',
           value: formatCompactNumber(totalMovies),
           unit: '部',
           exactTitle: `${formatNumber(totalMovies)} 部影片`,
           tone: 'text-ink-900',
         },
         {
-          label: '过滤人数 < 10 剔除数',
+          label: '过滤剔除',
           value: formatCompactNumber(meta.filteredMoviesUnder10),
           unit: '部',
           exactTitle: `${formatNumber(meta.filteredMoviesUnder10)} 部影片因评分人数 < 10 被剔除`,
           tone: 'text-coral-500',
         },
         {
-          label: '「高分佳作」TOP 10',
+          label: '高分佳作',
           value: `TOP ${meta.top10?.length ?? 0}`,
           unit: '',
           exactTitle: '评分人数 >= 10 的高分佳作 TOP 10',
@@ -186,6 +236,10 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
         },
       ]
     : [];
+  const keptSampleCount = reduceSamples.filter((sample) => sample.ratingCount >= threshold).length;
+  const filteredSampleCount = reduceSamples.length - keptSampleCount;
+  const statusKept = `保留 >=${threshold}`;
+  const statusFiltered = `剔除 <${threshold}`;
 
   return (
     <section className="panel overflow-hidden" aria-label="MapReduce / Hive 计算流水线">
@@ -194,27 +248,23 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="mr-pipeline-body"
-        className="flex w-full flex-col gap-2 p-4 text-left transition-colors hover:bg-slate-50/60 lg:flex-row lg:items-center lg:gap-4 lg:px-5 lg:py-3.5"
+        className="flex w-full flex-col gap-2 p-4 text-left transition-colors hover:bg-slate-50/60 xl:flex-row xl:items-center xl:gap-4 xl:px-5 xl:py-3.5"
       >
-        <span className="flex shrink-0 items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink-900 text-white">
+        <span className="flex min-w-0 flex-1 items-center gap-2">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ink-900 text-white">
             <Layers size={14} />
           </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-semibold leading-tight text-ink-900">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold leading-tight text-ink-900">
               MapReduce / Hive 计算流水线
             </span>
-            <span className="mt-0.5 block text-[11px] text-ink-500">
-              {meta
-                ? `${sourceLabel(meta)} · 算子映射与真实过程抽样`
-                : loading
-                  ? '正在读取真实流水线元数据…'
-                  : 'MapReduce / Hive 算子映射'}
+            <span className="mt-0.5 block truncate text-[11px] text-ink-500" title={subtitle}>
+              {subtitle}
             </span>
           </span>
         </span>
 
-        <span className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-0.5 lg:justify-end">
+        <span className="flex w-full shrink-0 flex-wrap items-center gap-2 xl:w-auto xl:flex-nowrap xl:justify-end">
           {loading && !meta ? (
             <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-500">
               <Loader2 size={12} className="animate-spin" />
@@ -228,9 +278,9 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
           ) : meta ? (
             metrics.map((metric, index) => (
               <span key={metric.label} className="flex shrink-0 items-center gap-2">
-                {index > 0 ? <ArrowRight size={11} className="text-slate-300" /> : null}
+                {index > 0 ? <ArrowRight size={11} className="hidden shrink-0 text-slate-300 sm:block" /> : null}
                 <span
-                  className="flex items-baseline gap-1.5 whitespace-nowrap rounded-lg bg-slate-50 px-2 py-1"
+                  className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-lg bg-slate-50 px-2 py-1"
                   title={metric.exactTitle}
                 >
                   <span className="text-[10px] text-ink-500">{metric.label}</span>
@@ -377,7 +427,7 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                           Reduce 聚合与过滤样例（阈值 {threshold} 人）
                         </p>
                         <p className="mt-0.5 text-[10px] text-ink-500">
-                          精确平均分 = sum_rating ÷ count；低于 {threshold} 人标记剔除
+                          精确平均分 = sum_rating ÷ count；保留 {keptSampleCount} 条（≥{threshold}）+ 剔除 {filteredSampleCount} 条（&lt;{threshold}）
                         </p>
                         <div className="scroll-thin mt-1.5 max-h-40 space-y-1 overflow-y-auto text-[10px] leading-4 text-ink-700">
                           {reduceSamples.length > 0 ? (
@@ -404,7 +454,7 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                                           : 'bg-red-50 text-coral-600'
                                       }`}
                                     >
-                                      {kept ? STATUS_KEPT : STATUS_FILTERED}
+                                      {kept ? statusKept : statusFiltered}
                                     </span>
                                   </span>
                                 </div>
@@ -417,7 +467,7 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                       </div>
                     </div>
                     <p className="text-[10px] leading-4 text-ink-300">
-                      数据生成于 {meta.generatedAt}
+                      数据生成于 {formatBeijingFull(meta.generatedAt)}（北京时间）
                       {meta.dataset ? ` · 数据源 ${meta.dataset}` : ''} · 真实日志{' '}
                       <span title={`${formatNumber(totalLogs)} 条`}>{formatCompactNumber(totalLogs)} 条</span> · Map 输出{' '}
                       <span title={`${formatNumber(mapPairs)} 对`}>{formatCompactNumber(mapPairs)} 对</span> · Reduce 聚合{' '}
@@ -437,10 +487,8 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                       <b className="tabular-nums text-coral-500" title={`${formatNumber(meta.filteredMoviesUnder10)} 部`}>
                         {formatNumber(meta.filteredMoviesUnder10)}
                       </b>{' '}
-                      部电影因真实评分人数不足 <b>{threshold}</b> 人被 HAVING / Filter 算子剔除；
-                      {meta.filteredMoviesSampleNote
-                        ? `此处抽样展示高分冷门前 ${filteredSorted.length} 部（${meta.filteredMoviesSampleNote}）。`
-                        : '以下按平均分降序展示，可直观看到若不设门槛会冲击榜单的高分冷门片。'}
+                      部电影因真实评分人数不足 <b>{threshold}</b> 人被 HAVING / Filter 算子剔除，以下按平均分降序抽样展示前{' '}
+                      <b>{filteredSorted.length}</b> 部高分冷门代表。
                     </p>
                     {filteredSorted.length === 0 ? (
                       <p className="py-5 text-center text-xs text-ink-500">没有被过滤的低样本电影</p>
@@ -461,7 +509,7 @@ export function MrPipelinePanel({ overrideMeta = null, onMetaLoaded }: MrPipelin
                                 ) : null}
                               </p>
                               <p className="mt-0.5 truncate text-[10px] text-ink-500">
-                                {item.movieId} · {item.director ?? '—'} · {item.category ?? '—'}
+                                {item.movieId} · {item.director || '—'} · {localizeGenres(item.category)}
                               </p>
                             </div>
                             <div className="shrink-0 text-right">

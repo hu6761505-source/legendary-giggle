@@ -15,10 +15,11 @@ import { PosterCover } from '../common/BookCover';
 import {
   computeEfficiencyIndex,
   computeEfficiencyMetrics,
-  formatBoxOffice,
-  formatEfficiency,
   formatReviewCount,
 } from '../../utils/analytics';
+
+const DUAL_METRIC_TOOLTIP =
+  '日志口径源自 MovieLens 32M MapReduce 聚合结果，平台口径源自多平台公开榜单';
 
 interface MovieTableProps {
   movies: Movie[];
@@ -29,13 +30,9 @@ interface MovieTableProps {
   datasetKey: string;
 }
 
-const PAGE_SIZE = 10;
-
-function statusClass(status: Movie['status']): string {
-  return status === '经典佳作'
-    ? 'border-red-100 bg-red-50 text-coral-500'
-    : 'border-slate-200 bg-slate-50 text-ink-700';
-}
+const PAGE_SIZE_OPTIONS = [20, 50, 100] as const;
+const DEFAULT_PAGE_SIZE = 20;
+const SEARCH_DEBOUNCE_MS = 200;
 
 export function MovieTable({
   movies,
@@ -45,8 +42,11 @@ export function MovieTable({
   onSelectMovie,
   datasetKey,
 }: MovieTableProps) {
+  const [keywordInput, setKeywordInput] = useState('');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<number>(DEFAULT_PAGE_SIZE);
+  const [jumpInput, setJumpInput] = useState('');
   const [onlyDarkHorses, setOnlyDarkHorses] = useState(false);
 
   const efficiencyMap = useMemo(
@@ -59,10 +59,19 @@ export function MovieTable({
   );
 
   useEffect(() => {
+    setKeywordInput('');
     setKeyword('');
     setPage(1);
+    setPageSize(DEFAULT_PAGE_SIZE);
+    setJumpInput('');
     setOnlyDarkHorses(false);
   }, [datasetKey]);
+
+  // 搜索框 200ms 防抖，避免 5,000+ 行大库每次按键都全量过滤排序
+  useEffect(() => {
+    const timer = window.setTimeout(() => setKeyword(keywordInput), SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [keywordInput]);
 
   const filtered = useMemo(() => {
     const query = keyword.trim().toLowerCase();
@@ -84,20 +93,33 @@ export function MovieTable({
       // 主字段相同：依次按评分、票房、想看降序，最后片名升序，保证稳定可预期。
       return (
         b.rating - a.rating ||
-        b.boxOffice - a.boxOffice ||
-        b.wishCount - a.wishCount ||
+        (b.boxOffice ?? 0) - (a.boxOffice ?? 0) ||
+        (b.wishCount ?? 0) - (a.wishCount ?? 0) ||
         a.title.localeCompare(b.title, 'zh-CN')
       );
     });
   }, [movies, keyword, sort, onlyDarkHorses, efficiencyMap]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const pageItems = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   useEffect(() => {
     setPage(1);
-  }, [keyword, movies, sort]);
+    setJumpInput('');
+  }, [keyword, movies, sort, onlyDarkHorses, pageSize]);
+
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
+
+  const applyJump = () => {
+    const raw = Number.parseInt(jumpInput.trim(), 10);
+    if (!Number.isFinite(raw)) return;
+    const target = Math.min(totalPages, Math.max(1, raw));
+    setPage(target);
+    setJumpInput('');
+  };
 
   const toggleSort = (key: SortKey) => {
     if (sort.key === key) {
@@ -141,7 +163,7 @@ export function MovieTable({
         <div>
           <h3 className="text-sm font-semibold text-ink-900 sm:text-[15px]">影片榜单明细</h3>
           <p className="mt-0.5 text-[11px] text-ink-500 sm:text-xs">
-            共 {filtered.length} 部影片 · 热度密度 = 每百分钟评价人数，点击查看五维分析
+            共 {filtered.length} 部影片 · 平台口径与日志口径双列对照，点击查看五维分析
           </p>
         </div>
         <div className="flex w-full items-center gap-2 sm:w-auto">
@@ -152,7 +174,7 @@ export function MovieTable({
               setPage(1);
             }}
             aria-pressed={onlyDarkHorses}
-            title="筛选 2020 年后上映且热度密度位于同类型前 20% 的新锐黑马"
+            title="筛选 2020 年后上映且评价热度位于同类型前 20% 的新锐黑马"
             className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors sm:py-2 ${
               onlyDarkHorses
                 ? 'border-coral-500/30 bg-red-50 text-coral-500'
@@ -170,17 +192,21 @@ export function MovieTable({
             />
             <input
               type="search"
-              value={keyword}
-              onChange={(event) => setKeyword(event.target.value)}
+              value={keywordInput}
+              onChange={(event) => setKeywordInput(event.target.value)}
               placeholder="搜索片名 / 导演"
               className="field py-1.5 pl-8 pr-8 text-[13px] sm:py-2 sm:text-sm"
               aria-label="搜索片名或导演"
             />
-            {keyword ? (
+            {keywordInput ? (
               <button
                 type="button"
                 aria-label="清空搜索"
-                onClick={() => setKeyword('')}
+                onClick={() => {
+                  setKeywordInput('');
+                  setKeyword('');
+                  setPage(1);
+                }}
                 className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-ink-500 hover:bg-slate-100"
               >
                 <X size={12} />
@@ -196,13 +222,13 @@ export function MovieTable({
         <>
           {/* 桌面端：标准数据表 */}
           <div className="hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[1120px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[1100px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wide text-ink-500">
-                  <th className="w-[30%] min-w-[260px] px-4 py-2.5 font-medium sm:px-5">影片</th>
-                  <th className="w-[84px] px-2.5 py-2.5 font-medium">类型</th>
-                  <th className="hidden w-[18%] min-w-[150px] px-2.5 py-2.5 font-medium lg:table-cell">标签</th>
-                  <th className="w-[70px] px-2.5 py-2.5 text-right font-medium">
+                  <th className="w-[26%] min-w-[250px] px-4 py-2.5 font-medium sm:px-5">影片</th>
+                  <th className="w-[80px] px-2.5 py-2.5 font-medium">类型</th>
+                  <th className="hidden w-[13%] min-w-[120px] px-2.5 py-2.5 font-medium lg:table-cell">标签</th>
+                  <th className="w-[64px] px-2.5 py-2.5 text-right font-medium">
                     <button
                       type="button"
                       onClick={() => toggleSort('duration')}
@@ -212,62 +238,46 @@ export function MovieTable({
                       {renderSortIcon('duration')}
                     </button>
                   </th>
-                  <th className="w-[64px] px-2 py-2.5 text-right font-medium">
+                  <th
+                    className="w-[78px] cursor-help px-2 py-2.5 text-right font-medium"
+                    title={DUAL_METRIC_TOOLTIP}
+                  >
                     <button
                       type="button"
                       onClick={() => toggleSort('rating')}
                       className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
                     >
-                      评分
+                      平台评分
                       {renderSortIcon('rating')}
                     </button>
                   </th>
-                  <th className="w-[76px] px-2 py-2.5 text-right font-medium">
+                  <th
+                    className="w-[84px] cursor-help px-2 py-2.5 text-right font-medium"
+                    title={DUAL_METRIC_TOOLTIP}
+                  >
                     <button
                       type="button"
                       onClick={() => toggleSort('reviewCount')}
                       className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
                     >
-                      评价
+                      平台评价
                       {renderSortIcon('reviewCount')}
                     </button>
                   </th>
-                  <th className="w-[74px] px-2 py-2.5 text-right font-medium">
-                    <button
-                      type="button"
-                      onClick={() => toggleSort('wishCount')}
-                      className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
-                      title="想看 / 收藏人数口径"
-                    >
-                      想看
-                      {renderSortIcon('wishCount')}
-                    </button>
+                  <th
+                    className="w-[78px] cursor-help px-2 py-2.5 text-right font-medium"
+                    title={DUAL_METRIC_TOOLTIP}
+                  >
+                    日志均分
                   </th>
-                  <th className="w-[84px] px-2 py-2.5 text-right font-medium">
-                    <button
-                      type="button"
-                      onClick={() => toggleSort('boxOffice')}
-                      className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
-                      title="票房 / 热度指数原始单位：万元；≥10000 万元显示为亿，否则千分位显示万"
-                    >
-                      票房
-                      {renderSortIcon('boxOffice')}
-                    </button>
+                  <th
+                    className="w-[84px] cursor-help px-2 py-2.5 text-right font-medium"
+                    title={DUAL_METRIC_TOOLTIP}
+                  >
+                    日志人数
                   </th>
-                  <th className="w-[112px] px-2 py-2.5 text-right font-medium">
-                    <button
-                      type="button"
-                      onClick={() => toggleSort('efficiency')}
-                      className="ml-auto inline-flex items-center gap-1 whitespace-nowrap hover:text-ink-900"
-                      title="热度密度指数：每百分钟评价人数（人/百分钟），2020 年后上映且同类型前 20% 标记新锐黑马"
-                    >
-                      热度密度
-                      {renderSortIcon('efficiency')}
-                    </button>
-                  </th>
-                  <th className="w-[80px] px-2.5 py-2.5 font-medium">状态</th>
-                  <th className="hidden w-[78px] px-2.5 py-2.5 text-right font-medium sm:table-cell">
-                    上映
+                  <th className="w-[88px] px-4 py-2.5 text-right font-medium sm:px-5">
+                    上映年份
                   </th>
                 </tr>
               </thead>
@@ -340,57 +350,17 @@ export function MovieTable({
                       {formatReviewCount(movie.reviewCount)}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-ink-700">
-                      {formatReviewCount(movie.wishCount)}
+                      {typeof movie.mrAvgRating === 'number' && movie.mrAvgRating > 0
+                        ? movie.mrAvgRating.toFixed(2)
+                        : '—'}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-ink-700">
-                      {formatBoxOffice(movie.boxOffice)}
+                      {typeof movie.mrRatingCount === 'number' && movie.mrRatingCount > 0
+                        ? formatReviewCount(movie.mrRatingCount)
+                        : '—'}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right">
-                      {(() => {
-                        const point = efficiencyMap.get(movie.id);
-                        if (!point) return <span className="text-xs text-ink-300">—</span>;
-                        return (
-                          <div className="flex flex-col items-end gap-0.5">
-                            <span className="flex items-baseline gap-1">
-                              <span className="text-xs font-semibold tabular-nums text-ink-900">
-                                {formatEfficiency(point.efficiency)}
-                              </span>
-                              <span className="text-[10px] text-ink-500">人/百分钟</span>
-                            </span>
-                            {point.isBreakoutHit ? (
-                              <span
-                                className="inline-flex items-center gap-0.5 rounded-full border border-red-100 bg-red-50 px-1.5 py-0.5 text-[9px] font-medium text-coral-500"
-                                title={`片长 ${movie.duration} 分钟 · 同类型效率第 ${point.categoryRank} / ${point.categorySize}`}
-                              >
-                                <Flame size={9} />
-                                新锐黑马
-                              </span>
-                            ) : (
-                              <span
-                                className={`text-[10px] tabular-nums ${
-                                  point.relativeDelta >= 0 ? 'text-coral-500' : 'text-ink-300'
-                                }`}
-                                title={`同类型均值 ${point.categoryAvgEfficiency} 人/百分钟`}
-                              >
-                                {point.relativeDelta >= 0 ? '+' : ''}
-                                {point.relativeDelta.toFixed(1)}%
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-3">
-                      <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusClass(
-                          movie.status,
-                        )}`}
-                      >
-                        {movie.status}
-                      </span>
-                    </td>
-                    <td className="hidden whitespace-nowrap px-4 py-3 text-right text-[11px] text-ink-500 sm:table-cell sm:px-5">
-                      {movie.releaseMonth}
+                    <td className="whitespace-nowrap px-4 py-3 text-right text-xs tabular-nums text-ink-700 sm:px-5">
+                      {movie.releaseYear}
                     </td>
                   </tr>
                 ))}
@@ -414,103 +384,74 @@ export function MovieTable({
                   }}
                   className="w-full cursor-pointer px-3 py-3 text-left transition-colors active:bg-slate-50"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-start gap-2.5">
-                      <PosterCover
-                        src={movie.posterUrl}
-                        title={movie.title}
-                        platform={movie.platform}
-                        size="md"
-                      />
-                      <div className="min-w-0">
-                        <p className="flex items-center gap-1 text-[13px] font-medium text-ink-900">
-                          <span className="truncate">{movie.title}</span>
-                          <a
-                            href={movie.movieUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="前往平台查看"
-                            aria-label={`前往平台查看《${movie.title}》`}
-                            onClick={(event) => event.stopPropagation()}
-                            className="shrink-0 rounded p-0.5 text-ink-300 transition-colors active:text-coral-500"
-                          >
-                            <ExternalLink size={12} />
-                          </a>
-                        </p>
-                        <p className="mt-0.5 truncate text-[11px] text-ink-500">
-                          {movie.director} · {movie.platform}
-                        </p>
-                      </div>
+                  <div className="flex min-w-0 items-start gap-2.5">
+                    <PosterCover
+                      src={movie.posterUrl}
+                      title={movie.title}
+                      platform={movie.platform}
+                      size="md"
+                    />
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-1 text-[13px] font-medium text-ink-900">
+                        <span className="truncate">{movie.title}</span>
+                        <a
+                          href={movie.movieUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="前往平台查看"
+                          aria-label={`前往平台查看《${movie.title}》`}
+                          onClick={(event) => event.stopPropagation()}
+                          className="shrink-0 rounded p-0.5 text-ink-300 transition-colors active:text-coral-500"
+                        >
+                          <ExternalLink size={12} />
+                        </a>
+                      </p>
+                      <p className="mt-0.5 truncate text-[11px] text-ink-500">
+                        {movie.director} · {movie.platform} · {movie.country}
+                      </p>
                     </div>
-                    <span
-                      className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusClass(
-                        movie.status,
-                      )}`}
-                    >
-                      {movie.status}
-                    </span>
                   </div>
 
-                  <div className="mt-2 grid grid-cols-3 gap-2 rounded-lg bg-slate-50/80 px-2.5 py-1.5">
+                  <div
+                    className="mt-2 grid grid-cols-2 gap-2 rounded-lg bg-slate-50/80 px-2.5 py-1.5 sm:grid-cols-4"
+                    title={DUAL_METRIC_TOOLTIP}
+                  >
                     <span className="text-[10px] text-ink-500">
-                      评分
+                      平台评分
                       <b className="ml-1 text-xs text-ink-900">{movie.rating.toFixed(1)}</b>
                     </span>
                     <span className="text-[10px] text-ink-500">
-                      评价
+                      平台评价
                       <b className="ml-1 text-xs text-ink-900">
                         {formatReviewCount(movie.reviewCount)}
                       </b>
                     </span>
                     <span className="text-[10px] text-ink-500">
-                      片长
-                      <b className="ml-1 text-xs text-ink-900">{movie.duration.toFixed(0)} 分钟</b>
-                    </span>
-                    <span className="text-[10px] text-ink-500">
-                      想看
+                      日志均分
                       <b className="ml-1 text-xs text-ink-900">
-                        {formatReviewCount(movie.wishCount)}
+                        {typeof movie.mrAvgRating === 'number' && movie.mrAvgRating > 0
+                          ? movie.mrAvgRating.toFixed(2)
+                          : '—'}
                       </b>
                     </span>
                     <span className="text-[10px] text-ink-500">
-                      票房
+                      日志人数
                       <b className="ml-1 text-xs text-ink-900">
-                        {formatBoxOffice(movie.boxOffice)}
+                        {typeof movie.mrRatingCount === 'number' && movie.mrRatingCount > 0
+                          ? formatReviewCount(movie.mrRatingCount)
+                          : '—'}
                       </b>
-                    </span>
-                    <span className="truncate text-[10px] text-ink-500">
-                      国家/地区
-                      <b className="ml-1 text-xs text-ink-900">{movie.country}</b>
                     </span>
                   </div>
 
-                  {(() => {
-                    const point = efficiencyMap.get(movie.id);
-                    if (!point) return null;
-                    return (
-                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10px] text-ink-500">热度密度</span>
-                        <b className="text-[11px] tabular-nums text-ink-900">
-                          {formatEfficiency(point.efficiency)}
-                        </b>
-                        <span className="text-[9px] text-ink-500">人/百分钟</span>
-                        <span
-                          className={`text-[10px] tabular-nums ${
-                            point.relativeDelta >= 0 ? 'text-coral-500' : 'text-ink-500'
-                          }`}
-                        >
-                          {point.relativeDelta >= 0 ? '+' : ''}
-                          {point.relativeDelta.toFixed(1)}%
-                        </span>
-                        {point.isBreakoutHit ? (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-red-50 px-1.5 py-0.5 text-[9px] font-medium text-coral-500">
-                            <Flame size={9} />
-                            新锐黑马
-                          </span>
-                        ) : null}
-                      </div>
-                    );
-                  })()}
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-ink-500">
+                    <span>
+                      上映年份 <b className="text-ink-700">{movie.releaseYear}</b>
+                    </span>
+                    <span>
+                      片长 <b className="text-ink-700">{movie.duration.toFixed(0)} 分钟</b>
+                    </span>
+                  </div>
 
                   <div className="mt-1.5 flex flex-wrap items-center gap-1">
                     <span className="rounded bg-ink-900/[0.04] px-1.5 py-0.5 text-[10px] text-ink-700">
@@ -532,43 +473,96 @@ export function MovieTable({
         </>
       )}
 
-      <div className="flex flex-col gap-2 border-t border-slate-100 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-        <p className="text-[11px] text-ink-500">
-          第 {currentPage} / {totalPages} 页 · 每页 {PAGE_SIZE} 条
-        </p>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            className="btn px-2 py-1.5"
-            disabled={currentPage <= 1}
-            onClick={() => setPage(currentPage - 1)}
-            aria-label="上一页"
-          >
-            <ChevronLeft size={14} />
-          </button>
-          {pageNumbers.map((num) => (
-            <button
-              key={num}
-              type="button"
-              onClick={() => setPage(num)}
-              className={`h-7 min-w-7 rounded-md px-2 text-xs font-medium transition-colors ${
-                num === currentPage
-                  ? 'bg-ink-900 text-white'
-                  : 'border border-slate-200 bg-white text-ink-700 hover:bg-slate-50'
-              }`}
+      <div className="flex flex-col gap-2.5 border-t border-slate-100 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-500">
+          <span>
+            第 <b className="tabular-nums text-ink-700">{currentPage}</b> /{' '}
+            <b className="tabular-nums text-ink-700">{totalPages}</b> 页 · 共{' '}
+            <b className="tabular-nums text-ink-700">{filtered.length}</b> 部
+          </span>
+          <label className="inline-flex items-center gap-1">
+            每页
+            <select
+              aria-label="每页显示条数"
+              value={pageSize}
+              onChange={(event) => {
+                setPageSize(Number(event.target.value));
+                setPage(1);
+              }}
+              className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink-700 outline-none focus:border-ink-700"
             >
-              {num}
+              {PAGE_SIZE_OPTIONS.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
+            条
+          </label>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              className="btn px-2 py-1.5"
+              disabled={currentPage <= 1}
+              onClick={() => setPage(currentPage - 1)}
+              aria-label="上一页"
+            >
+              <ChevronLeft size={14} />
             </button>
-          ))}
-          <button
-            type="button"
-            className="btn px-2 py-1.5"
-            disabled={currentPage >= totalPages}
-            onClick={() => setPage(currentPage + 1)}
-            aria-label="下一页"
-          >
-            <ChevronRight size={14} />
-          </button>
+            {pageNumbers.map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => setPage(num)}
+                aria-current={num === currentPage ? 'page' : undefined}
+                className={`h-7 min-w-7 rounded-md px-2 text-xs font-medium transition-colors ${
+                  num === currentPage
+                    ? 'bg-ink-900 text-white'
+                    : 'border border-slate-200 bg-white text-ink-700 hover:bg-slate-50'
+                }`}
+              >
+                {num}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="btn px-2 py-1.5"
+              disabled={currentPage >= totalPages}
+              onClick={() => setPage(currentPage + 1)}
+              aria-label="下一页"
+            >
+              <ChevronRight size={14} />
+            </button>
+          </div>
+          <div className="flex items-center gap-1">
+            <input
+              type="number"
+              min={1}
+              max={totalPages}
+              inputMode="numeric"
+              value={jumpInput}
+              onChange={(event) => setJumpInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  applyJump();
+                }
+              }}
+              placeholder="页码"
+              aria-label="跳转页码"
+              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-xs tabular-nums text-ink-700 outline-none focus:border-ink-700"
+            />
+            <button
+              type="button"
+              onClick={applyJump}
+              disabled={!jumpInput.trim()}
+              className="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-ink-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              跳转
+            </button>
+          </div>
         </div>
       </div>
     </section>
