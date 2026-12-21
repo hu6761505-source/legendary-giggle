@@ -1,7 +1,7 @@
 import {
   AlertTriangle,
-  BarChart3,
   Database,
+  Download,
   Link2,
   RefreshCw,
   RotateCcw,
@@ -12,14 +12,15 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { DataSourceMode } from '../../types/novel';
+import type { DataSourceMode } from '../../types/movie';
 import { SharePopover } from './SharePopover';
+import { BrandLogo } from '../common/BrandLogo';
 import { formatBeijingFromMs, formatBeijingFull, formatBeijingShort } from '../../utils/analytics';
 
 interface HeaderProps {
   sourceMode: DataSourceMode;
   sourceUrl: string | null;
-  novelCount: number;
+  movieCount: number;
   syncAt: string | null;
   fetchedAt?: number | null;
   fallbackReason?: string;
@@ -31,6 +32,7 @@ interface HeaderProps {
   onRestoreDefault: () => void;
   onImportFile: (file: File) => void;
   onOpenAi: () => void;
+  onExportReport: () => void;
 }
 
 function formatMoment(iso?: string | null): string {
@@ -44,28 +46,28 @@ const BADGE_STYLES: Record<DataSourceMode, { dot: string; text: string; label: s
   'custom-file': { dot: 'bg-sky-500', text: 'text-ink-700', label: '自定义文件' },
 };
 
-const REMOTE_URL_HISTORY_KEY = 'novel-insight.remote_url_history';
+const REMOTE_URL_HISTORY_KEY = 'movie-insight.remote_url_history';
 const MAX_HISTORY = 5;
 
 const PRESET_SOURCES: Array<{ label: string; url: string; hint?: string }> = [
   {
     label: 'GitHub Raw 模板',
-    url: 'https://raw.githubusercontent.com/<owner>/<repo>@main/data/novels.json',
+    url: 'https://raw.githubusercontent.com/<owner>/<repo>@main/data/movies.json',
     hint: '把 <owner>/<repo>/<branch> 换成你自己的仓库',
   },
   {
     label: 'jsDelivr CDN 模板',
-    url: 'https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data/novels.json',
+    url: 'https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data/movies.json',
     hint: 'GitHub 的国内加速镜像，支持 @版本号',
   },
   {
     label: 'Gitee 镜像模板',
-    url: 'https://gitee.com/<owner>/<repo>/raw/main/data/novels.json',
+    url: 'https://gitee.com/<owner>/<repo>/raw/main/data/movies.json',
     hint: '国内访问友好的代码托管',
   },
   {
     label: 'Trae 静态数据站',
-    url: 'https://<site-id>.traesite.cn/data/novels.json',
+    url: 'https://<site-id>.traesite.cn/data/movies.json',
     hint: '用 Trae 部署功能发布数据站后填入',
   },
 ];
@@ -143,10 +145,10 @@ function RemoteSourcePopover({
       }
       const data = await resp.json();
       if (!Array.isArray(data)) {
-        setTest({ status: 'error', message: '响应不是 JSON 数组（应为 novels.json）' });
+        setTest({ status: 'error', message: '响应不是 JSON 数组（应为 movies.json）' });
         return;
       }
-      const required = ['id', 'title', 'author', 'platform', 'category', 'readingCount'];
+      const required = ['id', 'title', 'director', 'platform', 'category', 'reviewCount'];
       const first = data[0] as Record<string, unknown> | undefined;
       let missing = 0;
       for (const field of required) {
@@ -213,7 +215,7 @@ function RemoteSourcePopover({
         <div>
           <p className="flex items-center gap-1 text-xs font-semibold text-ink-900">
             <Link2 size={12} className="text-coral-500" />
-            远程小说数据源
+            远程电影数据源
           </p>
           <p className="mt-0.5 text-[10px] leading-4 text-ink-500">
             留空则优先使用同域数据，失败时降级到内置样本；配置保存在浏览器本地。支持 GitHub / jsDelivr / Gitee / OSS 直链。
@@ -237,9 +239,9 @@ function RemoteSourcePopover({
           setDraft(event.target.value);
           setTest({ status: 'idle', message: '' });
         }}
-        placeholder="https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data/novels.json"
+        placeholder="https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/data/movies.json"
         className="field mt-2 py-1.5 text-[11px]"
-        aria-label="远程 novels.json 地址"
+        aria-label="远程 movies.json 地址"
       />
       {invalid ? (
         <p className="mt-1 text-[10px] text-coral-500">仅支持 http:// 或 https:// 的直链地址</p>
@@ -372,7 +374,7 @@ function RemoteSourcePopover({
 export function Header({
   sourceMode,
   sourceUrl,
-  novelCount,
+  movieCount,
   syncAt,
   fallbackReason,
   remoteUrl,
@@ -383,26 +385,195 @@ export function Header({
   onRestoreDefault,
   onImportFile,
   onOpenAi,
+  onExportReport,
   fetchedAt,
 }: HeaderProps) {
   const [configOpen, setConfigOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+  );
   const badge = BADGE_STYLES[sourceMode];
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const query = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktop(query.matches);
+    onChange();
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', onChange);
+      return () => query.removeEventListener('change', onChange);
+    }
+    return undefined;
+  }, []);
+
+  const statusTitle = [
+    `数据生成时间（北京时间）：${formatBeijingFull(syncAt)}`,
+    fetchedAt ? `页面本次拉取时间（北京时间）：${formatBeijingFromMs(fetchedAt)}` : '',
+    fallbackReason ?? '',
+    sourceUrl ?? '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      {/* 桌面端单行紧凑吸顶：Logo+标题 / 状态胶囊 / 操作按钮，高约 60px */}
+      <div className="mx-auto hidden h-[60px] w-full max-w-[1480px] items-center gap-3 px-6 lg:flex">
+        <div className="flex shrink-0 items-center gap-2.5">
+          <BrandLogo className="h-8 w-8 shadow-sm transition-transform duration-200 hover:scale-105" />
+          <div className="min-w-0">
+            <h1 className="truncate text-[15px] font-semibold leading-tight text-ink-900">
+              电影评分平均分 TOP 10
+            </h1>
+            <p className="hidden truncate text-[10px] leading-tight text-ink-500 xl:block">
+              高分佳作数据可视化平台 · Movie Rating Analytics
+            </p>
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-1 items-center justify-center">
+          <div className="relative max-w-full">
+            <span
+              className={`inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium ${badge.text}`}
+              title={statusTitle}
+            >
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${badge.dot}`} />
+              <Database size={11} className="shrink-0 text-ink-300" />
+              <span className="shrink-0">{badge.label}</span>
+              <span className="shrink-0 text-ink-500">· {movieCount} 部</span>
+              <span className="shrink-0 text-slate-300">·</span>
+              <span className="shrink-0 text-[10px] text-ink-500">
+                北京时间 {formatMoment(syncAt)}
+              </span>
+
+              {sourceMode === 'remote' || sourceMode === 'local-fallback' ? (
+                <button
+                  type="button"
+                  onClick={onRefresh}
+                  disabled={refreshing}
+                  aria-label="重新拉取远程数据"
+                  title="刷新远程数据"
+                  className="rounded p-0.5 text-emerald-600 transition-colors hover:bg-emerald-50 disabled:opacity-60"
+                >
+                  <RefreshCw size={11} className={refreshing ? 'animate-spin' : ''} />
+                </button>
+              ) : null}
+
+              {sourceMode === 'custom-file' ? (
+                <button
+                  type="button"
+                  onClick={onRestoreDefault}
+                  className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[10px] font-medium text-sky-700 transition-colors hover:bg-sky-50"
+                >
+                  <RotateCcw size={10} />
+                  恢复默认
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                onClick={() => setConfigOpen((prev) => !prev)}
+                aria-label="配置远程数据源"
+                aria-expanded={configOpen}
+                title="远程源配置"
+                className={`rounded p-0.5 transition-colors ${
+                  configOpen ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
+                }`}
+              >
+                <Settings2 size={12} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setShareOpen((prev) => !prev)}
+                aria-label="分享看板（生成二维码）"
+                aria-expanded={shareOpen}
+                title="分享 / 二维码"
+                className={`rounded p-0.5 transition-colors ${
+                  shareOpen ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
+                }`}
+              >
+                <Share2 size={12} />
+              </button>
+
+              {sourceMode === 'local-fallback' ? (
+                <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-amber-700">
+                  <AlertTriangle size={11} />
+                  已切换内置数据
+                </span>
+              ) : null}
+            </span>
+
+            {isDesktop && configOpen ? (
+              <RemoteSourcePopover
+                open={configOpen}
+                initialUrl={remoteUrl}
+                onClose={() => setConfigOpen(false)}
+                onApply={onApplyRemote}
+                onClear={onClearRemote}
+              />
+            ) : null}
+            {isDesktop && shareOpen ? (
+              <SharePopover open={shareOpen} onClose={() => setShareOpen(false)} />
+            ) : null}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <label
+            className="btn relative h-8 cursor-pointer overflow-hidden px-3 py-1.5 text-xs"
+            title="导入 CSV / JSON / 4 列 TSV 评分日志"
+          >
+            <Upload size={13} />
+            <span>导入数据</span>
+            <input
+              type="file"
+              accept=".csv,.json,.tsv,.txt,text/csv,text/tab-separated-values,application/json,text/plain,*/*"
+              aria-label="选择要导入的 CSV、JSON 或 4 列 TSV 评分日志文件"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) onImportFile(file);
+                event.target.value = '';
+              }}
+            />
+          </label>
+
+          <button
+            type="button"
+            onClick={onExportReport}
+            className="btn h-8 px-3 py-1.5 text-xs"
+            title="导出当前筛选下的分析报告（Markdown）"
+            aria-label="导出报告"
+          >
+            <Download size={13} />
+            导出报告
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAi}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-coral-500 px-3 text-xs font-medium text-white shadow-sm transition-all hover:bg-coral-400 active:scale-[0.98]"
+            aria-label="打开 AI 趋势简报"
+            title="AI 趋势简报"
+          >
+            <Sparkles size={14} />
+            AI 趋势简报
+          </button>
+        </div>
+      </div>
+
+      {/* 手机端 / 平板端保留原有双行折叠 */}
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:hidden">
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink-900 text-white shadow-sm">
-              <BarChart3 size={18} />
-            </span>
+            <BrandLogo className="h-9 w-9 shadow-sm transition-transform duration-200 hover:scale-105 sm:h-10 sm:w-10" />
             <div className="min-w-0">
               <h1 className="truncate text-[15px] font-semibold leading-tight text-ink-900 sm:text-base">
-                网文数据洞察
+                电影评分平均分 TOP 10
               </h1>
               <p className="hidden truncate text-[11px] text-ink-500 sm:block">
-                网络小说数据可视化系统 · Web Novel Analytics
+                高分佳作数据可视化平台 · Movie Rating Analytics
               </p>
             </div>
           </div>
@@ -415,14 +586,14 @@ export function Header({
             */}
             <label
               className="btn relative cursor-pointer overflow-hidden px-2.5 sm:px-3"
-              title="导入 CSV / JSON"
+              title="导入 CSV / JSON / 4 列 TSV 评分日志"
             >
               <Upload size={14} />
               <span className="hidden sm:inline">导入数据</span>
               <input
                 type="file"
-                accept=".csv,.json,.txt,text/csv,application/json,text/plain,*/*"
-                aria-label="选择要导入的 CSV 或 JSON 数据文件"
+                accept=".csv,.json,.tsv,.txt,text/csv,text/tab-separated-values,application/json,text/plain,*/*"
+                aria-label="选择要导入的 CSV、JSON 或 4 列 TSV 评分日志文件"
                 className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 onChange={(event) => {
                   const file = event.target.files?.[0];
@@ -461,7 +632,7 @@ export function Header({
             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${badge.dot}`} />
             <Database size={11} className="shrink-0 text-ink-300" />
             <span className="shrink-0">{badge.label}</span>
-            <span className="shrink-0 text-ink-500">· {novelCount} 本</span>
+            <span className="shrink-0 text-ink-500">· {movieCount} 部</span>
 
             {sourceMode === 'remote' ? (
               <>
@@ -542,15 +713,18 @@ export function Header({
             </span>
           ) : null}
 
-          <RemoteSourcePopover
-            open={configOpen}
-            initialUrl={remoteUrl}
-            onClose={() => setConfigOpen(false)}
-            onApply={onApplyRemote}
-            onClear={onClearRemote}
-          />
-
-          <SharePopover open={shareOpen} onClose={() => setShareOpen(false)} />
+          {!isDesktop ? (
+            <>
+              <RemoteSourcePopover
+                open={configOpen}
+                initialUrl={remoteUrl}
+                onClose={() => setConfigOpen(false)}
+                onApply={onApplyRemote}
+                onClear={onClearRemote}
+              />
+              <SharePopover open={shareOpen} onClose={() => setShareOpen(false)} />
+            </>
+          ) : null}
         </div>
       </div>
     </header>

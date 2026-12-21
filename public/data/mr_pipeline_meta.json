@@ -1,0 +1,1707 @@
+{
+ "generatedAt": "2026-12-21T03:28:44Z",
+ "title": "电影评分平均分 TOP 10 · MapReduce 计算结果",
+ "algorithm": {
+  "minRatingCount": 10,
+  "topN": 10,
+  "ratingScale": "1-10",
+  "sortRule": "avg_rating DESC, rating_count DESC, movie_id ASC"
+ },
+ "input": {
+  "file": "bigdata/data/ratings.tsv",
+  "format": "user_id\\tmovie_id\\trating\\tdate（无表头）",
+  "realLogRows": 9887,
+  "validRows": 9887,
+  "invalidRows": 0,
+  "distinctUsers": 1258,
+  "distinctMovies": 148,
+  "dateRange": {
+   "min": "1996-04-17",
+   "max": "2026-09-06"
+  },
+  "channels": {
+   "movielens": {
+    "sourceFile": "ml-latest-small/ratings.csv",
+    "rawRatingsRows": 100836,
+    "matchedRatingsRows": 9007,
+    "matchedMovies": 149,
+    "mapping": "links.csv imdbId/tmdbId → 电影维表；0.5-5.0 星 ×2 映射为 1-10 分"
+   },
+   "douban": {
+    "source": "豆瓣移动端公开接口 /rexxar/api/v2/movie/{id}/interests（免登录公开真实评分）",
+    "conversion": "5 星制用户评分 ×2 映射为 1-10 分；评分日期取 create_time 前 10 位",
+    "movies": [
+     {
+      "title": "肖申克的救赎",
+      "subjectId": "1292052",
+      "fetched": 100
+     },
+     {
+      "title": "霸王别姬",
+      "subjectId": "1291546",
+      "fetched": 95
+     },
+     {
+      "title": "控方证人",
+      "subjectId": "1296141",
+      "fetched": 98
+     },
+     {
+      "title": "阿甘正传",
+      "subjectId": "1292720",
+      "fetched": 96
+     },
+     {
+      "title": "泰坦尼克号",
+      "subjectId": "1292722",
+      "fetched": 100
+     },
+     {
+      "title": "美丽人生",
+      "subjectId": "1292063",
+      "fetched": 100
+     },
+     {
+      "title": "辛德勒的名单",
+      "subjectId": "1295124",
+      "fetched": 99
+     },
+     {
+      "title": "这个杀手不太冷",
+      "subjectId": "1295644",
+      "fetched": 98
+     },
+     {
+      "title": "盗梦空间",
+      "subjectId": null,
+      "fetched": 0
+     },
+     {
+      "title": "星际穿越",
+      "subjectId": "1889243",
+      "fetched": 94
+     }
+    ],
+    "matchedRatingsRows": 880,
+    "apiRequestsThisRun": 18
+   }
+  }
+ },
+ "realLogRows": 9887,
+ "validRows": 9887,
+ "mapOutputPairs": 9887,
+ "combinedPairs": 148,
+ "aggregatedMovies": 148,
+ "keptMovies": 112,
+ "filteredMoviesUnder10": 36,
+ "filteredMovies": [
+  {
+   "rank": null,
+   "movieId": "M004",
+   "sourceMovieId": "mv_e7nn18",
+   "title": "无间道",
+   "director": "刘伟强",
+   "platform": "猫眼电影",
+   "regionGroup": "华语",
+   "category": "犯罪",
+   "releaseYear": 2002,
+   "country": "中国香港",
+   "avgRating": 8.6667,
+   "ratingCount": 9,
+   "sumRating": 78
+  },
+  {
+   "rank": null,
+   "movieId": "M050",
+   "sourceMovieId": "mv_162spb2",
+   "title": "大红灯笼高高挂",
+   "director": "张艺谋",
+   "platform": "淘票票",
+   "regionGroup": "华语",
+   "category": "剧情",
+   "releaseYear": 1991,
+   "country": "中国大陆",
+   "avgRating": 8.6667,
+   "ratingCount": 9,
+   "sumRating": 78
+  },
+  {
+   "rank": null,
+   "movieId": "M164",
+   "sourceMovieId": "mv_15gisru",
+   "title": "疯狂原始人",
+   "director": "柯克·德·米科、克里斯·桑德斯",
+   "platform": "淘票票",
+   "regionGroup": "欧美",
+   "category": "动画",
+   "releaseYear": 2013,
+   "country": "美国",
+   "avgRating": 7.5556,
+   "ratingCount": 9,
+   "sumRating": 68
+  },
+  {
+   "rank": null,
+   "movieId": "M257",
+   "sourceMovieId": "mv_1cp2q9a",
+   "title": "爱乐之城",
+   "director": "达米恩·查泽雷",
+   "platform": "TMDb",
+   "regionGroup": "欧美",
+   "category": "爱情",
+   "releaseYear": 2016,
+   "country": "美国",
+   "avgRating": 6.7778,
+   "ratingCount": 9,
+   "sumRating": 61
+  },
+  {
+   "rank": null,
+   "movieId": "M259",
+   "sourceMovieId": "mv_9nj7na",
+   "title": "三块广告牌",
+   "director": "马丁·麦克唐纳",
+   "platform": "淘票票",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 2017,
+   "country": "美国",
+   "avgRating": 9.5,
+   "ratingCount": 8,
+   "sumRating": 76
+  },
+  {
+   "rank": null,
+   "movieId": "M211",
+   "sourceMovieId": "mv_f17wlj",
+   "title": "悲惨世界",
+   "director": "汤姆·霍伯",
+   "platform": "IMDb",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 2012,
+   "country": "英国",
+   "avgRating": 7.0,
+   "ratingCount": 7,
+   "sumRating": 49
+  },
+  {
+   "rank": null,
+   "movieId": "M234",
+   "sourceMovieId": "mv_nahhtu",
+   "title": "浪潮",
+   "director": "丹尼斯·甘塞尔",
+   "platform": "淘票票",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 2008,
+   "country": "德国",
+   "avgRating": 7.1429,
+   "ratingCount": 7,
+   "sumRating": 50
+  },
+  {
+   "rank": null,
+   "movieId": "M245",
+   "sourceMovieId": "mv_ca1jq6",
+   "title": "速度与激情7",
+   "director": "温子仁",
+   "platform": "TMDb",
+   "regionGroup": "欧美",
+   "category": "动作",
+   "releaseYear": 2015,
+   "country": "美国",
+   "avgRating": 5.5,
+   "ratingCount": 6,
+   "sumRating": 33
+  },
+  {
+   "rank": null,
+   "movieId": "M197",
+   "sourceMovieId": "mv_r4euyj",
+   "title": "杀人回忆",
+   "director": "奉俊昊",
+   "platform": "豆瓣电影",
+   "regionGroup": "日韩",
+   "category": "犯罪",
+   "releaseYear": 2003,
+   "country": "韩国",
+   "avgRating": 9.4,
+   "ratingCount": 5,
+   "sumRating": 47
+  },
+  {
+   "rank": null,
+   "movieId": "M230",
+   "sourceMovieId": "mv_e0yqo4",
+   "title": "西西里的美丽传说",
+   "director": "朱塞佩·托纳多雷",
+   "platform": "猫眼电影",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 2000,
+   "country": "意大利",
+   "avgRating": 7.4,
+   "ratingCount": 5,
+   "sumRating": 37
+  },
+  {
+   "rank": null,
+   "movieId": "M106",
+   "sourceMovieId": "mv_121s375",
+   "title": "重庆森林",
+   "director": "王家卫",
+   "platform": "IMDb",
+   "regionGroup": "华语",
+   "category": "爱情",
+   "releaseYear": 1994,
+   "country": "中国香港",
+   "avgRating": 8.75,
+   "ratingCount": 4,
+   "sumRating": 35
+  },
+  {
+   "rank": null,
+   "movieId": "M123",
+   "sourceMovieId": "mv_2dj8bw",
+   "title": "色，戒",
+   "director": "李安",
+   "platform": "猫眼电影",
+   "regionGroup": "华语",
+   "category": "剧情",
+   "releaseYear": 2007,
+   "country": "中国台湾",
+   "avgRating": 7.5,
+   "ratingCount": 4,
+   "sumRating": 30
+  },
+  {
+   "rank": null,
+   "movieId": "M185",
+   "sourceMovieId": "mv_182omow",
+   "title": "东京物语",
+   "director": "小津安二郎",
+   "platform": "TMDb",
+   "regionGroup": "日韩",
+   "category": "剧情",
+   "releaseYear": 1953,
+   "country": "日本",
+   "avgRating": 5.25,
+   "ratingCount": 4,
+   "sumRating": 21
+  },
+  {
+   "rank": null,
+   "movieId": "M283",
+   "sourceMovieId": "mv_yn41xc",
+   "title": "头号玩家",
+   "director": "史蒂文·斯皮尔伯格",
+   "platform": "IMDb",
+   "regionGroup": "欧美",
+   "category": "科幻",
+   "releaseYear": 2018,
+   "country": "美国",
+   "avgRating": 7.0,
+   "ratingCount": 4,
+   "sumRating": 28
+  },
+  {
+   "rank": null,
+   "movieId": "M002",
+   "sourceMovieId": "mv_18qs876",
+   "title": "活着",
+   "director": "张艺谋",
+   "platform": "豆瓣电影",
+   "regionGroup": "华语",
+   "category": "剧情",
+   "releaseYear": 1994,
+   "country": "中国大陆",
+   "avgRating": 8.0,
+   "ratingCount": 3,
+   "sumRating": 24
+  },
+  {
+   "rank": null,
+   "movieId": "M108",
+   "sourceMovieId": "mv_1klszza",
+   "title": "英雄本色",
+   "director": "吴宇森",
+   "platform": "IMDb",
+   "regionGroup": "华语",
+   "category": "犯罪",
+   "releaseYear": 1986,
+   "country": "中国香港",
+   "avgRating": 7.6667,
+   "ratingCount": 3,
+   "sumRating": 23
+  },
+  {
+   "rank": null,
+   "movieId": "M177",
+   "sourceMovieId": "mv_lsxb6j",
+   "title": "起风了",
+   "director": "宫崎骏",
+   "platform": "淘票票",
+   "regionGroup": "日韩",
+   "category": "动画",
+   "releaseYear": 2013,
+   "country": "日本",
+   "avgRating": 8.0,
+   "ratingCount": 3,
+   "sumRating": 24
+  },
+  {
+   "rank": null,
+   "movieId": "M178",
+   "sourceMovieId": "mv_fejz6t",
+   "title": "你的名字。",
+   "director": "新海诚",
+   "platform": "TMDb",
+   "regionGroup": "日韩",
+   "category": "动画",
+   "releaseYear": 2016,
+   "country": "日本",
+   "avgRating": 8.0,
+   "ratingCount": 3,
+   "sumRating": 24
+  },
+  {
+   "rank": null,
+   "movieId": "M181",
+   "sourceMovieId": "mv_17fq7hp",
+   "title": "秒速5厘米",
+   "director": "新海诚",
+   "platform": "IMDb",
+   "regionGroup": "日韩",
+   "category": "动画",
+   "releaseYear": 2007,
+   "country": "日本",
+   "avgRating": 7.0,
+   "ratingCount": 3,
+   "sumRating": 21
+  },
+  {
+   "rank": null,
+   "movieId": "M201",
+   "sourceMovieId": "mv_2np5c6",
+   "title": "小姐",
+   "director": "朴赞郁",
+   "platform": "TMDb",
+   "regionGroup": "日韩",
+   "category": "悬疑",
+   "releaseYear": 2016,
+   "country": "韩国",
+   "avgRating": 5.3333,
+   "ratingCount": 3,
+   "sumRating": 16
+  },
+  {
+   "rank": null,
+   "movieId": "M218",
+   "sourceMovieId": "mv_1bo05rh",
+   "title": "至暗时刻",
+   "director": "乔·赖特",
+   "platform": "猫眼电影",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 2017,
+   "country": "英国",
+   "avgRating": 7.6667,
+   "ratingCount": 3,
+   "sumRating": 23
+  },
+  {
+   "rank": null,
+   "movieId": "M229",
+   "sourceMovieId": "mv_8q80kv",
+   "title": "海上钢琴师",
+   "director": "朱塞佩·托纳多雷",
+   "platform": "IMDb",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 1998,
+   "country": "意大利",
+   "avgRating": 7.3333,
+   "ratingCount": 3,
+   "sumRating": 22
+  },
+  {
+   "rank": null,
+   "movieId": "M109",
+   "sourceMovieId": "mv_16olk9a",
+   "title": "倩女幽魂",
+   "director": "程小东",
+   "platform": "豆瓣电影",
+   "regionGroup": "华语",
+   "category": "奇幻",
+   "releaseYear": 1987,
+   "country": "中国香港",
+   "avgRating": 8.5,
+   "ratingCount": 2,
+   "sumRating": 17
+  },
+  {
+   "rank": null,
+   "movieId": "M136",
+   "sourceMovieId": "mv_1of05k0",
+   "title": "忠犬八公的故事",
+   "director": "拉斯·霍尔斯道姆",
+   "platform": "猫眼电影",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 2009,
+   "country": "美国",
+   "avgRating": 7.0,
+   "ratingCount": 2,
+   "sumRating": 14
+  },
+  {
+   "rank": null,
+   "movieId": "M239",
+   "sourceMovieId": "mv_1265its",
+   "title": "三傻大闹宝莱坞",
+   "director": "拉库马·希拉尼",
+   "platform": "豆瓣电影",
+   "regionGroup": "其他地区",
+   "category": "剧情",
+   "releaseYear": 2009,
+   "country": "印度",
+   "avgRating": 9.5,
+   "ratingCount": 2,
+   "sumRating": 19
+  },
+  {
+   "rank": null,
+   "movieId": "M285",
+   "sourceMovieId": "mv_r4itbn",
+   "title": "碟中谍6：全面瓦解",
+   "director": "克里斯托弗·麦奎里",
+   "platform": "猫眼电影",
+   "regionGroup": "欧美",
+   "category": "动作",
+   "releaseYear": 2018,
+   "country": "美国",
+   "avgRating": 7.5,
+   "ratingCount": 2,
+   "sumRating": 15
+  },
+  {
+   "rank": null,
+   "movieId": "M005",
+   "sourceMovieId": "mv_wkabrc",
+   "title": "让子弹飞",
+   "director": "姜文",
+   "platform": "TMDb",
+   "regionGroup": "华语",
+   "category": "喜剧",
+   "releaseYear": 2010,
+   "country": "中国大陆",
+   "avgRating": 6.0,
+   "ratingCount": 1,
+   "sumRating": 6
+  },
+  {
+   "rank": null,
+   "movieId": "M007",
+   "sourceMovieId": "mv_imn4sw",
+   "title": "鬼子来了",
+   "director": "姜文",
+   "platform": "豆瓣电影",
+   "regionGroup": "华语",
+   "category": "战争",
+   "releaseYear": 2000,
+   "country": "中国大陆",
+   "avgRating": 8.0,
+   "ratingCount": 1,
+   "sumRating": 8
+  },
+  {
+   "rank": null,
+   "movieId": "M026",
+   "sourceMovieId": "mv_1b3fm7u",
+   "title": "集结号",
+   "director": "冯小刚",
+   "platform": "猫眼电影",
+   "regionGroup": "华语",
+   "category": "战争",
+   "releaseYear": 2007,
+   "country": "中国大陆",
+   "avgRating": 9.0,
+   "ratingCount": 1,
+   "sumRating": 9
+  },
+  {
+   "rank": null,
+   "movieId": "M052",
+   "sourceMovieId": "mv_tcksih",
+   "title": "一个都不能少",
+   "director": "张艺谋",
+   "platform": "淘票票",
+   "regionGroup": "华语",
+   "category": "剧情",
+   "releaseYear": 1999,
+   "country": "中国大陆",
+   "avgRating": 9.0,
+   "ratingCount": 1,
+   "sumRating": 9
+  },
+  {
+   "rank": null,
+   "movieId": "M102",
+   "sourceMovieId": "mv_1ydqby5",
+   "title": "喜剧之王",
+   "director": "周星驰",
+   "platform": "淘票票",
+   "regionGroup": "华语",
+   "category": "喜剧",
+   "releaseYear": 1999,
+   "country": "中国香港",
+   "avgRating": 8.0,
+   "ratingCount": 1,
+   "sumRating": 8
+  },
+  {
+   "rank": null,
+   "movieId": "M107",
+   "sourceMovieId": "mv_to8o6o",
+   "title": "东邪西毒",
+   "director": "王家卫",
+   "platform": "豆瓣电影",
+   "regionGroup": "华语",
+   "category": "动作",
+   "releaseYear": 1994,
+   "country": "中国香港",
+   "avgRating": 8.0,
+   "ratingCount": 1,
+   "sumRating": 8
+  },
+  {
+   "rank": null,
+   "movieId": "M124",
+   "sourceMovieId": "mv_115uql1",
+   "title": "那些年，我们一起追的女孩",
+   "director": "九把刀",
+   "platform": "猫眼电影",
+   "regionGroup": "华语",
+   "category": "爱情",
+   "releaseYear": 2011,
+   "country": "中国台湾",
+   "avgRating": 8.0,
+   "ratingCount": 1,
+   "sumRating": 8
+  },
+  {
+   "rank": null,
+   "movieId": "M182",
+   "sourceMovieId": "mv_fmcftl",
+   "title": "言叶之庭",
+   "director": "新海诚",
+   "platform": "淘票票",
+   "regionGroup": "日韩",
+   "category": "动画",
+   "releaseYear": 2013,
+   "country": "日本",
+   "avgRating": 10.0,
+   "ratingCount": 1,
+   "sumRating": 10
+  },
+  {
+   "rank": null,
+   "movieId": "M191",
+   "sourceMovieId": "mv_1g10kyt",
+   "title": "步履不停",
+   "director": "是枝裕和",
+   "platform": "豆瓣电影",
+   "regionGroup": "日韩",
+   "category": "剧情",
+   "releaseYear": 2008,
+   "country": "日本",
+   "avgRating": 2.0,
+   "ratingCount": 1,
+   "sumRating": 2
+  },
+  {
+   "rank": null,
+   "movieId": "M198",
+   "sourceMovieId": "mv_19ffbtf",
+   "title": "釜山行",
+   "director": "延尚昊",
+   "platform": "豆瓣电影",
+   "regionGroup": "日韩",
+   "category": "动作",
+   "releaseYear": 2016,
+   "country": "韩国",
+   "avgRating": 7.0,
+   "ratingCount": 1,
+   "sumRating": 7
+  }
+ ],
+ "top10": [
+  {
+   "rank": 1,
+   "movieId": "M001",
+   "sourceMovieId": "mv_2pum4b",
+   "title": "霸王别姬",
+   "director": "陈凯歌",
+   "platform": "TMDb",
+   "regionGroup": "华语",
+   "category": "剧情",
+   "releaseYear": 1993,
+   "country": "中国大陆",
+   "avgRating": 9.3365,
+   "ratingCount": 104,
+   "sumRating": 971
+  },
+  {
+   "rank": 2,
+   "movieId": "M137",
+   "sourceMovieId": "mv_181u6ny",
+   "title": "控方证人",
+   "director": "比利·怀尔德",
+   "platform": "猫眼电影",
+   "regionGroup": "欧美",
+   "category": "悬疑",
+   "releaseYear": 1957,
+   "country": "美国",
+   "avgRating": 9.2617,
+   "ratingCount": 107,
+   "sumRating": 991
+  },
+  {
+   "rank": 3,
+   "movieId": "M128",
+   "sourceMovieId": "mv_6eq6yg",
+   "title": "肖申克的救赎",
+   "director": "弗兰克·德拉邦特",
+   "platform": "猫眼电影",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 1994,
+   "country": "美国",
+   "avgRating": 8.8873,
+   "ratingCount": 417,
+   "sumRating": 3706
+  },
+  {
+   "rank": 4,
+   "movieId": "M139",
+   "sourceMovieId": "mv_ef8c2m",
+   "title": "教父",
+   "director": "弗朗西斯·福特·科波拉",
+   "platform": "豆瓣电影",
+   "regionGroup": "欧美",
+   "category": "犯罪",
+   "releaseYear": 1972,
+   "country": "美国",
+   "avgRating": 8.5781,
+   "ratingCount": 192,
+   "sumRating": 1647
+  },
+  {
+   "rank": 5,
+   "movieId": "M228",
+   "sourceMovieId": "mv_w8f1xb",
+   "title": "美丽人生",
+   "director": "罗伯托·贝尼尼",
+   "platform": "豆瓣电影",
+   "regionGroup": "欧美",
+   "category": "剧情",
+   "releaseYear": 1997,
+   "country": "意大利",
+   "avgRating": 8.5745,
+   "ratingCount": 188,
+   "sumRating": 1612
+  },
+  {
+   "rank": 6,
+   "movieId": "M141",
+   "sourceMovieId": "mv_1o6jnmt",
+   "title": "搏击俱乐部",
+   "director": "大卫·芬奇",
+   "platform": "IMDb",
+   "regionGroup": "欧美",
+   "category": "悬疑",
+   "releaseYear": 1999,
+   "country": "美国",
+   "avgRating": 8.5459,
+   "ratingCount": 218,
+   "sumRating": 1863
+  },
+  {
+   "rank": 7,
+   "movieId": "M269",
+   "sourceMovieId": "mv_1xy8xev",
+   "title": "后窗",
+   "director": "阿尔弗雷德·希区柯克",
+   "platform": "TMDb",
+   "regionGroup": "欧美",
+   "category": "悬疑",
+   "releaseYear": 1954,
+   "country": "美国",
+   "avgRating": 8.5238,
+   "ratingCount": 84,
+   "sumRating": 716
+  },
+  {
+   "rank": 8,
+   "movieId": "M140",
+   "sourceMovieId": "mv_1nhaxhe",
+   "title": "教父2",
+   "director": "弗朗西斯·福特·科波拉",
+   "platform": "TMDb",
+   "regionGroup": "欧美",
+   "category": "犯罪",
+   "releaseYear": 1974,
+   "country": "美国",
+   "avgRating": 8.5194,
+   "ratingCount": 129,
+   "sumRating": 1099
+  },
+  {
+   "rank": 9,
+   "movieId": "M264",
+   "sourceMovieId": "mv_ggy56s",
+   "title": "好家伙",
+   "director": "马丁·斯科塞斯",
+   "platform": "TMDb",
+   "regionGroup": "欧美",
+   "category": "犯罪",
+   "releaseYear": 1990,
+   "country": "美国",
+   "avgRating": 8.5,
+   "ratingCount": 126,
+   "sumRating": 1071
+  },
+  {
+   "rank": 10,
+   "movieId": "M147",
+   "sourceMovieId": "mv_c136pe",
+   "title": "蝙蝠侠：黑暗骑士",
+   "director": "克里斯托弗·诺兰",
+   "platform": "TMDb",
+   "regionGroup": "欧美",
+   "category": "犯罪",
+   "releaseYear": 2008,
+   "country": "美国",
+   "avgRating": 8.4765,
+   "ratingCount": 149,
+   "sumRating": 1263
+  }
+ ],
+ "intermediateSamples": {
+  "input": [
+   {
+    "userId": "U00084",
+    "movieId": "M001",
+    "rating": 10,
+    "date": "1997-03-06"
+   },
+   {
+    "userId": "U00033",
+    "movieId": "M001",
+    "rating": 10,
+    "date": "1999-10-12"
+   },
+   {
+    "userId": "U00603",
+    "movieId": "M001",
+    "rating": 8,
+    "date": "2000-03-31"
+   },
+   {
+    "userId": "U00275",
+    "movieId": "M001",
+    "rating": 2,
+    "date": "2003-03-31"
+   },
+   {
+    "userId": "U00221",
+    "movieId": "M001",
+    "rating": 9,
+    "date": "2005-03-18"
+   },
+   {
+    "userId": "DB1005928",
+    "movieId": "M001",
+    "rating": 10,
+    "date": "2005-07-22"
+   },
+   {
+    "userId": "DB1000152",
+    "movieId": "M001",
+    "rating": 8,
+    "date": "2005-09-04"
+   },
+   {
+    "userId": "DB1030253",
+    "movieId": "M001",
+    "rating": 10,
+    "date": "2005-10-03"
+   }
+  ],
+  "map": [
+   {
+    "key": "M001",
+    "value": {
+     "rating": 10,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 10,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 8,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 2,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 9,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 10,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 8,
+     "count": 1
+    }
+   },
+   {
+    "key": "M001",
+    "value": {
+     "rating": 10,
+     "count": 1
+    }
+   }
+  ],
+  "combiner": [
+   {
+    "key": "M001",
+    "value": {
+     "sumRating": 971,
+     "ratingCount": 104
+    }
+   },
+   {
+    "key": "M002",
+    "value": {
+     "sumRating": 24,
+     "ratingCount": 3
+    }
+   },
+   {
+    "key": "M004",
+    "value": {
+     "sumRating": 78,
+     "ratingCount": 9
+    }
+   },
+   {
+    "key": "M005",
+    "value": {
+     "sumRating": 6,
+     "ratingCount": 1
+    }
+   },
+   {
+    "key": "M007",
+    "value": {
+     "sumRating": 8,
+     "ratingCount": 1
+    }
+   },
+   {
+    "key": "M026",
+    "value": {
+     "sumRating": 9,
+     "ratingCount": 1
+    }
+   },
+   {
+    "key": "M050",
+    "value": {
+     "sumRating": 78,
+     "ratingCount": 9
+    }
+   },
+   {
+    "key": "M052",
+    "value": {
+     "sumRating": 9,
+     "ratingCount": 1
+    }
+   }
+  ],
+  "reduce": [
+   {
+    "rank": null,
+    "movieId": "M001",
+    "sourceMovieId": "mv_2pum4b",
+    "title": "霸王别姬",
+    "director": "陈凯歌",
+    "platform": "TMDb",
+    "regionGroup": "华语",
+    "category": "剧情",
+    "releaseYear": 1993,
+    "country": "中国大陆",
+    "avgRating": 9.3365,
+    "ratingCount": 104,
+    "sumRating": 971
+   },
+   {
+    "rank": null,
+    "movieId": "M002",
+    "sourceMovieId": "mv_18qs876",
+    "title": "活着",
+    "director": "张艺谋",
+    "platform": "豆瓣电影",
+    "regionGroup": "华语",
+    "category": "剧情",
+    "releaseYear": 1994,
+    "country": "中国大陆",
+    "avgRating": 8.0,
+    "ratingCount": 3,
+    "sumRating": 24
+   },
+   {
+    "rank": null,
+    "movieId": "M004",
+    "sourceMovieId": "mv_e7nn18",
+    "title": "无间道",
+    "director": "刘伟强",
+    "platform": "猫眼电影",
+    "regionGroup": "华语",
+    "category": "犯罪",
+    "releaseYear": 2002,
+    "country": "中国香港",
+    "avgRating": 8.6667,
+    "ratingCount": 9,
+    "sumRating": 78
+   },
+   {
+    "rank": null,
+    "movieId": "M005",
+    "sourceMovieId": "mv_wkabrc",
+    "title": "让子弹飞",
+    "director": "姜文",
+    "platform": "TMDb",
+    "regionGroup": "华语",
+    "category": "喜剧",
+    "releaseYear": 2010,
+    "country": "中国大陆",
+    "avgRating": 6.0,
+    "ratingCount": 1,
+    "sumRating": 6
+   },
+   {
+    "rank": null,
+    "movieId": "M007",
+    "sourceMovieId": "mv_imn4sw",
+    "title": "鬼子来了",
+    "director": "姜文",
+    "platform": "豆瓣电影",
+    "regionGroup": "华语",
+    "category": "战争",
+    "releaseYear": 2000,
+    "country": "中国大陆",
+    "avgRating": 8.0,
+    "ratingCount": 1,
+    "sumRating": 8
+   },
+   {
+    "rank": null,
+    "movieId": "M026",
+    "sourceMovieId": "mv_1b3fm7u",
+    "title": "集结号",
+    "director": "冯小刚",
+    "platform": "猫眼电影",
+    "regionGroup": "华语",
+    "category": "战争",
+    "releaseYear": 2007,
+    "country": "中国大陆",
+    "avgRating": 9.0,
+    "ratingCount": 1,
+    "sumRating": 9
+   },
+   {
+    "rank": null,
+    "movieId": "M050",
+    "sourceMovieId": "mv_162spb2",
+    "title": "大红灯笼高高挂",
+    "director": "张艺谋",
+    "platform": "淘票票",
+    "regionGroup": "华语",
+    "category": "剧情",
+    "releaseYear": 1991,
+    "country": "中国大陆",
+    "avgRating": 8.6667,
+    "ratingCount": 9,
+    "sumRating": 78
+   },
+   {
+    "rank": null,
+    "movieId": "M052",
+    "sourceMovieId": "mv_tcksih",
+    "title": "一个都不能少",
+    "director": "张艺谋",
+    "platform": "淘票票",
+    "regionGroup": "华语",
+    "category": "剧情",
+    "releaseYear": 1999,
+    "country": "中国大陆",
+    "avgRating": 9.0,
+    "ratingCount": 1,
+    "sumRating": 9
+   }
+  ]
+ },
+ "stages": {
+  "map": {
+   "description": "按 \\t 解析 4 列日志，清洗非法评分（非 1-10），以 movie_id 为 Key 输出 (rating, 1)",
+   "inputRecords": 9887,
+   "invalidSkipped": 0,
+   "outputKeyValuePairs": 9887,
+   "inputSamples": [
+    {
+     "userId": "U00084",
+     "movieId": "M001",
+     "rating": 10,
+     "date": "1997-03-06"
+    },
+    {
+     "userId": "U00033",
+     "movieId": "M001",
+     "rating": 10,
+     "date": "1999-10-12"
+    },
+    {
+     "userId": "U00603",
+     "movieId": "M001",
+     "rating": 8,
+     "date": "2000-03-31"
+    },
+    {
+     "userId": "U00275",
+     "movieId": "M001",
+     "rating": 2,
+     "date": "2003-03-31"
+    },
+    {
+     "userId": "U00221",
+     "movieId": "M001",
+     "rating": 9,
+     "date": "2005-03-18"
+    },
+    {
+     "userId": "DB1005928",
+     "movieId": "M001",
+     "rating": 10,
+     "date": "2005-07-22"
+    },
+    {
+     "userId": "DB1000152",
+     "movieId": "M001",
+     "rating": 8,
+     "date": "2005-09-04"
+    },
+    {
+     "userId": "DB1030253",
+     "movieId": "M001",
+     "rating": 10,
+     "date": "2005-10-03"
+    }
+   ],
+   "samples": [
+    {
+     "key": "M001",
+     "value": {
+      "rating": 10,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 10,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 8,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 2,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 9,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 10,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 8,
+      "count": 1
+     }
+    },
+    {
+     "key": "M001",
+     "value": {
+      "rating": 10,
+      "count": 1
+     }
+    }
+   ]
+  },
+  "sort": {
+   "description": "按 movie_id 对 Map 输出做 Shuffle 排序",
+   "outputRecords": 9887
+  },
+  "combiner": {
+   "description": "Map 端本地按 movie_id 预聚合为 (sum_rating, count)，降低 Shuffle 传输量",
+   "inputKeyValuePairs": 9887,
+   "outputKeyValuePairs": 148,
+   "compressionRatio": 0.015,
+   "samples": [
+    {
+     "key": "M001",
+     "value": {
+      "sumRating": 971,
+      "ratingCount": 104
+     }
+    },
+    {
+     "key": "M002",
+     "value": {
+      "sumRating": 24,
+      "ratingCount": 3
+     }
+    },
+    {
+     "key": "M004",
+     "value": {
+      "sumRating": 78,
+      "ratingCount": 9
+     }
+    },
+    {
+     "key": "M005",
+     "value": {
+      "sumRating": 6,
+      "ratingCount": 1
+     }
+    },
+    {
+     "key": "M007",
+     "value": {
+      "sumRating": 8,
+      "ratingCount": 1
+     }
+    },
+    {
+     "key": "M026",
+     "value": {
+      "sumRating": 9,
+      "ratingCount": 1
+     }
+    },
+    {
+     "key": "M050",
+     "value": {
+      "sumRating": 78,
+      "ratingCount": 9
+     }
+    },
+    {
+     "key": "M052",
+     "value": {
+      "sumRating": 9,
+      "ratingCount": 1
+     }
+    }
+   ]
+  },
+  "reduce": {
+   "description": "汇总总分与总评分人数，计算精确平均分",
+   "aggregatedMovies": 148,
+   "samples": [
+    {
+     "rank": null,
+     "movieId": "M001",
+     "sourceMovieId": "mv_2pum4b",
+     "title": "霸王别姬",
+     "director": "陈凯歌",
+     "platform": "TMDb",
+     "regionGroup": "华语",
+     "category": "剧情",
+     "releaseYear": 1993,
+     "country": "中国大陆",
+     "avgRating": 9.3365,
+     "ratingCount": 104,
+     "sumRating": 971
+    },
+    {
+     "rank": null,
+     "movieId": "M002",
+     "sourceMovieId": "mv_18qs876",
+     "title": "活着",
+     "director": "张艺谋",
+     "platform": "豆瓣电影",
+     "regionGroup": "华语",
+     "category": "剧情",
+     "releaseYear": 1994,
+     "country": "中国大陆",
+     "avgRating": 8.0,
+     "ratingCount": 3,
+     "sumRating": 24
+    },
+    {
+     "rank": null,
+     "movieId": "M004",
+     "sourceMovieId": "mv_e7nn18",
+     "title": "无间道",
+     "director": "刘伟强",
+     "platform": "猫眼电影",
+     "regionGroup": "华语",
+     "category": "犯罪",
+     "releaseYear": 2002,
+     "country": "中国香港",
+     "avgRating": 8.6667,
+     "ratingCount": 9,
+     "sumRating": 78
+    },
+    {
+     "rank": null,
+     "movieId": "M005",
+     "sourceMovieId": "mv_wkabrc",
+     "title": "让子弹飞",
+     "director": "姜文",
+     "platform": "TMDb",
+     "regionGroup": "华语",
+     "category": "喜剧",
+     "releaseYear": 2010,
+     "country": "中国大陆",
+     "avgRating": 6.0,
+     "ratingCount": 1,
+     "sumRating": 6
+    },
+    {
+     "rank": null,
+     "movieId": "M007",
+     "sourceMovieId": "mv_imn4sw",
+     "title": "鬼子来了",
+     "director": "姜文",
+     "platform": "豆瓣电影",
+     "regionGroup": "华语",
+     "category": "战争",
+     "releaseYear": 2000,
+     "country": "中国大陆",
+     "avgRating": 8.0,
+     "ratingCount": 1,
+     "sumRating": 8
+    },
+    {
+     "rank": null,
+     "movieId": "M026",
+     "sourceMovieId": "mv_1b3fm7u",
+     "title": "集结号",
+     "director": "冯小刚",
+     "platform": "猫眼电影",
+     "regionGroup": "华语",
+     "category": "战争",
+     "releaseYear": 2007,
+     "country": "中国大陆",
+     "avgRating": 9.0,
+     "ratingCount": 1,
+     "sumRating": 9
+    },
+    {
+     "rank": null,
+     "movieId": "M050",
+     "sourceMovieId": "mv_162spb2",
+     "title": "大红灯笼高高挂",
+     "director": "张艺谋",
+     "platform": "淘票票",
+     "regionGroup": "华语",
+     "category": "剧情",
+     "releaseYear": 1991,
+     "country": "中国大陆",
+     "avgRating": 8.6667,
+     "ratingCount": 9,
+     "sumRating": 78
+    },
+    {
+     "rank": null,
+     "movieId": "M052",
+     "sourceMovieId": "mv_tcksih",
+     "title": "一个都不能少",
+     "director": "张艺谋",
+     "platform": "淘票票",
+     "regionGroup": "华语",
+     "category": "剧情",
+     "releaseYear": 1999,
+     "country": "中国大陆",
+     "avgRating": 9.0,
+     "ratingCount": 1,
+     "sumRating": 9
+    }
+   ]
+  },
+  "filter": {
+   "description": "过滤评分人数 < 10 的冷门电影",
+   "threshold": 10,
+   "keptMovies": 112,
+   "filteredMovies": 36,
+   "representativeFiltered": [
+    {
+     "rank": null,
+     "movieId": "M004",
+     "sourceMovieId": "mv_e7nn18",
+     "title": "无间道",
+     "director": "刘伟强",
+     "platform": "猫眼电影",
+     "regionGroup": "华语",
+     "category": "犯罪",
+     "releaseYear": 2002,
+     "country": "中国香港",
+     "avgRating": 8.6667,
+     "ratingCount": 9,
+     "sumRating": 78
+    },
+    {
+     "rank": null,
+     "movieId": "M050",
+     "sourceMovieId": "mv_162spb2",
+     "title": "大红灯笼高高挂",
+     "director": "张艺谋",
+     "platform": "淘票票",
+     "regionGroup": "华语",
+     "category": "剧情",
+     "releaseYear": 1991,
+     "country": "中国大陆",
+     "avgRating": 8.6667,
+     "ratingCount": 9,
+     "sumRating": 78
+    },
+    {
+     "rank": null,
+     "movieId": "M164",
+     "sourceMovieId": "mv_15gisru",
+     "title": "疯狂原始人",
+     "director": "柯克·德·米科、克里斯·桑德斯",
+     "platform": "淘票票",
+     "regionGroup": "欧美",
+     "category": "动画",
+     "releaseYear": 2013,
+     "country": "美国",
+     "avgRating": 7.5556,
+     "ratingCount": 9,
+     "sumRating": 68
+    },
+    {
+     "rank": null,
+     "movieId": "M257",
+     "sourceMovieId": "mv_1cp2q9a",
+     "title": "爱乐之城",
+     "director": "达米恩·查泽雷",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "爱情",
+     "releaseYear": 2016,
+     "country": "美国",
+     "avgRating": 6.7778,
+     "ratingCount": 9,
+     "sumRating": 61
+    },
+    {
+     "rank": null,
+     "movieId": "M259",
+     "sourceMovieId": "mv_9nj7na",
+     "title": "三块广告牌",
+     "director": "马丁·麦克唐纳",
+     "platform": "淘票票",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 2017,
+     "country": "美国",
+     "avgRating": 9.5,
+     "ratingCount": 8,
+     "sumRating": 76
+    },
+    {
+     "rank": null,
+     "movieId": "M211",
+     "sourceMovieId": "mv_f17wlj",
+     "title": "悲惨世界",
+     "director": "汤姆·霍伯",
+     "platform": "IMDb",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 2012,
+     "country": "英国",
+     "avgRating": 7.0,
+     "ratingCount": 7,
+     "sumRating": 49
+    },
+    {
+     "rank": null,
+     "movieId": "M234",
+     "sourceMovieId": "mv_nahhtu",
+     "title": "浪潮",
+     "director": "丹尼斯·甘塞尔",
+     "platform": "淘票票",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 2008,
+     "country": "德国",
+     "avgRating": 7.1429,
+     "ratingCount": 7,
+     "sumRating": 50
+    },
+    {
+     "rank": null,
+     "movieId": "M245",
+     "sourceMovieId": "mv_ca1jq6",
+     "title": "速度与激情7",
+     "director": "温子仁",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "动作",
+     "releaseYear": 2015,
+     "country": "美国",
+     "avgRating": 5.5,
+     "ratingCount": 6,
+     "sumRating": 33
+    }
+   ]
+  },
+  "top10": {
+   "description": "按平均分降序（同分按人数降序）取 TOP 10，并 Join 多平台电影维表",
+   "items": [
+    {
+     "rank": 1,
+     "movieId": "M001",
+     "sourceMovieId": "mv_2pum4b",
+     "title": "霸王别姬",
+     "director": "陈凯歌",
+     "platform": "TMDb",
+     "regionGroup": "华语",
+     "category": "剧情",
+     "releaseYear": 1993,
+     "country": "中国大陆",
+     "avgRating": 9.3365,
+     "ratingCount": 104,
+     "sumRating": 971
+    },
+    {
+     "rank": 2,
+     "movieId": "M137",
+     "sourceMovieId": "mv_181u6ny",
+     "title": "控方证人",
+     "director": "比利·怀尔德",
+     "platform": "猫眼电影",
+     "regionGroup": "欧美",
+     "category": "悬疑",
+     "releaseYear": 1957,
+     "country": "美国",
+     "avgRating": 9.2617,
+     "ratingCount": 107,
+     "sumRating": 991
+    },
+    {
+     "rank": 3,
+     "movieId": "M128",
+     "sourceMovieId": "mv_6eq6yg",
+     "title": "肖申克的救赎",
+     "director": "弗兰克·德拉邦特",
+     "platform": "猫眼电影",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 1994,
+     "country": "美国",
+     "avgRating": 8.8873,
+     "ratingCount": 417,
+     "sumRating": 3706
+    },
+    {
+     "rank": 4,
+     "movieId": "M139",
+     "sourceMovieId": "mv_ef8c2m",
+     "title": "教父",
+     "director": "弗朗西斯·福特·科波拉",
+     "platform": "豆瓣电影",
+     "regionGroup": "欧美",
+     "category": "犯罪",
+     "releaseYear": 1972,
+     "country": "美国",
+     "avgRating": 8.5781,
+     "ratingCount": 192,
+     "sumRating": 1647
+    },
+    {
+     "rank": 5,
+     "movieId": "M228",
+     "sourceMovieId": "mv_w8f1xb",
+     "title": "美丽人生",
+     "director": "罗伯托·贝尼尼",
+     "platform": "豆瓣电影",
+     "regionGroup": "欧美",
+     "category": "剧情",
+     "releaseYear": 1997,
+     "country": "意大利",
+     "avgRating": 8.5745,
+     "ratingCount": 188,
+     "sumRating": 1612
+    },
+    {
+     "rank": 6,
+     "movieId": "M141",
+     "sourceMovieId": "mv_1o6jnmt",
+     "title": "搏击俱乐部",
+     "director": "大卫·芬奇",
+     "platform": "IMDb",
+     "regionGroup": "欧美",
+     "category": "悬疑",
+     "releaseYear": 1999,
+     "country": "美国",
+     "avgRating": 8.5459,
+     "ratingCount": 218,
+     "sumRating": 1863
+    },
+    {
+     "rank": 7,
+     "movieId": "M269",
+     "sourceMovieId": "mv_1xy8xev",
+     "title": "后窗",
+     "director": "阿尔弗雷德·希区柯克",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "悬疑",
+     "releaseYear": 1954,
+     "country": "美国",
+     "avgRating": 8.5238,
+     "ratingCount": 84,
+     "sumRating": 716
+    },
+    {
+     "rank": 8,
+     "movieId": "M140",
+     "sourceMovieId": "mv_1nhaxhe",
+     "title": "教父2",
+     "director": "弗朗西斯·福特·科波拉",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "犯罪",
+     "releaseYear": 1974,
+     "country": "美国",
+     "avgRating": 8.5194,
+     "ratingCount": 129,
+     "sumRating": 1099
+    },
+    {
+     "rank": 9,
+     "movieId": "M264",
+     "sourceMovieId": "mv_ggy56s",
+     "title": "好家伙",
+     "director": "马丁·斯科塞斯",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "犯罪",
+     "releaseYear": 1990,
+     "country": "美国",
+     "avgRating": 8.5,
+     "ratingCount": 126,
+     "sumRating": 1071
+    },
+    {
+     "rank": 10,
+     "movieId": "M147",
+     "sourceMovieId": "mv_c136pe",
+     "title": "蝙蝠侠：黑暗骑士",
+     "director": "克里斯托弗·诺兰",
+     "platform": "TMDb",
+     "regionGroup": "欧美",
+     "category": "犯罪",
+     "releaseYear": 2008,
+     "country": "美国",
+     "avgRating": 8.4765,
+     "ratingCount": 149,
+     "sumRating": 1263
+    }
+   ]
+  }
+ },
+ "dimJoin": {
+  "dimMovies": 292,
+  "factMovies": 148,
+  "backfilledMovies": 148,
+  "top10Matched": 10,
+  "moviesJsonPaths": [
+   "public/data/movies.json",
+   "src/data/movies.json"
+  ],
+  "backfillFields": [
+   "dimMovieId",
+   "realRatingCount",
+   "realAvgRating",
+   "realRatingSum"
+  ]
+ },
+ "verification": {
+  "allTop10RatingCountAtLeast10": true,
+  "top10SortedDesc": true,
+  "avgTimesCountEqualsSum": true,
+  "ratingDistribution": {
+   "1": 70,
+   "2": 143,
+   "3": 59,
+   "4": 309,
+   "5": 263,
+   "6": 1026,
+   "7": 1055,
+   "8": 2746,
+   "9": 1338,
+   "10": 2878
+  }
+ }
+}

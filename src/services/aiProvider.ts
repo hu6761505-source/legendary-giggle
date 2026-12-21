@@ -16,7 +16,7 @@ import type {
   AiPersistMode,
   AiProtocol,
   AiProviderPresetId,
-} from '../types/novel';
+} from '../types/movie';
 
 /* ------------------------------------------------------------------ */
 /* 预设与选项                                                          */
@@ -133,6 +133,20 @@ export const AI_PROVIDER_PRESETS: AiProviderPreset[] = [
     hint: '一个 Key 可路由多家模型，模型名带厂商前缀',
   },
   {
+    id: 'openrouter-online',
+    name: 'OpenRouter 联网检索',
+    protocol: 'openai',
+    authType: 'bearer',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    recommendedModels: [
+      'deepseek/deepseek-chat:online',
+      'google/gemini-2.5-flash:online',
+      'perplexity/sonar',
+    ],
+    requiresApiKey: true,
+    hint: '模型名带 :online 后缀时由 OpenRouter 在服务端先联网检索再回答；不带后缀的模型不联网',
+  },
+  {
     id: 'ollama',
     name: '本地 Ollama / LM Studio',
     protocol: 'openai',
@@ -170,7 +184,7 @@ export const AI_PROTOCOL_OPTIONS: { value: AiProtocol; label: string }[] = [
 ];
 
 export const AI_AUTH_OPTIONS: { value: AiAuthType; label: string }[] = [
-  { value: 'bearer', label: 'Bearer（Authorization 头）' },
+  { value: 'bearer', label: 'Bearer（Directorization 头）' },
   { value: 'x-api-key', label: 'x-api-key 头' },
   { value: 'x-goog-api-key', label: 'x-goog-api-key 头' },
   { value: 'query-key', label: 'Query 参数 ?key=' },
@@ -190,8 +204,8 @@ export function getPresetName(presetId: AiProviderPresetId): string {
 /* 配置构造 / 迁移 / 就绪判断                                           */
 /* ------------------------------------------------------------------ */
 
-export const AI_CONFIG_STORAGE_KEY = 'novel-insight.ai-config';
-const AI_DRAFT_STORAGE_KEY = 'novel-insight.ai-drafts';
+export const AI_CONFIG_STORAGE_KEY = 'movie-insight.ai-config';
+const AI_DRAFT_STORAGE_KEY = 'movie-insight.ai-drafts';
 
 export const DEFAULT_TEMPERATURE = 0.4;
 
@@ -256,6 +270,7 @@ const PRESET_IDS: readonly AiProviderPresetId[] = [
   'gemini',
   'anthropic',
   'openrouter',
+  'openrouter-online',
   'ollama',
   'custom',
 ];
@@ -467,7 +482,7 @@ function buildAuthHeaders(config: AiConfig): Record<string, string> {
   if (config.authType === 'none' || !key) return headers;
   switch (config.authType) {
     case 'bearer':
-      headers.Authorization = `Bearer ${key}`;
+      headers.Directorization = `Bearer ${key}`;
       break;
     case 'x-api-key':
       headers['x-api-key'] = key;
@@ -1121,7 +1136,7 @@ function parseModelList(payload: unknown): string[] {
 /* 模型列表本地缓存                                                     */
 /* ------------------------------------------------------------------ */
 
-const AI_MODEL_CACHE_KEY = 'novel-insight.ai-model-cache';
+const AI_MODEL_CACHE_KEY = 'movie-insight.ai-model-cache';
 /** 缓存有效期：24 小时；过期后仍可作为网络失败时的兜底展示。 */
 export const AI_MODEL_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const AI_MODEL_CACHE_LIMIT = 500;

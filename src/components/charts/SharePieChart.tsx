@@ -4,10 +4,10 @@ import type { RefObject } from 'react';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
-import type { MetricKey } from '../../types/novel';
-import { METRIC_OPTIONS } from '../../types/novel';
+import type { MetricKey } from '../../types/movie';
+import { METRIC_OPTIONS } from '../../types/movie';
 import type { ShareDimension, ShareSlice } from '../../utils/analytics';
-import { CATEGORY_COLORS, SHARE_DIMENSIONS, formatPercent, formatReading } from '../../utils/analytics';
+import { CATEGORY_COLORS, SHARE_DIMENSIONS, formatPercent, formatReviewCount } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface SharePieChartProps {
@@ -33,7 +33,7 @@ export function SharePieChart({
   const isMobile = useIsMobile();
   const metricOption = METRIC_OPTIONS.find((item) => item.key === metric) ?? METRIC_OPTIONS[0];
   const dimensionLabel =
-    SHARE_DIMENSIONS.find((item) => item.key === dimension)?.label ?? '题材占比';
+    SHARE_DIMENSIONS.find((item) => item.key === dimension)?.label ?? '类型占比';
 
   const option = useMemo<EChartsOption>(() => {
     const data = slices.map((slice, index) => ({
@@ -61,10 +61,10 @@ export function SharePieChart({
           if (!slice) return name;
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${slice.name}</div>`,
-            `<div>作品数：<b>${slice.count}</b> 本（${formatPercent(slice.share)}）</div>`,
-            `<div>总热度：<b>${formatReading(slice.totalReading)}</b></div>`,
-            `<div>总订阅：<b>${formatReading(slice.totalSubscriptions)}</b> 人</div>`,
-            `<div>总月票：<b>${formatReading(slice.totalMonthlyTickets)}</b> 票</div>`,
+            `<div>影片数：<b>${slice.count}</b> 部（${formatPercent(slice.share)}）</div>`,
+            `<div>总评价：<b>${formatReviewCount(slice.totalReviewCount)}</b></div>`,
+            `<div>总想看：<b>${formatReviewCount(slice.totalWishCount)}</b> 人</div>`,
+            `<div>总票房：<b>${formatReviewCount(slice.totalBoxOffice)}</b> 票</div>`,
             `<div style="margin-top:4px;color:#94a3b8">点击扇区联动全局筛选</div>`,
           ].join('');
         },
@@ -114,7 +114,8 @@ export function SharePieChart({
       title="结构占比分布"
       subtitle={`按${dimensionLabel.replace('占比', '')}拆分 · 当前口径 ${metricOption.label}`}
       chartRef={chartRef}
-      bodyClassName="h-64 sm:h-80"
+      className="h-full lg:h-[400px]"
+      bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
       actions={
         <div className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
           {SHARE_DIMENSIONS.map((item) => (
@@ -142,7 +143,7 @@ export function SharePieChart({
         <EChart
           ref={chartRef}
           option={option}
-          ariaLabel="题材、频道与连载状态占比环形饼图"
+          ariaLabel="类型、制片大区与上映状态占比环形饼图"
           onChartClick={(params) => {
             const name = String((params as { name?: string }).name ?? '');
             if (name) onSliceClick(name);

@@ -1,30 +1,30 @@
-import builtinNovelsRaw from '../data/fallback_novels.json';
-import type { DatasetMeta, Novel, NovelLoadResult, SnapshotDiff, SnapshotDiffItem } from '../types/novel';
-import { validateNovelPayload } from '../utils/fileImport';
-import { sanitizeNovelTags } from '../utils/analytics';
+import builtinMoviesRaw from '../data/fallback_movies.json';
+import type { DatasetMeta, Movie, MovieLoadResult, SnapshotDiff, SnapshotDiffItem } from '../types/movie';
+import { validateMoviePayload } from '../utils/fileImport';
+import { sanitizeMovieTags } from '../utils/analytics';
 
 /** 页面热配置的 localStorage key：优先级高于构建期环境变量。 */
-export const REMOTE_URL_STORAGE_KEY = 'web_novel_remote_url';
+export const REMOTE_URL_STORAGE_KEY = 'web_movie_remote_url';
 export const DEFAULT_TIMEOUT_MS = 15000;
 const MIN_TIMEOUT_MS = 1500;
 const MAX_TIMEOUT_MS = 30000;
 
 /**
- * 内置兜底数据：只打包约 100 条精简样本（src/data/fallback_novels.json），
- * 完整数据集改为运行时异步加载 public/data/novels.json，避免大 JSON 拖慢首屏。
- * 这里统一走一遍契约校验，顺带补齐省略的 bookUrl 并清洗 coverUrl。
+ * 内置兜底数据：只打包约 100 条精简样本（src/data/fallback_movies.json），
+ * 完整数据集改为运行时异步加载 public/data/movies.json，避免大 JSON 拖慢首屏。
+ * 这里统一走一遍契约校验，顺带补齐省略的 movieUrl 并清洗 posterUrl。
  */
-function normalizeBuiltin(raw: unknown): Novel[] {
+function normalizeBuiltin(raw: unknown): Movie[] {
   try {
-    const outcome = validateNovelPayload(raw);
-    if (outcome.novels.length > 0) return outcome.novels;
+    const outcome = validateMoviePayload(raw);
+    if (outcome.movies.length > 0) return outcome.movies;
   } catch {
     // 校验异常时退回原始数据，保证页面始终有内容
   }
-  return (raw as Novel[]) ?? [];
+  return (raw as Movie[]) ?? [];
 }
 
-const BUILTIN_NOVELS = normalizeBuiltin(builtinNovelsRaw);
+const BUILTIN_NOVELS = normalizeBuiltin(builtinMoviesRaw);
 const BUILTIN_META = synthesizeMeta(BUILTIN_NOVELS);
 
 type EnvMap = Record<string, string | boolean | undefined>;
@@ -61,9 +61,9 @@ export function getStoredRemoteUrl(): string {
 }
 
 /** 仅在当前标签页会话内生效的标记：自定义数据源需要显式应用才会启用。 */
-export const REMOTE_URL_SESSION_KEY = 'web_novel_remote_active';
+export const REMOTE_URL_SESSION_KEY = 'web_movie_remote_active';
 
-/** 页面热配置地址优先于构建期环境变量；实际数据候选顺序见 loadNovels。 */
+/** 页面热配置地址优先于构建期环境变量；实际数据候选顺序见 loadMovies。 */
 export function getRemoteUrl(): string {
   return getStoredRemoteUrl() || getEnvRemoteUrl();
 }
@@ -87,14 +87,14 @@ export function getActiveRemoteUrl(): string {
 }
 
 /**
- * 同域完整数据集地址：public/data/novels.json 构建后位于站点 /data/ 下。
+ * 同域完整数据集地址：public/data/movies.json 构建后位于站点 /data/ 下。
  * 返回绝对 URL，便于复用 isRemoteUrl / deriveSiblingUrl 的现有实现。
  */
 export function getSameOriginDataUrl(): string {
   if (typeof window === 'undefined') return '';
   try {
     const base = (import.meta.env.BASE_URL as string | undefined) ?? '/';
-    return new URL(`${base}data/novels.json`, window.location.origin).href;
+    return new URL(`${base}data/movies.json`, window.location.origin).href;
   } catch {
     return '';
   }
@@ -145,10 +145,10 @@ export function isRemoteUrl(url: string): boolean {
   }
 }
 
-/** 基于 novels.json 同目录推导 dataset_meta.json / snapshot_diff.json 地址。 */
-export function deriveSiblingUrl(novelsUrl: string, filename: string): string {
+/** 基于 movies.json 同目录推导 dataset_meta.json / snapshot_diff.json 地址。 */
+export function deriveSiblingUrl(moviesUrl: string, filename: string): string {
   try {
-    const url = new URL(novelsUrl);
+    const url = new URL(moviesUrl);
     url.pathname = url.pathname.replace(/[^/]*$/, filename);
     url.search = '';
     url.hash = '';
@@ -225,14 +225,14 @@ function validateMeta(value: unknown): DatasetMeta | null {
 function validateDiffItem(value: unknown): SnapshotDiffItem | null {
   if (!isRecord(value)) return null;
   const numberFields = [
-    'currentReadingCount',
-    'previousReadingCount',
-    'deltaReadingCount',
+    'currentReviewCount',
+    'previousReviewCount',
+    'deltaReviewCount',
     'deltaPercent',
     'rankDelta',
   ] as const;
   if (numberFields.some((field) => asNumber(value[field]) === null)) return null;
-  if (typeof value.id !== 'string' || typeof value.title !== 'string' || typeof value.author !== 'string') {
+  if (typeof value.id !== 'string' || typeof value.title !== 'string' || typeof value.director !== 'string') {
     return null;
   }
   const changeType = value.changeType;
@@ -241,19 +241,19 @@ function validateDiffItem(value: unknown): SnapshotDiffItem | null {
   return {
     id: value.id,
     title: value.title,
-    author: value.author,
+    director: value.director,
     platform: String(value.platform ?? ''),
-    channel: String(value.channel ?? ''),
+    regionGroup: String(value.regionGroup ?? ''),
     category: String(value.category ?? ''),
     changeType,
-    currentReadingCount: Number(value.currentReadingCount),
-    previousReadingCount: Number(value.previousReadingCount),
-    deltaReadingCount: Number(value.deltaReadingCount),
+    currentReviewCount: Number(value.currentReviewCount),
+    previousReviewCount: Number(value.previousReviewCount),
+    deltaReviewCount: Number(value.deltaReviewCount),
     deltaPercent: Number(value.deltaPercent),
     currentRank: asNumber(value.currentRank),
     previousRank: asNumber(value.previousRank),
     rankDelta: Number(value.rankDelta),
-    coverUrl: typeof value.coverUrl === 'string' && value.coverUrl ? value.coverUrl : undefined,
+    posterUrl: typeof value.posterUrl === 'string' && value.posterUrl ? value.posterUrl : undefined,
   } as SnapshotDiffItem;
 }
 
@@ -293,14 +293,14 @@ function validateSnapshot(value: unknown): SnapshotDiff | null {
   };
 }
 
-function synthesizeMeta(novels: Novel[]): DatasetMeta {
+function synthesizeMeta(movies: Movie[]): DatasetMeta {
   const counts = new Map<string, number>();
-  for (const novel of novels) {
-    counts.set(novel.platform, (counts.get(novel.platform) ?? 0) + 1);
+  for (const movie of movies) {
+    counts.set(movie.platform, (counts.get(movie.platform) ?? 0) + 1);
   }
   return {
     generatedAt: new Date().toISOString(),
-    totalRecords: novels.length,
+    totalRecords: movies.length,
     sources: Array.from(counts.entries())
       .map(([sourceId, count]) => ({ sourceId, count }))
       .sort((a, b) => b.count - a.count),
@@ -308,9 +308,9 @@ function synthesizeMeta(novels: Novel[]): DatasetMeta {
 }
 
 /** 内置演示数据（构建期打包，零网络依赖，作为永久兜底）。 */
-export function loadLocalDataset(): NovelLoadResult {
+export function loadLocalDataset(): MovieLoadResult {
   return {
-    novels: BUILTIN_NOVELS,
+    movies: BUILTIN_NOVELS,
     meta: BUILTIN_META,
     snapshotDiff: null,
     sourceMode: 'local-default',
@@ -319,9 +319,9 @@ export function loadLocalDataset(): NovelLoadResult {
   };
 }
 
-function fallbackResult(sourceUrl: string, fallbackReason: string): NovelLoadResult {
+function fallbackResult(sourceUrl: string, fallbackReason: string): MovieLoadResult {
   return {
-    novels: BUILTIN_NOVELS,
+    movies: BUILTIN_NOVELS,
     meta: BUILTIN_META,
     snapshotDiff: null,
     sourceMode: 'local-fallback',
@@ -331,7 +331,7 @@ function fallbackResult(sourceUrl: string, fallbackReason: string): NovelLoadRes
   };
 }
 
-export interface LoadNovelsOptions {
+export interface LoadMoviesOptions {
   /** 保留字段：当前所有请求均强制绕过缓存，传入与否行为一致 */
   forceRefresh?: boolean;
   /** 请求超时（毫秒），默认 15000ms；移动网络下载 MB 级 JSON 需要更宽裕的窗口 */
@@ -342,18 +342,18 @@ export interface LoadNovelsOptions {
 async function fetchDataset(
   url: string,
   timeoutMs: number,
-): Promise<NovelLoadResult> {
-  const outcome = validateNovelPayload(await fetchJson(url, timeoutMs));
+): Promise<MovieLoadResult> {
+  const outcome = validateMoviePayload(await fetchJson(url, timeoutMs));
   if (outcome.total === 0) {
-    throw new Error('novels.json 为空或顶层不是数组');
+    throw new Error('movies.json 为空或顶层不是数组');
   }
-  if (outcome.novels.length === 0) {
+  if (outcome.movies.length === 0) {
     throw new Error('数据未通过字段契约校验');
   }
 
-  const novels = outcome.novels.map((novel) => ({
-    ...novel,
-    tags: sanitizeNovelTags(novel.tags),
+  const movies = outcome.movies.map((movie) => ({
+    ...movie,
+    tags: sanitizeMovieTags(movie.tags),
   }));
 
   const metaUrl = getEnvMetaUrl() || deriveSiblingUrl(url, 'dataset_meta.json');
@@ -376,8 +376,8 @@ async function fetchDataset(
   }
 
   return {
-    novels,
-    meta: meta ?? synthesizeMeta(novels),
+    movies,
+    meta: meta ?? synthesizeMeta(movies),
     snapshotDiff,
     sourceMode: 'remote',
     sourceUrl: url,
@@ -388,12 +388,12 @@ async function fetchDataset(
 /**
  * 数据加载优先级（逐级回退，任一成功即返回）：
  * 1) 官方分享链接（source=official）强制使用同域数据；
- * 2) 本会话中显式「应用」过的自定义地址（历史配置不再自动接管）；
- * 3) 同域 /data/novels.json —— 默认路径，完整数据不再打进 JS 主包；
+ * 2) 部会话中显式「应用」过的自定义地址（历史配置不再自动接管）；
+ * 3) 同域 /data/movies.json —— 默认路径，完整数据不再打进 JS 主包；
  * 4) 构建期 VITE_REMOTE_NOVELS_URL；
  * 5) 全部失败时回退到内置的约 100 条精简样本，并附带中文原因。
  */
-export async function loadNovels(options: LoadNovelsOptions = {}): Promise<NovelLoadResult> {
+export async function loadMovies(options: LoadMoviesOptions = {}): Promise<MovieLoadResult> {
   const timeoutMs = clampTimeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   const stored = isOfficialShareRequest() ? '' : getActiveRemoteUrl();
 
@@ -426,17 +426,17 @@ export async function loadNovels(options: LoadNovelsOptions = {}): Promise<Novel
   );
 }
 
-export const novelService = {
-  loadNovels,
+export const movieService = {
+  loadMovies,
   loadLocalDataset,
   getRemoteUrl,
   saveRemoteUrl,
   clearRemoteUrl,
   isRemoteUrl,
   deriveSiblingUrl,
-  builtinNovels: BUILTIN_NOVELS,
+  builtinMovies: BUILTIN_NOVELS,
   builtinMeta: BUILTIN_META,
   builtinSnapshot: null,
 };
 
-export default novelService;
+export default movieService;

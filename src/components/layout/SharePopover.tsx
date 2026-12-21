@@ -71,7 +71,7 @@ export function SharePopover({ open, onClose }: SharePopoverProps) {
     if (!canvas) return;
     const link = document.createElement('a');
     link.href = canvas.toDataURL('image/png');
-    link.download = 'novel-insight-qr.png';
+    link.download = 'movie-insight-qr.png';
     link.click();
   }, []);
 

@@ -1,31 +1,38 @@
-"""数据管道编排：采集原始文件 → raw 快照 → 离线解析 → 清洗 → processed 基线 → 差分 → 导出。
+"""电影数据管道编排：原始记录 → 清洗 → 质量门禁 → 差分 → 导出 → 校验。
 
 设计原则：
-- 单一数据源失败不阻断整条管道；
-- 质量门禁（有效记录数、脏数据比例）不通过时终止，避免污染导出；
-- 先计算差分，再写入本期 merged 快照（内容变化时自动备份上一期为基线）。
+- 脏数据单条跳过，不阻断整条管道；
+- 有效记录数不足或脏数据比例超阈值时终止，避免污染导出；
+- 导出后自动执行 validate_export 门禁。
 """
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
-from .adapters.base import BaseSourceAdapter
-from .cleaner import CleanResult, clean_records, normalize_platform, summarize
+from .cleaner import CleanResult, clean_records, summarize
 from .config import (
     EXPORTED_DIR,
     MAX_INVALID_RATIO,
     MIN_EXPORT_RECORDS,
-    SNAPSHOT_TOP_N,
+    PROCESSED_DIR,
+    PROCESSED_MERGED,
+    PROCESSED_PREV,
+    QUALITY_REPORT,
 )
 from .diff_engine import build_snapshot_diff
 from .exporter import export_dataset
-from .master_pool import MasterPool
-from .models import DatasetMeta, DatasetSourceCount, NovelRecord, RawArtifact, SnapshotDiff
-from .storage import LayeredStorage, now_iso
+from .models import DatasetMeta, DatasetSourceCount, MovieRecord, SnapshotDiff
+from .validate_export import validate_directory
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 @dataclass
@@ -36,7 +43,6 @@ class PipelineReport:
     duplicates: int
     reasons: dict[str, int]
     imputed: dict[str, int]
-    mapping: dict[str, str]
     warnings: list[str]
     meta: DatasetMeta
     snapshot: SnapshotDiff
@@ -49,213 +55,114 @@ class PipelineReport:
         return self.snapshot.has_baseline
 
 
-def _quality_payload(report: PipelineReport, captured_at: str) -> dict[str, Any]:
-    return {
-        "generatedAt": captured_at,
-        "rawCount": report.raw_count,
-        "passed": report.passed,
-        "skipped": report.skipped,
-        "duplicates": report.duplicates,
-        "validRatio": round(report.passed / max(1, report.raw_count), 3),
-        "reasons": report.reasons,
-        "imputed": report.imputed,
-        "mapping": report.mapping,
-        "warnings": report.warnings,
-        "summary": report.summary,
-        "sources": [item.to_export_dict() for item in report.meta.sources],
-        "hasBaseline": report.snapshot.has_baseline,
-        "outputs": {name: str(path) for name, path in report.outputs.items()},
-    }
+class PipelineError(RuntimeError):
+    """质量门禁未通过。"""
 
 
-def _build_sources(
-    adapters: Sequence[BaseSourceAdapter],
-    records: Sequence[NovelRecord],
-    live_source_counts: Mapping[str, int],
-) -> list[DatasetSourceCount]:
-    """按最终平台计数生成来源状态，计数之和始终等于导出记录数。"""
-    remaining = Counter(record.platform for record in records)
-    sources: list[DatasetSourceCount] = []
-    for adapter in adapters:
-        platform_map = getattr(adapter, "platforms", None)
-        if isinstance(platform_map, Mapping):
-            live_counts = getattr(adapter, "live_counts", {})
-            for key, raw_platform in platform_map.items():
-                platform = normalize_platform(raw_platform)
-                count = remaining.pop(platform, 0)
-                live = int(live_counts.get(key, 0)) > 0
-                sources.append(
-                    DatasetSourceCount(
-                        source_id=f"{key}_ranking",
-                        platform=platform,
-                        count=count,
-                        status="live" if live else ("fallback" if count else "missing"),
-                        note="" if live else "本次实时采集不可用，沿用历史池",
-                    )
-                )
+def _load_previous(path: Path) -> list[MovieRecord]:
+    if not path.exists():
+        return []
+    records: list[MovieRecord] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
             continue
+        try:
+            records.append(MovieRecord.model_validate_json(line))
+        except Exception:
+            continue
+    return records
 
-        raw_platform = str(getattr(adapter, "platform", "") or "").strip()
-        live_count = int(live_source_counts.get(adapter.source_id, 0))
-        if raw_platform:
-            platform = normalize_platform(raw_platform)
-            count = remaining.pop(platform, 0)
-            sources.append(
-                DatasetSourceCount(
-                    source_id=adapter.source_id,
-                    platform=platform,
-                    count=count,
-                    status="live" if live_count else ("fallback" if count else "missing"),
-                    note="" if live_count else "沿用历史池",
-                )
-            )
-        else:
-            # CSV 等多平台来源无法从适配器静态拆分时，作为一个来源汇总。
-            count = sum(remaining.values())
-            remaining.clear()
-            sources.append(
-                DatasetSourceCount(
-                    source_id=adapter.source_id,
-                    count=count,
-                    status="live" if live_count else ("fallback" if count else "missing"),
-                    note="" if live_count else "沿用历史池",
-                )
-            )
 
-    for platform, count in sorted(remaining.items()):
-        sources.append(
-            DatasetSourceCount(
-                source_id="master_pool",
-                platform=platform,
-                count=count,
-                status="fallback",
-                note="历史池记录",
-            )
-        )
-    return sources
+def _write_jsonl(records: Sequence[MovieRecord], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = "\n".join(record.model_dump_json(by_alias=True) for record in records)
+    path.write_text(text + ("\n" if text else ""), encoding="utf-8")
+
+
+def _build_meta(records: Sequence[MovieRecord], generated_at: str) -> DatasetMeta:
+    counts = Counter(record.platform for record in records)
+    return DatasetMeta(
+        generated_at=generated_at,
+        total_records=len(records),
+        sources=[
+            DatasetSourceCount(source_id=platform, count=count)
+            for platform, count in sorted(counts.items(), key=lambda item: -item[1])
+        ],
+    )
 
 
 def run_pipeline(
-    adapters: Sequence[BaseSourceAdapter],
-    export_dir: Path | str = EXPORTED_DIR,
-    sync_frontend: bool = False,
-    storage: LayeredStorage | None = None,
-    current_at: str | None = None,
-    top_n: int = SNAPSHOT_TOP_N,
+    raw_records: Iterable[Any] | None = None,
+    *,
+    out_dir: Path | str = EXPORTED_DIR,
+    sync_frontend: bool = True,
     min_records: int = MIN_EXPORT_RECORDS,
-    use_baseline: bool = True,
-    artifacts: Sequence[RawArtifact | None] | None = None,
+    previous_path: Path | None = None,
+    generated_at: str | None = None,
+    baseline_at: str | None = None,
 ) -> PipelineReport:
-    """执行完整管道并返回质量与异动报告。
+    if raw_records is None:
+        from .seed_movies import build_records
 
-    `artifacts` 用于 `process --raw-dirs`：直接复用已有 raw 快照，跳过网络采集。
-    """
-    store = storage or LayeredStorage()
-    captured_at = current_at or now_iso()
+        raw_records = build_records()
+    raw_list = [
+        item.as_dict() if hasattr(item, "as_dict") else dict(item) for item in raw_records
+    ]
+    source_ids = [str(item.get("platform") or "") for item in raw_list]
+    result: CleanResult = clean_records(raw_list, source_ids)
 
-    previous: list[NovelRecord] = []
-    baseline_at: str | None = None
-    if use_baseline:
-        previous = store.load_previous_records()
-        if previous:
-            baseline_at = store.load_quality_report().get("generatedAt")
+    invalid = result.skipped + result.duplicates
+    if len(result.records) < min_records:
+        raise PipelineError(f"有效记录 {len(result.records)} 低于质量下限 {min_records}")
+    if result.raw_count and invalid / result.raw_count > MAX_INVALID_RATIO:
+        raise PipelineError(f"脏数据比例 {invalid / result.raw_count:.2%} 超过阈值 {MAX_INVALID_RATIO:.0%}")
 
-    raw_records: list[object] = []
-    raw_source_ids: list[str] = []
-    warnings: list[str] = []
-    mapping: dict[str, str] = {}
+    stamp = generated_at or now_iso()
+    previous = _load_previous(previous_path or (PROCESSED_DIR / PROCESSED_PREV))
+    diff = build_snapshot_diff(result.records, previous, current_at=stamp, baseline_at=baseline_at)
+    meta = _build_meta(result.records, stamp)
+    outputs = export_dataset(result.records, meta, diff, out_dir=out_dir, sync_frontend=sync_frontend)
 
-    for index, adapter in enumerate(adapters):
-        source_id = adapter.source_id
-        preloaded = artifacts[index] if artifacts and index < len(artifacts) else None
-        try:
-            artifact = preloaded or adapter.fetch_raw(store, captured_at=captured_at)
-            drafts = adapter.parse_raw(artifact)
-            adapter_warnings = getattr(adapter, "warnings", [])
-            if isinstance(adapter_warnings, list):
-                warnings.extend(str(message) for message in adapter_warnings)
-        except Exception as error:  # noqa: BLE001 - 单一源失败不中断整条管道
-            warnings.append(f"{source_id} 采集 / 解析失败：{error}")
-            continue
+    _write_jsonl(result.records, PROCESSED_DIR / PROCESSED_MERGED)
+    quality_path = Path(out_dir) / QUALITY_REPORT
+    quality_payload = {
+        "generatedAt": stamp,
+        "rawCount": result.raw_count,
+        "passed": len(result.records),
+        "skipped": result.skipped,
+        "duplicates": result.duplicates,
+        "validRatio": round(len(result.records) / max(1, result.raw_count), 3),
+        "reasons": result.reason_counts,
+        "imputed": result.imputed,
+        "warnings": [],
+        "summary": summarize(result.records),
+        "sources": [item.to_export_dict() for item in meta.sources],
+        "hasBaseline": diff.has_baseline,
+        "outputs": {name: str(path) for name, path in outputs.items()},
+    }
+    quality_path.write_text(json.dumps(quality_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        if not drafts:
-            warnings.append(f"{source_id} 未解析出任何记录（raw={artifact.path}）")
-            continue
+    errors = validate_directory(out_dir, min_records)
+    if errors:
+        raise PipelineError("导出校验失败：" + "；".join(errors[:5]))
 
-        raw_records.extend(drafts)
-        raw_source_ids.extend([source_id] * len(drafts))
-
-        header_mapping = getattr(adapter, "header_mapping", None)
-        if isinstance(header_mapping, Mapping):
-            mapping.update({str(key): str(value) for key, value in header_mapping.items()})
-
-    result = clean_records(raw_records, raw_source_ids) if raw_records else CleanResult()
-    pool = MasterPool(store.processed_dir / "master_pool.jsonl")
-    pool.load_pool()
-    if not result.records and not pool.records:
-        raise RuntimeError("没有采集到有效记录，且历史池为空，管道终止")
-
-    invalid_ratio = result.skipped / max(1, result.total)
-    if invalid_ratio > MAX_INVALID_RATIO:
-        if not pool.records:
-            raise ValueError(
-                f"质量门禁未通过：脏数据占比 {invalid_ratio:.0%} 超过上限 {MAX_INVALID_RATIO:.0%}"
-            )
-        warnings.append("本期脏数据比例过高，本次仅沿用历史池，未写入新的有效记录")
-    else:
-        pool.upsert(result.records)
-    removed = pool.enforce_platform_quotas()
-    for platform, count in sorted(removed.items()):
-        warnings.append(f"{platform} 清理佚名重复或超配额历史记录 {count} 条")
-    final_records = pool.records
-    if len(final_records) < min_records:
-        raise ValueError(
-            f"质量门禁未通过：有效记录 {len(final_records)} 条低于下限 {min_records} 条"
-        )
-
-    snapshot = build_snapshot_diff(
-        final_records,
-        previous,
-        current_at=captured_at,
-        baseline_at=baseline_at,
-        top_n=top_n,
-    )
-    sources = _build_sources(adapters, final_records, result.source_counts)
-    meta = DatasetMeta(
-        generated_at=captured_at,
-        total_records=len(final_records),
-        sources=sources or [DatasetSourceCount(source_id="master_pool", count=len(final_records))],
-    )
-
-    store.save_processed(final_records, rotate=use_baseline)
-    pool.save_pool()
-    outputs = export_dataset(
-        final_records,
-        meta,
-        snapshot,
-        out_dir=export_dir,
-        sync_frontend=sync_frontend,
-    )
-
-    report = PipelineReport(
-        raw_count=result.total,
+    return PipelineReport(
+        raw_count=result.raw_count,
         passed=len(result.records),
         skipped=result.skipped,
         duplicates=result.duplicates,
-        reasons=dict(result.reason_counts),
-        imputed=dict(result.imputed),
-        mapping=mapping,
-        warnings=warnings,
+        reasons=result.reason_counts,
+        imputed=result.imputed,
+        warnings=[],
         meta=meta,
-        snapshot=snapshot,
+        snapshot=diff,
         outputs=outputs,
-        summary=summarize(final_records),
+        quality_path=quality_path,
+        summary=quality_payload["summary"],
     )
-    report.quality_path = store.save_quality_report(_quality_payload(report, captured_at))
-
-    return report
 
 
-def records_from_raw(values: Sequence[object]) -> list[NovelRecord]:
-    """调试辅助：把 raw 草稿直接清洗为记录（不落盘）。"""
-    return clean_records(values).records
+def process_records(records: Sequence[Mapping[str, Any]]) -> CleanResult:
+    """仅清洗不入库：供测试与临时数据检查使用。"""
+    return clean_records(records)

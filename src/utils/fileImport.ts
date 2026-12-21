@@ -1,188 +1,192 @@
 import type {
   Category,
-  Channel,
   ImportResult,
-  Novel,
-  NovelStatus,
+  Movie,
+  MovieStatus,
   Platform,
+  RegionGroup,
   SortKey,
-} from '../types/novel';
-import { sanitizeNovelTags } from './analytics';
+} from '../types/movie';
+import { sanitizeMovieTags } from './analytics';
+import { runRatingsLogPipeline } from './mrEngine';
+import type { FrontendPipelineResult } from '../types/mr';
 import {
-  defaultRegion,
-  ensureBookUrl,
-  estimateMonthlyTickets,
-  estimateSubscriptions,
-  normalizeProvince,
+  defaultCountry,
+  ensureMovieUrl,
+  estimateBoxOffice,
+  estimateWishCount,
+  normalizeCountry,
 } from './derive';
 
-export const CSV_HEADERS: Array<keyof Novel> = [
+export const CSV_HEADERS: Array<keyof Movie> = [
   'id',
   'title',
-  'author',
+  'director',
   'platform',
-  'channel',
+  'regionGroup',
   'category',
   'tags',
-  'wordCount',
+  'duration',
   'status',
   'rating',
-  'readingCount',
-  'publishMonth',
-  'subscriptions',
-  'monthlyTickets',
-  'region',
-  'bookUrl',
-  'coverUrl',
+  'reviewCount',
+  'releaseMonth',
+  'releaseYear',
+  'wishCount',
+  'boxOffice',
+  'country',
+  'movieUrl',
+  'posterUrl',
 ];
 
-const HEADER_ALIASES: Record<string, keyof Novel> = {
+const HEADER_ALIASES: Record<string, keyof Movie> = {
   id: 'id',
-  novelid: 'id',
-  novel_id: 'id',
+  movieid: 'id',
+  movie_id: 'id',
   编号: 'id',
-  书籍id: 'id',
+  影片id: 'id',
   title: 'title',
   name: 'title',
-  书名: 'title',
-  作品名: 'title',
-  author: 'author',
-  writer: 'author',
-  作者: 'author',
+  片名: 'title',
+  电影名: 'title',
+  电影名称: 'title',
+  director: 'director',
+  writer: 'director',
+  导演: 'director',
   platform: 'platform',
   平台: 'platform',
   来源: 'platform',
   来源平台: 'platform',
-  channel: 'channel',
-  频道: 'channel',
-  分类频道: 'channel',
+  regiongroup: 'regionGroup',
+  region_group: 'regionGroup',
+  制片大区: 'regionGroup',
+  大区: 'regionGroup',
   category: 'category',
   genre: 'category',
-  题材: 'category',
-  分类: 'category',
   类型: 'category',
+  主类型: 'category',
+  分类: 'category',
   tags: 'tags',
   tag: 'tags',
   标签: 'tags',
-  wordcount: 'wordCount',
-  word_count: 'wordCount',
-  字数: 'wordCount',
-  '字数(万字)': 'wordCount',
-  万字: 'wordCount',
+  duration: 'duration',
+  runtime: 'duration',
+  片长: 'duration',
+  '片长(分钟)': 'duration',
+  时长: 'duration',
   status: 'status',
   状态: 'status',
-  连载状态: 'status',
+  上映状态: 'status',
   rating: 'rating',
   score: 'rating',
   评分: 'rating',
-  得分: 'rating',
-  readingcount: 'readingCount',
-  reading_count: 'readingCount',
-  在读人数: 'readingCount',
-  热度: 'readingCount',
-  阅读量: 'readingCount',
-  publishmonth: 'publishMonth',
-  publish_month: 'publishMonth',
-  上架月份: 'publishMonth',
-  上架时间: 'publishMonth',
-  月份: 'publishMonth',
-  subscriptions: 'subscriptions',
-  subscribers: 'subscriptions',
-  订阅: 'subscriptions',
-  订阅人数: 'subscriptions',
-  订阅数: 'subscriptions',
-  monthlytickets: 'monthlyTickets',
-  tickets: 'monthlyTickets',
-  月票: 'monthlyTickets',
-  月票数: 'monthlyTickets',
-  region: 'region',
-  province: 'region',
-  area: 'region',
-  地域: 'region',
-  省份: 'region',
-  地区: 'region',
-  所属地域: 'region',
-  受众地域: 'region',
-  bookurl: 'bookUrl',
-  booklink: 'bookUrl',
-  url: 'bookUrl',
-  link: 'bookUrl',
-  链接: 'bookUrl',
-  作品链接: 'bookUrl',
-  详情页: 'bookUrl',
-  coverurl: 'coverUrl',
-  cover: 'coverUrl',
-  coverimg: 'coverUrl',
-  image: 'coverUrl',
-  imageurl: 'coverUrl',
-  封面: 'coverUrl',
-  封面链接: 'coverUrl',
-  封面图: 'coverUrl',
-  书封: 'coverUrl',
+  综合评分: 'rating',
+  平均分: 'rating',
+  reviewcount: 'reviewCount',
+  review_count: 'reviewCount',
+  评价人数: 'reviewCount',
+  评分人数: 'reviewCount',
+  热度: 'reviewCount',
+  releasemonth: 'releaseMonth',
+  release_month: 'releaseMonth',
+  上映月份: 'releaseMonth',
+  上映年月: 'releaseMonth',
+  上映时间: 'releaseMonth',
+  月份: 'releaseMonth',
+  releaseyear: 'releaseYear',
+  release_year: 'releaseYear',
+  上映年份: 'releaseYear',
+  年份: 'releaseYear',
+  wishcount: 'wishCount',
+  wish_count: 'wishCount',
+  想看: 'wishCount',
+  想看人数: 'wishCount',
+  收藏人数: 'wishCount',
+  boxoffice: 'boxOffice',
+  box_office: 'boxOffice',
+  票房: 'boxOffice',
+  '票房(万元)': 'boxOffice',
+  票房指数: 'boxOffice',
+  country: 'country',
+  area: 'country',
+  region: 'country',
+  国家: 'country',
+  '国家/地区': 'country',
+  制片国家: 'country',
+  '制片国家/地区': 'country',
+  制片地区: 'country',
+  movieurl: 'movieUrl',
+  movielink: 'movieUrl',
+  url: 'movieUrl',
+  link: 'movieUrl',
+  链接: 'movieUrl',
+  影片链接: 'movieUrl',
+  详情页: 'movieUrl',
+  posterurl: 'posterUrl',
+  poster: 'posterUrl',
+  coverurl: 'posterUrl',
+  cover: 'posterUrl',
+  coverimg: 'posterUrl',
+  image: 'posterUrl',
+  imageurl: 'posterUrl',
+  海报: 'posterUrl',
+  海报链接: 'posterUrl',
 };
 
 const CATEGORY_ALIASES: Record<string, Category> = {
-  玄幻: '玄幻',
-  仙侠: '玄幻',
-  奇幻: '玄幻',
-  都市: '都市脑洞',
-  都市脑洞: '都市脑洞',
-  脑洞: '都市脑洞',
-  都市异能: '都市脑洞',
-  末世: '末世科幻',
-  科幻: '末世科幻',
-  末世科幻: '末世科幻',
-  悬疑: '悬疑灵异',
-  灵异: '悬疑灵异',
-  悬疑灵异: '悬疑灵异',
-  惊悚: '悬疑灵异',
-  无限流: '无限流',
-  无限: '无限流',
-  古言: '古言',
-  古代言情: '古言',
-  宫斗: '古言',
-  轻小说: '轻小说',
-  二次元: '轻小说',
-  历史: '历史架空',
-  历史架空: '历史架空',
-  架空历史: '历史架空',
+  剧情: '剧情',
+  科幻: '科幻',
+  动作: '动作',
+  动画: '动画',
+  动漫: '动画',
+  喜剧: '喜剧',
+  悬疑: '悬疑',
+  惊悚: '悬疑',
+  犯罪: '犯罪',
+  爱情: '爱情',
+  奇幻: '奇幻',
+  魔幻: '奇幻',
+  战争: '战争',
+  历史: '剧情',
+  传记: '剧情',
+  纪录片: '其他',
   其他: '其他',
 };
 
-const CHANNEL_ALIASES: Record<string, Channel> = {
-  男频: '男频',
-  男生: '男频',
-  男: '男频',
-  male: '男频',
-  女频: '女频',
-  女生: '女频',
-  女: '女频',
-  female: '女频',
+const REGION_GROUP_ALIASES: Record<string, RegionGroup> = {
+  华语: '华语',
+  华语片: '华语',
+  中国: '华语',
+  欧美: '欧美',
+  欧美片: '欧美',
+  日韩: '日韩',
+  日韩片: '日韩',
+  其他地区: '其他地区',
+  其他: '其他地区',
 };
 
-const STATUS_ALIASES: Record<string, NovelStatus> = {
-  连载中: '连载中',
-  连载: '连载中',
-  未完: '连载中',
-  未完本: '连载中',
-  ongoing: '连载中',
-  已完结: '已完结',
-  完结: '已完结',
-  完本: '已完结',
-  已完本: '已完结',
-  finished: '已完结',
-  completed: '已完结',
+const STATUS_ALIASES: Record<string, MovieStatus> = {
+  经典佳作: '经典佳作',
+  经典: '经典佳作',
+  佳作: '经典佳作',
+  已上映: '经典佳作',
+  classic: '经典佳作',
+  院线热映: '院线热映',
+  热映: '院线热映',
+  在映: '院线热映',
+  正在上映: '院线热映',
+  showing: '院线热映',
 };
 
 /** 稳定的短哈希 ID：FNV-1a 32bit over UTF-8（与 Python 端算法一致）。 */
-export function stableNovelId(platform: string, title: string, author: string): string {
-  const bytes = new TextEncoder().encode(`${platform}|${title}|${author}`);
+export function stableMovieId(platform: string, title: string, director: string): string {
+  const bytes = new TextEncoder().encode(`${platform}|${title}|${director}`);
   let hash = 0x811c9dc5;
   for (const byte of bytes) {
     hash ^= byte;
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
-  return `nv_${hash.toString(36)}`;
+  return `mv_${hash.toString(36)}`;
 }
 
 export function cleanTitle(raw: string): string {
@@ -207,7 +211,7 @@ export function parseTags(raw: string): string[] {
     tags.push(tag);
     if (tags.length >= 4) break;
   }
-  return sanitizeNovelTags(tags);
+  return sanitizeMovieTags(tags);
 }
 
 /**
@@ -267,7 +271,7 @@ export function parseCsvRows(text: string): string[][] {
   return rows.filter((cells) => cells.some((cell) => cell.trim() !== ''));
 }
 
-function resolveHeader(rawHeader: string): keyof Novel | null {
+function resolveHeader(rawHeader: string): keyof Movie | null {
   const cleaned = rawHeader.replace(/^\uFEFF/, '').replace(/[\s_\-()（）]/g, '').toLowerCase();
   return HEADER_ALIASES[cleaned] ?? HEADER_ALIASES[rawHeader.trim()] ?? null;
 }
@@ -293,95 +297,106 @@ function textOf(value: unknown): string {
 }
 
 interface CoerceOutcome {
-  novel?: Novel;
+  movie?: Movie;
   error?: string;
 }
 
-function coerceNovel(raw: Record<string, unknown>): CoerceOutcome {
+function coerceMovie(raw: Record<string, unknown>): CoerceOutcome {
   const title = cleanTitle(textOf(raw.title));
-  if (!title) return { error: '缺少书名 title' };
+  if (!title) return { error: '缺少片名 title' };
 
-  const author = textOf(raw.author).replace(/\s+/g, '');
-  if (!author) return { error: `《${title}》缺少作者 author` };
+  const director = textOf(raw.director).replace(/\s+/g, '');
+  if (!director) return { error: `《${title}》缺少导演 director` };
 
   const platform = textOf(raw.platform);
   if (!platform) return { error: `《${title}》缺少平台 platform` };
 
-  const channelRaw = textOf(raw.channel);
-  const channel = CHANNEL_ALIASES[channelRaw] ?? CHANNEL_ALIASES[channelRaw.toLowerCase()];
-  if (!channel) return { error: `《${title}》频道「${channelRaw || '空'}」无法识别` };
+  const regionGroupRaw = textOf(raw.regionGroup);
+  const regionGroup =
+    REGION_GROUP_ALIASES[regionGroupRaw] ?? REGION_GROUP_ALIASES[regionGroupRaw.toLowerCase()];
+  if (!regionGroup) {
+    return { error: `《${title}》制片大区「${regionGroupRaw || '空'}」无法识别（应为 华语/欧美/日韩/其他地区）` };
+  }
 
   const category = normalizeCategory(textOf(raw.category));
 
   const tags = parseTags(textOf(raw.tags));
   if (tags.length === 0) return { error: `《${title}》缺少有效标签 tags` };
 
-  const wordCount = toNumber(raw.wordCount);
-  if (wordCount === null) return { error: `《${title}》字数 wordCount 非数字` };
-  if (wordCount < 5 || wordCount > 300) {
-    return { error: `《${title}》字数 ${wordCount} 万字超出 5-300 范围` };
+  const duration = toNumber(raw.duration);
+  if (duration === null) return { error: `《${title}》片长 duration 非数字` };
+  if (duration < 5 || duration > 400) {
+    return { error: `《${title}》片长 ${duration} 分钟超出 5-400 范围` };
   }
 
   const rating = toNumber(raw.rating);
   if (rating === null) return { error: `《${title}》评分 rating 非数字` };
-  if (rating < 6.5 || rating > 9.8) {
-    return { error: `《${title}》评分 ${rating} 超出 6.5-9.8 范围` };
+  if (rating < 0 || rating > 10) {
+    return { error: `《${title}》评分 ${rating} 超出 0.0-10.0 范围` };
   }
 
-  const readingCount = toNumber(raw.readingCount);
-  if (readingCount === null) return { error: `《${title}》在读人数 readingCount 非数字` };
-  if (readingCount < 5000 || readingCount > 20000000) {
-    return { error: `《${title}》在读人数 ${Math.round(readingCount)} 超出 5,000-20,000,000 范围` };
+  const reviewCount = toNumber(raw.reviewCount);
+  if (reviewCount === null) return { error: `《${title}》评价人数 reviewCount 非数字` };
+  if (reviewCount < 10 || reviewCount > 50_000_000) {
+    return { error: `《${title}》评价人数 ${Math.round(reviewCount)} 超出 10-50,000,000 范围` };
   }
 
   const statusRaw = textOf(raw.status);
   const status = STATUS_ALIASES[statusRaw] ?? STATUS_ALIASES[statusRaw.toLowerCase()];
-  if (!status) return { error: `《${title}》状态「${statusRaw || '空'}」无法识别` };
+  if (!status) return { error: `《${title}》状态「${statusRaw || '空'}」无法识别（应为 经典佳作/院线热映）` };
 
-  const publishMonth = textOf(raw.publishMonth);
-  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(publishMonth)) {
-    return { error: `《${title}》上架月份「${publishMonth || '空'}」需为 YYYY-MM` };
+  const releaseMonth = textOf(raw.releaseMonth);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(releaseMonth)) {
+    return { error: `《${title}》上映年月「${releaseMonth || '空'}」需为 YYYY-MM` };
   }
+  const releaseYearRaw = toNumber(raw.releaseYear);
+  const releaseYear = releaseYearRaw === null ? Number(releaseMonth.slice(0, 4)) : Math.round(releaseYearRaw);
 
   const providedId = textOf(raw.id);
-  const id = providedId || stableNovelId(platform, title, author);
+  const id = providedId || stableMovieId(platform, title, director);
 
-  // ---- 新增字段兼容层：旧版 12 字段数据按确定性规则补齐，绝不报错 ----
-  const seed = `${title}|${author}`;
-  const subscriptionsRaw = toNumber(raw.subscriptions);
-  const ticketsRaw = toNumber(raw.monthlyTickets);
+  // ---- 可选字段兼容层：缺失时按确定性规则补齐，绝不报错 ----
+  const seed = `${title}|${director}`;
+  const wishCountRaw = toNumber(raw.wishCount);
+  const boxOfficeRaw = toNumber(raw.boxOffice);
+  const country = normalizeCountry(textOf(raw.country)) ?? defaultCountry(seed);
 
   return {
-    novel: {
+    movie: {
       id,
       title,
-      author,
+      director,
       platform: platform as Platform,
-      channel,
+      regionGroup,
       category,
       tags,
-      wordCount: Math.round(wordCount * 10) / 10,
+      duration: Math.round(duration * 10) / 10,
       status,
       rating: Math.round(rating * 10) / 10,
-      readingCount: Math.round(readingCount),
-      publishMonth,
-      subscriptions:
-        subscriptionsRaw === null
-          ? estimateSubscriptions(readingCount, rating, seed)
-          : Math.min(5_000_000, Math.max(1_000, Math.round(subscriptionsRaw))),
-      monthlyTickets:
-        ticketsRaw === null
-          ? estimateMonthlyTickets(readingCount, rating, category, seed)
-          : Math.min(2_000_000, Math.max(500, Math.round(ticketsRaw))),
-      region: normalizeProvince(textOf(raw.region)) ?? defaultRegion(seed),
-      bookUrl: ensureBookUrl(textOf(raw.bookUrl), platform, title),
-      coverUrl: sanitizeCoverUrl(textOf(raw.coverUrl)),
+      reviewCount: Math.round(reviewCount),
+      releaseMonth,
+      releaseYear,
+      wishCount:
+        wishCountRaw === null
+          ? estimateWishCount(reviewCount, rating, seed)
+          : Math.min(5_000_000, Math.max(100, Math.round(wishCountRaw))),
+      boxOffice:
+        boxOfficeRaw === null
+          ? estimateBoxOffice(reviewCount, rating, category, seed)
+          : Math.min(5_000_000, Math.max(10, Math.round(boxOfficeRaw))),
+      country,
+      movieUrl: ensureMovieUrl(textOf(raw.movieUrl), platform, title),
+      posterUrl: sanitizePosterUrl(textOf(raw.posterUrl)),
+      dimMovieId: textOf(raw.dimMovieId) || undefined,
+      realRatingCount: toNumber(raw.realRatingCount) ?? undefined,
+      realAvgRating: toNumber(raw.realAvgRating) ?? undefined,
+      realRatingSum: toNumber(raw.realRatingSum) ?? undefined,
     },
   };
 }
 
 interface RowSet {
-  headers: Array<keyof Novel | null>;
+  headers: Array<keyof Movie | null>;
   rows: string[][];
   lineOffset: number;
 }
@@ -400,25 +415,25 @@ function buildImportResult(
   sourceName: string,
   format: 'csv' | 'json',
 ): ImportResult {
-  const novels: Novel[] = [];
+  const movies: Movie[] = [];
   const errors: string[] = [];
   const seen = new Set<string>();
   let skipped = 0;
 
   for (const { raw, line } of records) {
-    const outcome = coerceNovel(raw);
-    if (!outcome.novel) {
+    const outcome = coerceMovie(raw);
+    if (!outcome.movie) {
       skipped += 1;
       if (errors.length < 30) errors.push(`第 ${line} 行：${outcome.error}`);
       continue;
     }
-    if (seen.has(outcome.novel.id)) {
+    if (seen.has(outcome.movie.id)) {
       skipped += 1;
-      if (errors.length < 30) errors.push(`第 ${line} 行：《${outcome.novel.title}》ID 重复，已跳过`);
+      if (errors.length < 30) errors.push(`第 ${line} 行：《${outcome.movie.title}》ID 重复，已跳过`);
       continue;
     }
-    seen.add(outcome.novel.id);
-    novels.push(outcome.novel);
+    seen.add(outcome.movie.id);
+    movies.push(outcome.movie);
   }
 
   if (errors.length === 30 && skipped > 30) {
@@ -426,9 +441,9 @@ function buildImportResult(
   }
 
   return {
-    novels,
+    movies,
     total: records.length,
-    imported: novels.length,
+    imported: movies.length,
     skipped,
     errors,
     sourceName,
@@ -440,7 +455,7 @@ export function importFromCsv(text: string, sourceName = 'custom.csv'): ImportRe
   const { headers, rows, lineOffset } = extractRowsFromCsv(text);
   if (headers.length === 0 || headers.every((header) => header === null)) {
     return {
-      novels: [],
+      movies: [],
       total: 0,
       imported: 0,
       skipped: 0,
@@ -467,7 +482,7 @@ export function importFromJson(text: string, sourceName = 'custom.json'): Import
     payload = JSON.parse(text.replace(/^\uFEFF/, ''));
   } catch {
     return {
-      novels: [],
+      movies: [],
       total: 0,
       imported: 0,
       skipped: 0,
@@ -480,17 +495,17 @@ export function importFromJson(text: string, sourceName = 'custom.json'): Import
   const list = Array.isArray(payload)
     ? payload
     : payload && typeof payload === 'object'
-      ? ((payload as { novels?: unknown; data?: unknown }).novels ??
+      ? ((payload as { movies?: unknown; data?: unknown }).movies ??
         (payload as { data?: unknown }).data)
       : null;
 
   if (!Array.isArray(list)) {
     return {
-      novels: [],
+      movies: [],
       total: 0,
       imported: 0,
       skipped: 0,
-      errors: ['JSON 顶层需为数组，或包含 novels / data 数组字段'],
+      errors: ['JSON 顶层需为数组，或包含 movies / data 数组字段'],
       sourceName,
       format: 'json',
     };
@@ -509,12 +524,12 @@ export function importFromJson(text: string, sourceName = 'custom.json'): Import
   return buildImportResult(records, sourceName, 'json');
 }
 
-/** 封面链接清洗：补全协议、剔除占位图与 data URI，非法值返回 undefined */
-export function sanitizeCoverUrl(value: string): string | undefined {
+/** 海报链接清洗：补全协议、剔除占位图与 data URI，非法值返回 undefined */
+export function sanitizePosterUrl(value: string): string | undefined {
   let url = value.trim();
   if (!url) return undefined;
   if (/^data:image/i.test(url)) return undefined;
-  if (/default|no_cover|placeholder/i.test(url)) return undefined;
+  if (/default|no_cover|no_poster|placeholder|poster_placeholder/i.test(url)) return undefined;
   if (url.startsWith('//')) url = `https:${url}`;
   if (!/^https?:\/\//i.test(url)) return undefined;
   return url;
@@ -541,14 +556,17 @@ async function readFileText(file: File): Promise<string> {
   });
 }
 
-export async function importNovelFile(file: File): Promise<ImportResult> {
+export async function importMovieFile(
+  file: File,
+  catalog: Movie[] = [],
+): Promise<MovieFileImportResult> {
   const name = file.name.toLowerCase();
   let text: string;
   try {
     text = await readFileText(file);
   } catch {
     return {
-      novels: [],
+      movies: [],
       total: 0,
       imported: 0,
       skipped: 0,
@@ -560,7 +578,7 @@ export async function importNovelFile(file: File): Promise<ImportResult> {
 
   if (!text.trim()) {
     return {
-      novels: [],
+      movies: [],
       total: 0,
       imported: 0,
       skipped: 0,
@@ -571,21 +589,70 @@ export async function importNovelFile(file: File): Promise<ImportResult> {
   }
 
   if (name.endsWith('.json')) return importFromJson(text, file.name);
+
+  const firstLine = text.replace(/^\uFEFF/, '').split(/\r?\n/).find((line) => line.trim() !== '') ?? '';
+  // 4 列 TSV 原始评分日志：.tsv 直接按日志解析；.txt 若首行恰为 4 列制表符分隔也按日志解析
+  if (name.endsWith('.tsv')) return importFromRatingsLog(text, file.name, catalog);
+  if (name.endsWith('.txt') && firstLine.split('\t').length === 4) {
+    return importFromRatingsLog(text, file.name, catalog);
+  }
+
   if (name.endsWith('.csv') || name.endsWith('.txt')) return importFromCsv(text, file.name);
 
   return {
-    novels: [],
+    movies: [],
     total: 0,
     imported: 0,
     skipped: 0,
-    errors: ['仅支持 .json / .csv 格式文件'],
+    errors: ['仅支持 .json / .csv / .tsv（4 列评分日志）格式文件'],
     sourceName: file.name,
     format: 'csv',
   };
 }
 
-export interface NovelPayloadValidation {
-  novels: Novel[];
+export interface MovieFileImportResult extends ImportResult {
+  /** 4 列原始评分日志导入时附带的前端等价 MapReduce 结果 */
+  pipeline?: FrontendPipelineResult;
+}
+
+/**
+ * 导入 4 列原始评分日志（用户ID\t电影ID\t评分\t评分时间）：
+ * 执行等价 Map -> Reduce -> Filter(<10) -> TOP 10，并把聚合结果回填为当前数据集。
+ */
+export function importFromRatingsLog(
+  text: string,
+  sourceName: string,
+  catalog: Movie[] = [],
+): MovieFileImportResult {
+  const pipeline = runRatingsLogPipeline(text, sourceName, catalog);
+  if (pipeline.movies.length === 0) {
+    return {
+      movies: [],
+      total: pipeline.realLogRows,
+      imported: 0,
+      skipped: pipeline.invalidRows || pipeline.realLogRows,
+      errors: [
+        '未解析到有效的 4 列评分日志，请确认每行格式为：用户ID\\t电影ID\\t评分(1-10)\\t评分时间(YYYY-MM-DD)',
+      ],
+      sourceName,
+      format: 'tsv',
+      pipeline,
+    };
+  }
+  return {
+    movies: pipeline.movies,
+    total: pipeline.realLogRows,
+    imported: pipeline.movies.length,
+    skipped: pipeline.invalidRows,
+    errors: [],
+    sourceName,
+    format: 'tsv',
+    pipeline,
+  };
+}
+
+export interface MoviePayloadValidation {
+  movies: Movie[];
   invalid: number;
   total: number;
 }
@@ -595,19 +662,19 @@ export interface NovelPayloadValidation {
  * 复用导入器的字段转换与数值范围校验，逐条过滤脏数据并统计非法条数，
  * 可有效拦截 HTML 错误页、空数组与脏结构，避免看板白屏。
  */
-export function validateNovelPayload(payload: unknown): NovelPayloadValidation {
+export function validateMoviePayload(payload: unknown): MoviePayloadValidation {
   const list: unknown[] = Array.isArray(payload)
     ? payload
     : payload && typeof payload === 'object'
       ? (() => {
-          const record = payload as { novels?: unknown; data?: unknown };
-          if (Array.isArray(record.novels)) return record.novels;
+          const record = payload as { movies?: unknown; data?: unknown };
+          if (Array.isArray(record.movies)) return record.movies;
           if (Array.isArray(record.data)) return record.data;
           return [];
         })()
       : [];
 
-  const novels: Novel[] = [];
+  const movies: Movie[] = [];
   const seen = new Set<string>();
   let invalid = 0;
 
@@ -616,16 +683,16 @@ export function validateNovelPayload(payload: unknown): NovelPayloadValidation {
       invalid += 1;
       continue;
     }
-    const outcome = coerceNovel(entry as Record<string, unknown>);
-    if (!outcome.novel || seen.has(outcome.novel.id)) {
+    const outcome = coerceMovie(entry as Record<string, unknown>);
+    if (!outcome.movie || seen.has(outcome.movie.id)) {
       invalid += 1;
       continue;
     }
-    seen.add(outcome.novel.id);
-    novels.push(outcome.novel);
+    seen.add(outcome.movie.id);
+    movies.push(outcome.movie);
   }
 
-  return { novels, invalid, total: list.length };
+  return { movies, invalid, total: list.length };
 }
 
 /* --------------------------- CSV 导出 --------------------------- */
@@ -635,11 +702,11 @@ function escapeCsvCell(value: string): string {
   return value;
 }
 
-export function toCsv(novels: Novel[]): string {
+export function toCsv(movies: Movie[]): string {
   const header = CSV_HEADERS.join(',');
-  const lines = novels.map((novel) =>
+  const lines = movies.map((movie) =>
     CSV_HEADERS.map((field) => {
-      const value = field === 'tags' ? novel.tags.join('|') : String(novel[field] ?? '');
+      const value = field === 'tags' ? movie.tags.join('|') : String(movie[field] ?? '');
       return escapeCsvCell(value);
     }).join(','),
   );

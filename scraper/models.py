@@ -1,4 +1,4 @@
-"""Pydantic 数据校验模型：16 字段基础契约 + 可选 coverUrl。"""
+"""Pydantic 数据校验模型：电影 17 字段契约 + 可选 posterUrl。"""
 
 from __future__ import annotations
 
@@ -8,48 +8,48 @@ from typing import Annotated, Any, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
-from .config import INVALID_TAG_MARKERS, INVALID_TAG_VALUES
+from .config import (
+    CATEGORIES,
+    INVALID_TAG_MARKERS,
+    INVALID_TAG_VALUES,
+    REGION_GROUPS,
+)
 from .derive import (
-    default_region,
-    ensure_book_url,
-    estimate_monthly_tickets,
-    estimate_subscriptions,
-    normalize_province,
+    default_country,
+    ensure_movie_url,
+    estimate_box_office,
+    estimate_wish_count,
+    normalize_country,
+    region_group_of,
 )
 
 Category = Literal[
-    "玄幻",
-    "都市脑洞",
-    "末世科幻",
-    "悬疑灵异",
-    "无限流",
-    "古言",
-    "轻小说",
-    "历史架空",
-    "其他",
+    "剧情", "科幻", "动作", "动画", "喜剧", "悬疑",
+    "犯罪", "爱情", "奇幻", "战争", "其他",
 ]
-Channel = Literal["男频", "女频"]
-NovelStatus = Literal["连载中", "已完结"]
+RegionGroup = Literal["华语", "欧美", "日韩", "其他地区"]
+MovieStatus = Literal["经典佳作", "院线热映"]
 
 DATASET_FIELDS: tuple[str, ...] = (
     "id",
     "title",
-    "author",
+    "director",
     "platform",
-    "channel",
+    "regionGroup",
     "category",
     "tags",
-    "wordCount",
+    "duration",
     "status",
     "rating",
-    "readingCount",
-    "publishMonth",
-    "subscriptions",
-    "monthlyTickets",
-    "region",
-    "bookUrl",
+    "reviewCount",
+    "releaseMonth",
+    "releaseYear",
+    "wishCount",
+    "boxOffice",
+    "country",
+    "movieUrl",
 )
-OPTIONAL_DATASET_FIELDS: tuple[str, ...] = ("coverUrl",)
+OPTIONAL_DATASET_FIELDS: tuple[str, ...] = ("posterUrl",)
 
 _BASE36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 _TITLE_BRACKETS = re.compile(r"[《》「」“”\"]")
@@ -66,18 +66,18 @@ def _to_base36(number: int) -> str:
     return "".join(reversed(digits))
 
 
-def stable_novel_id(platform: str, title: str, author: str) -> str:
-    """与前端 `stableNovelId` 完全一致的 FNV-1a 32bit + base36 短哈希。"""
-    data = f"{platform}|{title}|{author}".encode("utf-8")
+def stable_movie_id(platform: str, title: str, director: str) -> str:
+    """与前端 `stableMovieId` 完全一致的 FNV-1a 32bit + base36 短哈希。"""
+    data = f"{platform}|{title}|{director}".encode("utf-8")
     digest = 0x811C9DC5
     for byte in data:
         digest ^= byte
         digest = (digest * 0x01000193) & 0xFFFFFFFF
-    return f"nv_{_to_base36(digest)}"
+    return f"mv_{_to_base36(digest)}"
 
 
-class NovelRecord(BaseModel):
-    """16 字段契约模型（导出时使用 camelCase 别名）。"""
+class MovieRecord(BaseModel):
+    """电影统一数据契约模型（导出时使用 camelCase 别名）。"""
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,40 +88,37 @@ class NovelRecord(BaseModel):
 
     id: str = ""
     title: str
-    author: str
+    director: str
     platform: str
-    channel: Channel
+    region_group: RegionGroup = "其他地区"
     category: Category = "其他"
     tags: list[str]
-    word_count: Annotated[float, Field(ge=5, le=300)]
-    status: NovelStatus = "连载中"
-    rating: Annotated[float, Field(ge=6.5, le=9.8)]
-    reading_count: Annotated[int, Field(ge=5_000, le=20_000_000)]
-    publish_month: str
-    # 新增字段：缺失时按确定性规则补全（旧版 12 字段数据同样可直接通过）
-    subscriptions: Optional[int] = None
-    monthly_tickets: Optional[int] = None
-    region: str = ""
-    book_url: str = ""
-    cover_url: Optional[str] = None
-
-    # ---------------------------------------------------------------- 字段清洗
+    duration: Annotated[float, Field(ge=5, le=400)]
+    status: MovieStatus = "经典佳作"
+    rating: Annotated[float, Field(ge=0, le=10)]
+    review_count: Annotated[int, Field(ge=10, le=50_000_000)]
+    release_month: str
+    release_year: Optional[int] = None
+    wish_count: Optional[int] = None
+    box_office: Optional[int] = None
+    country: str = ""
+    movie_url: str = ""
+    poster_url: Optional[str] = None
 
     @field_validator("title")
     @classmethod
     def _clean_title(cls, value: str) -> str:
-        cleaned = _TITLE_BRACKETS.sub("", value)
-        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        cleaned = re.sub(r"\s+", " ", _TITLE_BRACKETS.sub("", value)).strip()
         if not cleaned:
-            raise ValueError("书名不能为空")
+            raise ValueError("片名不能为空")
         return cleaned
 
-    @field_validator("author")
+    @field_validator("director")
     @classmethod
-    def _clean_author(cls, value: str) -> str:
+    def _clean_director(cls, value: str) -> str:
         cleaned = re.sub(r"\s+", "", value)
         if not cleaned:
-            raise ValueError("作者不能为空")
+            raise ValueError("导演不能为空")
         return cleaned
 
     @field_validator("platform")
@@ -136,7 +133,7 @@ class NovelRecord(BaseModel):
     @classmethod
     def _split_tags(cls, value: object) -> object:
         if isinstance(value, str):
-            parts = re.split(r"[|,，;；、/]", value)
+            parts = re.split(r"[|,，;；、/\s]+", value)
             return [part.strip() for part in parts if part.strip()]
         return value
 
@@ -158,33 +155,14 @@ class NovelRecord(BaseModel):
             tags.append(cleaned)
         return tags
 
-    @field_validator("word_count", "rating", mode="after")
+    @field_validator("duration", "rating", mode="after")
     @classmethod
     def _round_one_decimal(cls, value: float) -> float:
         return round(float(value), 1)
 
-    @field_validator("reading_count", mode="before")
+    @field_validator("review_count", "wish_count", "box_office", mode="before")
     @classmethod
-    def _coerce_reading_count(cls, value: object) -> object:
-        if isinstance(value, str):
-            cleaned = value.replace(",", "").replace("，", "").strip()
-            if cleaned.endswith("万"):
-                return int(float(cleaned[:-1]) * 10_000)
-            return int(float(cleaned)) if cleaned else value
-        return value
-
-    @field_validator("publish_month")
-    @classmethod
-    def _validate_month(cls, value: str) -> str:
-        cleaned = value.strip()
-        if not _MONTH_PATTERN.match(cleaned):
-            raise ValueError("publishMonth 必须为 YYYY-MM 格式")
-        return cleaned
-
-    @field_validator("subscriptions", "monthly_tickets", mode="before")
-    @classmethod
-    def _coerce_optional_count(cls, value: object) -> object:
-        """容错解析新增计数字段：空值 / 脏值统一返回 None，交由模型级补全。"""
+    def _coerce_count(cls, value: object) -> object:
         if value is None or isinstance(value, bool):
             return None
         if isinstance(value, (int, float)):
@@ -195,84 +173,73 @@ class NovelRecord(BaseModel):
         try:
             if text.endswith("万"):
                 return int(float(text[:-1]) * 10_000)
+            if text.endswith("亿"):
+                return int(float(text[:-1]) * 100_000_000)
             return int(float(text))
         except ValueError:
             return None
 
-    # ---------------------------------------------------------------- 模型级约束
+    @field_validator("release_month")
+    @classmethod
+    def _validate_month(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not _MONTH_PATTERN.match(cleaned):
+            raise ValueError("releaseMonth 必须为 YYYY-MM 格式")
+        return cleaned
 
     @model_validator(mode="after")
-    def _finalize(self) -> "NovelRecord":
+    def _finalize(self) -> "MovieRecord":
         if not self.id:
-            self.id = stable_novel_id(self.platform, self.title, self.author)
+            self.id = stable_movie_id(self.platform, self.title, self.director)
 
-        # 数据契约要求每本书 2-4 个标签：使用具体流派词，而非营销或泛化占位词。
         fallback_by_category = {
-            "玄幻": ("玄幻", "修仙"),
-            "都市脑洞": ("都市脑洞", "都市"),
-            "末世科幻": ("末世科幻", "末世"),
-            "悬疑灵异": ("悬疑灵异", "悬疑"),
-            "无限流": ("无限流", "无限"),
-            "古言": ("古言", "古代言情"),
-            "轻小说": ("轻小说", "二次元"),
-            "历史架空": ("历史架空", "架空"),
-            "其他": ("剧情", "群像"),
+            "剧情": ("剧情", "人生"), "科幻": ("科幻", "未来"), "动作": ("动作", "冒险"),
+            "动画": ("动画", "治愈"), "喜剧": ("喜剧", "轻松"), "悬疑": ("悬疑", "反转"),
+            "犯罪": ("犯罪", "人性"), "爱情": ("爱情", "浪漫"), "奇幻": ("奇幻", "冒险"),
+            "战争": ("战争", "历史"), "其他": ("剧情", "群像"),
         }
         tags = list(self.tags)
         if len(tags) < 2:
-            for fallback in fallback_by_category[self.category]:
+            for fallback in fallback_by_category.get(self.category, ("剧情", "群像")):
                 if fallback not in tags:
                     tags.append(fallback)
                 if len(tags) >= 2:
                     break
         self.tags = tags[:4]
 
-        # 新增字段：缺失按确定性规则补全，越界自动收敛到合法区间
-        seed = f"{self.title}|{self.author}"
-        subscriptions = self.subscriptions
-        self.subscriptions = (
-            estimate_subscriptions(self.reading_count, self.rating, seed)
-            if subscriptions is None
-            else min(5_000_000, max(1_000, subscriptions))
+        seed = f"{self.title}|{self.director}"
+        self.country = normalize_country(self.country) or default_country(seed)
+        self.region_group = region_group_of(self.country)
+        self.release_year = self.release_year or int(self.release_month[:4])
+        self.wish_count = (
+            estimate_wish_count(self.review_count, self.rating, seed)
+            if self.wish_count is None
+            else min(5_000_000, max(100, self.wish_count))
         )
-        tickets = self.monthly_tickets
-        self.monthly_tickets = (
-            estimate_monthly_tickets(self.reading_count, self.rating, self.category, seed)
-            if tickets is None
-            else min(2_000_000, max(500, tickets))
+        self.box_office = (
+            estimate_box_office(self.review_count, self.rating, self.category, seed)
+            if self.box_office is None
+            else min(5_000_000, max(10, self.box_office))
         )
-        self.region = normalize_province(self.region) or default_region(seed)
-        self.book_url = ensure_book_url(self.book_url, self.platform, self.title)
+        self.movie_url = ensure_movie_url(self.movie_url, self.platform, self.title)
         return self
 
-    # ---------------------------------------------------------------- 序列化
-
     def to_export_dict(self) -> dict[str, object]:
-        """按 camelCase 别名导出；封面有有效值时追加可选字段。"""
         data = self.model_dump(by_alias=True)
         result = {field: data[field] for field in DATASET_FIELDS}
-        if self.cover_url:
-            result["coverUrl"] = self.cover_url
+        if self.poster_url:
+            result["posterUrl"] = self.poster_url
         return result
 
     def to_csv_row(self) -> list[str]:
         data = self.to_export_dict()
-        row: list[str] = []
-        for field in DATASET_FIELDS:
-            value = data[field]
-            if field == "tags":
-                row.append("|".join(self.tags))
-            else:
-                row.append(str(value))
-        return row
+        return [
+            "|".join(self.tags) if field == "tags" else str(data.get(field, ""))
+            for field in DATASET_FIELDS
+        ]
 
 
-# ---------------------------------------------------------------------------
-# raw 层：适配器输出草稿 + 原始快照清单
-# ---------------------------------------------------------------------------
-
-
-class RawNovelDraft(BaseModel):
+class RawMovieDraft(BaseModel):
     """raw 层草稿：允许脏值与缺失字段，由 cleaner 统一校验清洗。"""
 
     model_config = ConfigDict(
@@ -284,65 +251,34 @@ class RawNovelDraft(BaseModel):
 
     id: str = ""
     title: str = ""
-    author: str = ""
+    director: str = ""
     platform: str = ""
-    channel: str = ""
+    region_group: str = ""
     category: str = ""
     tags: Any = None
-    word_count: Any = None
+    duration: Any = None
     status: str = ""
     rating: Any = None
-    reading_count: Any = None
-    publish_month: Any = ""
-    subscriptions: Any = None
-    monthly_tickets: Any = None
-    region: Any = ""
-    book_url: Any = ""
-    cover_url: Any = None
+    review_count: Any = None
+    release_month: Any = ""
+    release_year: Any = None
+    wish_count: Any = None
+    box_office: Any = None
+    country: Any = ""
+    movie_url: Any = ""
+    poster_url: Any = None
     source_id: str = ""
 
     @classmethod
-    def from_any(cls, value: object) -> "RawNovelDraft":
-        """兼容适配器输出对象 / dict / 已是草稿三种输入。"""
+    def from_any(cls, value: object) -> "RawMovieDraft":
         if isinstance(value, cls):
             return value
-        as_dict = getattr(value, "as_dict", None)
-        if callable(as_dict):
-            return cls.model_validate(as_dict())
         if isinstance(value, dict):
             return cls.model_validate(value)
-        raise TypeError(f"无法转换为 RawNovelDraft：{type(value)!r}")
+        raise TypeError(f"无法转换为 RawMovieDraft：{type(value)!r}")
 
     def as_dict(self) -> dict[str, Any]:
         return self.model_dump(by_alias=True)
-
-
-class RawArtifact(BaseModel):
-    """一次采集落盘的原始快照清单（manifest.json）。
-
-    字段覆盖数据来源、采集时间、落盘路径与 SHA-256，供离线 `parse_raw` 与
-    `process --raw-dirs` 重跑使用。
-    """
-
-    model_config = ConfigDict(populate_by_name=True, alias_generator=to_camel)
-
-    source_id: str
-    adapter: str
-    captured_at: str
-    path: str = ""
-    files: list[str] = Field(default_factory=list)
-    sha256: str = ""
-    record_count: int = 0
-    # 反序列化 raw 快照时重建适配器实例所需的构造参数（platform / channel 等）
-    options: dict[str, Any] = Field(default_factory=dict)
-
-    def to_export_dict(self) -> dict[str, Any]:
-        return self.model_dump(by_alias=True)
-
-
-# ---------------------------------------------------------------------------
-# 数据集元信息（dataset_meta.json）
-# ---------------------------------------------------------------------------
 
 
 class DatasetSourceCount(BaseModel):
@@ -350,9 +286,6 @@ class DatasetSourceCount(BaseModel):
 
     source_id: str
     count: int
-    platform: str = ""
-    status: str = ""
-    note: str = ""
 
     def to_export_dict(self) -> dict[str, Any]:
         return self.model_dump(by_alias=True)
@@ -369,10 +302,6 @@ class DatasetMeta(BaseModel):
         return self.model_dump(by_alias=True)
 
 
-# ---------------------------------------------------------------------------
-# 两期快照差分（snapshot_diff.json）
-# ---------------------------------------------------------------------------
-
 ChangeType = Literal["new_entry", "surging", "dropped"]
 
 
@@ -381,19 +310,19 @@ class SnapshotDiffItem(BaseModel):
 
     id: str
     title: str
-    author: str
+    director: str
     platform: str
-    channel: Channel
-    category: Category
+    region_group: str
+    category: str
     change_type: ChangeType
-    current_reading_count: int
-    previous_reading_count: int
-    delta_reading_count: int
+    current_review_count: int
+    previous_review_count: int
+    delta_review_count: int
     delta_percent: float
     current_rank: Optional[int] = None
     previous_rank: Optional[int] = None
     rank_delta: int = 0
-    cover_url: Optional[str] = None
+    poster_url: Optional[str] = None
 
     def to_export_dict(self) -> dict[str, Any]:
         return self.model_dump(by_alias=True)

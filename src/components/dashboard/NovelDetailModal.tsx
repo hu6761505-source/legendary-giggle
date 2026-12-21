@@ -1,7 +1,7 @@
 import {
   ArrowDownRight,
   ArrowUpRight,
-  BookOpen,
+  Film,
   CalendarDays,
   Flame,
   MapPin,
@@ -15,38 +15,39 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import type { EChartsOption } from 'echarts';
-import type { Novel } from '../../types/novel';
+import type { Movie } from '../../types/movie';
 import {
   computeEfficiencyMetrics,
-  computeNovelRadarMetrics,
+  computeMovieRadarMetrics,
+  formatBoxOffice,
   formatEfficiency,
-  formatReading,
+  formatReviewCount,
 } from '../../utils/analytics';
 import { EChart } from '../common/EChart';
-import { BookCover } from '../common/BookCover';
+import { PosterCover } from '../common/BookCover';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
-interface NovelDetailModalProps {
-  novel: Novel | null;
-  allNovels: Novel[];
+interface MovieDetailModalProps {
+  movie: Movie | null;
+  allMovies: Movie[];
   onClose: () => void;
-  onCompare: (novel: Novel) => void;
+  onCompare: (movie: Movie) => void;
 }
 
-export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: NovelDetailModalProps) {
+export function MovieDetailModal({ movie, allMovies, onClose, onCompare }: MovieDetailModalProps) {
   const isMobile = useIsMobile();
   const radar = useMemo(
-    () => (novel ? computeNovelRadarMetrics(novel, allNovels) : null),
-    [novel, allNovels],
+    () => (movie ? computeMovieRadarMetrics(movie, allMovies) : null),
+    [movie, allMovies],
   );
-  const efficiency = useMemo(() => computeEfficiencyMetrics(allNovels), [allNovels]);
+  const efficiency = useMemo(() => computeEfficiencyMetrics(allMovies), [allMovies]);
   const selfEfficiency = useMemo(
-    () => (novel ? efficiency.get(novel.id) ?? null : null),
-    [novel, efficiency],
+    () => (movie ? efficiency.get(movie.id) ?? null : null),
+    [movie, efficiency],
   );
 
   useEffect(() => {
-    if (!novel) return undefined;
+    if (!movie) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -60,7 +61,7 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [novel, onClose]);
+  }, [movie, onClose]);
 
   const option = useMemo<EChartsOption | null>(() => {
     if (!radar) return null;
@@ -113,7 +114,7 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
           data: [
             {
               value: radar.self,
-              name: '本书表现',
+              name: '单片表现',
               itemStyle: { color: '#ef4444' },
               lineStyle: { color: '#ef4444', width: 2 },
               areaStyle: { color: 'rgba(239,68,68,0.18)' },
@@ -132,16 +133,16 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
     };
   }, [radar, isMobile]);
 
-  if (!novel || !radar || !option) return null;
+  if (!movie || !radar || !option) return null;
 
   const stats = [
-    { label: '站内评分', value: novel.rating.toFixed(1), icon: Star },
-    { label: '在读人数', value: formatReading(novel.readingCount), icon: TrendingUp },
-    { label: '订阅人数', value: formatReading(novel.subscriptions), icon: Users },
-    { label: '月票数', value: formatReading(novel.monthlyTickets), icon: Ticket },
-    { label: '所属地域', value: novel.region, icon: MapPin },
-    { label: '字数体量', value: `${novel.wordCount.toFixed(1)} 万`, icon: BookOpen },
-    { label: '上架月份', value: novel.publishMonth, icon: CalendarDays },
+    { label: '综合评分', value: movie.rating.toFixed(1), icon: Star },
+    { label: '评价人数', value: formatReviewCount(movie.reviewCount), icon: TrendingUp },
+    { label: '想看人数', value: formatReviewCount(movie.wishCount), icon: Users },
+    { label: '票房', value: formatBoxOffice(movie.boxOffice), icon: Ticket },
+    { label: '制片国家/地区', value: movie.country, icon: MapPin },
+    { label: '片长体量', value: `${movie.duration.toFixed(0)} 分钟`, icon: Film },
+    { label: '上映年月', value: movie.releaseMonth, icon: CalendarDays },
   ];
 
   return (
@@ -149,7 +150,7 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={`${novel.title} 单本深度分析`}
+      aria-label={`${movie.title} 单片深度分析`}
     >
       <div
         className="absolute inset-0 animate-fade-in bg-ink-900/45 backdrop-blur-sm"
@@ -160,41 +161,41 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
       <div className="relative z-10 flex max-h-[92vh] w-full max-w-3xl animate-pop-in flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl">
         <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex min-w-0 items-start gap-3">
-            <BookCover
-              src={novel.coverUrl}
-              title={novel.title}
-              platform={novel.platform}
+            <PosterCover
+              src={movie.posterUrl}
+              title={movie.title}
+              platform={movie.platform}
               size="lg"
               className="mt-0.5"
             />
             <div className="min-w-0">
               <h2 className="truncate text-base font-semibold text-ink-900 sm:text-lg">
-                《{novel.title}》
+                《{movie.title}》
               </h2>
               <p className="mt-0.5 text-xs text-ink-500">
-                {novel.author} · {novel.publishMonth} 上架 · {novel.platform}
+                {movie.director} · {movie.releaseMonth} 上映 · {movie.platform}
               </p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              onClick={() => onCompare(novel)}
-              title="加入多书同屏对比"
-              aria-label={`将 ${novel.title} 加入对比`}
+              onClick={() => onCompare(movie)}
+              title="加入多片同屏对比"
+              aria-label={`将 ${movie.title} 加入对比`}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-ink-700 transition-colors hover:bg-slate-50 sm:text-xs"
             >
               <Plus size={12} />
               <span className="hidden sm:inline">加入对比</span>
             </button>
             <a
-              href={novel.bookUrl}
+              href={movie.movieUrl}
               target="_blank"
               rel="noopener noreferrer"
-              title="前往起点/平台查看"
+              title="前往平台查看"
               className="inline-flex items-center gap-1 rounded-lg border border-ink-900/10 bg-ink-900 px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-ink-700 sm:text-xs"
             >
-              前往原站查看
+              前往平台查看
               <ArrowUpRight size={12} />
             </a>
             <button
@@ -211,20 +212,20 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
         <div className="scroll-thin flex-1 overflow-y-auto px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="chip border-ink-900/10 bg-ink-900/[0.04] text-ink-700">
-              {novel.platform}
+              {movie.platform}
             </span>
-            <span className="chip">{novel.channel}</span>
-            <span className="chip">{novel.category}</span>
+            <span className="chip">{movie.regionGroup}</span>
+            <span className="chip">{movie.category}</span>
             <span
               className={`chip ${
-                novel.status === '已完结'
+                movie.status === '经典佳作'
                   ? 'border-red-100 bg-red-50 text-coral-500'
                   : 'border-slate-200 bg-slate-50 text-ink-700'
               }`}
             >
-              {novel.status}
+              {movie.status}
             </span>
-            {novel.tags.map((tag) => (
+            {movie.tags.map((tag) => (
               <span key={tag} className="chip bg-white text-ink-500">
                 #{tag}
               </span>
@@ -232,7 +233,7 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
             {selfEfficiency?.isBreakoutHit ? (
               <span className="inline-flex items-center gap-0.5 rounded-full border border-red-100 bg-red-50 px-2 py-0.5 text-[10px] font-medium text-coral-500">
                 <Flame size={10} />
-                新书黑马
+                新锐黑马
               </span>
             ) : null}
           </div>
@@ -258,13 +259,13 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2.5">
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-500">
                 <Zap size={12} className="text-amber-500" />
-                吸量效率
+                热度密度
               </span>
               <span className="flex items-baseline gap-1">
                 <b className="text-base font-semibold tabular-nums text-ink-900">
                   {formatEfficiency(selfEfficiency.efficiency)}
                 </b>
-                <span className="text-[11px] text-ink-500">人/万字</span>
+                <span className="text-[11px] text-ink-500">人/百分钟</span>
               </span>
               <span
                 className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums ${
@@ -272,18 +273,18 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
                     ? 'bg-red-50 text-coral-500'
                     : 'bg-slate-100 text-ink-500'
                 }`}
-                title={`同题材平均效率 ${formatEfficiency(selfEfficiency.categoryAvgEfficiency)} 人/万字`}
+                title={`同类型平均效率 ${formatEfficiency(selfEfficiency.categoryAvgEfficiency)} 人/百分钟`}
               >
                 {selfEfficiency.relativeDelta >= 0 ? (
                   <ArrowUpRight size={11} />
                 ) : (
                   <ArrowDownRight size={11} />
                 )}
-                较同题材均值 {selfEfficiency.relativeDelta >= 0 ? '+' : ''}
+                较同类型均值 {selfEfficiency.relativeDelta >= 0 ? '+' : ''}
                 {selfEfficiency.relativeDelta.toFixed(1)}%
               </span>
               <span className="text-[11px] text-ink-500">
-                同题材均值 {formatEfficiency(selfEfficiency.categoryAvgEfficiency)} 人/万字 · 效率排名{' '}
+                同类型均值 {formatEfficiency(selfEfficiency.categoryAvgEfficiency)} 人/百分钟 · 效率排名{' '}
                 {selfEfficiency.categoryRank}/{selfEfficiency.categorySize}
               </span>
             </div>
@@ -293,14 +294,14 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
             <div className="mb-1 flex items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-ink-900">五维能力雷达</h3>
               <span className="text-[11px] text-ink-500">
-                同题材样本 {Math.max(0, radar.raw.categorySize - 1)} 本
+                同类型样本 {Math.max(0, radar.raw.categorySize - 1)} 部
               </span>
             </div>
             <div className="h-72 sm:h-80">
-              <EChart option={option} ariaLabel={`${novel.title} 五维雷达图`} />
+              <EChart option={option} ariaLabel={`${movie.title} 五维雷达图`} />
             </div>
             <p className="mt-1 text-[11px] leading-5 text-ink-500">
-              评分与字数、热度按全量区间归一化；热度取 log10 后再归一化，避免头部爆款压扁腰部作品；同类排名为同题材内「评分 × log10(热度)」的百分位。
+              评分与片长、热度按全量区间归一化；热度取 log10 后再归一化，避免头部爆款压扁腰部影片；同类排名为同类型内「评分 × log10(热度)」的百分位。
             </p>
           </div>
         </div>
@@ -309,4 +310,4 @@ export function NovelDetailModal({ novel, allNovels, onClose, onCompare }: Novel
   );
 }
 
-export default NovelDetailModal;
+export default MovieDetailModal;

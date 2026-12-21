@@ -25,3 +25,10 @@ data_pipeline/processed/*
 # fanqie-radar 克隆缓存与采集原始快照（CI 每次重新采集，不入库）
 scripts/.cache/
 data_pipeline/cache/
+
+# 大数据层：raw 原始下载与接口缓存为本地中间产物，不入库；
+# bigdata/data/ 下的 ratings.tsv / movies_dim.tsv / etl_summary.json 作为真实结果显式追踪
+bigdata/raw/
+bigdata/cache/
+*.class
+target/

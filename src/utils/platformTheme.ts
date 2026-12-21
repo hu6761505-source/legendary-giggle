@@ -1,5 +1,5 @@
 /**
- * 6 平台统一视觉标识：低饱和色板（风格一致、彼此可区分）+ 移动端简称。
+ * 5 大电影平台统一视觉标识：低饱和色板（风格一致、彼此可区分）+ 移动端简称。
  * 未收录的平台按字符串哈希落到兜底色，保证新增数据源不会出现无色/崩溃。
  */
 
@@ -11,13 +11,11 @@ export interface PlatformTheme {
 }
 
 const PLATFORM_THEMES: Record<string, PlatformTheme> = {
-  番茄: { color: '#f97316', short: '番茄' },
-  番茄小说: { color: '#f97316', short: '番茄' },
-  起点中文网: { color: '#475569', short: '起点' },
-  晋江文学城: { color: '#e11d48', short: '晋江' },
-  七猫免费小说: { color: '#d97706', short: '七猫' },
-  纵横中文网: { color: '#0f766e', short: '纵横' },
-  SF轻小说: { color: '#7c3aed', short: 'SF' },
+  豆瓣电影: { color: '#0f766e', short: '豆瓣' },
+  猫眼电影: { color: '#ef4444', short: '猫眼' },
+  淘票票: { color: '#f97316', short: '淘票票' },
+  IMDb: { color: '#d97706', short: 'IMDb' },
+  TMDb: { color: '#334155', short: 'TMDb' },
 };
 
 const FALLBACK_COLORS = ['#64748b', '#0ea5e9', '#a855f7', '#14b8a6', '#f43f5e', '#eab308'];

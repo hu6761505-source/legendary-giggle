@@ -1,0 +1,90 @@
+{
+ "generatedAt": "2026-12-21T03:15:22Z",
+ "moviesDimRows": 292,
+ "ratingsRows": 9887,
+ "distinctMoviesInFact": 148,
+ "coldMoviesUnder10": 180,
+ "channels": {
+  "movielens": {
+   "sourceFile": "ml-latest-small/ratings.csv",
+   "rawRatingsRows": 100836,
+   "matchedRatingsRows": 9007,
+   "matchedMovies": 149,
+   "mapping": "links.csv imdbId/tmdbId → 电影维表；0.5-5.0 星 ×2 映射为 1-10 分"
+  },
+  "douban": {
+   "source": "豆瓣移动端公开接口 /rexxar/api/v2/movie/{id}/interests（免登录公开真实评分）",
+   "conversion": "5 星制用户评分 ×2 映射为 1-10 分；评分日期取 create_time 前 10 位",
+   "movies": [
+    {
+     "title": "肖申克的救赎",
+     "subjectId": "1292052",
+     "fetched": 100
+    },
+    {
+     "title": "霸王别姬",
+     "subjectId": "1291546",
+     "fetched": 95
+    },
+    {
+     "title": "控方证人",
+     "subjectId": "1296141",
+     "fetched": 98
+    },
+    {
+     "title": "阿甘正传",
+     "subjectId": "1292720",
+     "fetched": 96
+    },
+    {
+     "title": "泰坦尼克号",
+     "subjectId": "1292722",
+     "fetched": 100
+    },
+    {
+     "title": "美丽人生",
+     "subjectId": "1292063",
+     "fetched": 100
+    },
+    {
+     "title": "辛德勒的名单",
+     "subjectId": "1295124",
+     "fetched": 99
+    },
+    {
+     "title": "这个杀手不太冷",
+     "subjectId": "1295644",
+     "fetched": 98
+    },
+    {
+     "title": "盗梦空间",
+     "subjectId": null,
+     "fetched": 0
+    },
+    {
+     "title": "星际穿越",
+     "subjectId": "1889243",
+     "fetched": 94
+    }
+   ],
+   "matchedRatingsRows": 880,
+   "apiRequestsThisRun": 18
+  }
+ },
+ "ratingDistribution": {
+  "1": 70,
+  "2": 143,
+  "3": 59,
+  "4": 309,
+  "5": 263,
+  "6": 1026,
+  "7": 1055,
+  "8": 2746,
+  "9": 1338,
+  "10": 2878
+ },
+ "dateRange": {
+  "min": "1996-04-17",
+  "max": "2026-09-06"
+ }
+}

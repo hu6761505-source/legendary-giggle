@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 
-export type BookCoverSize = 'xs' | 'sm' | 'md' | 'lg';
+export type MovieCoverSize = 'xs' | 'sm' | 'md' | 'lg';
 
-interface BookCoverProps {
-  /** 真实封面地址；为空或加载失败时自动切换为排版书封 */
+interface MovieCoverProps {
+  /** 真实海报地址；为空或加载失败时自动切换为排版海报 */
   src?: string;
   title: string;
   platform?: string;
-  size?: BookCoverSize;
+  size?: MovieCoverSize;
   /** 追加到外层容器的类名；覆盖宽高时使用 !w-11 !h-[58px] 等 important 工具类 */
   className?: string;
 }
 
-/** 3:4 竖版书籍封面基准尺寸 */
-const SIZE_MAP: Record<BookCoverSize, { width: number; height: number }> = {
+/** 3:4 竖版电影海报基准尺寸 */
+const SIZE_MAP: Record<MovieCoverSize, { width: number; height: number }> = {
   xs: { width: 36, height: 48 },
   sm: { width: 40, height: 54 },
   md: { width: 48, height: 64 },
@@ -38,7 +38,7 @@ function hashString(input: string): number {
   return hash;
 }
 
-/** 去掉书名号与标点，最多保留 6 字，按 2 字一行排版 */
+/** 去掉片名号与标点，最多保留 6 字，按 2 字一行排版 */
 function useTitleLines(title: string): string[] {
   return useMemo(() => {
     const cleaned = title.replace(/[《》〈〉<>\s·:：,，。.!！?？\-—_]/g, '').slice(0, 6);
@@ -50,7 +50,7 @@ function useTitleLines(title: string): string[] {
   }, [title]);
 }
 
-export function BookCover({ src, title, platform = '', size = 'md', className = '' }: BookCoverProps) {
+export function PosterCover({ src, title, platform = '', size = 'md', className = '' }: MovieCoverProps) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -70,7 +70,7 @@ export function BookCover({ src, title, platform = '', size = 'md', className = 
     <div
       className={`relative shrink-0 overflow-hidden rounded-md border border-slate-200/80 bg-slate-100 shadow-sm ${className}`}
       style={{ width: dimension.width, height: dimension.height }}
-      aria-label={`${title} 封面`}
+      aria-label={`${title} 海报`}
     >
       {showImage ? (
         <>
@@ -117,4 +117,4 @@ export function BookCover({ src, title, platform = '', size = 'md', className = 
   );
 }
 
-export default BookCover;
+export default PosterCover;

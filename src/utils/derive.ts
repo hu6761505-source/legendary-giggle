@@ -1,133 +1,148 @@
 /**
- * 新增字段（subscriptions / monthlyTickets / region / bookUrl）的确定性推导规则。
+ * 电影字段（wishCount / boxOffice / country / movieUrl）的确定性推导规则。
  *
  * 同一套规则在三个位置保持一致：
- * 1) 前端导入器（`fileImport.ts`）解析旧版 12 字段数据时补全；
- * 2) 内置数据集补齐脚本（`tools/enrich-novels.mjs`）；
+ * 1) 前端导入器（`fileImport.ts`）解析缺失字段时补全；
+ * 2) 内置数据集补齐脚本（`scraper/seed_movies.py`）；
  * 3) Python 数据管道（`scraper/cleaner.py`）。
- * 规则只依赖记录自身的稳定特征（书名 + 作者 + 热度 + 评分 + 题材），
+ * 规则只依赖记录自身的稳定特征（片名 + 导演 + 评价人数 + 评分），
  * 因此任意顺序、任意次数重跑的结果完全一致。
  */
 
-/** 与 DataV `100000_full.json` 的 properties.name 完全一致的 34 个省级行政区。 */
-export const PROVINCES: string[] = [
-  '北京市',
-  '天津市',
-  '河北省',
-  '山西省',
-  '内蒙古自治区',
-  '辽宁省',
-  '吉林省',
-  '黑龙江省',
-  '上海市',
-  '江苏省',
-  '浙江省',
-  '安徽省',
-  '福建省',
-  '江西省',
-  '山东省',
-  '河南省',
-  '湖北省',
-  '湖南省',
-  '广东省',
-  '广西壮族自治区',
-  '海南省',
-  '重庆市',
-  '四川省',
-  '贵州省',
-  '云南省',
-  '西藏自治区',
-  '陕西省',
-  '甘肃省',
-  '青海省',
-  '宁夏回族自治区',
-  '新疆维吾尔自治区',
-  '台湾省',
-  '香港特别行政区',
-  '澳门特别行政区',
+/** 规范制片国家 / 地区中文名（按大区归类）。 */
+export const COUNTRIES: string[] = [
+  '中国大陆',
+  '中国香港',
+  '中国台湾',
+  '中国澳门',
+  '美国',
+  '英国',
+  '法国',
+  '意大利',
+  '德国',
+  '西班牙',
+  '加拿大',
+  '澳大利亚',
+  '爱尔兰',
+  '丹麦',
+  '瑞典',
+  '波兰',
+  '俄罗斯',
+  '日本',
+  '韩国',
+  '印度',
+  '泰国',
+  '伊朗',
+  '土耳其',
+  '巴西',
+  '墨西哥',
+  '阿根廷',
+  '新西兰',
+  '黎巴嫩',
 ];
 
-/** 网文产业分布权重：沿海 + 人口大省权重更高，保证全国覆盖且分布真实。 */
-const PROVINCE_WEIGHTS: Array<[string, number]> = [
-  ['广东省', 10],
-  ['江苏省', 9],
-  ['浙江省', 9],
-  ['北京市', 9],
-  ['上海市', 7],
-  ['四川省', 6],
-  ['山东省', 6],
-  ['湖北省', 6],
-  ['湖南省', 6],
-  ['河南省', 5],
-  ['福建省', 5],
-  ['安徽省', 4],
-  ['江西省', 4],
-  ['陕西省', 4],
-  ['河北省', 3],
-  ['辽宁省', 3],
-  ['重庆市', 3],
-  ['广西壮族自治区', 3],
-  ['云南省', 3],
-  ['天津市', 2],
-  ['山西省', 2],
-  ['黑龙江省', 2],
-  ['吉林省', 2],
-  ['贵州省', 2],
-  ['甘肃省', 2],
-  ['内蒙古自治区', 2],
-  ['新疆维吾尔自治区', 2],
-  ['海南省', 2],
-  ['宁夏回族自治区', 1],
-  ['青海省', 1],
-  ['西藏自治区', 1],
-  ['台湾省', 1],
-  ['香港特别行政区', 1],
-  ['澳门特别行政区', 1],
+export const COUNTRY_REGION_GROUP: Record<string, string> = {
+  中国大陆: '华语',
+  中国香港: '华语',
+  中国台湾: '华语',
+  中国澳门: '华语',
+  新加坡: '华语',
+  美国: '欧美',
+  英国: '欧美',
+  法国: '欧美',
+  意大利: '欧美',
+  德国: '欧美',
+  西班牙: '欧美',
+  加拿大: '欧美',
+  澳大利亚: '欧美',
+  爱尔兰: '欧美',
+  丹麦: '欧美',
+  瑞典: '欧美',
+  波兰: '欧美',
+  俄罗斯: '欧美',
+  日本: '日韩',
+  韩国: '日韩',
+  印度: '其他地区',
+  泰国: '其他地区',
+  伊朗: '其他地区',
+  土耳其: '其他地区',
+  巴西: '其他地区',
+  墨西哥: '其他地区',
+  阿根廷: '其他地区',
+  新西兰: '其他地区',
+  黎巴嫩: '其他地区',
+};
+
+const COUNTRY_WEIGHTS: Array<[string, number]> = [
+  ['中国大陆', 34],
+  ['美国', 30],
+  ['日本', 12],
+  ['英国', 8],
+  ['法国', 6],
+  ['中国香港', 6],
+  ['韩国', 6],
+  ['意大利', 4],
+  ['德国', 4],
+  ['西班牙', 4],
+  ['中国台湾', 3],
+  ['印度', 3],
+  ['加拿大', 3],
+  ['澳大利亚', 2],
 ];
 
-const PROVINCE_POOL: string[] = PROVINCE_WEIGHTS.flatMap(([name, weight]) =>
+const COUNTRY_POOL: string[] = COUNTRY_WEIGHTS.flatMap(([name, weight]) =>
   Array.from({ length: weight }, () => name),
 );
 
-/** 简称 / 别名 -> 规范全称（自动生成，覆盖 34 个省级行政区）。 */
-export const PROVINCE_ALIASES: Record<string, string> = (() => {
-  const map: Record<string, string> = {};
-  for (const province of PROVINCES) {
-    map[province] = province;
-    const withoutSuffix = province.replace(/(维吾尔|壮族|回族|特别行政区|自治区|省|市)$/, '');
-    map[withoutSuffix] = province;
-    map[withoutSuffix.replace(/(维吾尔|壮族|回族|自治区)$/, '')] = province;
-  }
-  // 常见历史 / 口语简称
-  Object.assign(map, {
-    内蒙: '内蒙古自治区',
-    广西省: '广西壮族自治区',
-    新疆省: '新疆维吾尔自治区',
-    宁夏省: '宁夏回族自治区',
-    西藏省: '西藏自治区',
-  });
-  return map;
-})();
+export const COUNTRY_ALIASES: Record<string, string> = {
+  中国: '中国大陆',
+  大陆: '中国大陆',
+  内地: '中国大陆',
+  香港: '中国香港',
+  台湾: '中国台湾',
+  澳门: '中国澳门',
+  美国: '美国',
+  美国片: '美国',
+  USA: '美国',
+  UK: '英国',
+  英格兰: '英国',
+  日本: '日本',
+  日本国: '日本',
+  韩国: '韩国',
+  南韩: '韩国',
+  法国: '法国',
+  意大利: '意大利',
+  德国: '德国',
+  西班牙: '西班牙',
+  印度: '印度',
+  泰国: '泰国',
+};
 
-const PROVINCE_SUFFIX = /(维吾尔|壮族|回族|特别行政区|自治区|省|市)$/;
-
-/** 省份名归一化：兼容「广东 / 广东省 / 广州市」等写法，无法识别返回 null。 */
-export function normalizeProvince(raw: string): string | null {
+/** 国家 / 地区归一化：兼容中英文别名，无法识别返回 null。 */
+export function normalizeCountry(raw: string): string | null {
   const text = String(raw ?? '').replace(/\s+/g, '');
   if (!text) return null;
-  if (PROVINCES.includes(text)) return text;
-  const direct = PROVINCE_ALIASES[text] ?? PROVINCE_ALIASES[text.replace(PROVINCE_SUFFIX, '')];
-  if (direct) return direct;
-  for (const province of PROVINCES) {
-    if (text.includes(province)) return province;
+  if (COUNTRIES.includes(text)) return text;
+  if (COUNTRY_ALIASES[text]) return COUNTRY_ALIASES[text];
+  for (const country of COUNTRIES) {
+    if (text.includes(country)) return country;
+  }
+  for (const [alias, canonical] of Object.entries(COUNTRY_ALIASES)) {
+    if (alias.length >= 2 && text.includes(alias)) return canonical;
   }
   return null;
+}
+
+/** 根据规范国家名推导制片大区。 */
+export function regionGroupOf(country: string): string {
+  const normalized = normalizeCountry(country) ?? country;
+  return COUNTRY_REGION_GROUP[normalized] ?? '其他地区';
 }
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
-/** 与 `stableNovelId` 同族的 FNV-1a 32bit 稳定哈希。 */
+/** 与 `stableMovieId` 同族的 FNV-1a 32bit 稳定哈希。 */
 export function stableHash(seed: string): number {
   const bytes = new TextEncoder().encode(seed);
   let hash = 0x811c9dc5;
@@ -138,75 +153,74 @@ export function stableHash(seed: string): number {
   return hash >>> 0;
 }
 
-/** ±spread% 的确定性抖动，避免同热度作品数值完全重合。 */
+/** ±spread% 的确定性抖动，避免同热度影片数值完全重合。 */
 function jitterOf(seed: string, spread = 6): number {
   return 1 + ((stableHash(seed) % (spread * 2 + 1)) - spread) / 100;
 }
 
-const ratingFactor = (rating: number): number => clamp((rating - 6.5) / 3.3, 0, 1);
+const ratingFactor = (rating: number): number => clamp((rating - 5.5) / 4.5, 0, 1);
 
-/** 默认地域：按稳定哈希与产业权重分配，同一作品永远落在同一省份。 */
-export function defaultRegion(seed: string): string {
-  return PROVINCE_POOL[stableHash(`region|${seed}`) % PROVINCE_POOL.length];
+/** 默认国家 / 地区：按稳定哈希与制片权重分配，同一影片永远落在同一国家。 */
+export function defaultCountry(seed: string): string {
+  return COUNTRY_POOL[stableHash(`country|${seed}`) % COUNTRY_POOL.length];
 }
 
-/** 订阅人数估算：与热度、评分正相关，异常防御上限 5,000,000。 */
-export function estimateSubscriptions(readingCount: number, rating: number, seed: string): number {
+/** 想看 / 收藏人数估算：与评价人数、评分正相关，异常防御上限 5,000,000。 */
+export function estimateWishCount(reviewCount: number, rating: number, seed: string): number {
   const factor = ratingFactor(rating);
-  const value = readingCount * (0.1 + 0.18 * factor) * jitterOf(`sub|${seed}`);
-  return clamp(Math.round(value / 10) * 10, 1_000, 5_000_000);
+  const value = reviewCount * (0.16 + 0.22 * factor) * jitterOf(`wish|${seed}`);
+  return clamp(Math.round(value / 10) * 10, 500, 5_000_000);
 }
 
-const CATEGORY_TICKET_WEIGHTS: Record<string, number> = {
-  玄幻: 1.35,
-  都市脑洞: 1.2,
-  历史架空: 1.15,
-  末世科幻: 1,
-  无限流: 0.95,
-  悬疑灵异: 0.9,
-  古言: 0.85,
-  轻小说: 0.75,
-  其他: 0.7,
+const CATEGORY_BOX_OFFICE_WEIGHTS: Record<string, number> = {
+  科幻: 1.6,
+  动作: 1.5,
+  动画: 1.35,
+  奇幻: 1.3,
+  战争: 1.15,
+  犯罪: 1.05,
+  剧情: 0.95,
+  悬疑: 0.95,
+  喜剧: 0.9,
+  爱情: 0.85,
+  其他: 0.8,
 };
 
-/** 月票数估算：头部玄幻 / 都市 / 历史更高，区间 500 - 180,000。 */
-export function estimateMonthlyTickets(
-  readingCount: number,
+/** 票房 / 热度指数估算（单位万元）：头部科幻 / 动作更高，区间 50 - 600,000。 */
+export function estimateBoxOffice(
+  reviewCount: number,
   rating: number,
   category: string,
   seed: string,
 ): number {
   const factor = ratingFactor(rating);
-  const weight = CATEGORY_TICKET_WEIGHTS[category] ?? 0.8;
-  const value = readingCount * (0.03 + 0.1 * factor) * weight * jitterOf(`ticket|${seed}`, 8);
-  return clamp(Math.round(value / 10) * 10, 500, 2_000_000);
+  const weight = CATEGORY_BOX_OFFICE_WEIGHTS[category] ?? 0.8;
+  const value = reviewCount * (0.04 + 0.12 * factor) * weight * jitterOf(`box|${seed}`, 10);
+  return clamp(Math.round(value / 10) * 10, 50, 600_000);
 }
 
-/** 各平台官网检索页；未收录平台降级为搜索引擎直达，保证不出现 404 死链。 */
-export function buildBookUrl(platform: string, title: string): string {
+/** 各平台检索 / 详情页；未收录平台降级为豆瓣搜索，保证不出现 404 死链。 */
+export function buildMovieUrl(platform: string, title: string): string {
   const keyword = encodeURIComponent(title.trim());
   switch (platform) {
-    case '起点中文网':
-      return `https://www.qidian.com/so/${keyword}.html`;
-    case '晋江文学城':
-      return `https://www.jjwxc.net/search.php?kw=${keyword}`;
-    case '番茄':
-    case '番茄小说':
-      return `https://fanqienovel.com/search/${keyword}`;
-    case '七猫免费小说':
-      return `https://www.qimao.com/search?keyword=${keyword}`;
-    case '纵横中文网':
-      return `https://search.zongheng.com/s?keyword=${keyword}`;
-    case 'SF轻小说':
-      return `https://book.sfacg.com/Search/?keyword=${keyword}`;
+    case '豆瓣电影':
+      return `https://search.douban.com/movie/subject_search?search_text=${keyword}`;
+    case '猫眼电影':
+      return `https://www.maoyan.com/query?kw=${keyword}`;
+    case '淘票票':
+      return `https://www.taopiaopiao.com/search?keyword=${keyword}`;
+    case 'IMDb':
+      return `https://www.imdb.com/find/?q=${keyword}`;
+    case 'TMDb':
+      return `https://www.themoviedb.org/search?query=${keyword}`;
     default:
-      return `https://www.baidu.com/s?wd=${keyword}`;
+      return `https://search.douban.com/movie/subject_search?search_text=${keyword}`;
   }
 }
 
 /** 外链兜底：仅接受 http/https 合法地址，其余按平台规则重新生成。 */
-export function ensureBookUrl(raw: string | undefined, platform: string, title: string): string {
+export function ensureMovieUrl(raw: string | undefined, platform: string, title: string): string {
   const text = String(raw ?? '').trim();
   if (/^https?:\/\//i.test(text) && text.length > 12) return text;
-  return buildBookUrl(platform, title);
+  return buildMovieUrl(platform, title);
 }

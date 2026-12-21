@@ -1,88 +1,26 @@
 {
-  "generatedAt": "2026-12-15T11:56:34Z",
-  "totalRecords": 1029,
-  "platformCount": 6,
-  "sources": [
-    {
-      "sourceId": "fanqie_radar",
-      "platform": "番茄",
-      "status": "live",
-      "count": 400,
-      "file": "fanqie_novels.json",
-      "note": "按热度保留前 400 本"
-    },
-    {
-      "sourceId": "qidian_ranking",
-      "platform": "起点中文网",
-      "status": "live",
-      "count": 199,
-      "file": "qidian_novels.json",
-      "note": ""
-    },
-    {
-      "sourceId": "jjwxc_ranking",
-      "platform": "晋江文学城",
-      "status": "live",
-      "count": 150,
-      "file": "jjwxc_novels.json",
-      "note": ""
-    },
-    {
-      "sourceId": "qimao_ranking",
-      "platform": "七猫免费小说",
-      "status": "live",
-      "count": 115,
-      "file": "qimao_novels.json",
-      "note": ""
-    },
-    {
-      "sourceId": "zongheng_ranking",
-      "platform": "纵横中文网",
-      "status": "live",
-      "count": 27,
-      "file": "zongheng_novels.json",
-      "note": ""
-    },
-    {
-      "sourceId": "sfacg_ranking",
-      "platform": "SF轻小说",
-      "status": "live",
-      "count": 138,
-      "file": "sfacg_novels.json",
-      "note": ""
-    }
-  ],
-  "platforms": {
-    "番茄": 400,
-    "起点中文网": 199,
-    "晋江文学城": 150,
-    "SF轻小说": 138,
-    "七猫免费小说": 115,
-    "纵横中文网": 27
+ "generatedAt": "2026-12-20T02:30:00.000Z",
+ "totalRecords": 292,
+ "sources": [
+  {
+   "sourceId": "豆瓣电影",
+   "count": 68
   },
-  "tags": [
-    "SF轻小说",
-    "七猫免费小说",
-    "晋江文学城",
-    "番茄",
-    "纵横中文网",
-    "起点中文网"
-  ],
-  "categories": {
-    "都市脑洞": 246,
-    "轻小说": 192,
-    "古言": 186,
-    "玄幻": 143,
-    "其他": 108,
-    "历史架空": 63,
-    "无限流": 33,
-    "悬疑灵异": 31,
-    "末世科幻": 27
+  {
+   "sourceId": "猫眼电影",
+   "count": 62
   },
-  "channels": {
-    "男频": 711,
-    "女频": 318
+  {
+   "sourceId": "淘票票",
+   "count": 60
   },
-  "notes": [],
-  "generator": "scripts/build_novels.py"
+  {
+   "sourceId": "TMDb",
+   "count": 53
+  },
+  {
+   "sourceId": "IMDb",
+   "count": 49
+  }
+ ]
 }

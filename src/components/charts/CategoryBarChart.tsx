@@ -4,10 +4,10 @@ import type { EChartsOption } from 'echarts';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
-import type { MetricKey } from '../../types/novel';
-import { METRIC_OPTIONS } from '../../types/novel';
+import type { MetricKey } from '../../types/movie';
+import { METRIC_OPTIONS } from '../../types/movie';
 import type { CategoryStat } from '../../utils/analytics';
-import { categoryMetricValue, formatMetric, formatPercent, formatReading } from '../../utils/analytics';
+import { categoryMetricValue, formatMetric, formatPercent, formatReviewCount } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 export type CategoryRankMode = 'count' | 'metric';
@@ -62,14 +62,14 @@ export function CategoryBarChart({
           if (!stat) return name;
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${stat.category}</div>`,
-            `<div>作品数：<b>${stat.count}</b> 本（${formatPercent(stat.share)}）</div>`,
-            `<div>总热度：<b>${formatReading(stat.totalReading)}</b></div>`,
-            `<div>总订阅：<b>${formatReading(stat.totalSubscriptions)}</b> 人</div>`,
-            `<div>总月票：<b>${formatReading(stat.totalMonthlyTickets)}</b> 票</div>`,
-            `<div>平均评分：<b>${stat.avgRating.toFixed(1)}</b> · 完结率 ${formatPercent(
+            `<div>影片数：<b>${stat.count}</b> 部（${formatPercent(stat.share)}）</div>`,
+            `<div>总评价：<b>${formatReviewCount(stat.totalReviewCount)}</b></div>`,
+            `<div>总想看：<b>${formatReviewCount(stat.totalWishCount)}</b> 人</div>`,
+            `<div>总票房：<b>${formatReviewCount(stat.totalBoxOffice)}</b> 票</div>`,
+            `<div>平均评分：<b>${stat.avgRating.toFixed(1)}</b> · 经典占比 ${formatPercent(
               stat.finishedRate,
             )}</div>`,
-            `<div style="margin-top:4px;color:#94a3b8">点击柱体可下钻该题材</div>`,
+            `<div style="margin-top:4px;color:#94a3b8">点击柱体可下钻该类型</div>`,
           ].join('');
         },
       },
@@ -132,15 +132,16 @@ export function CategoryBarChart({
 
   return (
     <ChartCard
-      title={mode === 'count' ? '题材作品数排行' : `题材${metricOption.label}排行`}
-      subtitle="点击柱体下钻为全局题材筛选，再次点击取消"
+      title={mode === 'count' ? '类型影片数排行' : `类型${metricOption.label}排行`}
+      subtitle="点击柱体下钻为全局类型筛选，再次点击取消"
       chartRef={chartRef}
-      bodyClassName="h-64 sm:h-80"
+      className="h-full lg:h-[420px]"
+      bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
       actions={
         <div className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
           {(
             [
-              { key: 'count', label: '作品数' },
+              { key: 'count', label: '影片数' },
               { key: 'metric', label: metricOption.label },
             ] as Array<{ key: CategoryRankMode; label: string }>
           ).map((item) => (
@@ -162,14 +163,14 @@ export function CategoryBarChart({
     >
       {stats.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center gap-1 text-sm text-ink-500">
-          <span>当前筛选无题材数据</span>
+          <span>当前筛选无类型数据</span>
           <span className="text-xs text-ink-300">试着放宽筛选条件</span>
         </div>
       ) : (
         <EChart
           ref={chartRef}
           option={option}
-          ariaLabel="题材热度排行横向柱状图"
+          ariaLabel="类型热度排行横向柱状图"
           onChartClick={(params) => {
             if (typeof params.name === 'string' && params.name) onCategoryClick(params.name);
           }}

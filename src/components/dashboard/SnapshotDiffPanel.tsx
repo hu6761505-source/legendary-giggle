@@ -13,23 +13,23 @@ import { useMemo, useState } from 'react';
 import type {
   DataSourceMode,
   FilterState,
-  Novel,
+  Movie,
   SnapshotDiff,
   SnapshotDiffItem,
-} from '../../types/novel';
+} from '../../types/movie';
 import type { ToastType } from '../common/Toast';
-import { BookCover } from '../common/BookCover';
-import { formatBeijingMinute, formatReading } from '../../utils/analytics';
+import { PosterCover } from '../common/BookCover';
+import { formatBeijingMinute, formatReviewCount } from '../../utils/analytics';
 
 type DiffTab = 'new' | 'surging' | 'dropped';
 
 interface SnapshotDiffPanelProps {
   snapshot: SnapshotDiff | null;
-  allNovels: Novel[];
+  allMovies: Movie[];
   sourceMode: DataSourceMode;
   filters: FilterState;
   isMobile: boolean;
-  onSelectNovel: (novel: Novel) => void;
+  onSelectMovie: (movie: Movie) => void;
   onToast: (type: ToastType, title: string, description?: string) => void;
 }
 
@@ -52,14 +52,14 @@ function minuteLabel(iso: string | null): string {
   return formatBeijingMinute(iso);
 }
 
-/** 同热度时按总榜名次升序、评分降序、书名升序，杜绝名次倒挂。 */
+/** 同热度时按总榜名次升序、评分降序、片名升序，杜绝名次倒挂。 */
 function compareDiffItems(
   a: SnapshotDiffItem,
   b: SnapshotDiffItem,
-  novelMap: Map<string, Novel>,
+  movieMap: Map<string, Movie>,
 ): number {
   const heatOf = (item: SnapshotDiffItem): number =>
-    item.changeType === 'dropped' ? item.previousReadingCount : item.currentReadingCount;
+    item.changeType === 'dropped' ? item.previousReviewCount : item.currentReviewCount;
   const heatDelta = heatOf(b) - heatOf(a);
   if (heatDelta !== 0) return heatDelta;
 
@@ -68,7 +68,7 @@ function compareDiffItems(
   const rankDelta = rankOf(a) - rankOf(b);
   if (rankDelta !== 0) return rankDelta;
 
-  const ratingDelta = (novelMap.get(b.id)?.rating ?? 0) - (novelMap.get(a.id)?.rating ?? 0);
+  const ratingDelta = (movieMap.get(b.id)?.rating ?? 0) - (movieMap.get(a.id)?.rating ?? 0);
   if (ratingDelta !== 0) return ratingDelta;
 
   return a.title.localeCompare(b.title, 'zh-CN');
@@ -100,24 +100,24 @@ function RankDelta({ value }: { value: number }) {
 
 function DiffRow({
   item,
-  novel,
+  movie,
   position,
   onActivate,
 }: {
   item: SnapshotDiffItem;
-  novel: Novel | undefined;
+  movie: Movie | undefined;
   position: number;
-  onActivate: (item: SnapshotDiffItem, novel: Novel | undefined) => void;
+  onActivate: (item: SnapshotDiffItem, movie: Movie | undefined) => void;
 }) {
   const isDropped = item.changeType === 'dropped';
-  const clickable = !isDropped && Boolean(novel);
+  const clickable = !isDropped && Boolean(movie);
   const totalRank = isDropped ? item.previousRank : item.currentRank;
 
   return (
     <li>
       <button
         type="button"
-        onClick={() => onActivate(item, novel)}
+        onClick={() => onActivate(item, movie)}
         className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
           clickable ? 'hover:bg-slate-50' : isDropped ? 'hover:bg-slate-50/60' : 'cursor-default'
         }`}
@@ -129,8 +129,8 @@ function DiffRow({
           {position}
         </span>
 
-        <BookCover
-          src={item.coverUrl ?? novel?.coverUrl}
+        <PosterCover
+          src={item.posterUrl ?? movie?.posterUrl}
           title={item.title}
           platform={item.platform}
           size="xs"
@@ -145,7 +145,7 @@ function DiffRow({
             {item.title}
           </span>
           <span className="mt-0.5 block truncate text-[11px] text-ink-500">
-            {item.author} · {item.platform} · {item.category}
+            {item.director} · {item.platform} · {item.category}
           </span>
         </span>
 
@@ -166,9 +166,9 @@ function DiffRow({
           </span>
           <span className="text-[10px] tabular-nums text-ink-500">
             {isDropped
-              ? `上期 ${formatReading(item.previousReadingCount)} 在读`
-              : `${formatReading(item.currentReadingCount)} 在读 · +${formatReading(
-                  item.deltaReadingCount,
+              ? `上期 ${formatReviewCount(item.previousReviewCount)} 评价`
+              : `${formatReviewCount(item.currentReviewCount)} 评价 · +${formatReviewCount(
+                  item.deltaReviewCount,
                 )}`}
           </span>
           {totalRank ? (
@@ -184,44 +184,44 @@ function DiffRow({
 
 export function SnapshotDiffPanel({
   snapshot,
-  allNovels,
+  allMovies,
   sourceMode,
   filters,
   isMobile,
-  onSelectNovel,
+  onSelectMovie,
   onToast,
 }: SnapshotDiffPanelProps) {
   const [tab, setTab] = useState<DiffTab>('surging');
   const [open, setOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
 
-  const novelMap = useMemo(() => new Map(allNovels.map((novel) => [novel.id, novel])), [allNovels]);
+  const movieMap = useMemo(() => new Map(allMovies.map((movie) => [movie.id, movie])), [allMovies]);
 
-  /** 严格联动 FilterBar：平台 / 频道 / 题材直接匹配；状态需回查本期在榜作品。 */
+  /** 严格联动 FilterBar：平台 / 制片大区 / 类型直接匹配；状态需回查本期在榜影片。 */
   const lists = useMemo(() => {
     const match = (item: SnapshotDiffItem): boolean => {
       if (filters.platform !== 'all' && item.platform !== filters.platform) return false;
-      if (filters.channel !== 'all' && item.channel !== filters.channel) return false;
+      if (filters.regionGroup !== 'all' && item.regionGroup !== filters.regionGroup) return false;
       if (filters.category !== 'all' && item.category !== filters.category) return false;
       if (filters.status !== 'all') {
-        const novel = novelMap.get(item.id);
-        if (!novel || novel.status !== filters.status) return false;
+        const movie = movieMap.get(item.id);
+        if (!movie || movie.status !== filters.status) return false;
       }
       return true;
     };
 
     return {
       new: [...(snapshot?.newEntries.filter(match) ?? [])].sort((a, b) =>
-        compareDiffItems(a, b, novelMap),
+        compareDiffItems(a, b, movieMap),
       ),
       surging: [...(snapshot?.surging.filter(match) ?? [])].sort((a, b) =>
-        compareDiffItems(a, b, novelMap),
+        compareDiffItems(a, b, movieMap),
       ),
       dropped: [...(snapshot?.dropped.filter(match) ?? [])].sort((a, b) =>
-        compareDiffItems(a, b, novelMap),
+        compareDiffItems(a, b, movieMap),
       ),
     };
-  }, [snapshot, filters, novelMap]);
+  }, [snapshot, filters, movieMap]);
 
   const counts: Record<DiffTab, number> = {
     new: lists.new.length,
@@ -234,25 +234,25 @@ export function SnapshotDiffPanel({
   const previewCount = isMobile ? MOBILE_PREVIEW_COUNT : DESKTOP_PREVIEW_COUNT;
   const visibleItems = expanded ? items : items.slice(0, previewCount);
 
-  const activate = (item: SnapshotDiffItem, novel: Novel | undefined) => {
+  const activate = (item: SnapshotDiffItem, movie: Movie | undefined) => {
     if (item.changeType === 'dropped') {
       onToast(
         'info',
         `《${item.title}》已掉出当前榜单`,
-        '该书不在本期在榜明细中，无法展开五维深度分析。',
+        '该片不在本期在榜明细中，无法展开五维深度分析。',
       );
       return;
     }
-    if (novel) {
-      onSelectNovel(novel);
+    if (movie) {
+      onSelectMovie(movie);
       return;
     }
     onToast('warning', `《${item.title}》不在当前数据集`, '可能已被最新快照替换，可刷新后重试。');
   };
 
   return (
-    <section className="panel p-4 sm:p-5">
-      <header className="flex items-start justify-between gap-3">
+    <section className="panel flex h-full min-h-0 flex-col p-4 lg:h-[420px] lg:p-5">
+      <header className="flex shrink-0 items-start justify-between gap-3">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
@@ -292,18 +292,18 @@ export function SnapshotDiffPanel({
       </header>
 
       {!open ? null : unavailable ? (
-        <div className="mt-3 flex flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-200 py-8 text-center">
+        <div className="mt-3 flex flex-1 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-200 py-8 text-center">
           <Clock3 size={18} className="text-ink-300" />
           <p className="text-sm font-medium text-ink-700">暂无历史对比基线</p>
           <p className="max-w-md text-xs leading-5 text-ink-500">
             {sourceMode === 'custom-file'
               ? '当前为自定义文件导入模式，历史快照无法与导入数据对齐。'
-              : '数据管道首次运行尚未生成上期快照，下次同步后即可看到新上榜、热度飙升与掉榜作品。'}
+              : '数据管道首次运行尚未生成上期快照，下次同步后即可看到新上榜、热度飙升与掉榜影片。'}
           </p>
         </div>
       ) : (
         <>
-          <div className="mt-3 flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+          <div className="mt-3 flex shrink-0 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
             {TABS.map((entry) => {
               const Icon = entry.icon;
               const active = tab === entry.key;
@@ -327,21 +327,17 @@ export function SnapshotDiffPanel({
           </div>
 
           {visibleItems.length === 0 ? (
-            <div className="mt-3 flex flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-200 py-8 text-center">
+            <div className="mt-3 flex flex-1 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-200 py-8 text-center">
               <MinusCircle size={18} className="text-ink-300" />
               <p className="text-sm text-ink-500">当前筛选下暂无该类型异动</p>
             </div>
           ) : (
-            <ul
-              className={`scroll-thin mt-2 divide-y divide-slate-50 ${
-                expanded ? 'max-h-[520px] overflow-y-auto pr-1' : ''
-              }`}
-            >
+            <ul className="scroll-thin mt-2 max-h-[360px] min-h-0 divide-y divide-slate-50 overflow-y-auto pr-1 lg:max-h-none lg:flex-1">
               {visibleItems.map((item, index) => (
                 <DiffRow
                   key={`${item.changeType}-${item.id}`}
                   item={item}
-                  novel={novelMap.get(item.id)}
+                  movie={movieMap.get(item.id)}
                   position={index + 1}
                   onActivate={activate}
                 />
@@ -353,14 +349,14 @@ export function SnapshotDiffPanel({
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="mt-2 w-full rounded-lg border border-slate-200 bg-white py-1.5 text-[11px] font-medium text-ink-700 hover:bg-slate-50"
+              className="mt-2 w-full shrink-0 rounded-lg border border-slate-200 bg-white py-1.5 text-[11px] font-medium text-ink-700 hover:bg-slate-50"
             >
               {expanded ? `收起（仅显示前 ${previewCount} 条）` : `展开全部 ${items.length} 条`}
             </button>
           ) : null}
 
-          <p className="mt-2 border-t border-dashed border-slate-100 pt-2 text-[10px] leading-4 text-ink-300">
-            位次为当前分榜连续序号；在读相同按全库总榜名次、评分与书名二级排序；列表严格联动上方筛选条件。
+          <p className="mt-2 shrink-0 border-t border-dashed border-slate-100 pt-2 text-[10px] leading-4 text-ink-300">
+            位次为当前分榜连续序号；评价相同按全库总榜名次、评分与片名二级排序；列表严格联动上方筛选条件。
           </p>
         </>
       )}

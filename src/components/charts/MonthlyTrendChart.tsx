@@ -5,9 +5,9 @@ import type { EChartsOption } from 'echarts';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
-import type { MetricKey, MonthRange } from '../../types/novel';
+import type { MetricKey, MonthRange } from '../../types/movie';
 import type { MonthlyPoint } from '../../utils/analytics';
-import { formatReading } from '../../utils/analytics';
+import { formatReviewCount } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface MonthlyTrendChartProps {
@@ -18,8 +18,8 @@ interface MonthlyTrendChartProps {
 }
 
 const SERIES_COLORS = {
-  reading: '#ef4444',
-  subscriptions: '#334155',
+  review: '#ef4444',
+  wishCount: '#334155',
   tickets: '#0e7490',
 };
 
@@ -30,20 +30,33 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
     const labels = data.map((point) => point.label);
     const counts = data.map((point) => point.newCount);
     const nullIfEmpty = (value: number, count: number) => (count === 0 ? null : value);
-    const heat = data.map((point) => nullIfEmpty(point.avgReading, point.newCount));
-    const subscriptions = data.map((point) => nullIfEmpty(point.avgSubscriptions, point.newCount));
-    const tickets = data.map((point) => nullIfEmpty(point.avgMonthlyTickets, point.newCount));
+    const heat = data.map((point) => nullIfEmpty(point.avgReviewCount, point.newCount));
+    const wishCount = data.map((point) => nullIfEmpty(point.avgWishCount, point.newCount));
+    const tickets = data.map((point) => nullIfEmpty(point.avgBoxOffice, point.newCount));
+    const ratings = data.map((point) => nullIfEmpty(point.avgRating, point.newCount));
 
-    const legendData = ['新作上架数', '平均热度', '平均订阅人数', '平均月票数'];
-    const seriesOpacity = (key: MetricKey) => (metric === key ? 1 : 0.45);
+    const legendData = ['新片上映数', '平均评价', '平均想看人数', '平均票房(万元)', '平均评分'];
+    const seriesOpacity = (key: MetricKey) => (metric === key ? 1 : 0.4);
+
+    // 全量年份序列默认聚焦 1990 至最新年份，避免左侧早期稀疏年份造成大片空白
+    const isYearly = labels.length > 0 && labels.every((label) => /^\d{4}$/.test(label));
+    const firstFocusIndex = isYearly
+      ? labels.findIndex((label) => Number(label) >= 1990)
+      : -1;
+    const zoomWindow = isYearly
+      ? {
+          startValue: labels[firstFocusIndex >= 0 ? firstFocusIndex : 0],
+          endValue: labels[labels.length - 1],
+        }
+      : { start: 0, end: 100 };
 
     return {
       animationDuration: 600,
       grid: {
         left: 4,
-        right: 4,
-        top: isMobile ? 16 : 36,
-        bottom: isMobile ? 62 : 56,
+        right: isMobile ? 6 : 10,
+        top: isMobile ? 50 : 60,
+        bottom: isMobile ? 70 : 62,
         containLabel: true,
       },
       legend: isMobile
@@ -58,10 +71,11 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           }
         : {
             top: 0,
-            right: 0,
+            left: 'center',
             itemWidth: 10,
             itemHeight: 8,
-            textStyle: { color: '#64748b', fontSize: 11 },
+            itemGap: 10,
+            textStyle: { color: '#64748b', fontSize: 10 },
             data: legendData,
           },
       tooltip: {
@@ -79,13 +93,13 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           const index = list?.[0]?.dataIndex ?? 0;
           const point = data[index];
           if (!point) return '';
-          const dash = (value: number) => (point.newCount === 0 ? '—' : formatReading(value));
+          const dash = (value: number) => (point.newCount === 0 ? '—' : formatReviewCount(value));
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${point.month}</div>`,
-            `<div>新作上架：<b>${point.newCount}</b> 本</div>`,
-            `<div>平均热度：<b>${dash(point.avgReading)}</b></div>`,
-            `<div>平均订阅：<b>${dash(point.avgSubscriptions)}</b> 人</div>`,
-            `<div>平均月票：<b>${dash(point.avgMonthlyTickets)}</b> 票</div>`,
+            `<div>新片上映：<b>${point.newCount}</b> 部</div>`,
+            `<div>平均评价：<b>${dash(point.avgReviewCount)}</b></div>`,
+            `<div>平均想看：<b>${dash(point.avgWishCount)}</b> 人</div>`,
+            `<div>平均票房：<b>${dash(point.avgBoxOffice)}</b> 万元</div>`,
             `<div>平均评分：<b>${point.newCount === 0 ? '—' : point.avgRating.toFixed(1)}</b></div>`,
           ].join('');
         },
@@ -105,7 +119,7 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
       yAxis: [
         {
           type: 'value',
-          name: '作品数',
+          name: '影片数',
           nameTextStyle: { color: '#94a3b8', fontSize: 10 },
           minInterval: 1,
           splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } },
@@ -119,7 +133,23 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           axisLabel: {
             color: '#94a3b8',
             fontSize: 10,
-            formatter: (value: number) => formatReading(value),
+            formatter: (value: number) => formatReviewCount(value),
+          },
+        },
+        {
+          type: 'value',
+          name: '评分',
+          nameTextStyle: { color: '#94a3b8', fontSize: 10 },
+          position: 'right',
+          offset: isMobile ? 30 : 44,
+          min: 6,
+          max: 10,
+          splitLine: { show: false },
+          axisLine: { show: false },
+          axisLabel: {
+            color: '#b45309',
+            fontSize: 9,
+            formatter: (value: number) => value.toFixed(1),
           },
         },
       ],
@@ -127,16 +157,14 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
         {
           type: 'inside',
           xAxisIndex: 0,
-          start: 0,
-          end: 100,
+          ...zoomWindow,
           zoomOnMouseWheel: false,
           moveOnMouseMove: true,
         },
         {
           type: 'slider',
           xAxisIndex: 0,
-          start: 0,
-          end: 100,
+          ...zoomWindow,
           height: 16,
           bottom: 6,
           borderColor: 'transparent',
@@ -154,7 +182,7 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
       ],
       series: [
         {
-          name: '新作上架数',
+          name: '新片上映数',
           type: 'bar',
           barMaxWidth: 22,
           data: counts,
@@ -168,7 +196,7 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           emphasis: { itemStyle: { color: '#64748b' } },
         },
         {
-          name: '平均热度',
+          name: '平均评价',
           type: 'line',
           yAxisIndex: 1,
           data: heat,
@@ -176,10 +204,10 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           connectNulls: false,
           symbol: 'circle',
           symbolSize: 6,
-          lineStyle: { color: SERIES_COLORS.reading, width: 2.2, opacity: seriesOpacity('readingCount') },
-          itemStyle: { color: SERIES_COLORS.reading, borderColor: '#ffffff', borderWidth: 1.5 },
+          lineStyle: { color: SERIES_COLORS.review, width: 2.2, opacity: seriesOpacity('reviewCount') },
+          itemStyle: { color: SERIES_COLORS.review, borderColor: '#ffffff', borderWidth: 1.5 },
           areaStyle: {
-            opacity: metric === 'readingCount' ? 1 : 0,
+            opacity: metric === 'reviewCount' ? 1 : 0,
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
               { offset: 0, color: 'rgba(239,68,68,0.16)' },
               { offset: 1, color: 'rgba(239,68,68,0)' },
@@ -187,23 +215,23 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           },
         },
         {
-          name: '平均订阅人数',
+          name: '平均想看人数',
           type: 'line',
           yAxisIndex: 1,
-          data: subscriptions,
+          data: wishCount,
           smooth: true,
           connectNulls: false,
           symbol: 'circle',
           symbolSize: 6,
           lineStyle: {
-            color: SERIES_COLORS.subscriptions,
+            color: SERIES_COLORS.wishCount,
             width: 2.2,
-            opacity: seriesOpacity('subscriptions'),
+            opacity: seriesOpacity('wishCount'),
           },
-          itemStyle: { color: SERIES_COLORS.subscriptions, borderColor: '#ffffff', borderWidth: 1.5 },
+          itemStyle: { color: SERIES_COLORS.wishCount, borderColor: '#ffffff', borderWidth: 1.5 },
         },
         {
-          name: '平均月票数',
+          name: '平均票房(万元)',
           type: 'line',
           yAxisIndex: 1,
           data: tickets,
@@ -214,9 +242,26 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
           lineStyle: {
             color: SERIES_COLORS.tickets,
             width: 2.2,
-            opacity: seriesOpacity('monthlyTickets'),
+            opacity: seriesOpacity('boxOffice'),
           },
           itemStyle: { color: SERIES_COLORS.tickets, borderColor: '#ffffff', borderWidth: 1.5 },
+        },
+        {
+          name: '平均评分',
+          type: 'line',
+          yAxisIndex: 2,
+          data: ratings,
+          smooth: true,
+          connectNulls: false,
+          symbol: 'diamond',
+          symbolSize: 5,
+          lineStyle: {
+            color: '#d97706',
+            width: metric === 'avgRating' ? 2.6 : 1.8,
+            type: 'dashed',
+            opacity: metric === 'avgRating' ? 1 : 0.6,
+          },
+          itemStyle: { color: '#d97706', borderColor: '#ffffff', borderWidth: 1.2 },
         },
       ],
     };
@@ -224,17 +269,18 @@ export function MonthlyTrendChart({ data, metric, range, chartRef }: MonthlyTren
 
   return (
     <ChartCard
-      title="月度趋势：热度 / 订阅 / 月票"
-      subtitle={`${range.from} 至 ${range.to} · 拖动底部滑块可细看任意月份区间`}
+      title="上映趋势：新片数量 / 评价 / 想看 / 票房 / 评分"
+      subtitle={`${range.from} 至 ${range.to} · 区间超过 36 个月时自动按年份聚合，可拖动滑块细看`}
       chartRef={chartRef}
-      bodyClassName="h-64 sm:h-80"
+      className="h-full lg:h-[430px]"
+      bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
     >
       {data.length === 0 ? (
         <div className="flex h-full items-center justify-center text-sm text-ink-500">
           当前筛选无月度数据
         </div>
       ) : (
-        <EChart ref={chartRef} option={option} ariaLabel="月度热度、订阅人数与月票趋势组合图" />
+        <EChart ref={chartRef} option={option} ariaLabel="月度热度、想看人数与票房趋势组合图" />
       )}
     </ChartCard>
   );

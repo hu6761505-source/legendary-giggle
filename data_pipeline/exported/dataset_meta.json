@@ -1,48 +1,26 @@
 {
-  "generatedAt": "2026-12-16T15:22:38+08:00",
-  "totalRecords": 2041,
-  "sources": [
-    {
-      "sourceId": "master_pool",
-      "count": 250,
-      "platform": "SF轻小说",
-      "status": "fallback",
-      "note": ""
-    },
-    {
-      "sourceId": "master_pool",
-      "count": 88,
-      "platform": "七猫免费小说",
-      "status": "fallback",
-      "note": ""
-    },
-    {
-      "sourceId": "master_pool",
-      "count": 500,
-      "platform": "晋江文学城",
-      "status": "fallback",
-      "note": ""
-    },
-    {
-      "sourceId": "master_pool",
-      "count": 800,
-      "platform": "番茄小说",
-      "status": "fallback",
-      "note": ""
-    },
-    {
-      "sourceId": "master_pool",
-      "count": 31,
-      "platform": "纵横中文网",
-      "status": "fallback",
-      "note": ""
-    },
-    {
-      "sourceId": "master_pool",
-      "count": 372,
-      "platform": "起点中文网",
-      "status": "fallback",
-      "note": ""
-    }
-  ]
+ "generatedAt": "2026-12-20T02:30:00.000Z",
+ "totalRecords": 292,
+ "sources": [
+  {
+   "sourceId": "豆瓣电影",
+   "count": 68
+  },
+  {
+   "sourceId": "猫眼电影",
+   "count": 62
+  },
+  {
+   "sourceId": "淘票票",
+   "count": 60
+  },
+  {
+   "sourceId": "TMDb",
+   "count": 53
+  },
+  {
+   "sourceId": "IMDb",
+   "count": 49
+  }
+ ]
 }

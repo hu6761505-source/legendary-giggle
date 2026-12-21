@@ -5,7 +5,7 @@ import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
 import type { TagStat } from '../../utils/analytics';
-import { formatPercent, formatReading } from '../../utils/analytics';
+import { formatPercent, formatReviewCount } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface TagTreemapChartProps {
@@ -18,13 +18,13 @@ const TAG_COLORS = [
   '#dc2626',
   '#0f172a',
   '#1e293b',
-  '#334155',
-  '#475569',
   '#64748b',
-  '#94a3b8',
-  '#ef4444',
-  '#f87171',
-  '#cbd5e1',
+  '#0e7490',
+  '#b91c1c',
+  '#c2410c',
+  '#5b21b6',
+  '#475569',
+  '#334155',
 ];
 
 /** 手机端 TOP 8、桌面端 TOP 10，剔除长尾避免出现无字空色块。 */
@@ -56,9 +56,9 @@ export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
           if (!item) return '';
           return [
             `<div style="font-weight:600;color:#0f172a;margin-bottom:4px">${item.name}</div>`,
-            `<div>出现作品：<b>${item.value}</b> 本（覆盖率 ${formatPercent(item.share)}）</div>`,
+            `<div>出现影片：<b>${item.value}</b> 部（覆盖率 ${formatPercent(item.share)}）</div>`,
             `<div>平均评分：<b>${item.avgRating.toFixed(1)}</b></div>`,
-            `<div>平均热度：<b>${formatReading(item.avgReading)}</b></div>`,
+            `<div>平均评价：<b>${formatReviewCount(item.avgReviewCount)}</b></div>`,
           ].join('');
         },
       },
@@ -86,7 +86,7 @@ export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
               if (!item) return '';
               const ratio = item.value / totalValue;
               // 尾部小方块只显示单行标签，避免双行文字上下都被裁切。
-              return ratio < 0.06 ? item.name : `${item.name}\n${item.value} 本`;
+              return ratio < 0.06 ? item.name : `${item.name}\n${item.value} 部`;
             },
           },
           itemStyle: {
@@ -110,7 +110,8 @@ export function TagTreemapChart({ tags, chartRef }: TagTreemapChartProps) {
       title={`高频热门标签分布 TOP ${limit}`}
       subtitle="矩形面积映射标签出现频次"
       chartRef={chartRef}
-      bodyClassName="h-64 sm:h-80"
+      className="h-full lg:h-[400px]"
+      bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
     >
       {visibleTags.length === 0 ? (
         <div className="flex h-full items-center justify-center text-sm text-ink-500">

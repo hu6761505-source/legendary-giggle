@@ -5,17 +5,17 @@ import type { EChartsOption } from 'echarts';
 import type { EChartHandle } from '../common/EChart';
 import { EChart } from '../common/EChart';
 import { ChartCard } from '../common/ChartCard';
-import type { ScatterPoint, ScatterSeries, WordRatingCorrelation } from '../../utils/analytics';
-import { formatReading } from '../../utils/analytics';
+import type { ScatterPoint, ScatterSeries, DurationRatingCorrelation } from '../../utils/analytics';
+import { formatReviewCount } from '../../utils/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 type ViewMode = 'scatter' | 'buckets';
 
 interface WordRatingScatterChartProps {
   data: ScatterSeries;
-  correlation: WordRatingCorrelation;
+  correlation: DurationRatingCorrelation;
   chartRef: RefObject<EChartHandle>;
-  onSelectNovel?: (novelId: string) => void;
+  onSelectMovie?: (movieId: string) => void;
 }
 
 type PointDatum = ScatterPoint & { value: [number, number, number] };
@@ -29,29 +29,29 @@ function toDatum(point: ScatterPoint): PointDatum {
   const jitter = ((hash % 21) - 10) * 0.002;
   return {
     ...point,
-    value: [point.wordCount, point.rating + jitter, point.readingCount],
+    value: [point.duration, point.rating + jitter, point.reviewCount],
   };
 }
 
 /** 降序排列：大气泡先绘制垫底，小气泡后绘制浮在最上层。 */
-function sortByReadingDesc(points: ScatterPoint[]): ScatterPoint[] {
-  return [...points].sort((a, b) => b.readingCount - a.readingCount);
+function sortByReviewCountDesc(points: ScatterPoint[]): ScatterPoint[] {
+  return [...points].sort((a, b) => b.reviewCount - a.reviewCount);
 }
 
 export function WordRatingScatterChart({
   data,
   correlation,
   chartRef,
-  onSelectNovel,
+  onSelectMovie,
 }: WordRatingScatterChartProps) {
   const isMobile = useIsMobile();
   const [view, setView] = useState<ViewMode>('scatter');
   const [zoomed, setZoomed] = useState(false);
 
-  const maxReading = useMemo(() => {
+  const maxReviewCount = useMemo(() => {
     let max = 0;
-    for (const point of data.ongoing) if (point.readingCount > max) max = point.readingCount;
-    for (const point of data.finished) if (point.readingCount > max) max = point.readingCount;
+    for (const point of data.ongoing) if (point.reviewCount > max) max = point.reviewCount;
+    for (const point of data.finished) if (point.reviewCount > max) max = point.reviewCount;
     return max;
   }, [data]);
 
@@ -59,11 +59,11 @@ export function WordRatingScatterChart({
   const bubbleSize = useCallback(
     (value: unknown): number => {
       const arr = value as [number, number, number];
-      const reading = Array.isArray(arr) ? Number(arr[2]) || 0 : 0;
-      const ratio = maxReading > 0 ? Math.sqrt(Math.min(1, reading / maxReading)) : 0;
+      const review = Array.isArray(arr) ? Number(arr[2]) || 0 : 0;
+      const ratio = maxReviewCount > 0 ? Math.sqrt(Math.min(1, review / maxReviewCount)) : 0;
       return Math.round((5 + ratio * 9) * 10) / 10;
     },
-    [maxReading],
+    [maxReviewCount],
   );
 
   const scatterOption = useMemo<EChartsOption>(() => {
@@ -77,9 +77,9 @@ export function WordRatingScatterChart({
         ]
       : [
           { text: '短小精悍 · 高分黑马', left: '3%', top: '12%' },
-          { text: '长篇神作 · 口碑长青', right: '3%', top: '12%' },
+          { text: '史诗佳作 · 口碑长青', right: '3%', top: '12%' },
           { text: '潜力观察区', left: '3%', bottom: '22%' },
-          { text: '长篇口碑预警', right: '3%', bottom: '22%' },
+          { text: '长片口碑预警', right: '3%', bottom: '22%' },
         ];
 
     const scatterBase = {
@@ -107,8 +107,8 @@ export function WordRatingScatterChart({
     const series: EChartsOption['series'] = [
       {
         ...scatterBase,
-        name: '连载中',
-        data: sortByReadingDesc(data.ongoing).map(toDatum),
+        name: '院线热映',
+        data: sortByReviewCountDesc(data.ongoing).map(toDatum),
         itemStyle: { ...scatterBase.itemStyle, color: '#334155' },
         markLine: {
           silent: true,
@@ -116,13 +116,13 @@ export function WordRatingScatterChart({
           animation: false,
           lineStyle: { color: '#cbd5e1', type: 'dashed' as const, width: 1 },
           label: { show: false },
-          data: [{ xAxis: correlation.avgWordCount }, { yAxis: correlation.avgRating }],
+          data: [{ xAxis: correlation.avgDuration }, { yAxis: correlation.avgRating }],
         },
       },
       {
         ...scatterBase,
-        name: '已完结',
-        data: sortByReadingDesc(data.finished).map(toDatum),
+        name: '经典佳作',
+        data: sortByReviewCountDesc(data.finished).map(toDatum),
         itemStyle: { ...scatterBase.itemStyle, color: '#ef4444' },
         emphasis: {
           ...scatterBase.emphasis,
@@ -168,7 +168,7 @@ export function WordRatingScatterChart({
             itemWidth: 8,
             itemHeight: 8,
             textStyle: { color: '#64748b', fontSize: 10 },
-            data: ['连载中', '已完结'],
+            data: ['院线热映', '经典佳作'],
           }
         : {
             top: 0,
@@ -176,7 +176,7 @@ export function WordRatingScatterChart({
             itemWidth: 8,
             itemHeight: 8,
             textStyle: { color: '#64748b', fontSize: 11 },
-            data: ['连载中', '已完结'],
+            data: ['院线热映', '经典佳作'],
           },
       graphic: quadrantLabels.map((label) => ({
         type: 'text',
@@ -220,27 +220,28 @@ export function WordRatingScatterChart({
           if (!point) return '';
           return [
             `<div style="font-weight:600;color:#0f172a">《${point.title}》</div>`,
-            `<div style="color:#94a3b8;margin-bottom:4px">${point.author} · ${point.platform}</div>`,
-            `<div>题材：${point.category} · ${point.status}</div>`,
-            `<div>字数：<b>${point.wordCount.toFixed(1)}</b> 万字 · 评分：<b>${point.rating.toFixed(1)}</b></div>`,
-            `<div>在读：<b>${formatReading(point.readingCount)}</b></div>`,
+            `<div style="color:#94a3b8;margin-bottom:4px">${point.director} · ${point.platform}</div>`,
+            `<div>类型：${point.category} · ${point.status}</div>`,
+            `<div>片长：<b>${point.duration.toFixed(1)}</b> 分钟 · 评分：<b>${point.rating.toFixed(1)}</b></div>`,
+            `<div>评价：<b>${formatReviewCount(point.reviewCount)}</b></div>`,
             `<div style="margin-top:4px;color:#94a3b8">${point.tags.join(' · ')}</div>`,
           ].join('');
         },
       },
       xAxis: {
         type: 'value',
-        name: '字数',
+        name: '片长',
         nameLocation: 'middle',
         nameGap: isMobile ? 24 : 28,
         nameTextStyle: { color: '#94a3b8', fontSize: isMobile ? 9 : 10 },
-        min: correlation.xMin,
-        max: correlation.xMax,
+        min: 30,
+        max: 260,
         splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } },
         axisLabel: {
           color: '#94a3b8',
           fontSize: isMobile ? 9 : 10,
-          formatter: (value: number) => `${Math.round(value)}万`,
+          hideOverlap: true,
+          formatter: (value: number) => `${Math.round(value)}分`,
         },
         axisLine: { show: false },
       },
@@ -248,8 +249,8 @@ export function WordRatingScatterChart({
         type: 'value',
         name: '评分',
         nameTextStyle: { color: '#94a3b8', fontSize: isMobile ? 9 : 10 },
-        min: correlation.yMin,
-        max: correlation.yMax,
+        min: 6,
+        max: 10,
         splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } },
         axisLabel: {
           color: '#94a3b8',
@@ -281,7 +282,7 @@ export function WordRatingScatterChart({
             itemWidth: 8,
             itemHeight: 8,
             textStyle: { color: '#64748b', fontSize: 10 },
-            data: ['作品数', '平均评分'],
+            data: ['影片数', '平均评分'],
           }
         : {
             top: 0,
@@ -289,7 +290,7 @@ export function WordRatingScatterChart({
             itemWidth: 8,
             itemHeight: 8,
             textStyle: { color: '#64748b', fontSize: 11 },
-            data: ['作品数', '平均评分'],
+            data: ['影片数', '平均评分'],
           },
       tooltip: {
         trigger: 'axis',
@@ -309,7 +310,7 @@ export function WordRatingScatterChart({
             const text =
               item.seriesName === '平均评分'
                 ? Number(item.value).toFixed(2)
-                : `${Number(item.value)} 本`;
+                : `${Number(item.value)} 部`;
             return `<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:#64748b">${item.seriesName}</span><b>${text}</b></div>`;
           });
           return header + rows.join('');
@@ -330,7 +331,7 @@ export function WordRatingScatterChart({
       yAxis: [
         {
           type: 'value',
-          name: '作品数',
+          name: '影片数',
           nameTextStyle: { color: '#94a3b8', fontSize: 10 },
           splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } },
           axisLabel: { color: '#94a3b8', fontSize: isMobile ? 9 : 10 },
@@ -353,7 +354,7 @@ export function WordRatingScatterChart({
       ],
       series: [
         {
-          name: '作品数',
+          name: '影片数',
           type: 'bar',
           data: correlation.buckets.map((bucket) => bucket.count),
           barMaxWidth: 30,
@@ -382,23 +383,23 @@ export function WordRatingScatterChart({
   const total = data.ongoing.length + data.finished.length;
 
   const subtitle = useMemo(() => {
-    if (correlation.sampleSize === 0) return '当前筛选无作品可分析';
-    const base = `均分 ${correlation.avgRating.toFixed(1)} / 均字数 ${correlation.avgWordCount.toFixed(1)}万`;
+    if (correlation.sampleSize === 0) return '当前筛选无影片可分析';
+    const base = `均分 ${correlation.avgRating.toFixed(1)} / 均片长 ${correlation.avgDuration.toFixed(1)} 分钟`;
     if (correlation.pearson === null) {
-      return `样本 ${correlation.sampleSize} 本 · 样本不足，无法判断相关性 · ${base}`;
+      return `样本 ${correlation.sampleSize} 部 · 样本不足，无法判断相关性 · ${base}`;
     }
     return `相关系数 r = ${correlation.pearson.toFixed(2)}（${correlation.strength}） · ${base}`;
   }, [correlation]);
 
   const handleChartClick = useCallback(
     (params: unknown) => {
-      if (!onSelectNovel) return;
+      if (!onSelectMovie) return;
       const payload = params as { componentType?: string; data?: unknown };
       if (payload.componentType !== 'series') return;
       const datum = payload.data as PointDatum | undefined;
-      if (datum && typeof datum.id === 'string' && datum.id) onSelectNovel(datum.id);
+      if (datum && typeof datum.id === 'string' && datum.id) onSelectMovie(datum.id);
     },
-    [onSelectNovel],
+    [onSelectMovie],
   );
 
   const resetZoom = useCallback(() => {
@@ -435,16 +436,17 @@ export function WordRatingScatterChart({
 
   return (
     <ChartCard
-      title="字数与评分相关性分析"
+      title="片长与评分相关性分析"
       subtitle={subtitle}
       subtitleClassName="leading-4 sm:line-clamp-1"
       actions={viewSwitch}
       chartRef={chartRef}
-      bodyClassName="h-64 sm:h-80"
+      className="h-full lg:h-[420px]"
+      bodyClassName="h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0"
     >
       {total === 0 ? (
         <div className="flex h-full flex-col items-center justify-center gap-1 text-sm text-ink-500">
-          <span>当前筛选无作品可分析</span>
+          <span>当前筛选无影片可分析</span>
           <span className="text-xs text-ink-300">调整筛选后再查看相关性</span>
         </div>
       ) : view === 'scatter' ? (
@@ -464,14 +466,14 @@ export function WordRatingScatterChart({
             option={scatterOption}
             onChartClick={handleChartClick}
             onDataZoom={handleDataZoom}
-            ariaLabel="字数与评分相关性气泡散点图"
+            ariaLabel="片长与评分相关性气泡散点图"
           />
         </>
       ) : (
         <EChart
           ref={chartRef}
           option={bucketOption}
-          ariaLabel="各字数区间作品数与平均评分柱线组合图"
+          ariaLabel="各片长区间影片数与平均评分柱线组合图"
         />
       )}
     </ChartCard>

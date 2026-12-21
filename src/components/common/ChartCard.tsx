@@ -38,7 +38,7 @@ export function ChartCard({
   };
 
   return (
-    <section className={`panel flex flex-col p-4 sm:p-5 ${className}`}>
+    <section className={`panel flex flex-col p-4 lg:p-5 ${className}`}>
       <header className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="truncate text-sm font-semibold text-ink-900 sm:text-[15px]">{title}</h3>

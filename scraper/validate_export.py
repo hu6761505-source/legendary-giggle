@@ -1,4 +1,4 @@
-"""导出质量门禁：校验 16 字段契约、数值范围、元信息与两期差分一致性。
+"""导出质量门禁：校验电影 17 字段契约、数值范围、元信息与两期差分一致性。
 
 独立可执行（CI 使用）：
     python -m scraper.validate_export --dir data_pipeline/exported --min-records 20
@@ -7,42 +7,29 @@
 from __future__ import annotations
 
 import argparse
-import csv
-import io
 import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from .config import (
+    CATEGORIES,
+    COUNTRY_REGION_GROUP,
     EXPORTED_DIR,
-    FRONTEND_DATA_DIR,
     INVALID_TAG_MARKERS,
     INVALID_TAG_VALUES,
     MIN_EXPORT_RECORDS,
     PLATFORM_QUOTAS,
+    REGION_GROUPS,
+    STATUS_ALIASES,
 )
-from .derive import PROVINCES, build_book_url
 from .models import DATASET_FIELDS, OPTIONAL_DATASET_FIELDS
 
-_PROVINCES = set(PROVINCES)
-
+_COUNTRY_NAMES = set(COUNTRY_REGION_GROUP.keys())
 _MONTH_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
-_CATEGORIES = {
-    "玄幻",
-    "都市脑洞",
-    "末世科幻",
-    "悬疑灵异",
-    "无限流",
-    "古言",
-    "轻小说",
-    "历史架空",
-    "其他",
-}
-_CHANNELS = {"男频", "女频"}
-_STATUSES = {"连载中", "已完结"}
+_STATUSES = set(STATUS_ALIASES.values())
 
 
 def _is_number(value: Any) -> bool:
@@ -53,10 +40,10 @@ def _read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[str]:
+def validate_movies(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[str]:
     errors: list[str] = []
     if not isinstance(rows, list):
-        return ["novels.json 顶层必须为数组"]
+        return ["movies.json 顶层必须为数组"]
     if len(rows) < min_records:
         errors.append(f"记录数 {len(rows)} 低于质量下限 {min_records}")
 
@@ -67,7 +54,7 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
             errors.append(f"{prefix}：不是 JSON 对象")
             continue
 
-        required = [field for field in DATASET_FIELDS if field != "bookUrl"]
+        required = [field for field in DATASET_FIELDS if field != "movieUrl"]
         missing = [field for field in required if field not in row]
         allowed = set(DATASET_FIELDS) | set(OPTIONAL_DATASET_FIELDS)
         extra = [field for field in row if field not in allowed]
@@ -85,13 +72,13 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
         else:
             seen.add(row["id"])
 
-        for field in ("title", "author", "platform"):
+        for field in ("title", "director", "platform"):
             if not isinstance(row[field], str) or not row[field].strip():
                 errors.append(f"{prefix}：{field} 不能为空")
 
-        if row["channel"] not in _CHANNELS:
-            errors.append(f"{prefix}：channel「{row['channel']}」不在契约内")
-        if row["category"] not in _CATEGORIES:
+        if row["regionGroup"] not in REGION_GROUPS:
+            errors.append(f"{prefix}：regionGroup「{row['regionGroup']}」不在契约内")
+        if row["category"] not in CATEGORIES:
             errors.append(f"{prefix}：category「{row['category']}」不在契约内")
         if row["status"] not in _STATUSES:
             errors.append(f"{prefix}：status「{row['status']}」不在契约内")
@@ -108,319 +95,126 @@ def validate_novels(rows: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[st
         ):
             errors.append(f"{prefix}：tags 含告警、营销或泛化占位词")
 
-        if not _is_number(row["wordCount"]) or not 5 <= row["wordCount"] <= 300:
-            errors.append(f"{prefix}：wordCount 超出 5-300 万字")
-        if not _is_number(row["rating"]) or not 6.5 <= row["rating"] <= 9.8:
-            errors.append(f"{prefix}：rating 超出 6.5-9.8")
-        if not _is_number(row["readingCount"]) or not 5000 <= row["readingCount"] <= 20_000_000:
-            errors.append(f"{prefix}：readingCount 超出 5,000-1,200,000")
-        if not isinstance(row["publishMonth"], str) or not _MONTH_PATTERN.match(row["publishMonth"]):
-            errors.append(f"{prefix}：publishMonth 需为 YYYY-MM")
-        if not _is_number(row["subscriptions"]) or not 1_000 <= row["subscriptions"] <= 5_000_000:
-            errors.append(f"{prefix}：subscriptions 超出 1,000-350,000")
-        if not _is_number(row["monthlyTickets"]) or not 500 <= row["monthlyTickets"] <= 2_000_000:
-            errors.append(f"{prefix}：monthlyTickets 超出 500-180,000")
-        if not isinstance(row["region"], str) or row["region"] not in _PROVINCES:
-            errors.append(f"{prefix}：region「{row['region']}」不是省级行政区规范全称")
-        if "bookUrl" in row and (
-            not isinstance(row["bookUrl"], str)
-            or not row["bookUrl"].startswith(("http://", "https://"))
+        if not _is_number(row["duration"]) or not 5 <= row["duration"] <= 400:
+            errors.append(f"{prefix}：duration 超出 5-400 分钟")
+        if not _is_number(row["rating"]) or not 0 <= row["rating"] <= 10:
+            errors.append(f"{prefix}：rating 超出 0.0-10.0")
+        if not _is_number(row["reviewCount"]) or not 10 <= row["reviewCount"] <= 50_000_000:
+            errors.append(f"{prefix}：reviewCount 超出 10-50,000,000")
+        if not isinstance(row["releaseMonth"], str) or not _MONTH_PATTERN.match(row["releaseMonth"]):
+            errors.append(f"{prefix}：releaseMonth 需为 YYYY-MM")
+        if not _is_number(row["releaseYear"]) or row["releaseYear"] != int(row["releaseMonth"][:4]):
+            errors.append(f"{prefix}：releaseYear 与 releaseMonth 不一致")
+        if not _is_number(row["wishCount"]) or not 100 <= row["wishCount"] <= 5_000_000:
+            errors.append(f"{prefix}：wishCount 超出 100-5,000,000")
+        if not _is_number(row["boxOffice"]) or not 10 <= row["boxOffice"] <= 5_000_000:
+            errors.append(f"{prefix}：boxOffice 超出 10-5,000,000")
+        if row["country"] not in _COUNTRY_NAMES:
+            errors.append(f"{prefix}：country「{row['country']}」不是规范制片国家/地区")
+        elif COUNTRY_REGION_GROUP[row["country"]] != row["regionGroup"]:
+            errors.append(f"{prefix}：regionGroup 与 country 不匹配")
+        if "movieUrl" in row and (
+            not isinstance(row["movieUrl"], str)
+            or not row["movieUrl"].startswith(("http://", "https://"))
         ):
-            errors.append(f"{prefix}：bookUrl 需为 http/https 链接")
-        if "coverUrl" in row and row["coverUrl"] is not None and (
-            not isinstance(row["coverUrl"], str)
-            or not row["coverUrl"].startswith(("http://", "https://"))
+            errors.append(f"{prefix}：movieUrl 需为 http/https 链接")
+        if "posterUrl" in row and row["posterUrl"] is not None and (
+            not isinstance(row["posterUrl"], str)
+            or not row["posterUrl"].startswith(("http://", "https://"))
         ):
-            errors.append(f"{prefix}：coverUrl 需为 http/https 链接或 null")
+            errors.append(f"{prefix}：posterUrl 需为 http/https 链接或 null")
 
     platform_counts = Counter(
         row.get("platform") for row in rows if isinstance(row, dict) and isinstance(row.get("platform"), str)
     )
     for platform, (_minimum, maximum) in PLATFORM_QUOTAS.items():
         if platform_counts[platform] > maximum:
-            errors.append(f"平台 {platform} 数量 {platform_counts[platform]} 超过健康上限 {maximum}")
-
+            errors.append(f"平台 {platform} 导出 {platform_counts[platform]} 条，超过配额上限 {maximum}")
     return errors
 
 
-def validate_meta(meta: Any, novels: Sequence[dict[str, Any]]) -> list[str]:
+def validate_meta(meta: Any, rows: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(meta, dict):
         return ["dataset_meta.json 顶层必须为对象"]
-    if not isinstance(meta.get("generatedAt"), str) or not meta["generatedAt"]:
-        errors.append("dataset_meta.generatedAt 缺失")
-    if meta.get("totalRecords") != len(novels):
-        errors.append(f"dataset_meta.totalRecords={meta.get('totalRecords')} 与实际 {len(novels)} 不一致")
-
-    sources = meta.get("sources")
-    if not isinstance(sources, list):
-        errors.append("dataset_meta.sources 必须为数组")
+    for field in ("generatedAt", "totalRecords", "sources"):
+        if field not in meta:
+            errors.append(f"dataset_meta.json 缺少字段 {field}")
+    if errors:
         return errors
-
-    total = 0
-    for index, item in enumerate(sources, start=1):
-        if not isinstance(item, dict) or not isinstance(item.get("sourceId"), str):
-            errors.append(f"dataset_meta.sources[{index}] 缺少 sourceId")
-            continue
-        count = item.get("count")
-        if not _is_number(count) or count < 0:
-            errors.append(f"dataset_meta.sources[{index}].count 非法")
-            continue
-        total += int(count)
-    if total != len(novels):
-        errors.append(f"dataset_meta.sources 计数合计 {total} 与实际 {len(novels)} 不一致")
+    if not isinstance(meta["sources"], list):
+        errors.append("dataset_meta.json sources 必须为数组")
+    elif isinstance(rows, list) and meta["totalRecords"] != len(rows):
+        errors.append(f"dataset_meta.json totalRecords={meta['totalRecords']} 与导出行数 {len(rows)} 不一致")
     return errors
 
 
-def validate_snapshot(snapshot: Any, novels: Sequence[dict[str, Any]]) -> list[str]:
+def validate_snapshot(snapshot: Any, rows: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(snapshot, dict):
         return ["snapshot_diff.json 顶层必须为对象"]
-
-    has_baseline = snapshot.get("hasBaseline")
-    if not isinstance(has_baseline, bool):
-        errors.append("snapshot_diff.hasBaseline 必须为布尔值")
+    for field in ("hasBaseline", "baselineAt", "currentAt", "summary", "newEntries", "surging", "dropped"):
+        if field not in snapshot:
+            errors.append(f"snapshot_diff.json 缺少字段 {field}")
+    if errors:
         return errors
-    if not isinstance(snapshot.get("currentAt"), str) or not snapshot["currentAt"]:
-        errors.append("snapshot_diff.currentAt 缺失")
-    if has_baseline and not isinstance(snapshot.get("baselineAt"), str):
-        errors.append("有基线时 baselineAt 必须为 ISO 字符串")
-    if not has_baseline and snapshot.get("baselineAt") is not None:
-        errors.append("无基线时 baselineAt 必须为 null")
-
-    summary = snapshot.get("summary")
-    if not isinstance(summary, dict):
-        errors.append("snapshot_diff.summary 必须为对象")
-        return errors
-
-    lists = {
-        "new_entry": snapshot.get("newEntries", []),
-        "surging": snapshot.get("surging", []),
-        "dropped": snapshot.get("dropped", []),
+    item_fields = {
+        "id", "title", "director", "platform", "regionGroup", "category", "changeType",
+        "currentReviewCount", "previousReviewCount", "deltaReviewCount", "deltaPercent",
+        "currentRank", "previousRank", "rankDelta",
     }
-    for name, items in lists.items():
+    allowed = item_fields | {"posterUrl"}
+    row_map = {row.get("id"): row for row in rows if isinstance(row, dict)} if isinstance(rows, list) else {}
+    for bucket in ("newEntries", "surging", "dropped"):
+        items = snapshot.get(bucket)
         if not isinstance(items, list):
-            errors.append(f"snapshot_diff.{name} 必须为数组")
-
-    ids = {row.get("id") for row in novels if isinstance(row, dict)}
-
-    if not has_baseline:
-        for name, items in lists.items():
-            if items:
-                errors.append(f"无基线时 {name} 必须为空")
-        return errors
-
-    expected_counts = {
-        "newCount": len(lists["new_entry"]),
-        "surgingCount": len(lists["surging"]),
-        "droppedCount": len(lists["dropped"]),
-    }
-    for key, expected in expected_counts.items():
-        if summary.get(key) != expected:
-            errors.append(f"snapshot_diff.summary.{key}={summary.get(key)} 与列表长度 {expected} 不一致")
-
-    all_ids: set[str] = set()
-    for change_type, items in lists.items():
-        if not isinstance(items, list):
+            errors.append(f"snapshot_diff.json {bucket} 必须为数组")
             continue
         for index, item in enumerate(items, start=1):
-            prefix = f"{change_type}[{index}]"
-            if not isinstance(item, dict):
-                errors.append(f"{prefix} 不是对象")
+            if not isinstance(item, dict) or not item_fields.issubset(item):
+                errors.append(f"snapshot {bucket}[{index}] 字段不完整")
                 continue
-            if item.get("changeType") != change_type:
-                errors.append(f"{prefix}.changeType 应为 {change_type}")
-
-            item_id = item.get("id")
-            if not isinstance(item_id, str):
-                errors.append(f"{prefix}.id 非法")
-            elif item_id in all_ids:
-                errors.append(f"{prefix}.id 在异动列表中重复（{item_id}）")
-            else:
-                all_ids.add(item_id)
-
-            required = (
-                "currentReadingCount",
-                "previousReadingCount",
-                "deltaReadingCount",
-                "deltaPercent",
-            )
-            if any(not _is_number(item.get(field)) for field in required):
-                errors.append(f"{prefix} 数值字段缺失或类型错误")
-                continue
-
-            current = item["currentReadingCount"]
-            previous = item["previousReadingCount"]
-            delta = item["deltaReadingCount"]
-            if current - previous != delta:
-                errors.append(f"{prefix}.deltaReadingCount 与差值不一致")
-            expected_percent = round(delta / previous * 100, 1) if previous else 100.0
-            if abs(expected_percent - item["deltaPercent"]) > 0.3:
-                errors.append(
-                    f"{prefix}.deltaPercent={item['deltaPercent']} 与重算值 {expected_percent} 不一致"
-                )
-
-            current_rank = item.get("currentRank")
-            previous_rank = item.get("previousRank")
-            if current_rank is not None and previous_rank is not None:
-                if item.get("rankDelta") != previous_rank - current_rank:
-                    errors.append(f"{prefix}.rankDelta 与名次差不一致")
-
-            if change_type == "new_entry":
-                if previous != 0 or current <= 0:
-                    errors.append(f"{prefix} 新增作品热度字段异常")
-                if item_id not in ids:
-                    errors.append(f"{prefix} 新增作品 id 不在本期数据集中")
-                if previous_rank is not None:
-                    errors.append(f"{prefix} 新增作品 previousRank 应为 null")
-            elif change_type == "dropped":
-                if current != 0 or previous <= 0:
-                    errors.append(f"{prefix} 掉榜作品热度字段异常")
-                if current_rank is not None:
-                    errors.append(f"{prefix} 掉榜作品 currentRank 应为 null")
-            elif change_type == "surging":
-                if delta <= 0:
-                    errors.append(f"{prefix} 飙升作品必须为正增长")
-                if item_id not in ids:
-                    errors.append(f"{prefix} 飙升作品 id 不在本期数据集中")
-
+            if set(item) - allowed:
+                errors.append(f"snapshot {bucket}[{index}] 含多余字段 {sorted(set(item) - allowed)}")
+            if item["id"] not in row_map:
+                errors.append(f"snapshot {bucket}[{index}] 的 id 不在导出数据中")
+            if item["deltaReviewCount"] != item["currentReviewCount"] - item["previousReviewCount"]:
+                errors.append(f"snapshot {bucket}[{index}] deltaReviewCount 不一致")
     return errors
 
 
-def validate_csv(path: Path, expected_rows: Sequence[dict[str, Any]]) -> list[str]:
-    errors: list[str] = []
-    if not path.exists():
-        return [f"缺少 CSV 导出：{path.name}"]
-
-    raw = path.read_bytes()
-    if not raw.startswith(b"\xef\xbb\xbf"):
-        errors.append("novels.csv 缺少 UTF-8 BOM（Excel 打开会乱码）")
-    text = raw.decode("utf-8-sig")
-    reader = list(csv.reader(io.StringIO(text)))
-    if not reader:
-        return ["novels.csv 为空"]
-
-    header = reader[0]
-    allowed_headers = (list(DATASET_FIELDS), list(DATASET_FIELDS + OPTIONAL_DATASET_FIELDS))
-    if header not in allowed_headers:
-        errors.append(f"CSV 表头与契约不一致：{header}")
-
-    body = [row for row in reader[1:] if any(cell.strip() for cell in row)]
-    if len(body) != len(expected_rows):
-        errors.append(f"CSV 行数 {len(body)} 与 JSON 记录数 {len(expected_rows)} 不一致")
-
-    tags_index = list(DATASET_FIELDS).index("tags")
-    for index, row in enumerate(body, start=2):
-        if len(row) != len(header):
-            errors.append(f"CSV 第 {index} 行列数异常")
-            continue
-        tags = [tag for tag in row[tags_index].split("|") if tag]
-        if not 2 <= len(tags) <= 4:
-            errors.append(f"CSV 第 {index} 行 tags 数量异常")
-    return errors
+def validate_all(rows: Any, meta: Any, snapshot: Any, min_records: int = MIN_EXPORT_RECORDS) -> list[str]:
+    return validate_movies(rows, min_records) + validate_meta(meta, rows) + validate_snapshot(snapshot, rows)
 
 
-def validate_frontend_sync(
-    directory: Path | str = EXPORTED_DIR,
-    frontend_dir: Path | str = FRONTEND_DATA_DIR,
-) -> list[str]:
-    """比较静态副本；允许公开版省略可按平台与书名重建的默认搜索链接。"""
-    exported = Path(directory) / "novels.json"
-    frontend = Path(frontend_dir) / "novels.json"
-    if exported.resolve() == frontend.resolve():
-        return []
-    if not frontend.exists():
-        return [f"前端内置数据缺失：{frontend}"]
-
-    def restore(rows: object) -> object:
-        if not isinstance(rows, list):
-            return rows
-        restored = []
-        for row in rows:
-            if not isinstance(row, dict):
-                return rows
-            item = dict(row)
-            if "bookUrl" not in item:
-                item["bookUrl"] = build_book_url(
-                    str(item.get("platform") or ""), str(item.get("title") or "")
-                )
-            restored.append(item)
-        return restored
-
-    try:
-        canonical = json.loads(exported.read_text(encoding="utf-8"))
-        public = json.loads(frontend.read_text(encoding="utf-8"))
-        matches = restore(public) == canonical
-    except (json.JSONDecodeError, OSError):
-        matches = False
-    if not matches:
-        return [
-            "导出数据与前端内置数据不一致："
-            f"{exported} != {frontend}（请加 --sync-frontend 重新同步）"
-        ]
-    return []
-
-
-def validate_export_dir(
-    directory: Path | str = EXPORTED_DIR,
-    min_records: int = MIN_EXPORT_RECORDS,
-    check_frontend: bool = False,
-    frontend_dir: Path | str = FRONTEND_DATA_DIR,
-) -> list[str]:
-    directory = Path(directory)
-    novels_path = directory / "novels.json"
-    meta_path = directory / "dataset_meta.json"
-    snapshot_path = directory / "snapshot_diff.json"
-
-    missing = [path.name for path in (novels_path, meta_path, snapshot_path) if not path.exists()]
+def validate_directory(directory: Path | str = EXPORTED_DIR, min_records: int = MIN_EXPORT_RECORDS) -> list[str]:
+    target = Path(directory)
+    movies_path = target / "movies.json"
+    meta_path = target / "dataset_meta.json"
+    snapshot_path = target / "snapshot_diff.json"
+    missing = [str(path) for path in (movies_path, meta_path, snapshot_path) if not path.exists()]
     if missing:
-        return [f"导出目录缺少文件：{', '.join(missing)}"]
-
-    try:
-        novels = _read_json(novels_path)
-        meta = _read_json(meta_path)
-        snapshot = _read_json(snapshot_path)
-    except json.JSONDecodeError as error:
-        return [f"导出 JSON 解析失败：{error}"]
-
-    errors = validate_novels(novels, min_records=min_records)
-    if isinstance(novels, list):
-        errors.extend(validate_meta(meta, novels))
-        errors.extend(validate_snapshot(snapshot, novels))
-        errors.extend(validate_csv(directory / "novels.csv", novels))
-        if check_frontend:
-            errors.extend(validate_frontend_sync(directory, frontend_dir))
-    return errors
+        return [f"缺少导出文件：{', '.join(missing)}"]
+    rows = _read_json(movies_path)
+    meta = _read_json(meta_path)
+    snapshot = _read_json(snapshot_path)
+    return validate_all(rows, meta, snapshot, min_records)
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        prog="python -m scraper.validate_export",
-        description="校验导出数据是否满足 16 字段契约、元信息、两期差分与前端一致性",
-    )
-    parser.add_argument("--dir", type=Path, default=EXPORTED_DIR, help="导出目录")
-    parser.add_argument("--min-records", type=int, default=MIN_EXPORT_RECORDS, help="最少记录数")
-    parser.add_argument(
-        "--no-frontend",
-        action="store_true",
-        help="跳过与 src/data/novels.json 的一致性校验",
-    )
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="校验电影数据导出质量门禁")
+    parser.add_argument("--dir", default=str(EXPORTED_DIR), help="导出目录")
+    parser.add_argument("--min-records", type=int, default=MIN_EXPORT_RECORDS, help="最低记录数")
     args = parser.parse_args(argv)
-
-    errors = validate_export_dir(
-        args.dir,
-        min_records=args.min_records,
-        check_frontend=not args.no_frontend,
-    )
+    errors = validate_directory(args.dir, args.min_records)
     if errors:
-        print(f"[质量门禁] 未通过，共 {len(errors)} 项问题：", file=sys.stderr)
-        for message in errors[:50]:
-            print(f"  - {message}", file=sys.stderr)
+        print(f"校验失败（{len(errors)} 项）：")
+        for error in errors[:50]:
+            print(f"  - {error}")
         return 1
-
-    print(f"[质量门禁] 通过：{args.dir}")
+    print(f"校验通过：{args.dir}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

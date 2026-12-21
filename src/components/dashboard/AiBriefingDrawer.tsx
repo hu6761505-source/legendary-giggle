@@ -24,9 +24,10 @@ import type {
   AiProviderPresetId,
   AiProtocol,
   FilterState,
-  Novel,
+  Movie,
   SnapshotDiff,
-} from '../../types/novel';
+} from '../../types/movie';
+import type { MrPipelineMeta } from '../../types/mr';
 import type { ToastType } from '../common/Toast';
 import {
   DEFAULT_AI_CONFIG,
@@ -61,10 +62,11 @@ import { describeScope } from '../../utils/analytics';
 interface AiBriefingDrawerProps {
   open: boolean;
   onClose: () => void;
-  filtered: Novel[];
-  all: Novel[];
+  filtered: Movie[];
+  all: Movie[];
   filters: FilterState;
   snapshot: SnapshotDiff | null;
+  mrMeta?: MrPipelineMeta | null;
   isMobile: boolean;
   onToast: (type: ToastType, title: string, description?: string) => void;
 }
@@ -150,6 +152,7 @@ export function AiBriefingDrawer({
   all,
   filters,
   snapshot,
+  mrMeta = null,
   isMobile,
   onToast,
 }: AiBriefingDrawerProps) {
@@ -205,8 +208,8 @@ export function AiBriefingDrawer({
   );
 
   const briefingInput: BriefingInput = useMemo(
-    () => ({ filtered, all, filters, snapshot }),
-    [filtered, all, filters, snapshot],
+    () => ({ filtered, all, filters, snapshot, mrMeta }),
+    [filtered, all, filters, snapshot, mrMeta],
   );
 
   const stopTyping = useCallback(() => {
@@ -549,7 +552,7 @@ export function AiBriefingDrawer({
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="AI 题材趋势简报"
+        aria-label="AI 电影趋势简报"
       >
         <header className="shrink-0 border-b border-slate-100 px-4 py-3">
           <div className="flex items-start justify-between gap-2">
@@ -558,7 +561,7 @@ export function AiBriefingDrawer({
                 <span className="rounded-md bg-red-50 p-1 text-coral-500">
                   <Sparkles size={13} />
                 </span>
-                AI 题材趋势简报
+                AI 电影趋势简报
               </h2>
               <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-ink-500">
                 {usingRemote ? (
@@ -977,7 +980,7 @@ export function AiBriefingDrawer({
                               : 'border-slate-200 bg-white text-ink-500 hover:bg-slate-50'
                           }`}
                         >
-                          本机记住
+                          部机记住
                         </button>
                       </div>
                       <p className="mt-1 text-[10px] leading-4 text-ink-300">
@@ -1154,7 +1157,7 @@ export function AiBriefingDrawer({
           {sections && sections.length > 0 && !typing ? (
             <p className="mb-3 flex items-center gap-1 text-[10px] text-ink-300">
               <AlertCircle size={10} />
-              简报由本地确定性规则基于当前筛选数据生成，仅供创作参考。
+              简报由本地确定性规则基于当前筛选数据生成，仅供分析参考。
             </p>
           ) : null}
 
@@ -1187,7 +1190,7 @@ export function AiBriefingDrawer({
 
           {sections && sections.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-ink-500">
-              当前筛选无命中作品，请放宽条件后重新生成。
+              当前筛选无命中影片，请放宽条件后重新生成。
             </div>
           ) : null}
         </div>
@@ -1227,7 +1230,7 @@ export function AiBriefingDrawer({
           >
             <input
               className="field py-2 text-xs"
-              placeholder="继续追问，例如：哪个题材更适合新人开书？"
+              placeholder="继续追问，例如：哪个类型更适合新人新片选题？"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               disabled={chatting}

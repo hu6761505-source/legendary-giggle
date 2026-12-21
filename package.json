@@ -1,9 +1,9 @@
 {
-  "name": "novel-insight-dashboard",
+  "name": "movie-rating-top10-dashboard",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "网络小说数据可视化系统 - 前端分析看板",
+  "description": "电影评分平均分 TOP 10 数据可视化大屏 - 前端分析看板",
   "engines": {
     "node": ">=18"
   },

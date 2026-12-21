@@ -1,5 +1,5 @@
-import type { FilterState, MetricKey, MonthRange, Novel, NovelStatus, Platform } from '../types/novel';
-import { normalizeProvince } from './derive';
+import type { FilterState, MetricKey, MonthRange, Movie, MovieStatus, Platform } from '../types/movie';
+import { normalizeCountry } from './derive';
 
 /* ------------------------------------------------------------------ */
 /* 通用聚合工具                                                        */
@@ -25,8 +25,8 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
-const INVALID_TAG_PATTERN = /缺少|未知|暂无|热门|推荐|精品|爽文|完本|连载/;
-const INVALID_TAG_VALUES = new Set(['网文', '其他', '小说']);
+const INVALID_TAG_PATTERN = /缺少|未知|暂无|热门|推荐|高分|必看|榜单|精品/;
+const INVALID_TAG_VALUES = new Set(['电影', '影片', '影视', '其他', '经典']);
 
 export const BEIJING_TIME_ZONE = 'Asia/Shanghai';
 
@@ -79,8 +79,8 @@ export function formatBeijingFromMs(ms: number): string {
   return formatBeijingFull(new Date(ms).toISOString());
 }
 
-/** 清除采集告警与营销占位词，并对单书标签稳定去重。 */
-export function sanitizeNovelTags(tags: readonly string[]): string[] {
+/** 清除采集告警与营销占位词，并对单片标签稳定去重。 */
+export function sanitizeMovieTags(tags: readonly string[]): string[] {
   const seen = new Set<string>();
   const cleaned: string[] = [];
   for (const rawTag of tags) {
@@ -92,23 +92,36 @@ export function sanitizeNovelTags(tags: readonly string[]): string[] {
   return cleaned;
 }
 
-export function formatReading(value: number): string {
+export function formatReviewCount(value: number): string {
   if (value >= 10000) return `${round1(value / 10000)}万`;
   return String(Math.round(value));
 }
 
-/** 核心度量取数（热度 / 订阅人数 / 月票数）。 */
-export function metricOf(novel: Novel, metric: MetricKey): number {
-  return novel[metric];
+/**
+ * 票房格式化（原始单位：万元）：
+ * >= 10000 万元显示「亿」（如 220000 -> 22.0亿），否则千分位「万」（如 3000 -> 3,000万）。
+ */
+export function formatBoxOffice(wan: number): string {
+  if (!Number.isFinite(wan)) return '—';
+  if (wan >= 10000) return `${(wan / 10000).toFixed(1)}亿`;
+  return `${Math.round(wan).toLocaleString('zh-CN')}万`;
 }
 
-/** 度量数值展示：统一使用「万」缩写，与表格 / Tooltip 口径一致。 */
-export function formatMetric(value: number, _metric: MetricKey = 'readingCount'): string {
-  return formatReading(value);
+/** 核心度量取数（平均评分 / 评价人数 / 想看人数 / 票房指数）。 */
+export function metricOf(movie: Movie, metric: MetricKey): number {
+  if (metric === 'avgRating') return movie.rating;
+  return movie[metric];
+}
+
+/** 度量数值展示：人数 / 票房使用「万」缩写，平均评分保留 1 位小数。 */
+export function formatMetric(value: number, metric: MetricKey = 'reviewCount'): string {
+  if (metric === 'avgRating') return value.toFixed(1);
+  return formatReviewCount(value);
 }
 
 export function metricUnit(metric: MetricKey): string {
-  return metric === 'monthlyTickets' ? '票' : '人';
+  if (metric === 'avgRating') return '分';
+  return metric === 'boxOffice' ? '万元' : '人';
 }
 
 export function formatPercent(value: number, digits = 1): string {
@@ -133,10 +146,11 @@ export function monthLabelCN(month: string): string {
 
 export const ALL_FILTERS: FilterState = {
   platform: 'all',
-  channel: 'all',
+  regionGroup: 'all',
   category: 'all',
   status: 'all',
-  region: 'all',
+  country: 'all',
+  director: 'all',
 };
 
 export function countActiveFilters(filters: FilterState): number {
@@ -144,13 +158,14 @@ export function countActiveFilters(filters: FilterState): number {
     .length;
 }
 
-export function filterNovels(novels: Novel[], filters: FilterState): Novel[] {
-  return novels.filter((novel) => {
-    if (filters.platform !== 'all' && novel.platform !== filters.platform) return false;
-    if (filters.channel !== 'all' && novel.channel !== filters.channel) return false;
-    if (filters.category !== 'all' && novel.category !== filters.category) return false;
-    if (filters.status !== 'all' && novel.status !== filters.status) return false;
-    if (filters.region !== 'all' && normalizeProvince(novel.region) !== filters.region) return false;
+export function filterMovies(movies: Movie[], filters: FilterState): Movie[] {
+  return movies.filter((movie) => {
+    if (filters.platform !== 'all' && movie.platform !== filters.platform) return false;
+    if (filters.regionGroup !== 'all' && movie.regionGroup !== filters.regionGroup) return false;
+    if (filters.category !== 'all' && movie.category !== filters.category) return false;
+    if (filters.status !== 'all' && movie.status !== filters.status) return false;
+    if (filters.country !== 'all' && normalizeCountry(movie.country) !== filters.country) return false;
+    if (filters.director !== 'all' && movie.director !== filters.director) return false;
     return true;
   });
 }
@@ -162,9 +177,10 @@ export function filterNovels(novels: Novel[], filters: FilterState): Novel[] {
 export interface TopCategoryInfo {
   name: string;
   count: number;
-  avgReading: number;
-  avgSubscriptions: number;
-  avgMonthlyTickets: number;
+  avgRating: number;
+  avgReviewCount: number;
+  avgWishCount: number;
+  avgBoxOffice: number;
   share: number;
 }
 
@@ -173,39 +189,41 @@ export interface KpiSummary {
   totalAll: number;
   share: number;
   avgRating: number;
-  avgWordCount: number;
-  totalReading: number;
-  totalSubscriptions: number;
-  totalMonthlyTickets: number;
+  avgDuration: number;
+  totalReviewCount: number;
+  totalWishCount: number;
+  totalBoxOffice: number;
   finishRate: number;
   topCategory: TopCategoryInfo | null;
 }
 
-export function computeKpis(filtered: Novel[], all: Novel[]): KpiSummary {
+export function computeKpis(filtered: Movie[], all: Movie[]): KpiSummary {
   const stats = computeCategoryStats(filtered);
   const top = [...stats].sort((a, b) => b.count - a.count)[0];
-  const sum = (key: MetricKey) => filtered.reduce((total, novel) => total + novel[key], 0);
+  const sum = (key: 'reviewCount' | 'wishCount' | 'boxOffice') =>
+    filtered.reduce((total, movie) => total + movie[key], 0);
 
   return {
     total: filtered.length,
     totalAll: all.length,
     share: all.length === 0 ? 0 : round1((filtered.length / all.length) * 100),
     avgRating: round1(mean(filtered.map((n) => n.rating))),
-    avgWordCount: round1(mean(filtered.map((n) => n.wordCount))),
-    totalReading: sum('readingCount'),
-    totalSubscriptions: sum('subscriptions'),
-    totalMonthlyTickets: sum('monthlyTickets'),
+    avgDuration: round1(mean(filtered.map((n) => n.duration))),
+    totalReviewCount: sum('reviewCount'),
+    totalWishCount: sum('wishCount'),
+    totalBoxOffice: sum('boxOffice'),
     finishRate:
       filtered.length === 0
         ? 0
-        : round1((filtered.filter((n) => n.status === '已完结').length / filtered.length) * 100),
+        : round1((filtered.filter((n) => n.status === '经典佳作').length / filtered.length) * 100),
     topCategory: top
       ? {
           name: top.category,
           count: top.count,
-          avgReading: top.avgReading,
-          avgSubscriptions: top.avgSubscriptions,
-          avgMonthlyTickets: top.avgMonthlyTickets,
+          avgRating: top.avgRating,
+          avgReviewCount: top.avgReviewCount,
+          avgWishCount: top.avgWishCount,
+          avgBoxOffice: top.avgBoxOffice,
           share: top.share,
         }
       : null,
@@ -213,72 +231,73 @@ export function computeKpis(filtered: Novel[], all: Novel[]): KpiSummary {
 }
 
 /* ------------------------------------------------------------------ */
-/* 图表 1：题材热度排行                                                */
+/* 图表 1：类型热度排行                                                */
 /* ------------------------------------------------------------------ */
 
 export interface CategoryStat {
   category: string;
   count: number;
-  avgReading: number;
-  avgSubscriptions: number;
-  avgMonthlyTickets: number;
-  totalReading: number;
-  totalSubscriptions: number;
-  totalMonthlyTickets: number;
+  avgReviewCount: number;
+  avgWishCount: number;
+  avgBoxOffice: number;
+  totalReviewCount: number;
+  totalWishCount: number;
+  totalBoxOffice: number;
   avgRating: number;
   finishedRate: number;
   share: number;
 }
 
-export function computeCategoryStats(novels: Novel[]): CategoryStat[] {
-  const buckets = new Map<string, Novel[]>();
-  for (const novel of novels) {
-    const list = buckets.get(novel.category);
-    if (list) list.push(novel);
-    else buckets.set(novel.category, [novel]);
+export function computeCategoryStats(movies: Movie[]): CategoryStat[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const list = buckets.get(movie.category);
+    if (list) list.push(movie);
+    else buckets.set(movie.category, [movie]);
   }
 
-  const total = novels.length || 1;
+  const total = movies.length || 1;
 
   return Array.from(buckets.entries())
     .map(([category, list]) => ({
       category,
       count: list.length,
-      avgReading: Math.round(mean(list.map((n) => n.readingCount))),
-      avgSubscriptions: Math.round(mean(list.map((n) => n.subscriptions))),
-      avgMonthlyTickets: Math.round(mean(list.map((n) => n.monthlyTickets))),
-      totalReading: list.reduce((sum, n) => sum + n.readingCount, 0),
-      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
-      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
+      avgReviewCount: Math.round(mean(list.map((n) => n.reviewCount))),
+      avgWishCount: Math.round(mean(list.map((n) => n.wishCount))),
+      avgBoxOffice: Math.round(mean(list.map((n) => n.boxOffice))),
+      totalReviewCount: list.reduce((sum, n) => sum + n.reviewCount, 0),
+      totalWishCount: list.reduce((sum, n) => sum + n.wishCount, 0),
+      totalBoxOffice: list.reduce((sum, n) => sum + n.boxOffice, 0),
       avgRating: round1(mean(list.map((n) => n.rating))),
-      finishedRate: round1((list.filter((n) => n.status === '已完结').length / list.length) * 100),
+      finishedRate: round1((list.filter((n) => n.status === '经典佳作').length / list.length) * 100),
       share: round1((list.length / total) * 100),
     }))
     .sort((a, b) => b.count - a.count);
 }
 
-/** 题材维度按当前度量聚合（柱状图使用）。 */
+/** 类型维度按当前度量聚合（柱状图使用）。 */
 export function categoryMetricValue(stat: CategoryStat, metric: MetricKey): number {
-  if (metric === 'subscriptions') return stat.totalSubscriptions;
-  if (metric === 'monthlyTickets') return stat.totalMonthlyTickets;
-  return stat.totalReading;
+  if (metric === 'avgRating') return stat.avgRating;
+  if (metric === 'wishCount') return stat.totalWishCount;
+  if (metric === 'boxOffice') return stat.totalBoxOffice;
+  return stat.totalReviewCount;
 }
 
 /* ------------------------------------------------------------------ */
-/* 图表 2：字数 × 评分气泡散点                                          */
+/* 图表 2：片长 × 评分气泡散点                                          */
 /* ------------------------------------------------------------------ */
 
 export interface ScatterPoint {
   id: string;
   title: string;
-  author: string;
+  director: string;
   category: string;
   platform: string;
-  status: NovelStatus;
+  status: MovieStatus;
   tags: string[];
-  wordCount: number;
+  duration: number;
   rating: number;
-  readingCount: number;
+  reviewCount: number;
 }
 
 export interface ScatterSeries {
@@ -286,53 +305,53 @@ export interface ScatterSeries {
   finished: ScatterPoint[];
 }
 
-export function computeScatterData(novels: Novel[]): ScatterSeries {
-  const toPoint = (novel: Novel): ScatterPoint => ({
-    id: novel.id,
-    title: novel.title,
-    author: novel.author,
-    category: novel.category,
-    platform: novel.platform,
-    status: novel.status,
-    tags: sanitizeNovelTags(novel.tags),
-    wordCount: novel.wordCount,
-    rating: novel.rating,
-    readingCount: novel.readingCount,
+export function computeScatterData(movies: Movie[]): ScatterSeries {
+  const toPoint = (movie: Movie): ScatterPoint => ({
+    id: movie.id,
+    title: movie.title,
+    director: movie.director,
+    category: movie.category,
+    platform: movie.platform,
+    status: movie.status,
+    tags: sanitizeMovieTags(movie.tags),
+    duration: movie.duration,
+    rating: movie.rating,
+    reviewCount: movie.reviewCount,
   });
 
   return {
-    ongoing: novels.filter((n) => n.status === '连载中').map(toPoint),
-    finished: novels.filter((n) => n.status === '已完结').map(toPoint),
+    ongoing: movies.filter((n) => n.status === '院线热映').map(toPoint),
+    finished: movies.filter((n) => n.status === '经典佳作').map(toPoint),
   };
 }
 
 /* ------------------------------------------------------------------ */
-/* 图表 2b：字数 × 评分相关性统计（皮尔逊 r / 回归线 / 自适应坐标轴）    */
+/* 图表 2b：片长 × 评分相关性统计（皮尔逊 r / 回归线 / 自适应坐标轴）    */
 /* ------------------------------------------------------------------ */
 
-/** 字数分段（单位：万字），null 表示无上界。 */
-const WORD_BUCKETS: Array<{ label: string; min: number; max: number | null }> = [
-  { label: '<50万', min: 0, max: 50 },
-  { label: '50-100万', min: 50, max: 100 },
-  { label: '100-150万', min: 100, max: 150 },
-  { label: '150-200万', min: 150, max: 200 },
-  { label: '200-250万', min: 200, max: 250 },
-  { label: '250万+', min: 250, max: null },
+/** 片长分段（单位：分钟），null 表示无上界。 */
+const DURATION_BUCKETS: Array<{ label: string; min: number; max: number | null }> = [
+  { label: '<90分', min: 0, max: 90 },
+  { label: '90-110分', min: 90, max: 110 },
+  { label: '110-130分', min: 110, max: 130 },
+  { label: '130-150分', min: 130, max: 150 },
+  { label: '150-180分', min: 150, max: 180 },
+  { label: '180分+', min: 180, max: null },
 ];
 
-export interface WordRatingBucket {
+export interface DurationRatingBucket {
   label: string;
   min: number;
   max: number | null;
-  /** 该字数段作品数 */
+  /** 该片长段影片数 */
   count: number;
-  /** 该字数段平均评分 */
+  /** 该片长段平均评分 */
   avgRating: number;
-  /** 该字数段平均热度 */
-  avgReading: number;
+  /** 该片长段平均评价 */
+  avgReviewCount: number;
 }
 
-export interface WordRatingCorrelation {
+export interface DurationRatingCorrelation {
   /** 参与统计的样本数 */
   sampleSize: number;
   /** 皮尔逊相关系数，保留 2 位；样本不足或方差为 0 时为 null */
@@ -341,14 +360,14 @@ export interface WordRatingCorrelation {
   strength: string;
   /** 最小二乘回归线端点（已按 Y 轴范围裁剪） */
   trend: { from: [number, number]; to: [number, number] } | null;
-  avgWordCount: number;
+  avgDuration: number;
   avgRating: number;
   xMin: number;
   xMax: number;
   yMin: number;
   yMax: number;
-  /** 字数分段均值，仅保留有样本的档位 */
-  buckets: WordRatingBucket[];
+  /** 片长分段均值，仅保留有样本的档位 */
+  buckets: DurationRatingBucket[];
 }
 
 /** 根据相关系数给出中文强弱结论。 */
@@ -361,11 +380,11 @@ export function describeCorrelation(r: number): string {
   return positive ? '强正相关' : '强负相关';
 }
 
-export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrelation {
-  const points: Array<{ x: number; y: number; reading: number }> = [];
-  for (const novel of novels) {
-    if (!Number.isFinite(novel.wordCount) || !Number.isFinite(novel.rating)) continue;
-    points.push({ x: novel.wordCount, y: novel.rating, reading: novel.readingCount });
+export function computeDurationRatingCorrelation(movies: Movie[]): DurationRatingCorrelation {
+  const points: Array<{ x: number; y: number; review: number }> = [];
+  for (const movie of movies) {
+    if (!Number.isFinite(movie.duration) || !Number.isFinite(movie.rating)) continue;
+    points.push({ x: movie.duration, y: movie.rating, review: movie.reviewCount });
   }
 
   const sampleSize = points.length;
@@ -387,35 +406,36 @@ export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrela
     if (point.y > rawYMax) rawYMax = point.y;
   }
 
-  // 兜底范围（无数据时），有数据时按实际最值 + 呼吸边距自适应收紧
-  let xMin = 0;
-  let xMax = 300;
+  // 片长轴按 10 分钟取整，固定 30-260 边界，关闭 dataMin/dataMax 防止刻度重叠
+  let xMin = 30;
+  let xMax = 260;
   let yMin = 6;
   let yMax = 10;
 
   if (sampleSize > 0) {
-    const xPad = Math.max((rawXMax - rawXMin) * 0.09, 8);
-    xMin = Math.max(0, Math.floor((rawXMin - xPad) * 10) / 10);
-    xMax = Math.ceil((rawXMax + xPad) * 10) / 10;
-    if (xMax - xMin < 10) xMax = xMin + 10;
+    xMin = Math.max(30, Math.floor(rawXMin / 10) * 10);
+    xMax = Math.min(260, Math.ceil(rawXMax / 10) * 10);
+    if (xMax - xMin < 60) {
+      xMin = 30;
+      xMax = 260;
+    }
 
-    yMin = Math.max(0, Math.floor((rawYMin - 0.15) * 2) / 2);
-    yMax = Math.min(10, Math.ceil((rawYMax + 0.15) * 2) / 2);
-    if (yMax - yMin < 0.5) yMax = Math.min(10, yMin + 0.5);
+    yMin = 6;
+    yMax = Math.min(10, Math.max(9, Math.ceil((rawYMax + 0.1) * 10) / 10));
   }
 
-  const avgWordCount = mean(points.map((p) => p.x));
+  const avgDuration = mean(points.map((p) => p.x));
   const avgRating = mean(points.map((p) => p.y));
 
   let pearson: number | null = null;
-  let trend: WordRatingCorrelation['trend'] = null;
+  let trend: DurationRatingCorrelation['trend'] = null;
 
   if (sampleSize >= 2) {
     let sxy = 0;
     let sxx = 0;
     let syy = 0;
     for (const point of points) {
-      const dx = point.x - avgWordCount;
+      const dx = point.x - avgDuration;
       const dy = point.y - avgRating;
       sxy += dx * dy;
       sxx += dx * dx;
@@ -428,7 +448,7 @@ export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrela
       if (Object.is(pearson, -0)) pearson = 0;
 
       const slope = sxy / sxx;
-      const intercept = avgRating - slope * avgWordCount;
+      const intercept = avgRating - slope * avgDuration;
       trend = {
         from: [xMin, clamp(slope * xMin + intercept, yMin, yMax)] as [number, number],
         to: [xMax, clamp(slope * xMax + intercept, yMin, yMax)] as [number, number],
@@ -436,7 +456,7 @@ export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrela
     }
   }
 
-  const buckets = WORD_BUCKETS.map((bucket) => {
+  const buckets = DURATION_BUCKETS.map((bucket) => {
     const inBucket = points.filter(
       (point) => point.x >= bucket.min && (bucket.max === null || point.x < bucket.max),
     );
@@ -446,7 +466,7 @@ export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrela
       max: bucket.max,
       count: inBucket.length,
       avgRating: round1(mean(inBucket.map((point) => point.y))),
-      avgReading: Math.round(mean(inBucket.map((point) => point.reading))),
+      avgReviewCount: Math.round(mean(inBucket.map((point) => point.review))),
     };
   }).filter((bucket) => bucket.count > 0);
 
@@ -455,7 +475,7 @@ export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrela
     pearson,
     strength: pearson === null ? '样本不足，无法判断' : describeCorrelation(pearson),
     trend,
-    avgWordCount: round1(avgWordCount),
+    avgDuration: round1(avgDuration),
     avgRating: round1(avgRating),
     xMin,
     xMax,
@@ -466,18 +486,18 @@ export function computeWordRatingCorrelation(novels: Novel[]): WordRatingCorrela
 }
 
 /* ------------------------------------------------------------------ */
-/* 图表 3：近 12 个月上架与热度趋势                                     */
+/* 图表 3：近 12 个月上映与热度趋势                                     */
 /* ------------------------------------------------------------------ */
 
 export interface MonthlyPoint {
   month: string;
   label: string;
   newCount: number;
-  avgReading: number;
-  avgSubscriptions: number;
-  avgMonthlyTickets: number;
-  totalSubscriptions: number;
-  totalMonthlyTickets: number;
+  avgReviewCount: number;
+  avgWishCount: number;
+  avgBoxOffice: number;
+  totalWishCount: number;
+  totalBoxOffice: number;
   avgRating: number;
 }
 
@@ -486,44 +506,68 @@ export interface MonthlyPoint {
  * - 传入 `range` 时严格按用户选择的时间段（含端点）逐月展开，空月份补 0；
  * - 未传时以数据中的最新月份为终点，向前回溯 12 个月。
  */
-export function computeMonthlyTrend(novels: Novel[], range?: MonthRange | null): MonthlyPoint[] {
+export function computeMonthlyTrend(movies: Movie[], range?: MonthRange | null): MonthlyPoint[] {
   if (range && range.from && range.to) {
-    if (novels.length === 0 && monthsBetween(range.from, range.to) <= 0) return [];
-    return buildMonthlySeries(novels, listMonths(range.from, range.to));
+    if (movies.length === 0 && monthsBetween(range.from, range.to) <= 0) return [];
+    const months = listMonths(range.from, range.to);
+    // 电影数据跨越多十年，区间过长时按年份聚合，避免横轴出现数百个月份
+    if (months.length > 36) {
+      return buildYearlySeries(movies, Number(range.from.slice(0, 4)), Number(range.to.slice(0, 4)));
+    }
+    return buildMonthlySeries(movies, months);
   }
 
-  if (novels.length === 0) return [];
+  if (movies.length === 0) return [];
 
-  const months = novels
-    .map((n) => n.publishMonth)
+  const months = movies
+    .map((n) => n.releaseMonth)
     .filter((m) => /^\d{4}-\d{2}$/.test(m))
     .sort();
 
   const anchor = months.length > 0 ? months[months.length - 1] : currentMonth();
-  return buildMonthlySeries(novels, trailingMonths(anchor, 12));
+  return buildMonthlySeries(movies, trailingMonths(anchor, 12));
 }
 
-function buildMonthlySeries(novels: Novel[], keys: string[]): MonthlyPoint[] {
-  const buckets = new Map<string, Novel[]>();
-  for (const novel of novels) {
-    const list = buckets.get(novel.publishMonth);
-    if (list) list.push(novel);
-    else buckets.set(novel.publishMonth, [novel]);
+function aggregatePoint(key: string, label: string, list: Movie[]): MonthlyPoint {
+  return {
+    month: key,
+    label,
+    newCount: list.length,
+    avgReviewCount: Math.round(mean(list.map((n) => n.reviewCount))),
+    avgWishCount: Math.round(mean(list.map((n) => n.wishCount))),
+    avgBoxOffice: Math.round(mean(list.map((n) => n.boxOffice))),
+    totalWishCount: list.reduce((sum, n) => sum + n.wishCount, 0),
+    totalBoxOffice: list.reduce((sum, n) => sum + n.boxOffice, 0),
+    avgRating: round1(mean(list.map((n) => n.rating))),
+  };
+}
+
+function buildMonthlySeries(movies: Movie[], keys: string[]): MonthlyPoint[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const list = buckets.get(movie.releaseMonth);
+    if (list) list.push(movie);
+    else buckets.set(movie.releaseMonth, [movie]);
   }
 
-  return keys.map((month) => {
-    const list = buckets.get(month) ?? [];
-    return {
-      month,
-      label: formatMonthLabel(month),
-      newCount: list.length,
-      avgReading: Math.round(mean(list.map((n) => n.readingCount))),
-      avgSubscriptions: Math.round(mean(list.map((n) => n.subscriptions))),
-      avgMonthlyTickets: Math.round(mean(list.map((n) => n.monthlyTickets))),
-      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
-      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
-      avgRating: round1(mean(list.map((n) => n.rating))),
-    };
+  return keys.map((month) =>
+    aggregatePoint(month, formatMonthLabel(month), buckets.get(month) ?? []),
+  );
+}
+
+function buildYearlySeries(movies: Movie[], fromYear: number, toYear: number): MonthlyPoint[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const year = movie.releaseMonth.slice(0, 4);
+    const list = buckets.get(year);
+    if (list) list.push(movie);
+    else buckets.set(year, [movie]);
+  }
+  const start = Math.min(fromYear, toYear);
+  const end = Math.max(fromYear, toYear);
+  return Array.from({ length: end - start + 1 }, (_, index) => {
+    const year = String(start + index);
+    return aggregatePoint(year, year, buckets.get(year) ?? []);
   });
 }
 
@@ -536,10 +580,10 @@ export function currentMonth(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 }
 
-/** 数据集上架月份区间（用于生成时间段选择器选项）。 */
-export function datasetMonthBounds(novels: Novel[]): MonthRange {
-  const months = novels
-    .map((n) => n.publishMonth)
+/** 数据集上映年月区间（用于生成时间段选择器选项）。 */
+export function datasetMonthBounds(movies: Movie[]): MonthRange {
+  const months = movies
+    .map((n) => n.releaseMonth)
     .filter((m) => /^\d{4}-\d{2}$/.test(m))
     .sort();
   if (months.length === 0) {
@@ -572,21 +616,21 @@ export function listMonths(from: string, to: string): string[] {
 }
 
 /**
- * 时间段预设：全部 / 近 3 / 6 / 12 个月。
- * 锚点取数据集最新上架月份，保证演示时始终有数据。
+ * 时间段预设：全部 / 近 1 / 3 / 5 年。
+ * 锚点取数据集最新上映月份，保证演示时始终有数据。
  */
-export type MonthPresetKey = 'all' | '3m' | '6m' | '12m';
+export type MonthPresetKey = 'all' | '1y' | '3y' | '5y';
 
 export const MONTH_PRESETS: Array<{ key: MonthPresetKey; label: string }> = [
   { key: 'all', label: '全部' },
-  { key: '3m', label: '近 3 个月' },
-  { key: '6m', label: '近 6 个月' },
-  { key: '12m', label: '近 12 个月' },
+  { key: '1y', label: '近 1 年' },
+  { key: '3y', label: '近 3 年' },
+  { key: '5y', label: '近 5 年' },
 ];
 
 export function presetMonthRange(preset: MonthPresetKey, bounds: MonthRange): MonthRange {
   if (preset === 'all') return { ...bounds };
-  const span = preset === '3m' ? 3 : preset === '6m' ? 6 : 12;
+  const span = preset === '1y' ? 12 : preset === '3y' ? 36 : 60;
   const from = shiftMonth(bounds.to, -(span - 1));
   return { from: from < bounds.from ? bounds.from : from, to: bounds.to };
 }
@@ -602,90 +646,97 @@ function trailingMonths(anchor: string, count: number): string[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 中国地图：省级行政区聚合                                            */
+/* 制片国家 / 地区聚合                                                 */
 /* ------------------------------------------------------------------ */
 
-export interface RegionStat {
-  /** 省级行政区规范全称 */
+export interface CountryStat {
+  /** 制片国家 / 地区规范中文名 */
   name: string;
   count: number;
-  totalReading: number;
-  totalSubscriptions: number;
-  totalMonthlyTickets: number;
-  /** 当前度量下的代表作品 */
-  topNovel: { title: string; author: string; value: number } | null;
+  avgRating: number;
+  totalReviewCount: number;
+  totalWishCount: number;
+  totalBoxOffice: number;
+  /** 代表影片 TOP 1（按评价人数选取） */
+  topMovie: { title: string; director: string; value: number } | null;
 }
 
-export function computeRegionStats(novels: Novel[], metric: MetricKey): RegionStat[] {
-  const buckets = new Map<string, Novel[]>();
-  for (const novel of novels) {
-    const name = normalizeProvince(novel.region);
+export function computeCountryStats(movies: Movie[]): CountryStat[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const name = normalizeCountry(movie.country);
     if (!name) continue;
     const list = buckets.get(name);
-    if (list) list.push(novel);
-    else buckets.set(name, [novel]);
+    if (list) list.push(movie);
+    else buckets.set(name, [movie]);
   }
 
   return Array.from(buckets.entries()).map(([name, list]) => {
-    const top = [...list].sort((a, b) => b[metric] - a[metric])[0];
+    const top = [...list].sort((a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating)[0];
     return {
       name,
       count: list.length,
-      totalReading: list.reduce((sum, n) => sum + n.readingCount, 0),
-      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
-      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
-      topNovel: top ? { title: top.title, author: top.author, value: top[metric] } : null,
+      avgRating: Math.round(mean(list.map((n) => n.rating)) * 100) / 100,
+      totalReviewCount: list.reduce((sum, n) => sum + n.reviewCount, 0),
+      totalWishCount: list.reduce((sum, n) => sum + n.wishCount, 0),
+      totalBoxOffice: list.reduce((sum, n) => sum + n.boxOffice, 0),
+      topMovie: top ? { title: top.title, director: top.director, value: top.reviewCount } : null,
     };
   });
 }
 
-export function regionMetricValue(stat: RegionStat, metric: MetricKey): number {
-  if (metric === 'subscriptions') return stat.totalSubscriptions;
-  if (metric === 'monthlyTickets') return stat.totalMonthlyTickets;
-  return stat.totalReading;
+export function countryMetricValue(
+  stat: CountryStat,
+  metric: MetricKey | 'count',
+): number {
+  if (metric === 'count') return stat.count;
+  if (metric === 'avgRating') return stat.avgRating;
+  if (metric === 'wishCount') return stat.totalWishCount;
+  if (metric === 'boxOffice') return stat.totalBoxOffice;
+  return stat.totalReviewCount;
 }
 
 /* ------------------------------------------------------------------ */
-/* 环形饼图：题材 / 频道 / 连载状态占比                                  */
+/* 环形饼图：类型 / 制片大区 / 上映状态占比                                  */
 /* ------------------------------------------------------------------ */
 
-export type ShareDimension = 'category' | 'channel' | 'status';
+export type ShareDimension = 'category' | 'regionGroup' | 'status';
 
 export const SHARE_DIMENSIONS: Array<{ key: ShareDimension; label: string }> = [
-  { key: 'category', label: '题材占比' },
-  { key: 'channel', label: '频道占比' },
-  { key: 'status', label: '连载状态占比' },
+  { key: 'category', label: '类型占比' },
+  { key: 'regionGroup', label: '制片大区占比' },
+  { key: 'status', label: '上映状态占比' },
 ];
 
 export interface ShareSlice {
   name: string;
   count: number;
   share: number;
-  totalReading: number;
-  totalSubscriptions: number;
-  totalMonthlyTickets: number;
+  totalReviewCount: number;
+  totalWishCount: number;
+  totalBoxOffice: number;
 }
 
-export function computeShareStats(novels: Novel[], dimension: ShareDimension): ShareSlice[] {
-  const buckets = new Map<string, Novel[]>();
-  for (const novel of novels) {
+export function computeShareStats(movies: Movie[], dimension: ShareDimension): ShareSlice[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
     const key =
-      dimension === 'category' ? novel.category : dimension === 'channel' ? novel.channel : novel.status;
+      dimension === 'category' ? movie.category : dimension === 'regionGroup' ? movie.regionGroup : movie.status;
     const list = buckets.get(key);
-    if (list) list.push(novel);
-    else buckets.set(key, [novel]);
+    if (list) list.push(movie);
+    else buckets.set(key, [movie]);
   }
 
-  const total = novels.length || 1;
+  const total = movies.length || 1;
 
   return Array.from(buckets.entries())
     .map(([name, list]) => ({
       name,
       count: list.length,
       share: round1((list.length / total) * 100),
-      totalReading: list.reduce((sum, n) => sum + n.readingCount, 0),
-      totalSubscriptions: list.reduce((sum, n) => sum + n.subscriptions, 0),
-      totalMonthlyTickets: list.reduce((sum, n) => sum + n.monthlyTickets, 0),
+      totalReviewCount: list.reduce((sum, n) => sum + n.reviewCount, 0),
+      totalWishCount: list.reduce((sum, n) => sum + n.wishCount, 0),
+      totalBoxOffice: list.reduce((sum, n) => sum + n.boxOffice, 0),
     }))
     .sort((a, b) => b.count - a.count);
 }
@@ -699,20 +750,20 @@ export interface TagStat {
   value: number;
   share: number;
   avgRating: number;
-  avgReading: number;
+  avgReviewCount: number;
 }
 
-export function computeTagFrequency(novels: Novel[], limit = 15): TagStat[] {
-  const buckets = new Map<string, Novel[]>();
-  for (const novel of novels) {
-    for (const tag of sanitizeNovelTags(novel.tags)) {
+export function computeTagFrequency(movies: Movie[], limit = 15): TagStat[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    for (const tag of sanitizeMovieTags(movie.tags)) {
       const list = buckets.get(tag);
-      if (list) list.push(novel);
-      else buckets.set(tag, [novel]);
+      if (list) list.push(movie);
+      else buckets.set(tag, [movie]);
     }
   }
 
-  const total = novels.length || 1;
+  const total = movies.length || 1;
 
   return Array.from(buckets.entries())
     .map(([name, list]) => ({
@@ -720,14 +771,14 @@ export function computeTagFrequency(novels: Novel[], limit = 15): TagStat[] {
       value: list.length,
       share: round1((list.length / total) * 100),
       avgRating: round1(mean(list.map((n) => n.rating))),
-      avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+      avgReviewCount: Math.round(mean(list.map((n) => n.reviewCount))),
     }))
     .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'zh-Hans-CN'))
     .slice(0, limit);
 }
 
 /* ------------------------------------------------------------------ */
-/* 图表 5：平台连载 / 完结结构                                          */
+/* 图表 5：平台经典佳作 / 院线热映结构                                   */
 /* ------------------------------------------------------------------ */
 
 export interface PlatformStat {
@@ -736,29 +787,39 @@ export interface PlatformStat {
   ongoing: number;
   finished: number;
   finishedRate: number;
+  /** 评分分层：9.0+ / 8.0-8.9 / <8.0 */
+  high: number;
+  mid: number;
+  low: number;
   share: number;
   avgRating: number;
 }
 
-export function computePlatformStructure(novels: Novel[]): PlatformStat[] {
-  const buckets = new Map<string, Novel[]>();
-  for (const novel of novels) {
-    const list = buckets.get(novel.platform);
-    if (list) list.push(novel);
-    else buckets.set(novel.platform, [novel]);
+export function computePlatformStructure(movies: Movie[]): PlatformStat[] {
+  const buckets = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const list = buckets.get(movie.platform);
+    if (list) list.push(movie);
+    else buckets.set(movie.platform, [movie]);
   }
 
-  const total = novels.length || 1;
+  const total = movies.length || 1;
 
   return Array.from(buckets.entries())
     .map(([platform, list]) => {
-      const finished = list.filter((n) => n.status === '已完结').length;
+      const finished = list.filter((n) => n.status === '经典佳作').length;
+      const high = list.filter((n) => n.rating >= 9).length;
+      const mid = list.filter((n) => n.rating >= 8 && n.rating < 9).length;
+      const low = list.length - high - mid;
       return {
         platform,
         total: list.length,
         ongoing: list.length - finished,
         finished,
         finishedRate: round1((finished / list.length) * 100),
+        high,
+        mid,
+        low,
         share: round1((list.length / total) * 100),
         avgRating: round1(mean(list.map((n) => n.rating))),
       };
@@ -767,10 +828,10 @@ export function computePlatformStructure(novels: Novel[]): PlatformStat[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 单本五维雷达图                                                      */
+/* 单片五维雷达图                                                      */
 /* ------------------------------------------------------------------ */
 
-export const RADAR_DIMENSIONS = ['口碑评分', '读者热度', '字数体量', '标签热门度', '同类排名'];
+export const RADAR_DIMENSIONS = ['口碑评分', '观众热度', '片长体量', '标签热门度', '同类排名'];
 
 export interface RadarMetrics {
   dimensions: string[];
@@ -780,8 +841,8 @@ export interface RadarMetrics {
   /** 原始指标，供弹窗展示 */
   raw: {
     rating: number;
-    readingCount: number;
-    wordCount: number;
+    reviewCount: number;
+    duration: number;
     tagScore: number;
     categoryRank: number;
     categorySize: number;
@@ -791,14 +852,14 @@ export interface RadarMetrics {
 interface RadarContext {
   ratingMin: number;
   ratingMax: number;
-  wordMin: number;
-  wordMax: number;
+  durationMin: number;
+  durationMax: number;
   heatMin: number;
   heatMax: number;
   tagMin: number;
   tagMax: number;
   tagCounts: Map<string, number>;
-  byCategory: Map<string, Novel[]>;
+  byCategory: Map<string, Movie[]>;
 }
 
 const HEAT = (value: number): number => Math.log10(Math.max(1, value));
@@ -809,34 +870,34 @@ function normalize(value: number, min: number, max: number): number {
   return clamp(Math.round(((value - min) / (max - min)) * 100), 2, 100);
 }
 
-function tagScoreOf(novel: Novel, tagCounts: Map<string, number>): number {
-  if (novel.tags.length === 0) return 0;
-  return mean(novel.tags.map((tag) => tagCounts.get(tag) ?? 0));
+function tagScoreOf(movie: Movie, tagCounts: Map<string, number>): number {
+  if (movie.tags.length === 0) return 0;
+  return mean(movie.tags.map((tag) => tagCounts.get(tag) ?? 0));
 }
 
-function buildRadarContext(all: Novel[]): RadarContext {
+function buildRadarContext(all: Movie[]): RadarContext {
   const ratings = all.map((n) => n.rating);
-  const words = all.map((n) => n.wordCount);
-  const heats = all.map((n) => HEAT(n.readingCount));
+  const words = all.map((n) => n.duration);
+  const heats = all.map((n) => HEAT(n.reviewCount));
   const tagCounts = new Map<string, number>();
-  for (const novel of all) {
-    for (const tag of novel.tags) {
+  for (const movie of all) {
+    for (const tag of movie.tags) {
       tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
     }
   }
   const tagScores = all.map((n) => tagScoreOf(n, tagCounts));
-  const byCategory = new Map<string, Novel[]>();
-  for (const novel of all) {
-    const list = byCategory.get(novel.category);
-    if (list) list.push(novel);
-    else byCategory.set(novel.category, [novel]);
+  const byCategory = new Map<string, Movie[]>();
+  for (const movie of all) {
+    const list = byCategory.get(movie.category);
+    if (list) list.push(movie);
+    else byCategory.set(movie.category, [movie]);
   }
 
   return {
     ratingMin: Math.min(...ratings),
     ratingMax: Math.max(...ratings),
-    wordMin: Math.min(...words),
-    wordMax: Math.max(...words),
+    durationMin: Math.min(...words),
+    durationMax: Math.max(...words),
     heatMin: Math.min(...heats),
     heatMax: Math.max(...heats),
     tagMin: Math.min(...tagScores),
@@ -846,54 +907,54 @@ function buildRadarContext(all: Novel[]): RadarContext {
   };
 }
 
-function categoryRank(novel: Novel, peers: Novel[]): { percentile: number; size: number } {
-  const score = (n: Novel) => n.rating * HEAT(n.readingCount);
-  const selfScore = score(novel);
+function categoryRank(movie: Movie, peers: Movie[]): { percentile: number; size: number } {
+  const score = (n: Movie) => n.rating * HEAT(n.reviewCount);
+  const selfScore = score(movie);
   if (peers.length <= 1) return { percentile: 60, size: peers.length };
   const lower = peers.filter((n) => score(n) < selfScore).length;
   return { percentile: clamp(Math.round((lower / (peers.length - 1)) * 100), 2, 100), size: peers.length };
 }
 
-function metricsOf(novel: Novel, ctx: RadarContext): number[] {
-  const peers = ctx.byCategory.get(novel.category) ?? [novel];
+function metricsOf(movie: Movie, ctx: RadarContext): number[] {
+  const peers = ctx.byCategory.get(movie.category) ?? [movie];
   return [
-    normalize(novel.rating, ctx.ratingMin, ctx.ratingMax),
-    normalize(HEAT(novel.readingCount), ctx.heatMin, ctx.heatMax),
-    normalize(novel.wordCount, ctx.wordMin, ctx.wordMax),
-    normalize(tagScoreOf(novel, ctx.tagCounts), ctx.tagMin, ctx.tagMax),
-    categoryRank(novel, peers).percentile,
+    normalize(movie.rating, ctx.ratingMin, ctx.ratingMax),
+    normalize(HEAT(movie.reviewCount), ctx.heatMin, ctx.heatMax),
+    normalize(movie.duration, ctx.durationMin, ctx.durationMax),
+    normalize(tagScoreOf(movie, ctx.tagCounts), ctx.tagMin, ctx.tagMax),
+    categoryRank(movie, peers).percentile,
   ];
 }
 
 /**
  * 五维标准化（0-100）：
- * 1) 口碑评分：全量相对位置；2) 读者热度：log10 后归一化，避免头部爆款压扁腰部；
- * 3) 字数体量：全量区间；4) 标签热门度：本书标签平均出现频次归一化；
- * 5) 同类排名：同题材内按 评分 × log10(热度) 的百分位。
+ * 1) 口碑评分：全量相对位置；2) 观众热度：log10 后归一化，避免头部爆款压扁腰部；
+ * 3) 片长体量：全量区间；4) 标签热门度：该片标签平均出现频次归一化；
+ * 5) 同类排名：同类型内按 评分 × log10(热度) 的百分位。
  */
-export function computeNovelRadarMetrics(novel: Novel, allNovels: Novel[]): RadarMetrics {
-  const dataset = allNovels.length > 0 ? allNovels : [novel];
+export function computeMovieRadarMetrics(movie: Movie, allMovies: Movie[]): RadarMetrics {
+  const dataset = allMovies.length > 0 ? allMovies : [movie];
   const ctx = buildRadarContext(dataset);
-  const peers = (ctx.byCategory.get(novel.category) ?? [novel]).filter((n) => n.id !== novel.id);
-  const peerPool = peers.length > 0 ? peers : [novel];
+  const peers = (ctx.byCategory.get(movie.category) ?? [movie]).filter((n) => n.id !== movie.id);
+  const peerPool = peers.length > 0 ? peers : [movie];
 
-  const self = metricsOf(novel, ctx);
+  const self = metricsOf(movie, ctx);
   const peerMatrix = peerPool.map((peer) => metricsOf(peer, ctx));
   const peer = [0, 1, 2, 3, 4].map((index) =>
     Math.round(mean(peerMatrix.map((row) => row[index]))),
   );
-  const rankInfo = categoryRank(novel, ctx.byCategory.get(novel.category) ?? [novel]);
+  const rankInfo = categoryRank(movie, ctx.byCategory.get(movie.category) ?? [movie]);
 
   return {
     dimensions: RADAR_DIMENSIONS,
     self,
     peer,
-    peerLabel: peers.length > 0 ? `${novel.category}均值` : '全量基准',
+    peerLabel: peers.length > 0 ? `${movie.category}均值` : '全量基准',
     raw: {
-      rating: novel.rating,
-      readingCount: novel.readingCount,
-      wordCount: novel.wordCount,
-      tagScore: round1(tagScoreOf(novel, ctx.tagCounts)),
+      rating: movie.rating,
+      reviewCount: movie.reviewCount,
+      duration: movie.duration,
+      tagScore: round1(tagScoreOf(movie, ctx.tagCounts)),
       categoryRank: rankInfo.percentile,
       categorySize: rankInfo.size,
     },
@@ -901,49 +962,49 @@ export function computeNovelRadarMetrics(novel: Novel, allNovels: Novel[]): Rada
 }
 
 /* ------------------------------------------------------------------ */
-/* 吸量效率指数与黑马识别                                              */
+/* 热度密度指数与黑马识别                                              */
 /* ------------------------------------------------------------------ */
 
 /**
- * 单本吸量效率指数（Efficiency Index）：
- * 每万字在读人数（人/万字）= 在读人数 ÷ 字数（万字），四舍五入取整。
+ * 单片热度密度指数（Efficiency Index）：
+ * 每 100 分钟评价人数 = 评价人数 ÷ 片长（分钟）× 100，四舍五入取整。
  */
-export function computeEfficiencyIndex(novel: Novel): number {
-  return Math.round(novel.readingCount / Math.max(novel.wordCount, 1));
+export function computeEfficiencyIndex(movie: Movie): number {
+  return Math.round((movie.reviewCount / Math.max(movie.duration, 1)) * 100);
 }
 
 export interface EfficiencyMetric {
-  novel: Novel;
-  /** 每万字在读人数（人/万字） */
+  movie: Movie;
+  /** 每 100 分钟评价人数 */
   efficiency: number;
-  /** 同题材平均效率 */
+  /** 同类型平均效率 */
   categoryAvgEfficiency: number;
-  /** 相对同题材均值的增幅百分比，正数表示高于均值 */
+  /** 相对同类型均值的增幅百分比，正数表示高于均值 */
   relativeDelta: number;
-  /** 字数 ≤ 60 万字且效率位于同题材前 20% 的「新书黑马」 */
+  /** 2020 年后上映且效率位于同类型前 20% 的「新锐黑马」 */
   isBreakoutHit: boolean;
-  /** 同题材内效率排名（1 = 最高） */
+  /** 同类型内效率排名（1 = 最高） */
   categoryRank: number;
   categorySize: number;
 }
 
 /**
  * 批量计算效率指标：
- * - 同题材平均效率作为对照基准；
- * - 「新书黑马」= 字数 ≤ 60 万，且效率进入同题材前 20%（向上取整）。
+ * - 同类型平均效率作为对照基准；
+ * - 「新锐黑马」= 2020 年及以后上映，且效率进入同类型前 20%（向上取整）。
  */
-export function computeEfficiencyMetrics(novels: Novel[]): Map<string, EfficiencyMetric> {
-  const byCategory = new Map<string, Novel[]>();
-  for (const novel of novels) {
-    const list = byCategory.get(novel.category);
-    if (list) list.push(novel);
-    else byCategory.set(novel.category, [novel]);
+export function computeEfficiencyMetrics(movies: Movie[]): Map<string, EfficiencyMetric> {
+  const byCategory = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const list = byCategory.get(movie.category);
+    if (list) list.push(movie);
+    else byCategory.set(movie.category, [movie]);
   }
 
   const metrics = new Map<string, EfficiencyMetric>();
 
   for (const list of byCategory.values()) {
-    const efficiencies = list.map((novel) => computeEfficiencyIndex(novel));
+    const efficiencies = list.map((movie) => computeEfficiencyIndex(movie));
     const avg = mean(efficiencies);
     const sorted = [...efficiencies].sort((a, b) => b - a);
     const topCount = Math.max(1, Math.ceil(sorted.length * 0.2));
@@ -952,14 +1013,14 @@ export function computeEfficiencyMetrics(novels: Novel[]): Map<string, Efficienc
       (a, b) => computeEfficiencyIndex(b) - computeEfficiencyIndex(a),
     );
 
-    ranked.forEach((novel, index) => {
-      const efficiency = computeEfficiencyIndex(novel);
-      metrics.set(novel.id, {
-        novel,
+    ranked.forEach((movie, index) => {
+      const efficiency = computeEfficiencyIndex(movie);
+      metrics.set(movie.id, {
+        movie,
         efficiency,
         categoryAvgEfficiency: Math.round(avg),
         relativeDelta: avg === 0 ? 0 : round1(((efficiency - avg) / avg) * 100),
-        isBreakoutHit: novel.wordCount <= 60 && efficiency >= threshold,
+        isBreakoutHit: movie.releaseYear >= 2020 && efficiency >= threshold,
         categoryRank: index + 1,
         categorySize: list.length,
       });
@@ -970,11 +1031,11 @@ export function computeEfficiencyMetrics(novels: Novel[]): Map<string, Efficienc
 }
 
 /**
- * 吸量效率 TOP N 黑马作品：
- * 优先取命中「新书黑马」的作品，不足时用效率领先作品补齐（isBreakoutHit 标记真实命中）。
+ * 热度密度 TOP N 黑马影片：
+ * 优先取命中「新锐黑马」的影片，不足时用效率领先影片补齐（isBreakoutHit 标记真实命中）。
  */
-export function topBreakoutHits(novels: Novel[], limit = 3): EfficiencyMetric[] {
-  const all = Array.from(computeEfficiencyMetrics(novels).values());
+export function topBreakoutHits(movies: Movie[], limit = 3): EfficiencyMetric[] {
+  const all = Array.from(computeEfficiencyMetrics(movies).values());
   const hits = all
     .filter((metric) => metric.isBreakoutHit)
     .sort((a, b) => b.efficiency - a.efficiency || b.relativeDelta - a.relativeDelta);
@@ -1004,7 +1065,7 @@ export interface CategoryOpportunity {
 export interface TagPairOpportunity {
   tags: [string, string];
   count: number;
-  avgReading: number;
+  avgReviewCount: number;
   avgRating: number;
 }
 
@@ -1013,7 +1074,7 @@ export interface MarketInsight {
   allCount: number;
   avgRating: number;
   benchmarkRating: number;
-  avgWordCount: number;
+  avgDuration: number;
   finishRate: number;
   topCategory: TopCategoryInfo | null;
   topPlatform: { name: string; count: number; share: number } | null;
@@ -1022,15 +1083,15 @@ export interface MarketInsight {
   redOcean: CategoryOpportunity[];
   tagPairs: TagPairOpportunity[];
   tagOpportunities: Array<{ name: string; count: number; avgRating: number; share: number }>;
-  highRatedBand: { label: string; avgWordCount: number; count: number; finishedRate: number };
+  highRatedBand: { label: string; avgDuration: number; count: number; finishedRate: number };
   finishedVsOngoing: { finishedAvgWord: number; ongoingAvgWord: number };
 }
 
 /**
- * 纯函数市场洞察：蓝海题材、红海题材、高热标签组合、高分作品字数区间。
+ * 纯函数市场洞察：蓝海类型、红海类型、高热标签组合、高分影片片长区间。
  * 不依赖任何网络或模型，完全由当前筛选结果确定性推导。
  */
-export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketInsight {
+export function computeMarketInsight(filtered: Movie[], all: Movie[]): MarketInsight {
   const categoryStats = computeCategoryStats(filtered);
   const platformStats = computePlatformStructure(filtered);
   const avgRating = round1(mean(filtered.map((n) => n.rating)));
@@ -1058,16 +1119,16 @@ export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketIns
     .sort((a, b) => b.share - a.share || a.gap - b.gap)
     .slice(0, 3);
 
-  // 标签共现组合：统计同一本书内两两标签的组合次数
-  const pairMap = new Map<string, Novel[]>();
-  for (const novel of filtered) {
-    const tags = Array.from(new Set(novel.tags.filter(Boolean))).sort();
+  // 标签共现组合：统计同一部影片内两两标签的组合次数
+  const pairMap = new Map<string, Movie[]>();
+  for (const movie of filtered) {
+    const tags = Array.from(new Set(movie.tags.filter(Boolean))).sort();
     for (let i = 0; i < tags.length; i += 1) {
       for (let j = i + 1; j < tags.length; j += 1) {
         const key = `${tags[i]}||${tags[j]}`;
         const list = pairMap.get(key);
-        if (list) list.push(novel);
-        else pairMap.set(key, [novel]);
+        if (list) list.push(movie);
+        else pairMap.set(key, [movie]);
       }
     }
   }
@@ -1078,12 +1139,12 @@ export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketIns
       return {
         tags: [first, second] as [string, string],
         count: list.length,
-        avgReading: Math.round(mean(list.map((n) => n.readingCount))),
+        avgReviewCount: Math.round(mean(list.map((n) => n.reviewCount))),
         avgRating: round1(mean(list.map((n) => n.rating))),
       };
     })
     .filter((pair) => pair.count >= 2)
-    .sort((a, b) => b.avgReading - a.avgReading || b.count - a.count)
+    .sort((a, b) => b.avgReviewCount - a.avgReviewCount || b.count - a.count)
     .slice(0, 3);
 
   const tagOpportunities = computeTagFrequency(filtered, 40)
@@ -1094,21 +1155,21 @@ export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketIns
 
   const highRated = filtered.filter((n) => n.rating >= Math.max(benchmarkRating, 8));
   const highRatedBandSource = highRated.length >= 3 ? highRated : filtered;
-  const bandWords = highRatedBandSource.map((n) => n.wordCount).sort((a, b) => a - b);
+  const bandWords = highRatedBandSource.map((n) => n.duration).sort((a, b) => a - b);
   const lowIdx = Math.floor(bandWords.length * 0.25);
   const highIdx = Math.min(bandWords.length - 1, Math.floor(bandWords.length * 0.75));
   const band = {
     label:
       bandWords.length === 0
         ? '暂无样本'
-        : `${bandWords[lowIdx] ?? 0} - ${bandWords[highIdx] ?? 0} 万字`,
-    avgWordCount: round1(mean(highRatedBandSource.map((n) => n.wordCount))),
+        : `${bandWords[lowIdx] ?? 0} - ${bandWords[highIdx] ?? 0} 分钟`,
+    avgDuration: round1(mean(highRatedBandSource.map((n) => n.duration))),
     count: highRatedBandSource.length,
     finishedRate:
       highRatedBandSource.length === 0
         ? 0
         : round1(
-            (highRatedBandSource.filter((n) => n.status === '已完结').length /
+            (highRatedBandSource.filter((n) => n.status === '经典佳作').length /
               highRatedBandSource.length) *
               100,
           ),
@@ -1119,18 +1180,19 @@ export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketIns
     allCount: all.length,
     avgRating,
     benchmarkRating,
-    avgWordCount: round1(mean(filtered.map((n) => n.wordCount))),
+    avgDuration: round1(mean(filtered.map((n) => n.duration))),
     finishRate:
       filtered.length === 0
         ? 0
-        : round1((filtered.filter((n) => n.status === '已完结').length / filtered.length) * 100),
+        : round1((filtered.filter((n) => n.status === '经典佳作').length / filtered.length) * 100),
     topCategory: categoryStats[0]
       ? {
           name: categoryStats[0].category,
           count: categoryStats[0].count,
-          avgReading: categoryStats[0].avgReading,
-          avgSubscriptions: categoryStats[0].avgSubscriptions,
-          avgMonthlyTickets: categoryStats[0].avgMonthlyTickets,
+          avgRating: categoryStats[0].avgRating,
+          avgReviewCount: categoryStats[0].avgReviewCount,
+          avgWishCount: categoryStats[0].avgWishCount,
+          avgBoxOffice: categoryStats[0].avgBoxOffice,
           share: categoryStats[0].share,
         }
       : null,
@@ -1145,33 +1207,252 @@ export function computeMarketInsight(filtered: Novel[], all: Novel[]): MarketIns
     highRatedBand: band,
     finishedVsOngoing: {
       finishedAvgWord: round1(
-        mean(filtered.filter((n) => n.status === '已完结').map((n) => n.wordCount)),
+        mean(filtered.filter((n) => n.status === '经典佳作').map((n) => n.duration)),
       ),
       ongoingAvgWord: round1(
-        mean(filtered.filter((n) => n.status === '连载中').map((n) => n.wordCount)),
+        mean(filtered.filter((n) => n.status === '院线热映').map((n) => n.duration)),
       ),
     },
   };
 }
 
-/** 生成筛选作用域的自然语言标签，例如「番茄小说 · 男频 · 共 28 本作品」。 */
+/** 生成筛选作用域的自然语言标签，例如「豆瓣电影 · 华语 · 共 28 部影片」。 */
 export function describeScope(filters: FilterState, count: number): string {
   const parts: string[] = [];
   if (filters.platform !== 'all') parts.push(filters.platform as string);
-  if (filters.channel !== 'all') parts.push(filters.channel as string);
+  if (filters.regionGroup !== 'all') parts.push(filters.regionGroup as string);
   if (filters.category !== 'all') parts.push(filters.category as string);
   if (filters.status !== 'all') parts.push(filters.status as string);
-  if (filters.region !== 'all') parts.push(filters.region as string);
+  if (filters.country !== 'all') parts.push(filters.country as string);
+  if (filters.director !== 'all') parts.push(`导演：${filters.director}`);
   if (parts.length === 0) parts.push('全量数据');
-  return `${parts.join(' · ')} · 共 ${count} 本作品`;
+  return `${parts.join(' · ')} · 共 ${count} 部影片`;
 }
 
 /** 供图表 / 表格使用的空状态判定 */
-export function isEmptyDataset(novels: Novel[]): boolean {
-  return novels.length === 0;
+export function isEmptyDataset(movies: Movie[]): boolean {
+  return movies.length === 0;
 }
 
 /** 类别枚举 → 有序数组（用于下拉框） */
 export function distinctValues<T extends string>(values: T[]): T[] {
   return Array.from(new Set(values));
+}
+
+/* ------------------------------------------------------------------ */
+/* 点题模块：电影评分平均分 TOP 10                                     */
+/* ------------------------------------------------------------------ */
+
+export interface TopRatedMovie {
+  rank: number;
+  movie: Movie;
+}
+
+/**
+ * 评分平均分 TOP N：
+ * 以综合评分降序排列，同分时评价人数更多者优先，保证名次稳定且可解释。
+ */
+export function computeTopRatedMovies(movies: Movie[], limit = 10): TopRatedMovie[] {
+  return [...movies]
+    .sort(
+      (a, b) =>
+        b.rating - a.rating ||
+        b.reviewCount - a.reviewCount ||
+        a.title.localeCompare(b.title, 'zh-Hans-CN'),
+    )
+    .slice(0, limit)
+    .map((movie, index) => ({ rank: index + 1, movie }));
+}
+
+/* ------------------------------------------------------------------ */
+/* 升级版 TOP 10：5 维度均分、最低评分人数过滤与真实评分日志口径         */
+/* ------------------------------------------------------------------ */
+
+export type TopBoardDimension = 'movie' | 'category' | 'director' | 'country' | 'decade';
+
+export const TOP_BOARD_DIMENSIONS: Array<{ key: TopBoardDimension; label: string }> = [
+  { key: 'movie', label: '单片 TOP 10' },
+  { key: 'category', label: '类型均分 TOP 10' },
+  { key: 'director', label: '导演均分 TOP 10' },
+  { key: 'country', label: '国家均分 TOP 10' },
+  { key: 'decade', label: '年代均分 TOP 10' },
+];
+
+export const MIN_REAL_RATING_COUNT = 10;
+
+export interface TopBoardItem {
+  rank: number;
+  dimension: TopBoardDimension;
+  /** 联动筛选键：单片为 movie.id，类型/导演/国家为名称，年代为 1990 等四位年份 */
+  key: string;
+  label: string;
+  sublabel: string;
+  /** 精确到 2 位小数的平均分 */
+  avgRating: number;
+  ratingCount: number;
+  totalRating: number;
+  movieCount: number;
+  representative: Movie;
+  isRealData: boolean;
+}
+
+interface RatingBasis {
+  avg: number;
+  count: number;
+  sum: number;
+}
+
+function ratingBasisOf(movie: Movie, hasRealRatings: boolean): RatingBasis | null {
+  if (hasRealRatings) {
+    const count = Number.isFinite(movie.realRatingCount) ? (movie.realRatingCount as number) : 0;
+    if (count <= 0) return null;
+    const sum =
+      typeof movie.realRatingSum === 'number' && Number.isFinite(movie.realRatingSum)
+        ? movie.realRatingSum
+        : (movie.realAvgRating ?? 0) * count;
+    if (!Number.isFinite(sum) || sum <= 0) return null;
+    return { avg: sum / count, count, sum };
+  }
+  if (!Number.isFinite(movie.reviewCount) || movie.reviewCount <= 0) return null;
+  return { avg: movie.rating, count: movie.reviewCount, sum: movie.rating * movie.reviewCount };
+}
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/** 计算某一年代在数据集月份边界内的联动筛选区间；无交集时返回 null。 */
+export function decadeRangeFor(decade: number, bounds: MonthRange): MonthRange | null {
+  const from = `${decade}-01`;
+  const to = `${decade + 9}-12`;
+  const start = from < bounds.from ? bounds.from : from;
+  const end = to > bounds.to ? bounds.to : to;
+  if (start > end) return null;
+  return { from: start, to: end };
+}
+
+function decadeLabel(year: number): string {
+  return `${Math.floor(year / 10) * 10}年代`;
+}
+
+interface BoardMember {
+  movie: Movie;
+  basis: RatingBasis;
+}
+
+/**
+ * 5 维度评分均分 TOP N：
+ * - 优先使用 MapReduce 回填的真实评分聚合（realAvgRating / realRatingCount / realRatingSum）；
+ *   若数据集完全没有真实评分字段（例如普通 CSV 导入），则退回综合评分 rating / 评价人数 reviewCount；
+ * - minCount=10 时只保留评分人数 >= 10 的电影，传 null 时不过滤（含 < 10 人冷门片）；
+ * - 导演维度自动过滤作品数 < 2 部的分组，避免单片虚高；
+ * - 所有维度按精确到 2 位小数的平均分降序、同分按评分人数降序排列。
+ */
+export function computeTopBoard(
+  movies: Movie[],
+  dimension: TopBoardDimension,
+  minCount: number | null = MIN_REAL_RATING_COUNT,
+  limit = 10,
+): TopBoardItem[] {
+  const hasRealRatings = movies.some(
+    (movie) => typeof movie.realRatingCount === 'number' && movie.realRatingCount > 0,
+  );
+
+  const members: BoardMember[] = [];
+  for (const movie of movies) {
+    const basis = ratingBasisOf(movie, hasRealRatings);
+    if (!basis) continue;
+    if (minCount !== null && basis.count < minCount) continue;
+    members.push({ movie, basis });
+  }
+
+  if (dimension === 'movie') {
+    return members
+      .map(({ movie, basis }) => ({
+        rank: 0,
+        dimension,
+        key: movie.id,
+        label: movie.title,
+        sublabel: `${movie.director} · ${movie.releaseYear} · ${movie.category}`,
+        avgRating: round2(basis.avg),
+        ratingCount: basis.count,
+        totalRating: round2(basis.sum),
+        movieCount: 1,
+        representative: movie,
+        isRealData: hasRealRatings,
+      }))
+      .sort(
+        (a, b) =>
+          b.avgRating - a.avgRating ||
+          b.ratingCount - a.ratingCount ||
+          a.label.localeCompare(b.label, 'zh-Hans-CN'),
+      )
+      .slice(0, limit)
+      .map((item, index) => ({ ...item, rank: index + 1 }));
+  }
+
+  const buckets = new Map<string, { key: string; label: string; members: BoardMember[] }>();
+  for (const member of members) {
+    const { movie } = member;
+    let key: string;
+    let label: string;
+    if (dimension === 'category') {
+      key = movie.category;
+      label = movie.category;
+    } else if (dimension === 'director') {
+      key = movie.director;
+      label = movie.director;
+    } else if (dimension === 'country') {
+      key = normalizeCountry(movie.country) || '其他';
+      label = key;
+    } else {
+      const decade = Math.floor((movie.releaseYear || Number(movie.releaseMonth.slice(0, 4)) || 0) / 10) * 10;
+      key = String(decade);
+      label = decadeLabel(decade);
+    }
+    const bucket = buckets.get(key);
+    if (bucket) bucket.members.push(member);
+    else buckets.set(key, { key, label, members: [member] });
+  }
+
+  const items: TopBoardItem[] = [];
+  for (const bucket of buckets.values()) {
+    if (dimension === 'director' && bucket.members.length < 2) continue;
+    const totalCount = bucket.members.reduce((sum, item) => sum + item.basis.count, 0);
+    const totalSum = bucket.members.reduce((sum, item) => sum + item.basis.sum, 0);
+    if (totalCount <= 0) continue;
+    const representative = [...bucket.members].sort(
+      (a, b) => b.basis.count - a.basis.count || b.basis.avg - a.basis.avg,
+    )[0].movie;
+    const years = bucket.members.map((item) => item.movie.releaseYear).filter((year) => year > 0);
+    const minYear = years.length > 0 ? Math.min(...years) : 0;
+    const maxYear = years.length > 0 ? Math.max(...years) : 0;
+    const sublabel =
+      dimension === 'decade'
+        ? `${bucket.members.length} 部作品 · ${minYear}-${maxYear}`
+        : `${bucket.members.length} 部作品 · 代表《${representative.title}》`;
+    items.push({
+      rank: 0,
+      dimension,
+      key: bucket.key,
+      label: bucket.label,
+      sublabel,
+      avgRating: round2(totalSum / totalCount),
+      ratingCount: totalCount,
+      totalRating: round2(totalSum),
+      movieCount: bucket.members.length,
+      representative,
+      isRealData: hasRealRatings,
+    });
+  }
+
+  return items
+    .sort(
+      (a, b) =>
+        b.avgRating - a.avgRating ||
+        b.ratingCount - a.ratingCount ||
+        a.label.localeCompare(b.label, 'zh-Hans-CN'),
+    )
+    .slice(0, limit)
+    .map((item, index) => ({ ...item, rank: index + 1 }));
 }

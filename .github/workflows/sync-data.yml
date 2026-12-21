@@ -1,27 +1,13 @@
-name: Sync Web Novel Dataset
+name: Sync Movie Rating Dataset
 
-# 每日数据更新已迁移至 update-novels.yml（起点+番茄合并 → data/novels.json），
-# 为避免两个工作流互相覆盖 src/data/，此处停用定时触发，仅保留手动运行。
+# 每日北京时间 06:30（UTC 前一日 22:30）清洗电影种子数据 → 差分 → 导出四件套 → 质量门禁。
 on:
-  # schedule:
-  #   - cron: '0 20 * * *'
+  schedule:
+    - cron: '30 22 * * *'
   workflow_dispatch:
     inputs:
-      source:
-        description: '数据源适配器（默认读取仓库内 datasets/novel_ranking.csv）'
-        required: false
-        default: 'third_party_csv'
-        type: choice
-        options:
-          - third_party_csv
-          - local_html
-          - public_ranking
-      limit:
-        description: '在线采集最多条数'
-        required: false
-        default: '100'
       skip_ci:
-        description: '提交信息追加 [skip ci]，节省 Vercel 构建额度'
+        description: '提交信息追加 [skip ci]'
         required: false
         default: true
         type: boolean
@@ -30,18 +16,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-novel-data
+  group: sync-movie-data
   cancel-in-progress: false
 
 env:
   PYTHON_VERSION: '3.11'
-  BACKUP_DIR: /tmp/backup_data
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -58,327 +42,47 @@ jobs:
       - name: Install dependencies
         run: pip install -r scraper/requirements.txt
 
-      - name: Resolve run parameters
-        id: params
-        env:
-          INPUT_SOURCE: ${{ github.event.inputs.source }}
-          INPUT_LIMIT: ${{ github.event.inputs.limit }}
-          INPUT_SKIP_CI: ${{ github.event.inputs.skip_ci }}
-          RANKING_URL: ${{ secrets.NOVEL_RANKING_URL }}
-        run: |
-          set -euo pipefail
-          LIMIT="${INPUT_LIMIT:-100}"
-          SKIP_CI="${INPUT_SKIP_CI:-true}"
-          DATASET_FILE="datasets/novel_ranking.csv"
-
-          # 定时任务默认读取仓库内 CSV 数据集；手动触发可显式覆盖
-          SOURCE="${INPUT_SOURCE:-third_party_csv}"
-
-          if [ "$SOURCE" = "public_ranking" ] && [ -z "${RANKING_URL:-}" ]; then
-            echo "::error::source=public_ranking 需要配置仓库 Secret NOVEL_RANKING_URL"
-            exit 1
-          fi
-          if [ "$SOURCE" = "third_party_csv" ] && [ ! -f "$DATASET_FILE" ]; then
-            echo "::error::缺少仓库内数据集 $DATASET_FILE"
-            exit 1
-          fi
-
-          {
-            echo "source=$SOURCE"
-            echo "limit=$LIMIT"
-            echo "skip_ci=$SKIP_CI"
-            echo "dataset=$DATASET_FILE"
-          } >> "$GITHUB_OUTPUT"
-
-          case "$SOURCE" in
-            public_ranking) echo "min_records=20" >> "$GITHUB_OUTPUT" ;;
-            third_party_csv) echo "min_records=20" >> "$GITHUB_OUTPUT" ;;
-            local_html) echo "min_records=5" >> "$GITHUB_OUTPUT" ;;
-          esac
-          echo "数据源=$SOURCE limit=$LIMIT skip_ci=$SKIP_CI dataset=$DATASET_FILE"
-
       - name: Run unit tests
         run: python -m pytest scraper/tests -q
 
-      - name: Backup current frontend data
+      - name: Run movie pipeline
         run: |
           set -euo pipefail
-          mkdir -p "$BACKUP_DIR"
-          for name in novels.json dataset_meta.json snapshot_diff.json; do
-            if [ -f "src/data/$name" ]; then
-              cp "src/data/$name" "$BACKUP_DIR/$name"
-            fi
-          done
-          ls -l "$BACKUP_DIR"
-
-      # processed 层不入库，因此每次运行都用仓库里已提交的 novels.json 重建「上期快照」；
-      # 否则差分引擎每次都是冷启动（hasBaseline=false），永远产不出榜单异动。
-      - name: Seed previous snapshot baseline
-        run: |
-          set -euo pipefail
-          BASELINE="data_pipeline/processed/prev_processed.jsonl"
-          if [ -f "$BASELINE" ]; then
-            echo "已存在历史基线，跳过播种"
-            exit 0
-          fi
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          source = Path("src/data/novels.json")
-          target = Path("data_pipeline/processed/prev_processed.jsonl")
-          target.parent.mkdir(parents=True, exist_ok=True)
-          if not source.exists():
-              print("未找到 src/data/novels.json，保持冷启动")
-              raise SystemExit(0)
-
-          records = json.loads(source.read_text(encoding="utf-8"))
-          with target.open("w", encoding="utf-8") as handle:
-              for record in records:
-                  handle.write(json.dumps(record, ensure_ascii=False) + "\n")
-          print(f"已播种上期基线：{len(records)} 条")
-          PY
-
-      - name: Run scraper pipeline
-        id: pipeline
-        env:
-          SOURCE: ${{ steps.params.outputs.source }}
-          LIMIT: ${{ steps.params.outputs.limit }}
-          MIN_RECORDS: ${{ steps.params.outputs.min_records }}
-          DATASET: ${{ steps.params.outputs.dataset }}
-          RANKING_URL: ${{ secrets.NOVEL_RANKING_URL }}
-          RANKING_PLATFORM: ${{ secrets.NOVEL_PLATFORM }}
-        run: |
-          set -uo pipefail
-
-          restore_backup() {
-            for name in novels.json dataset_meta.json snapshot_diff.json; do
-              if [ -f "$BACKUP_DIR/$name" ]; then
-                cp "$BACKUP_DIR/$name" "src/data/$name"
-              fi
-            done
-            git checkout -- data_pipeline/exported 2>/dev/null || true
-          }
-
-          echo "开始执行管道：source=$SOURCE min_records=$MIN_RECORDS"
-          set +e
-          case "$SOURCE" in
-            public_ranking)
-              python -m scraper.main run \
-                --source public_ranking \
-                --url "$RANKING_URL" \
-                --platform "${RANKING_PLATFORM:-公开榜单}" \
-                --pages 2 \
-                --limit "$LIMIT" \
-                --min-records "$MIN_RECORDS" \
-                --no-validate \
-                --sync-frontend
-              ;;
-            local_html)
-              python -m scraper.main run \
-                --source local_html \
-                --input scraper/fixtures/sample_ranking.html \
-                --min-records "$MIN_RECORDS" \
-                --no-validate \
-                --sync-frontend
-              ;;
-            third_party_csv)
-              inputs=(--input "$DATASET")
-              # 晋江真实榜单数据集（若已提交则一并合并）
-              if [ -f "datasets/novel_ranking_jjwxc.csv" ]; then
-                inputs+=(--input "datasets/novel_ranking_jjwxc.csv")
-              fi
-              # 起点真实榜单数据集（起点为作品数最多的主力平台）
-              if [ -f "datasets/novel_ranking_qidian.csv" ]; then
-                inputs+=(--input "datasets/novel_ranking_qidian.csv")
-              fi
-              python -m scraper.main run \
-                --source third_party_csv \
-                "${inputs[@]}" \
-                --default-platform 第三方数据集 \
-                --min-records "$MIN_RECORDS" \
-                --no-validate \
-                --sync-frontend
-              ;;
-            *)
-              echo "::error::未知数据源：$SOURCE"
-              restore_backup
-              exit 1
-              ;;
-          esac
-          code=$?
-          set -e
-
-          if [ $code -ne 0 ]; then
-            echo "::error::管道执行失败（退出码 $code，可能为 403/429 或网络异常），已恢复备份数据"
-            restore_backup
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "records=0" >> "$GITHUB_OUTPUT"
-            exit 1
-          fi
-
-          records=$(python -c "import json;print(json.load(open('data_pipeline/exported/dataset_meta.json',encoding='utf-8'))['totalRecords'])")
-          echo "records=$records" >> "$GITHUB_OUTPUT"
+          python -m scraper.main run --min-records 100
 
       - name: Quality gate
-        env:
-          MIN_RECORDS: ${{ steps.params.outputs.min_records }}
         run: |
           set -euo pipefail
-          if ! python -m scraper.validate_export --dir data_pipeline/exported --min-records "$MIN_RECORDS"; then
-            echo "::error::质量门禁未通过，回滚本次数据"
-            for name in novels.json dataset_meta.json snapshot_diff.json; do
-              if [ -f "/tmp/backup_data/$name" ]; then
-                cp "/tmp/backup_data/$name" "src/data/$name"
-              fi
-            done
-            git checkout -- data_pipeline/exported 2>/dev/null || true
-            exit 1
-          fi
+          python -m scraper.main validate --min-records 100
 
       - name: Detect substantive changes
         id: diff
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json
-          import os
-          import subprocess
-
-          TRACKED = [
-              "src/data/novels.json",
-              "data_pipeline/exported/novels.json",
-              "data_pipeline/exported/novels.csv",
-              "src/data/snapshot_diff.json",
-          ]
-          VOLATILE = ("generatedAt", "currentAt", "baselineAt")
-
-          def load_head(path):
-              try:
-                  return subprocess.check_output(["git", "show", f"HEAD:{path}"])
-              except subprocess.CalledProcessError:
-                  return None
-
-          def normalize(path, raw):
-              if raw is None:
-                  return None
-              if path.endswith(".json"):
-                  payload = json.loads(raw.decode("utf-8"))
-                  if isinstance(payload, dict):
-                      for key in VOLATILE:
-                          payload.pop(key, None)
-                  return payload
-              return raw
-
-          changed = []
-          for path in TRACKED:
-              try:
-                  with open(path, "rb") as handle:
-                      worktree = handle.read()
-              except OSError:
-                  worktree = None
-              if normalize(path, worktree) != normalize(path, load_head(path)):
-                  changed.append(path)
-
-          summary = {}
-          try:
-              with open("data_pipeline/exported/snapshot_diff.json", encoding="utf-8") as handle:
-                  summary = json.load(handle).get("summary", {})
-          except (OSError, json.JSONDecodeError):
-              summary = {}
-
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
-              handle.write(f"changed={'true' if changed else 'false'}\n")
-              handle.write(f"new_count={summary.get('newCount', 0)}\n")
-              handle.write(f"surging_count={summary.get('surgingCount', 0)}\n")
-              handle.write(f"dropped_count={summary.get('droppedCount', 0)}\n")
-
-          for path in changed:
-              print(f"[diff] 实质内容变化：{path}")
-          print(f"[diff] changed={bool(changed)}")
-          PY
-
-      - name: Rollback when no substantive change
-        if: steps.diff.outputs.changed != 'true'
-        run: |
-          set -euo pipefail
-          echo "仅时间戳变动或无变化，回滚导出产物，跳过提交"
-          git checkout -- data_pipeline/exported src/data 2>/dev/null || true
-          for name in novels.json dataset_meta.json snapshot_diff.json; do
-            if [ -f "/tmp/backup_data/$name" ]; then
-              cp "/tmp/backup_data/$name" "src/data/$name"
-            fi
-          done
+          if git diff --quiet -- public/data src/data data_pipeline/exported; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Commit and push
-        id: commit
         if: steps.diff.outputs.changed == 'true'
         env:
-          RECORDS: ${{ steps.pipeline.outputs.records }}
-          SKIP_CI: ${{ steps.params.outputs.skip_ci }}
+          SKIP_CI: ${{ github.event.inputs.skip_ci || 'true' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # 只暂存导出产物，绝不提交 raw / processed 中间层
-          git add data_pipeline/exported src/data
-          git reset -q data_pipeline/raw data_pipeline/processed 2>/dev/null || true
-
-          if git diff --cached --name-only | grep -Eq '^(data_pipeline/(raw|processed)|scraper/)'; then
-            echo "::error::检测到非法提交路径，终止"
-            exit 1
-          fi
-
+          git add public/data src/data data_pipeline/exported
           if git diff --cached --quiet; then
             echo "无暂存变更，跳过提交"
-            echo "sha=" >> "$GITHUB_OUTPUT"
-            echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-
           DATE=$(date -u +%F)
-          MESSAGE="chore(data): sync web novel dataset (${DATE}, ${RECORDS} records)"
+          MESSAGE="chore(data): sync movie rating dataset (${DATE})"
           if [ "${SKIP_CI}" = "true" ]; then
             MESSAGE="$MESSAGE [skip ci]"
           fi
-
           git commit -m "$MESSAGE"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
-
-          SHA=$(git rev-parse --short HEAD)
-          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
-          echo "committed=true" >> "$GITHUB_OUTPUT"
-          echo "已提交：$MESSAGE（$SHA）"
-
-      - name: Write run summary
-        if: always()
-        env:
-          SOURCE: ${{ steps.params.outputs.source }}
-          RECORDS: ${{ steps.pipeline.outputs.records }}
-          NEW_COUNT: ${{ steps.diff.outputs.new_count }}
-          SURGING_COUNT: ${{ steps.diff.outputs.surging_count }}
-          DROPPED_COUNT: ${{ steps.diff.outputs.dropped_count }}
-          COMMITTED: ${{ steps.commit.outputs.committed }}
-          COMMIT_SHA: ${{ steps.commit.outputs.sha }}
-          JOB_STATUS: ${{ job.status }}
-        run: |
-          set -euo pipefail
-          {
-            echo "## 网文数据同步运行摘要"
-            echo ""
-            echo "| 项目 | 值 |"
-            echo "| --- | --- |"
-            echo "| 日期 | $(date -u +%F) |"
-            echo "| 数据源 | ${SOURCE:-未解析} |"
-            echo "| 有效条数 | ${RECORDS:-0} |"
-            echo "| 新上榜 / 飙升 / 掉榜 | ${NEW_COUNT:-0} / ${SURGING_COUNT:-0} / ${DROPPED_COUNT:-0} |"
-            if [ "${COMMITTED:-}" = "true" ]; then
-              echo "| 是否提交 | 是 |"
-            else
-              echo "| 是否提交 | 否 |"
-            fi
-            echo "| Commit SHA | ${COMMIT_SHA:-—} |"
-            echo "| 运行状态 | ${JOB_STATUS:-unknown} |"
-          } >> "$GITHUB_STEP_SUMMARY"
