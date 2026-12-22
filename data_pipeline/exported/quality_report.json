@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-22T03:28:45Z",
+  "rawCount": 292,
+  "passed": 292,
+  "skipped": 0,
+  "duplicates": 0,
+  "validRatio": 1.0,
+  "reasons": {},
+  "imputed": {
+    "rating": 0,
+    "releaseMonth": 0,
+    "wishCount": 0,
+    "boxOffice": 0,
+    "country": 0,
+    "movieUrl": 292
+  },
+  "warnings": [],
+  "summary": {
+    "total": 292,
+    "avgRating": 8.28,
+    "avgDuration": 126.6,
+    "avgReviewCount": 750976,
+    "categories": {
+      "剧情": 78,
+      "动画": 43,
+      "喜剧": 36,
+      "科幻": 30,
+      "爱情": 23,
+      "动作": 21,
+      "犯罪": 18,
+      "悬疑": 17,
+      "奇幻": 14,
+      "战争": 12
+    },
+    "platforms": {
+      "豆瓣电影": 68,
+      "猫眼电影": 62,
+      "淘票票": 60,
+      "TMDb": 53,
+      "IMDb": 49
+    },
+    "countries": {
+      "中国大陆": 94,
+      "美国": 87,
+      "日本": 25,
+      "中国香港": 23,
+      "韩国": 14,
+      "英国": 13,
+      "中国台湾": 10,
+      "法国": 5,
+      "意大利": 5,
+      "印度": 5
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "豆瓣电影",
+      "count": 68
+    },
+    {
+      "sourceId": "猫眼电影",
+      "count": 62
+    },
+    {
+      "sourceId": "淘票票",
+      "count": 60
+    },
+    {
+      "sourceId": "TMDb",
+      "count": 53
+    },
+    {
+      "sourceId": "IMDb",
+      "count": 49
+    }
+  ],
+  "hasBaseline": false,
+  "outputs": {
+    "json": "/home/runner/work/legendary-giggle/legendary-giggle/data_pipeline/exported/movies.json",
+    "csv": "/home/runner/work/legendary-giggle/legendary-giggle/data_pipeline/exported/movies.csv",
+    "meta": "/home/runner/work/legendary-giggle/legendary-giggle/data_pipeline/exported/dataset_meta.json",
+    "snapshot": "/home/runner/work/legendary-giggle/legendary-giggle/data_pipeline/exported/snapshot_diff.json",
+    "frontend_json": "/home/runner/work/legendary-giggle/legendary-giggle/public/data/movies.json",
+    "frontend_fallback": "/home/runner/work/legendary-giggle/legendary-giggle/public/data/fallback_movies.json",
+    "frontend_meta": "/home/runner/work/legendary-giggle/legendary-giggle/public/data/dataset_meta.json",
+    "frontend_snapshot": "/home/runner/work/legendary-giggle/legendary-giggle/public/data/snapshot_diff.json",
+    "builtin_json": "/home/runner/work/legendary-giggle/legendary-giggle/src/data/movies.json",
+    "builtin_fallback": "/home/runner/work/legendary-giggle/legendary-giggle/src/data/fallback_movies.json",
+    "builtin_meta": "/home/runner/work/legendary-giggle/legendary-giggle/src/data/dataset_meta.json",
+    "builtin_snapshot": "/home/runner/work/legendary-giggle/legendary-giggle/src/data/snapshot_diff.json"
+  }
+}
