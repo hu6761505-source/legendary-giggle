@@ -79,6 +79,30 @@ export function formatBeijingFromMs(ms: number): string {
   return formatBeijingFull(new Date(ms).toISOString());
 }
 
+/** 毫秒时间戳 → 北京时间 MM/DD HH:mm:ss，用于顶栏实时同步时间。 */
+export function formatBeijingClock(ms?: number | null): string {
+  if (!ms) return '—';
+  const parts = beijingParts(new Date(ms).toISOString());
+  if (!parts) return '—';
+  return `${parts.month}/${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+}
+
+/** 毫秒时间戳 → 北京时间 HH:mm:ss，用于 Toast 文案。 */
+export function formatBeijingTimeOnly(ms?: number | null): string {
+  if (!ms) return '—';
+  const parts = beijingParts(new Date(ms).toISOString());
+  if (!parts) return '—';
+  return `${parts.hour}:${parts.minute}:${parts.second}`;
+}
+
+/** 北京时间 YYYY-MM-DD HH:mm，数据生成时间的精确说明。 */
+export function formatBeijingMinuteFull(iso?: string | null): string {
+  if (!iso) return '—';
+  const parts = beijingParts(iso);
+  if (!parts) return '—';
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
 /** 清除采集告警与营销占位词，并对单片标签稳定去重。 */
 export function sanitizeMovieTags(tags: readonly string[]): string[] {
   const seen = new Set<string>();

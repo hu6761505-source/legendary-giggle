@@ -163,7 +163,20 @@ function withCacheBuster(url: string): string {
   return `${url}${separator}t=${Date.now()}`;
 }
 
-async function fetchJson(url: string, timeoutMs: number): Promise<unknown> {
+interface FetchedJson {
+  data: unknown;
+  /** 响应头 Last-Modified（毫秒），用于远端缺少 dataset_meta.json 时推导数据生成时间 */
+  lastModified: number | null;
+}
+
+function parseLastModified(response: Response): number | null {
+  const header = response.headers.get('Last-Modified');
+  if (!header) return null;
+  const parsed = Date.parse(header);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+async function fetchJson(url: string, timeoutMs: number): Promise<FetchedJson> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -177,12 +190,13 @@ async function fetchJson(url: string, timeoutMs: number): Promise<unknown> {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
+    const lastModified = parseLastModified(response);
     const text = (await response.text()).replace(/^\uFEFF/, '');
     if (text.trimStart().startsWith('<')) {
       throw new Error('返回内容为 HTML 页面（可能是错误页或跨域拦截）');
     }
     try {
-      return JSON.parse(text);
+      return { data: JSON.parse(text), lastModified };
     } catch {
       throw new Error('响应内容不是合法 JSON');
     }
@@ -293,13 +307,13 @@ function validateSnapshot(value: unknown): SnapshotDiff | null {
   };
 }
 
-function synthesizeMeta(movies: Movie[]): DatasetMeta {
+function synthesizeMeta(movies: Movie[], generatedAt = ''): DatasetMeta {
   const counts = new Map<string, number>();
   for (const movie of movies) {
     counts.set(movie.platform, (counts.get(movie.platform) ?? 0) + 1);
   }
   return {
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     totalRecords: movies.length,
     sources: Array.from(counts.entries())
       .map(([sourceId, count]) => ({ sourceId, count }))
@@ -343,7 +357,8 @@ async function fetchDataset(
   url: string,
   timeoutMs: number,
 ): Promise<MovieLoadResult> {
-  const outcome = validateMoviePayload(await fetchJson(url, timeoutMs));
+  const payload = await fetchJson(url, timeoutMs);
+  const outcome = validateMoviePayload(payload.data);
   if (outcome.total === 0) {
     throw new Error('movies.json 为空或顶层不是数组');
   }
@@ -361,7 +376,7 @@ async function fetchDataset(
 
   let meta: DatasetMeta | null = null;
   try {
-    meta = metaUrl ? validateMeta(await fetchJson(metaUrl, timeoutMs)) : null;
+    meta = metaUrl ? validateMeta((await fetchJson(metaUrl, timeoutMs)).data) : null;
   } catch {
     meta = null;
   }
@@ -369,15 +384,21 @@ async function fetchDataset(
   let snapshotDiff: SnapshotDiff | null = null;
   try {
     snapshotDiff = snapshotUrl
-      ? validateSnapshot(await fetchJson(snapshotUrl, timeoutMs))
+      ? validateSnapshot((await fetchJson(snapshotUrl, timeoutMs)).data)
       : null;
   } catch {
     snapshotDiff = null;
   }
 
+  // 远端缺少 dataset_meta.json 时，用 movies.json 的 Last-Modified 推导数据生成时间；
+  // 两者都没有则留空，绝不回退到本地写死的旧时间。
+  const fallbackGeneratedAt = payload.lastModified
+    ? new Date(payload.lastModified).toISOString()
+    : '';
+
   return {
     movies,
-    meta: meta ?? synthesizeMeta(movies),
+    meta: meta ?? synthesizeMeta(movies, fallbackGeneratedAt),
     snapshotDiff,
     sourceMode: 'remote',
     sourceUrl: url,

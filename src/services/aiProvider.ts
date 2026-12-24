@@ -16,6 +16,7 @@ import type {
   AiPersistMode,
   AiProtocol,
   AiProviderPresetId,
+  AiWebSource,
 } from '../types/movie';
 
 /* ------------------------------------------------------------------ */
@@ -147,6 +148,16 @@ export const AI_PROVIDER_PRESETS: AiProviderPreset[] = [
     hint: '模型名带 :online 后缀时由 OpenRouter 在服务端先联网检索再回答；不带后缀的模型不联网',
   },
   {
+    id: 'perplexity',
+    name: 'Perplexity（天生联网）',
+    protocol: 'openai',
+    authType: 'bearer',
+    baseUrl: 'https://api.perplexity.ai',
+    recommendedModels: ['sonar', 'sonar-pro'],
+    requiresApiKey: true,
+    hint: 'Perplexity 每次回答都会自动联网检索，无需额外参数，返回结果自带 citations 引用',
+  },
+  {
     id: 'ollama',
     name: '本地 Ollama / LM Studio',
     protocol: 'openai',
@@ -227,6 +238,7 @@ export function createAiConfig(presetId: AiProviderPresetId = 'openai'): AiConfi
     responseJsonPath: '',
     temperature: DEFAULT_TEMPERATURE,
     persistMode: 'session',
+    enableWebSearch: false,
   };
 }
 
@@ -271,6 +283,7 @@ const PRESET_IDS: readonly AiProviderPresetId[] = [
   'anthropic',
   'openrouter',
   'openrouter-online',
+  'perplexity',
   'ollama',
   'custom',
 ];
@@ -299,6 +312,7 @@ export function normalizeAiConfig(raw: unknown): AiConfig {
     responseJsonPath: asString(raw.responseJsonPath),
     temperature: Math.min(1, Math.max(0, Number.isFinite(temperatureRaw) ? temperatureRaw : DEFAULT_TEMPERATURE)),
     persistMode: asEnum(raw.persistMode, PERSIST_MODES, 'session'),
+    enableWebSearch: Boolean(raw.enableWebSearch),
   };
 }
 
@@ -395,6 +409,45 @@ export function clearPresetDrafts(): void {
 }
 
 /* ------------------------------------------------------------------ */
+/* 联网搜索能力识别与参数注入                                            */
+/* ------------------------------------------------------------------ */
+
+export type AiWebSearchMode = 'dashscope' | 'zhipu' | 'openrouter' | 'gemini' | 'perplexity' | 'none';
+
+export interface AiWebSearchSupport {
+  supported: boolean;
+  mode: AiWebSearchMode;
+  label: string;
+}
+
+/** 识别当前服务商是否原生支持「一键联网搜索」，以及注入方式。 */
+export function getWebSearchSupport(config: AiConfig): AiWebSearchSupport {
+  if (config.presetId === 'perplexity') {
+    return { supported: true, mode: 'perplexity', label: 'Perplexity 天生联网' };
+  }
+  if (config.presetId === 'gemini' || config.protocol === 'gemini') {
+    return { supported: true, mode: 'gemini', label: 'Gemini Google 搜索接地' };
+  }
+  if (config.presetId === 'qwen') {
+    return { supported: true, mode: 'dashscope', label: '通义千问 enable_search' };
+  }
+  if (config.presetId === 'zhipu') {
+    return { supported: true, mode: 'zhipu', label: '智谱 GLM web_search 工具' };
+  }
+  if (config.presetId === 'openrouter' || config.presetId === 'openrouter-online') {
+    return { supported: true, mode: 'openrouter', label: 'OpenRouter :online 联网模型' };
+  }
+  return { supported: false, mode: 'none', label: '当前服务商暂不支持一键原生联网' };
+}
+
+/** 该配置是否会在本次请求中真正启用联网搜索。 */
+export function isWebSearchActive(config: AiConfig): boolean {
+  if (!config.enableWebSearch) return false;
+  if (!isAiReady(config)) return false;
+  return getWebSearchSupport(config).supported;
+}
+
+/* ------------------------------------------------------------------ */
 /* 请求构建                                                            */
 /* ------------------------------------------------------------------ */
 
@@ -416,12 +469,17 @@ export interface AiChatMessage {
 export interface BuildRequestOptions {
   stream?: boolean;
   maxTokens?: number;
+  /** 是否注入联网搜索参数（默认取 config.enableWebSearch） */
+  webSearch?: boolean;
 }
 
 export interface BuiltAiRequest {
   url: string;
   headers: Record<string, string>;
   body: Record<string, unknown>;
+  /** 本次请求是否注入了联网参数 */
+  webSearchApplied: boolean;
+  webSearchMode: AiWebSearchMode;
 }
 
 const trimSlashes = (value: string): string => value.trim().replace(/\/+$/, '');
@@ -482,7 +540,7 @@ function buildAuthHeaders(config: AiConfig): Record<string, string> {
   if (config.authType === 'none' || !key) return headers;
   switch (config.authType) {
     case 'bearer':
-      headers.Directorization = `Bearer ${key}`;
+      headers.Authorization = `Bearer ${key}`;
       break;
     case 'x-api-key':
       headers['x-api-key'] = key;
@@ -576,8 +634,7 @@ export function buildAiRequest(
   config: AiConfig,
   messages: AiChatMessage[],
   options: BuildRequestOptions = {},
-): BuiltAiRequest {
-  const model = config.model.trim();
+): BuiltAiRequest {  const model = config.model.trim();
   if (!model) {
     throw new AiConfigError('未填写 Model 名称', '可在「拉取模型」中选择，或手动填写平台文档中的模型 ID');
   }
@@ -651,10 +708,40 @@ export function buildAiRequest(
     body[name] = value;
   }
 
+  // 联网搜索：仅对原生支持的服务商注入，避免给不支持的接口塞非法字段导致 400
+  const wantWebSearch = options.webSearch ?? config.enableWebSearch === true;
+  const support = getWebSearchSupport(config);
+  let webSearchApplied = false;
+  if (wantWebSearch && support.supported) {
+    webSearchApplied = true;
+    switch (support.mode) {
+      case 'dashscope':
+        if (body.enable_search === undefined) body.enable_search = true;
+        break;
+      case 'zhipu':
+        if (body.tools === undefined) {
+          body.tools = [{ type: 'web_search', web_search: { enable: true, search_result: true } }];
+        }
+        break;
+      case 'openrouter': {
+        const current = typeof body.model === 'string' ? body.model : model;
+        if (!current.endsWith(':online')) body.model = `${current}:online`;
+        break;
+      }
+      case 'gemini':
+        if (body.tools === undefined) body.tools = [{ google_search: {} }];
+        break;
+      case 'perplexity':
+      default:
+        // Perplexity 本身自带联网，保持标准请求体
+        break;
+    }
+  }
+
   url = withQueryKey(url, config);
   url = applyProxy(url, config.corsProxyUrl);
 
-  return { url, headers, body };
+  return { url, headers, body, webSearchApplied, webSearchMode: support.mode };
 }
 
 /* ------------------------------------------------------------------ */
@@ -750,8 +837,7 @@ export function extractResponseText(payload: unknown, config: AiConfig): string 
   return firstTextByPaths(payload, common);
 }
 
-function extractSseDelta(payload: string, protocol: AiProtocol): string {
-  let parsed: unknown;
+function extractSseDelta(payload: string, protocol: AiProtocol): string {  let parsed: unknown;
   try {
     parsed = JSON.parse(payload);
   } catch {
@@ -782,6 +868,74 @@ function extractSseDelta(payload: string, protocol: AiProtocol): string {
 }
 
 /* ------------------------------------------------------------------ */
+/* 联网引用（Citations）解析                                            */
+/* ------------------------------------------------------------------ */
+
+/** 兼容 Gemini / Perplexity / 智谱 / 通义 的联网引用结构，统一归一化并去重。 */
+export function extractWebSources(payload: unknown): AiWebSource[] {
+  const collected: AiWebSource[] = [];
+  const push = (title: unknown, url: unknown) => {
+    const link = typeof url === 'string' ? url.trim() : '';
+    if (!/^https?:\/\//i.test(link)) return;
+    const name = typeof title === 'string' && title.trim() ? title.trim() : link;
+    collected.push({ title: name, url: link });
+  };
+
+  if (!isRecord(payload)) return [];
+
+  // Gemini：candidates[0].groundingMetadata.groundingChunks[].web
+  const candidates = payload.candidates;
+  if (Array.isArray(candidates) && candidates.length > 0) {
+    const first = candidates[0];
+    if (isRecord(first) && isRecord(first.groundingMetadata)) {
+      const chunks = first.groundingMetadata.groundingChunks;
+      if (Array.isArray(chunks)) {
+        for (const chunk of chunks) {
+          if (isRecord(chunk) && isRecord(chunk.web)) push(chunk.web.title, chunk.web.uri);
+        }
+      }
+    }
+  }
+
+  // Perplexity：citations[] 或 search_results[]
+  if (Array.isArray(payload.citations)) {
+    for (const item of payload.citations) {
+      if (typeof item === 'string') push(item, item);
+      else if (isRecord(item)) push(item.title, item.url);
+    }
+  }
+  if (Array.isArray(payload.search_results)) {
+    for (const item of payload.search_results) {
+      if (isRecord(item)) push(item.title, item.url ?? item.link);
+    }
+  }
+
+  // 智谱 GLM：web_search[]
+  if (Array.isArray(payload.web_search)) {
+    for (const item of payload.web_search) {
+      if (isRecord(item)) push(item.title, item.link ?? item.url);
+    }
+  }
+
+  // 通义千问：search_info.search_results[]
+  if (isRecord(payload.search_info) && Array.isArray(payload.search_info.search_results)) {
+    for (const item of payload.search_info.search_results) {
+      if (isRecord(item)) push(item.title, item.url ?? item.link);
+    }
+  }
+
+  const seen = new Set<string>();
+  const result: AiWebSource[] = [];
+  for (const item of collected) {
+    if (seen.has(item.url)) continue;
+    seen.add(item.url);
+    result.push(item);
+    if (result.length >= 6) break;
+  }
+  return result;
+}
+
+/* ------------------------------------------------------------------ */
 /* 调用：流式 / 非流式自适应                                            */
 /* ------------------------------------------------------------------ */
 
@@ -789,6 +943,12 @@ export interface AiCompletionOptions {
   onToken?: (delta: string) => void;
   signal?: AbortSignal;
   maxTokens?: number;
+  /** 本次请求是否注入联网参数（默认取 config.enableWebSearch） */
+  webSearch?: boolean;
+  /** 解析到联网引用时回调 */
+  onSources?: (sources: AiWebSource[]) => void;
+  /** 联网参数被上游拒绝后的降级提示 */
+  onNotice?: (message: string) => void;
 }
 
 async function readServerError(response: Response): Promise<string> {
@@ -841,12 +1001,15 @@ async function consumeSse(
   response: Response,
   protocol: AiProtocol,
   onToken?: (delta: string) => void,
+  onSources?: (sources: AiWebSource[]) => void,
 ): Promise<string> {
   if (!response.body) throw new AiRequestError('当前浏览器不支持流式响应读取');
   const reader = response.body.getReader();
   const decoder = new TextDecoder('utf-8');
   let buffer = '';
   let full = '';
+  const seenUrls = new Set<string>();
+  const collected: AiWebSource[] = [];
   const flush = (chunk: string) => {
     const trimmed = chunk.trim();
     if (!trimmed || !trimmed.startsWith('data:')) return;
@@ -856,6 +1019,17 @@ async function consumeSse(
     if (delta) {
       full += delta;
       onToken?.(delta);
+    }
+    if (onSources) {
+      try {
+        for (const source of extractWebSources(JSON.parse(payload))) {
+          if (seenUrls.has(source.url) || collected.length >= 6) continue;
+          seenUrls.add(source.url);
+          collected.push(source);
+        }
+      } catch {
+        // 单个 SSE 分片不是合法 JSON 时忽略，不影响正文
+      }
     }
   };
   for (;;) {
@@ -867,11 +1041,13 @@ async function consumeSse(
     for (const line of lines) flush(line);
   }
   if (buffer) flush(buffer);
+  if (collected.length > 0) onSources?.(collected);
   return full;
 }
 
 /**
  * 统一调用入口：SSE 增量回调；若目标返回 JSON 则自动降级为整包解析。
+ * 开启联网后被上游 400/422 拒绝时自动剥离联网参数重试一次。
  * 失败抛出异常（含中文原因），由调用方回退本地规则引擎。
  */
 export async function streamAiCompletion(
@@ -880,17 +1056,29 @@ export async function streamAiCompletion(
   options: AiCompletionOptions = {},
 ): Promise<string> {
   const wantsStream = config.protocol !== 'custom-http';
-  const request = buildAiRequest(config, messages, {
-    stream: wantsStream,
-    maxTokens: options.maxTokens ?? 1200,
-  });
-  const response = await fetch(request.url, {
-    method: 'POST',
-    headers: request.headers,
-    body: JSON.stringify(request.body),
-    signal: options.signal,
-    mode: 'cors',
-  });
+  const maxTokens = options.maxTokens ?? 1200;
+  const wantWebSearch = options.webSearch ?? config.enableWebSearch === true;
+
+  const send = (webSearch: boolean) => {
+    const request = buildAiRequest(config, messages, { stream: wantsStream, maxTokens, webSearch });
+    return fetch(request.url, {
+      method: 'POST',
+      headers: request.headers,
+      body: JSON.stringify(request.body),
+      signal: options.signal,
+      mode: 'cors',
+    }).then((response) => ({ request, response }));
+  };
+
+  let { request, response } = await send(wantWebSearch);
+
+  // 联网参数可能不被具体模型支持：400/422 时剥离参数重试一次，绝不中断简报
+  if (!response.ok && request.webSearchApplied && (response.status === 400 || response.status === 422)) {
+    options.onNotice?.('当前模型未支持联网参数，已自动降级为标准推理');
+    const retried = await send(false);
+    request = retried.request;
+    response = retried.response;
+  }
 
   if (!response.ok) {
     const detail = await readServerError(response);
@@ -911,11 +1099,13 @@ export async function streamAiCompletion(
         '响应中没有取到文本内容，请检查「响应提取路径」是否与返回结构一致',
       );
     }
+    const sources = payload === null ? [] : extractWebSources(payload);
+    if (sources.length > 0) options.onSources?.(sources);
     options.onToken?.(text);
     return text;
   }
 
-  const text = await consumeSse(response, config.protocol, options.onToken);
+  const text = await consumeSse(response, config.protocol, options.onToken, options.onSources);
   if (!text.trim()) {
     throw new AiRequestError('模型返回内容为空，请更换 Model 或稍后重试');
   }

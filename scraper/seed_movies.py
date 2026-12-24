@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
@@ -19,8 +20,16 @@ except ImportError:  # 直接以脚本方式执行时
     from seed_movies_data_foreign import RAW_MOVIES_FOREIGN
 
 ROOT = Path(__file__).resolve().parent.parent
-NOW = "2026-12-20T02:30:00.000Z"
-BASELINE = "2026-12-13T02:30:00.000Z"
+BEIJING_TZ = timezone(timedelta(hours=8))
+
+
+def _beijing_iso(moment: datetime) -> str:
+    """东八区时间戳（ISO 8601，精确到秒），供生成数据时实时写入。"""
+    return moment.astimezone(BEIJING_TZ).isoformat(timespec="seconds")
+
+
+NOW = _beijing_iso(datetime.now(BEIJING_TZ))
+BASELINE = _beijing_iso(datetime.now(BEIJING_TZ) - timedelta(days=7))
 
 PLATFORMS = ["豆瓣电影", "猫眼电影", "淘票票", "IMDb", "TMDb"]
 

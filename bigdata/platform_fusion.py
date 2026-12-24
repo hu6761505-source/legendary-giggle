@@ -53,6 +53,8 @@ from imdb_fusion import (  # noqa: E402
     to_candidate_dict,
 )
 
+from dataset_meta import write_dataset_meta  # noqa: E402
+
 ROOT = SCRIPT_DIR.parent
 POOL_DIR = CACHE_DIR / "platform_pools"
 TMDB_IMDB_META = CACHE_DIR / "scraper_cache" / "tmdb_imdb_meta.json"
@@ -1068,6 +1070,8 @@ def fuse_balanced_library(
     provider_json = ROOT / "src" / "data" / "movies.json"
     public_json.write_text(serialized + "\n", encoding="utf-8")
     provider_json.write_text(serialized + "\n", encoding="utf-8")
+    # 同步刷新 dataset_meta.json：东八区真实生成时间 + 最新影片总数
+    write_dataset_meta(combined)
 
     total = len(combined)
     platform_stats = {

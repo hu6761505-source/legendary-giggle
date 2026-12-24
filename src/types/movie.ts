@@ -175,6 +175,16 @@ export interface AiBriefingMessage {
   createdAt: number;
   /** 简报卡片标题（仅 assistant 的结构化简报卡片使用） */
   sectionTitle?: string;
+  /** 本次回答是否实际启用了联网检索 */
+  webSearch?: boolean;
+  /** 联网检索返回的参考来源（最多 6 条） */
+  sources?: AiWebSource[];
+}
+
+/** 联网检索返回的参考来源。 */
+export interface AiWebSource {
+  title: string;
+  url: string;
 }
 
 /** AI 接口协议族：OpenAI 兼容 / Gemini 原生 / Anthropic 原生 / 通用自定义 HTTP。 */
@@ -202,6 +212,7 @@ export type AiProviderPresetId =
   | 'anthropic'
   | 'openrouter'
   | 'openrouter-online'
+  | 'perplexity'
   | 'ollama'
   | 'custom';
 
@@ -234,6 +245,8 @@ export interface AiConfig {
   /** 采样温度，0.0 - 1.0 */
   temperature: number;
   persistMode: AiPersistMode;
+  /** 是否启用实时联网搜索（仅对原生支持的服务商注入参数） */
+  enableWebSearch?: boolean;
 }
 
 /** 连通性测试的错误归类，对应中文排错建议。 */

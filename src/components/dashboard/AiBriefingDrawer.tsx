@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Copy,
   Cpu,
+  Globe,
   KeyRound,
   Loader2,
   RefreshCw,
@@ -23,6 +24,7 @@ import type {
   AiConnectionTestResult,
   AiProviderPresetId,
   AiProtocol,
+  AiWebSource,
   FilterState,
   Movie,
   SnapshotDiff,
@@ -33,6 +35,7 @@ import {
   DEFAULT_AI_CONFIG,
   PROMPT_SUGGESTIONS,
   answerLocalQuestion,
+  buildBriefingMarkdown,
   buildLocalBriefing,
   buildMessages,
   clearAiConfig,
@@ -50,7 +53,9 @@ import {
   fetchAvailableModels,
   getPreset,
   getPresetName,
+  getWebSearchSupport,
   isAiReady,
+  isWebSearchActive,
   jsonObjectError,
   loadCachedModels,
   loadPresetDrafts,
@@ -67,6 +72,8 @@ interface AiBriefingDrawerProps {
   filters: FilterState;
   snapshot: SnapshotDiff | null;
   mrMeta?: MrPipelineMeta | null;
+  /** 顶部 TOP 10 当前阈值，用于简报中的阈值稳定性分析 */
+  topThreshold?: number;
   isMobile: boolean;
   onToast: (type: ToastType, title: string, description?: string) => void;
 }
@@ -88,7 +95,7 @@ function nextMessageId(): string {
 }
 
 function renderInline(text: string, keyPrefix: string) {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter((token) => token !== '');
+  const tokens = text.split(/(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`)/g).filter((token) => token !== '');
   return tokens.map((token, index) => {
     const key = `${keyPrefix}_${index}`;
     if (token.startsWith('**') && token.endsWith('**')) {
@@ -96,6 +103,16 @@ function renderInline(text: string, keyPrefix: string) {
         <strong key={key} className="font-semibold text-ink-900">
           {token.slice(2, -2)}
         </strong>
+      );
+    }
+    if (token.startsWith('==') && token.endsWith('==')) {
+      return (
+        <mark
+          key={key}
+          className="rounded bg-amber-50 px-1 py-0.5 font-medium text-amber-900 ring-1 ring-inset ring-amber-100"
+        >
+          {token.slice(2, -2)}
+        </mark>
       );
     }
     if (token.startsWith('`') && token.endsWith('`')) {
@@ -145,6 +162,39 @@ function MarkdownLite({ content }: { content: string }) {
   );
 }
 
+function SourceChips({ sources }: { sources: AiWebSource[] }) {
+  if (sources.length === 0) return null;
+  return (
+    <div className="mt-2 min-w-0 border-t border-dashed border-slate-200 pt-2">
+      <p className="mb-1 text-[10px] font-medium text-ink-500">参考来源</p>
+      <div className="flex flex-wrap gap-1">
+        {sources.map((source, index) => (
+          <a
+            key={`${source.url}_${index}`}
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex max-w-full items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] text-ink-600 transition-colors hover:border-ink-900/20 hover:text-ink-900"
+            title={source.url}
+          >
+            <span className="shrink-0 text-ink-300">{index + 1}</span>
+            <span className="max-w-[190px] truncate">{source.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WebBadge() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">
+      <Globe size={10} />
+      已联网检索
+    </span>
+  );
+}
+
 export function AiBriefingDrawer({
   open,
   onClose,
@@ -153,6 +203,7 @@ export function AiBriefingDrawer({
   filters,
   snapshot,
   mrMeta = null,
+  topThreshold,
   isMobile,
   onToast,
 }: AiBriefingDrawerProps) {
@@ -177,7 +228,10 @@ export function AiBriefingDrawer({
   const [messages, setMessages] = useState<AiBriefingMessage[]>([]);
   const [input, setInput] = useState('');
   const [chatting, setChatting] = useState(false);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [remoteSources, setRemoteSources] = useState<AiWebSource[]>([]);
+  const [webUsed, setWebUsed] = useState(false);
+  const [webNotice, setWebNotice] = useState<string | null>(null);
 
   const timerRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -187,6 +241,8 @@ export function AiBriefingDrawer({
   const activePreset = useMemo(() => getPreset(config.presetId), [config.presetId]);
   const presetName = useMemo(() => getPresetName(config.presetId), [config.presetId]);
   const usingRemote = isAiReady(config);
+  const webSupport = useMemo(() => getWebSearchSupport(config), [config.presetId, config.protocol]);
+  const webActive = isWebSearchActive(config);
   const keyOptional = config.authType === 'none' || !activePreset.requiresApiKey;
   const headersError = useMemo(
     () => jsonObjectError(config.customHeadersJson, '自定义请求头 JSON'),
@@ -208,8 +264,8 @@ export function AiBriefingDrawer({
   );
 
   const briefingInput: BriefingInput = useMemo(
-    () => ({ filtered, all, filters, snapshot, mrMeta }),
-    [filtered, all, filters, snapshot, mrMeta],
+    () => ({ filtered, all, filters, snapshot, mrMeta, topThreshold }),
+    [filtered, all, filters, snapshot, mrMeta, topThreshold],
   );
 
   const stopTyping = useCallback(() => {
@@ -272,6 +328,9 @@ export function AiBriefingDrawer({
     stopTyping();
     setMessages([]);
     setRemoteText(null);
+    setRemoteSources([]);
+    setWebNotice(null);
+    setWebUsed(false);
 
     const inputSnapshot = briefingInput;
     const scope = describeScope(inputSnapshot.filters, inputSnapshot.filtered.length);
@@ -281,13 +340,22 @@ export function AiBriefingDrawer({
       setGeneratedScope(scope);
       setGenerating(true);
       setRemoteText('');
+      const useWeb = webActive;
+      setWebUsed(useWeb);
       const controller = new AbortController();
       abortRef.current = controller;
       try {
         await streamChatCompletion({
           config,
-          messages: buildMessages(inputSnapshot),
+          messages: buildMessages(inputSnapshot, undefined, useWeb),
           signal: controller.signal,
+          webSearch: useWeb,
+          onSources: (sources) => setRemoteSources(sources),
+          onNotice: (message) => {
+            setWebNotice(message);
+            setWebUsed(false);
+            onToast('info', '已自动降级为标准推理', message);
+          },
           onDelta: (delta) => setRemoteText((prev) => `${prev ?? ''}${delta}`),
         });
       } catch (error) {
@@ -306,7 +374,7 @@ export function AiBriefingDrawer({
     }
 
     startLocalTyping(buildLocalBriefing(inputSnapshot), scope);
-  }, [briefingInput, config, usingRemote, onToast, startLocalTyping, stopTyping]);
+  }, [briefingInput, config, usingRemote, webActive, onToast, startLocalTyping, stopTyping]);
 
   useEffect(() => {
     if (open && sections === null && remoteText === null && !generating) {
@@ -353,12 +421,23 @@ export function AiBriefingDrawer({
     }
   }, [messages, chatting]);
 
-  const handleCopy = async (id: string, title: string, content: string) => {
+  /** 顶栏统一入口：复制整份简报 Markdown。 */
+  const handleCopyAll = async () => {
+    const markdown =
+      remoteText !== null && remoteText !== ''
+        ? `### 模型生成简报\n\n${remoteText}`
+        : sections
+          ? buildBriefingMarkdown(sections)
+          : '';
+    if (!markdown) {
+      onToast('info', '暂无可复制内容', '请等待简报生成完成');
+      return;
+    }
     try {
-      await navigator.clipboard.writeText(`### ${title}\n\n${content}`);
-      setCopiedId(id);
-      window.setTimeout(() => setCopiedId(null), 1800);
-      onToast('success', '已复制 Markdown', '可直接粘贴到报告或文档中');
+      await navigator.clipboard.writeText(markdown);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+      onToast('success', '已复制全文', '整份 Markdown 已写入剪贴板');
     } catch {
       onToast('error', '复制失败', '当前浏览器不支持剪贴板写入');
     }
@@ -385,17 +464,35 @@ export function AiBriefingDrawer({
       return;
     }
 
+    const useWeb = usingRemote && webActive;
     const answerId = nextMessageId();
     setChatting(true);
     setMessages((prev) => [
       ...prev,
-      { id: answerId, role: 'assistant', content: '', createdAt: Date.now() },
+      {
+        id: answerId,
+        role: 'assistant',
+        content: '',
+        createdAt: Date.now(),
+        webSearch: useWeb,
+      },
     ]);
 
     try {
       await streamChatCompletion({
         config,
-        messages: buildMessages(briefingInput, question),
+        messages: buildMessages(briefingInput, question, useWeb),
+        webSearch: useWeb,
+        onSources: (sources) =>
+          setMessages((prev) =>
+            prev.map((message) => (message.id === answerId ? { ...message, sources } : message)),
+          ),
+        onNotice: (message) => {
+          setMessages((prev) =>
+            prev.map((item) => (item.id === answerId ? { ...item, webSearch: false } : item)),
+          );
+          onToast('info', '已自动降级为标准推理', message);
+        },
         onDelta: (delta) =>
           setMessages((prev) =>
             prev.map((message) =>
@@ -579,17 +676,40 @@ export function AiBriefingDrawer({
                 )}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-0.5">
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => void handleCopyAll()}
+                className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-slate-100 hover:text-ink-900"
+                aria-label="复制全文"
+                title="复制全文 Markdown"
+              >
+                {copied ? <Check size={15} className="text-emerald-600" /> : <Copy size={15} />}
+              </button>
               <button
                 type="button"
                 onClick={() => setSettingsOpen((prev) => !prev)}
-                className={`rounded-md p-1.5 transition-colors ${
-                  settingsOpen ? 'bg-slate-100 text-ink-900' : 'text-ink-500 hover:bg-slate-100'
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] transition-colors ${
+                  settingsOpen
+                    ? 'border-ink-900/20 bg-slate-100 text-ink-900'
+                    : usingRemote
+                      ? 'border-emerald-200 bg-emerald-50/60 text-emerald-700 hover:bg-emerald-50'
+                      : 'border-slate-200 bg-white text-ink-500 hover:bg-slate-50'
                 }`}
-                aria-label="API 设置"
-                title="API 设置"
+                aria-label="模型配置"
+                title={
+                  usingRemote
+                    ? `已接入 ${presetName}，点击调整模型配置`
+                    : '未接入外部模型，当前使用本地规则引擎；点击可配置 12 家服务商'
+                }
               >
-                <Settings2 size={16} />
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                    usingRemote ? 'bg-emerald-500' : 'bg-slate-300'
+                  }`}
+                />
+                <Settings2 size={12} />
+                <span className="whitespace-nowrap">模型配置</span>
               </button>
               <button
                 type="button"
@@ -794,6 +914,35 @@ export function AiBriefingDrawer({
                       当前预设免填 Key（本地模型或免鉴权服务）
                     </p>
                   ) : null}
+                </div>
+
+                <div className="min-w-0 rounded-md border border-slate-200 bg-white px-2 py-1.5">
+                  <label className="flex cursor-pointer items-center justify-between gap-2">
+                    <span className="flex items-center gap-1 text-[11px] text-ink-700">
+                      <Globe size={12} className={webActive ? 'text-emerald-600' : 'text-ink-400'} />
+                      启用实时联网搜索
+                    </span>
+                    <input
+                      type="checkbox"
+                      className="h-3.5 w-3.5 accent-emerald-600"
+                      checked={Boolean(config.enableWebSearch)}
+                      disabled={!usingRemote}
+                      onChange={(event) =>
+                        setConfig((prev) => ({ ...prev, enableWebSearch: event.target.checked }))
+                      }
+                    />
+                  </label>
+                  <p
+                    className={`mt-1 break-words text-[10px] leading-4 ${
+                      webSupport.supported ? 'text-emerald-600' : 'text-amber-600'
+                    }`}
+                  >
+                    {webSupport.supported
+                      ? `当前服务商（${presetName}）原生支持联网搜索（${webSupport.label}），已自动匹配接口参数${
+                          usingRemote ? '' : '；填写 API Key 后可开启'
+                        }`
+                      : '当前接口暂不支持一键原生联网；可切换至通义千问 / 智谱 GLM / OpenRouter / Gemini / Perplexity，或在高级设置中自定义请求体'}
+                  </p>
                 </div>
 
                 <button
@@ -1100,22 +1249,22 @@ export function AiBriefingDrawer({
           ) : null}
 
           {remoteText !== null && remoteText !== '' ? (
-            <article className="mb-2.5 animate-rise-in rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-2 flex items-center justify-between gap-2">
+            <article className="mb-3 animate-rise-in rounded-xl border border-slate-200 bg-white p-3.5">
+              <div className="mb-2 flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-900">
                   <Cpu size={12} className="text-ink-500" />
                   模型生成简报
                 </span>
-                <button
-                  type="button"
-                  onClick={() => void handleCopy('remote', '模型生成简报', remoteText)}
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-1 text-[10px] text-ink-500 hover:bg-slate-100 hover:text-ink-900"
-                >
-                  {copiedId === 'remote' ? <Check size={11} /> : <Copy size={11} />}
-                  复制 Markdown
-                </button>
+                {webUsed ? <WebBadge /> : null}
               </div>
               <MarkdownLite content={remoteText} />
+              {webNotice ? (
+                <p className="mt-2 flex items-start gap-1 text-[10px] leading-4 text-amber-600">
+                  <AlertCircle size={10} className="mt-0.5 shrink-0" />
+                  {webNotice}
+                </p>
+              ) : null}
+              <SourceChips sources={remoteSources} />
             </article>
           ) : null}
 
@@ -1125,19 +1274,10 @@ export function AiBriefingDrawer({
             return (
               <article
                 key={section.id}
-                className="mb-2.5 animate-rise-in rounded-xl border border-slate-200 bg-white p-3"
+                className="mb-3 animate-rise-in rounded-xl border border-slate-200 bg-white p-3.5"
               >
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <h3 className="text-xs font-semibold text-ink-900">{section.title}</h3>
-                  <button
-                    type="button"
-                    onClick={() => void handleCopy(section.id, section.title, section.content)}
-                    className="inline-flex items-center gap-1 rounded px-1.5 py-1 text-[10px] text-ink-500 transition-colors hover:bg-slate-100 hover:text-ink-900"
-                    title="复制 Markdown"
-                  >
-                    {copiedId === section.id ? <Check size={11} /> : <Copy size={11} />}
-                    复制 Markdown
-                  </button>
+                <div className="mb-2 min-w-0">
+                  <h3 className="break-words text-xs font-semibold text-ink-900">{section.title}</h3>
                 </div>
                 {content ? (
                   <MarkdownLite content={content} />
@@ -1176,7 +1316,15 @@ export function AiBriefingDrawer({
                   {message.role === 'user' ? (
                     <p className="text-[12px] leading-5">{message.content}</p>
                   ) : message.content ? (
-                    <MarkdownLite content={message.content} />
+                    <div className="min-w-0">
+                      {message.webSearch ? (
+                        <div className="mb-1">
+                          <WebBadge />
+                        </div>
+                      ) : null}
+                      <MarkdownLite content={message.content} />
+                      <SourceChips sources={message.sources ?? []} />
+                    </div>
                   ) : (
                     <div className="flex items-center gap-1.5 py-1 text-[11px] text-ink-500">
                       <Loader2 size={12} className="animate-spin" />
@@ -1207,7 +1355,32 @@ export function AiBriefingDrawer({
             </button>
           ) : null}
 
-          <div className="mb-2 flex flex-wrap gap-1.5">
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() =>
+                setConfig((prev) => ({ ...prev, enableWebSearch: !prev.enableWebSearch }))
+              }
+              disabled={!usingRemote || !webSupport.supported}
+              title={
+                !usingRemote
+                  ? '请先在右上角「模型配置」接入外部 API Key 后使用联网搜索'
+                  : !webSupport.supported
+                    ? '当前服务商不支持原生联网，可切换至通义千问 / 智谱 GLM / OpenRouter / Gemini / Perplexity'
+                    : '一键开启或关闭本次追问的联网检索'
+              }
+              aria-pressed={webActive}
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-colors ${
+                webActive
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                  : 'border-slate-200 bg-white text-ink-500 hover:bg-slate-50'
+              } disabled:cursor-not-allowed disabled:opacity-50`}
+            >
+              <Globe size={11} />
+              联网搜索
+              {webActive ? <span className="font-medium">已开启</span> : null}
+            </button>
+            <span className="hidden h-3 w-px bg-slate-200 sm:block" />
             {PROMPT_SUGGESTIONS.map((suggestion) => (
               <button
                 key={suggestion}
@@ -1230,7 +1403,7 @@ export function AiBriefingDrawer({
           >
             <input
               className="field py-2 text-xs"
-              placeholder="继续追问，例如：哪个类型更适合新人新片选题？"
+              placeholder="继续追问，例如：过滤阈值调到 1000 后 TOP 10 有何变化？"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               disabled={chatting}
@@ -1250,7 +1423,7 @@ export function AiBriefingDrawer({
             className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-ink-300 hover:text-ink-500 sm:hidden"
           >
             <ChevronDown size={10} className={settingsOpen ? 'rotate-180' : ''} />
-            API 设置
+            模型配置
           </button>
         </footer>
       </aside>

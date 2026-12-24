@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { DataSourceMode } from '../../types/movie';
 import { SharePopover } from './SharePopover';
 import { BrandLogo } from '../common/BrandLogo';
-import { formatBeijingFromMs, formatBeijingFull, formatBeijingShort } from '../../utils/analytics';
+import { formatBeijingClock, formatBeijingFromMs, formatBeijingMinuteFull, formatBeijingShort } from '../../utils/analytics';
 
 interface HeaderProps {
   sourceMode: DataSourceMode;
@@ -408,10 +408,10 @@ export function Header({
   }, []);
 
   const statusTitle = [
-    `数据生成时间（北京时间）：${formatBeijingFull(syncAt)}`,
-    fetchedAt ? `页面本次拉取时间（北京时间）：${formatBeijingFromMs(fetchedAt)}` : '',
+    `本次拉取：${fetchedAt ? formatBeijingFromMs(fetchedAt) : '—'}（北京时间）`,
+    `数据生成：${formatBeijingMinuteFull(syncAt)}（北京时间）`,
+    `数据地址：${sourceUrl ?? '内置演示数据'}`,
     fallbackReason ?? '',
-    sourceUrl ?? '',
   ]
     .filter(Boolean)
     .join('\n');
@@ -444,7 +444,9 @@ export function Header({
               <span className="shrink-0 text-ink-500">· {movieCount} 部</span>
               <span className="shrink-0 text-slate-300">·</span>
               <span className="shrink-0 text-[10px] text-ink-500">
-                北京时间 {formatMoment(syncAt)}
+                {sourceMode === 'remote'
+                  ? `同步 ${formatBeijingClock(fetchedAt)}`
+                  : `数据 ${formatMoment(syncAt)}`}
               </span>
 
               {sourceMode === 'remote' || sourceMode === 'local-fallback' ? (
@@ -620,14 +622,7 @@ export function Header({
         <div className="relative flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium ${badge.text}`}
-            title={[
-              `数据生成时间（北京时间）：${formatBeijingFull(syncAt)}`,
-              fetchedAt ? `页面本次拉取时间（北京时间）：${formatBeijingFromMs(fetchedAt)}` : '',
-              fallbackReason ?? '',
-              sourceUrl ?? '',
-            ]
-              .filter(Boolean)
-              .join('\n')}
+            title={statusTitle}
           >
             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${badge.dot}`} />
             <Database size={11} className="shrink-0 text-ink-300" />
@@ -637,7 +632,7 @@ export function Header({
             {sourceMode === 'remote' ? (
               <>
                 <span className="truncate text-[10px] text-emerald-600/80">
-                  数据 {formatMoment(syncAt)}
+                  同步 {formatBeijingClock(fetchedAt)}
                 </span>
                 <button
                   type="button"

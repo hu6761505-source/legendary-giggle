@@ -53,6 +53,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from platform_fusion import fuse_balanced_library  # noqa: E402
+from dataset_meta import write_dataset_meta  # noqa: E402
 
 DATASETS = [
     ("ml-32m", "https://files.grouplens.org/datasets/movielens/ml-32m.zip"),
@@ -1125,6 +1126,8 @@ def main() -> None:
         },
     }
     save_json(DATA_DIR / "etl_summary.json", summary)
+    # 融合写出 movies.json 后同步刷新 dataset_meta.json（东八区真实时间 + 最新总数）
+    write_dataset_meta()
 
     lib = fusion["library_stats"]
     print("=" * 78)

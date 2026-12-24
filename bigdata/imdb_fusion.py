@@ -15,6 +15,7 @@ import json
 import math
 import re
 import ssl
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -25,6 +26,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BIGDATA = ROOT / "bigdata"
+if str(BIGDATA) not in sys.path:
+    sys.path.insert(0, str(BIGDATA))
+
+from dataset_meta import write_dataset_meta  # noqa: E402
+
 RAW_IMDB = BIGDATA / "raw" / "imdb"
 CACHE_DIR = BIGDATA / "cache"
 DATA_DIR = BIGDATA / "data"
@@ -801,6 +807,8 @@ def fuse_imdb_library(
     provider_json = ROOT / "src" / "data" / "movies.json"
     public_json.write_text(serialized + "\n", encoding="utf-8")
     provider_json.write_text(serialized + "\n", encoding="utf-8")
+    # 同步刷新 dataset_meta.json：东八区真实生成时间 + 最新影片总数
+    write_dataset_meta(combined)
 
     new_selected_popular = [m for m in new_records if (m.get("mrRatingCount") or 0) >= 10]
     new_selected_cold = [m for m in new_records if 1 <= (m.get("mrRatingCount") or 0) <= 9]

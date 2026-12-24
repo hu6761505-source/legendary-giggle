@@ -27,6 +27,11 @@ from pathlib import Path
 
 BIGDATA = Path(__file__).resolve().parent.parent
 ROOT = BIGDATA.parent
+if str(BIGDATA) not in sys.path:
+    sys.path.insert(0, str(BIGDATA))
+
+from dataset_meta import write_dataset_meta  # noqa: E402
+
 DATA_DIR = BIGDATA / "data"
 FULL_AGGREGATES = DATA_DIR / "mr_full_aggregates.tsv.gz"
 RATINGS_TSV = DATA_DIR / "ratings.tsv"
@@ -424,6 +429,8 @@ def backfill_movies(
         serialized = json.dumps(movies, ensure_ascii=False, separators=(",", ":"))
         path.write_text(serialized + "\n", encoding="utf-8")
         final_bytes = len(serialized.encode("utf-8"))
+    # 回填完成后同步刷新 dataset_meta.json（东八区真实时间 + 最新总数）
+    write_dataset_meta()
     return total_movies, updated, final_bytes
 
 

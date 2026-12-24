@@ -29,6 +29,7 @@ import {
   distinctValues,
   filterMovies,
   formatBeijingShort,
+  formatBeijingTimeOnly,
 } from './utils/analytics';
 import type { ShareDimension, TopBoardDimension, TopBoardItem } from './utils/analytics';
 import type { MrPipelineMeta } from './types/mr';
@@ -432,12 +433,18 @@ export default function App() {
     setRefreshing(true);
     try {
       const loaded = await loadMovies({ forceRefresh: true });
-      applyLoaded(loaded, true);
-      pushToast(
-        'success',
-        '已重新拉取最新远端数据',
-        `数据生成于 ${formatBeijingShort(loaded.meta?.generatedAt)}（北京时间）`,
-      );
+      // 统一由这里发一条 Toast，避免 applyLoaded 再推第二条重复提示
+      applyLoaded(loaded, false);
+      if (loaded.sourceMode === 'remote') {
+        const generated = loaded.meta?.generatedAt;
+        pushToast(
+          'success',
+          `已同步最新远端数据（${loaded.movies.length.toLocaleString('zh-CN')} 部）`,
+          `本次拉取 ${formatBeijingTimeOnly(loaded.loadedAt)} · ${
+            generated ? `数据生成于 ${formatBeijingShort(generated)}` : '远端未提供生成时间'
+          }（北京时间）`,
+        );
+      }
     } finally {
       setRefreshing(false);
     }
@@ -610,7 +617,7 @@ export default function App() {
         sourceMode={dataset.sourceMode}
         sourceUrl={dataset.sourceUrl}
         movieCount={movies.length}
-        syncAt={dataset.meta?.generatedAt ?? new Date(dataset.loadedAt).toISOString()}
+        syncAt={dataset.meta?.generatedAt ?? ''}
         fetchedAt={dataset.loadedAt}
         fallbackReason={dataset.fallbackReason}
         remoteUrl={remoteUrl}
@@ -753,6 +760,7 @@ export default function App() {
         filters={filters}
         snapshot={dataset.snapshotDiff}
         mrMeta={mrOverrideMeta ?? publicMrMeta}
+        topThreshold={topThreshold}
         isMobile={isMobile}
         onToast={pushToast}
       />
