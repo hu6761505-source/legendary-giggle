@@ -1,9 +1,9 @@
 name: Sync Movie Rating Dataset
 
-# 每日北京时间 06:30（UTC 前一日 22:30）清洗电影种子数据 → 差分 → 导出四件套 → 质量门禁。
+# 说明：本仓库的展示数据集已切换为 4,135 部多平台影片（ETL + MovieLens 32M 管道），
+# 该工作流基于 scraper 种子数据（约 292 部）会覆盖 public/data，故默认不再定时执行，
+# 仅在需要时手动触发，避免把线上大屏数据回退成种子样本。
 on:
-  schedule:
-    - cron: '30 22 * * *'
   workflow_dispatch:
     inputs:
       skip_ci:
