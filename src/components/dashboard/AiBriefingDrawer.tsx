@@ -943,6 +943,16 @@ export function AiBriefingDrawer({
                         }`
                       : '当前接口暂不支持一键原生联网；可切换至通义千问 / 智谱 GLM / OpenRouter / Gemini / Perplexity，或在高级设置中自定义请求体'}
                   </p>
+                  {!webSupport.supported ? (
+                    <button
+                      type="button"
+                      onClick={() => handlePresetChange('openrouter-online')}
+                      className="mt-1 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700 transition-colors hover:bg-amber-100"
+                    >
+                      <Globe size={10} />
+                      一键切换到 OpenRouter 联网（deepseek-chat:online）
+                    </button>
+                  ) : null}
                 </div>
 
                 <button
